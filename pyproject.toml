@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kaze"
+version = "0.1.0"
+description = "Following Japan's money into renewables: listed companies, power prices, projects and green bonds from official open data."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Hiroyuki Sen" }]
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["kaze*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
