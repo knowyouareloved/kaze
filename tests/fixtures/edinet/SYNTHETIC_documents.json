@@ -1,0 +1,41 @@
+{
+ "metadata": {
+  "status": "200",
+  "message": "OK"
+ },
+ "results": [
+  {
+   "docID": "S100SYN1",
+   "secCode": "72030",
+   "docTypeCode": "120",
+   "edinetCode": "E99991",
+   "filerName": "SYNTHETIC Motor",
+   "submitDateTime": "2026-06-18 15:00",
+   "periodEnd": "2026-03-31",
+   "csvFlag": "1",
+   "withdrawalStatus": "0"
+  },
+  {
+   "docID": "S100SYN2",
+   "secCode": "72030",
+   "docTypeCode": "140",
+   "edinetCode": "E99991",
+   "filerName": "SYNTHETIC Motor",
+   "submitDateTime": "2026-06-18 15:00",
+   "periodEnd": "2026-03-31",
+   "csvFlag": "1",
+   "withdrawalStatus": "0"
+  },
+  {
+   "docID": "S100SYN3",
+   "secCode": "99990",
+   "docTypeCode": "120",
+   "edinetCode": "E99992",
+   "filerName": "SYNTHETIC Other",
+   "submitDateTime": "2026-06-18 15:00",
+   "periodEnd": "2026-03-31",
+   "csvFlag": "1",
+   "withdrawalStatus": "0"
+  }
+ ]
+}

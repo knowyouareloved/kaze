@@ -2,7 +2,7 @@
 
 **following japan's money into renewables.**
 
-> 🚧 **status: day 1 of 30.** This is a 30-day build in public, with one shippable step per day. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
+> 🚧 **status: day 2 of 30.** This is a 30-day build in public, with one shippable step per day. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
 
 ## the idea
 
@@ -38,6 +38,26 @@ site/            static pages (GitHub Pages), no build step
 tests/           pytest, with synthetic fixtures only and no network
 .github/workflows/  CI + one fetch workflow per source
 ```
+
+## kaze.edinet
+
+The reader for Japanese annual reports (有価証券報告書), extracted from [tokyo-comps](https://github.com/knowyouareloved/tokyo-comps) so every layer can reuse it. It knows nothing about a particular universe or output path: you pass codes, a cache folder and state in.
+
+```python
+from kaze import edinet as ke
+
+client = ke.Edinet(cache_dir="cache")            # key from EDINET_API_KEY
+state = ke.scan_filings(client, ["9519", "509A"], state={})
+for code, filing in state["filings"].items():
+    parsed = ke.parse_zip(client.csv_zip(filing["doc_id"]))
+    print(code, parsed.accounting, parsed.financials["revenue"], parsed.provenance["revenue"])
+```
+
+- **Codes:** TSE codes can be alphanumeric since 2024 (`509A`); `ke.sec_code("509A")` gives EDINET's `509A0`.
+- **Filings:** `scan_filings` only scans days it hasn't seen, and an amendment (130) never replaces the original annual report (120). `doc_types=` picks other report types.
+- **Numbers:** `parse_zip` maps Japanese GAAP, IFRS and US GAAP line items to one set of metrics using `kaze/edinet/elements.yaml`, records the XBRL element behind every figure (`provenance`) and flags anything estimated or missing. Pass your own `cfg` to override the mapping.
+- **Splits:** `ke.split_factor(splits, fy_end)` scales fiscal-year-end share counts for later stock splits.
+- **Key:** only ever read from the environment, and redacted from every error message.
 
 ## run it
 
