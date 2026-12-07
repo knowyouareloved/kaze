@@ -1,12 +1,12 @@
 # kaze 風
 
-**following japan's money into renewables.**
+**japan's shift to renewables, in data.**
 
 > 🚧 **status: day 2 of 30.** This is a 30-day build in public, with one shippable step per day. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
 
 ## the idea
 
-Japan wants a lot more renewable power, but it's hard to see, in one place, where the money is going and whether the economics work. kaze puts four public data sources side by side:
+Japan wants a lot more renewable power, but it's hard to see, in one place, who is building it, what the power is worth and whether the economics work. kaze puts four public data sources side by side:
 
 | layer | question | source |
 |---|---|---|
