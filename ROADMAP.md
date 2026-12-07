@@ -8,6 +8,8 @@
 
 Start: day 01 = 2026-12-06 · day 30 = 2027-01-04.
 
+**Workflow:** from day 03, every day is an issue → branch → pull request that Hiro reviews and merges (see [`AGENTS.md`](AGENTS.md)). Each PR has a "your 20 minutes" task so the work stays his.
+
 ---
 
 ## Week 1: companies (who is betting on renewables?)
