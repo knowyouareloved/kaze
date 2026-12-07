@@ -19,8 +19,9 @@ Since day 03 every day ships as a **pull request**, never as a direct push to `m
 ## 2. Do the day's task completely
 - Read the day's row in `ROADMAP.md`, including its "done when", plus anything earlier days left in `notes/` or `LOG.md`.
 - Facts about Hiro come only from the portfolio repo's fact sheet. Never invent data, numbers, quotes or results. Every number in a note must come from a committed file in `data/` or a cited source.
-- The shell usually can't reach Japanese sites (EDINET, JEPX, fit-portal, JPX). Ingestion runs **in GitHub Actions** (`.github/workflows/fetch-*.yml`). If today's analysis needs data that hasn't been fetched yet, build it against a small **synthetic** fixture in `tests/fixtures/` (labelled `SYNTHETIC` in the file) and say so in LOG.md. Never commit synthetic data under `data/`.
+- The shell usually can't reach the data sources (the grid operators' sites, Open-Meteo, JEPX, fit-portal). Ingestion runs **in GitHub Actions** (`.github/workflows/fetch-*.yml`). Keep raw files exactly as downloaded under `data/<source>/raw/`, and put the source URL and its required credit in `data/<source>/sources.json`. If today's analysis needs data that hasn't been fetched yet, build it against a small **synthetic** fixture in `tests/fixtures/` (labelled `SYNTHETIC` in the file) and say so in LOG.md. Never commit synthetic data under `data/`.
 - Tests: `pytest` must pass. Add tests for every new function.
+- Models: always split by time (never shuffle across dates), always score against the roadmap's baselines, and report the result honestly even when the model loses.
 - Keep the scope to that one day. If a task is bigger than a day, ship a working slice and note what's left; don't silently do two days.
 
 ## 3. Log it
@@ -45,7 +46,7 @@ git -c push.negotiate=true push -u origin day-NN-<slug>
 ```
 Small, logical commits are fine (e.g. code, then tests, then log). Never push to `main`, never force-push, never merge.
 
-Then hand the PR to Hiro. If a browser or GitHub API tool is available, open the PR yourself using the template. If not, finish your run with the compare link
+Then hand the PR to Hiro. If the GitHub REST API works (`gh api repos/knowyouareloved/kaze/pulls -f title=... -f head=day-NN-<slug> -f base=<base> -f body=...`), open the PR yourself using the template, and set the base to the branch you branched from. If not, finish your run with the compare link
 `https://github.com/knowyouareloved/kaze/compare/main...day-NN-<slug>?expand=1`
 and the filled-in PR description (from `.github/pull_request_template.md`), so Hiro can open it in one tap.
 
@@ -53,4 +54,4 @@ and the filled-in PR description (from `.github/pull_request_template.md`), so H
 Every PR description includes a **"your 20 minutes"** section with one small hands-on task tied to the day's change that Hiro does himself before merging. For example: run one command and read the output, change one parameter and predict the result, answer two "why" questions in a PR comment, or rewrite the LOG "what i learned" line in his own words. The goal is that he can explain every day of this project in an interview.
 
 ## Secrets
-`EDINET_API_KEY` is a repo secret used only by workflows. Never print it, never write it to a file, never ask for it.
+`EDINET_API_KEY` is a repo secret used only by workflows (only the EDINET package needs it; the re-planned days 03–30 don't). Never print it, never write it to a file, never ask for it. Open-Meteo, the grid operators, JEPX and fit-portal need no key.
