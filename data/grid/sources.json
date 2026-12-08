@@ -1,0 +1,14 @@
+{
+  "description": "Area supply and demand results (エリア需給実績), 30-minute averages in MW, one CSV per month, Shift-JIS. Raw files are kept exactly as downloaded under data/grid/raw/<area>/.",
+  "areas": {
+    "09": {
+      "name": "Kyushu",
+      "operator": "九州電力送配電株式会社 (Kyushu Electric Power Transmission and Distribution)",
+      "page": "https://www.kyuden.co.jp/td_area_jukyu/jukyu.html",
+      "file_url": "https://www.kyuden.co.jp/td_area_jukyu/csv/eria_jukyu_YYYYMM_09.csv",
+      "first_month": "2024-03",
+      "credit": "Source: 九州電力送配電株式会社, エリア需給実績",
+      "fetched_by": ".github/workflows/fetch-grid.yml"
+    }
+  }
+}

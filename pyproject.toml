@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "kaze"
 version = "0.1.0"
-description = "Following Japan's money into renewables: listed companies, power prices, projects and green bonds from official open data."
+description = "Japan's shift to renewables, in data: grid, weather and project open data, with solar curtailment forecasting."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Hiroyuki Sen" }]

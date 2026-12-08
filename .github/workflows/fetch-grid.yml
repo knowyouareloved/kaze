@@ -1,0 +1,64 @@
+name: Fetch grid data (Kyushu)
+
+# Downloads 九州電力送配電's monthly area supply-and-demand files
+# (eria_jukyu_YYYYMM_09.csv, 2024-03 -> this month) into data/grid/raw/09/,
+# bytes untouched, and commits only files whose bytes changed.
+
+on:
+  schedule:
+    - cron: "23 22 * * *"   # daily 22:23 UTC = 07:23 JST, after the operator's morning update
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "first month, YYYY-MM (empty = 2024-03)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-grid
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -e .
+
+      - name: Download Kyushu area files
+        id: fetch
+        env:
+          START: ${{ github.event_name == 'workflow_dispatch' && inputs.start || '' }}
+        run: |
+          if [ -n "$START" ]; then
+            python -m kaze.grid.fetch --area 09 --start "$START" --dest data/grid/raw/09
+          else
+            python -m kaze.grid.fetch --area 09 --dest data/grid/raw/09
+          fi
+
+      # runs even if some months failed, so the months that did download are kept;
+      # the job is still marked failed so a broken fetch gets noticed
+      - name: Commit changed files
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/grid/raw/09
+          if git diff --cached --quiet; then
+            echo "No grid data changes."
+          else
+            git diff --cached --stat
+            git commit -m "data: kyushu area files ($(date -u +%Y-%m-%d))"
+            git pull --rebase --autostash
+            git push
+          fi
