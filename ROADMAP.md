@@ -1,19 +1,20 @@
-# kaze 風 — 30-day roadmap
+# kaze 風 — roadmap (60 days)
 
-**Goal:** japan's shift to renewables, in data. The question running through the month: **on sunny days, parts of japan already make more solar power than the grid can use, so operators switch solar farms off (出力制御, curtailment). when does it happen, why, and can we predict it a day ahead?** Kyushu is where it happens most, so it's the main case; the other areas come along for comparison.
+**Goal:** a live, public forecast of japan's solar power, and of when it will be switched off (出力制御, curtailment), built with serious, honest machine learning. Every evening kaze predicts tomorrow for each grid area, with uncertainty, publishes it at hiroyukisen.com/kaze, and scores itself against what actually happened.
 
-**One rule:** one real, shippable step per day. Each day ends with a pull request that has code with tests, or data plus an analysis note, and one entry in [`LOG.md`](LOG.md).
+**The question:** on sunny days parts of japan make more solar power than the grid can use, so operators switch solar farms off. when does it happen, why, and can it be predicted a day ahead well enough to be useful?
 
-**One constraint:** the machine that builds most days can't reach Japanese websites (or most of the web) from its shell. So **every data source gets a GitHub Actions fetch workflow**, the same pattern as [tokyo-comps](https://github.com/knowyouareloved/tokyo-comps). The workflow commits the raw data to `data/`, and analysis on later days reads that committed data. If a fetch hasn't run yet, that day's code is built and tested on a small synthetic fixture (labelled `SYNTHETIC`, in `tests/fixtures/`, never in `data/`) and switches to the real data once it lands.
+**One rule:** one real, shippable step per day, as a pull request that Hiro reviews and merges, with a "your 20 minutes" task (see [`AGENTS.md`](AGENTS.md)).
 
-**Honesty rules:** every number in a note comes from a committed file or a cited source. Models are judged on data they never saw (time-based splits, rolling backtests), against simple baselines. "The model didn't beat the baseline" is a valid result and gets written up as one.
+**Honesty rules:** every number in a note comes from a committed file or a cited source. Models are judged only on data they never saw (rolling, time-based backtests), always against simple baselines and a physics baseline. Live predictions are append-only and never edited after the fact. "The model didn't beat the baseline" is a valid result and gets written up as one.
 
-Start: day 01 = 2026-12-06 · day 30 = 2027-01-04.
+**One constraint:** the machine that builds most days can't reach the data sources from its shell, so **every source has a GitHub Actions workflow** that fetches it and commits the raw files to `data/`. Code is built and tested on small synthetic fixtures (`tests/fixtures/`, labelled `SYNTHETIC`) and runs on the real data in Actions.
 
-**Workflow:** from day 03, every day is an issue → branch → pull request that Hiro reviews and merges (see [`AGENTS.md`](AGENTS.md)). Each PR has a "your 20 minutes" task so the work stays his.
+Start: day 01 = 2026-12-06 · day 60 = 2027-02-03. Language: English.
 
-### Re-plan on 2026-12-07
-Days 01–02 were planned around listed companies and their filings (EDINET). On day 02 the direction changed to **data science × environment**, so days 03–30 were rewritten around grid, weather and project data. The EDINET package and the company universe stay in the repo (`kaze/edinet/`, `data/universe.json`) but are no longer the focus. Nothing from days 01–02 was rewritten in `LOG.md`.
+### Change log
+- **2026-12-07:** re-planned from listed companies and filings to grid, weather and curtailment data (data science × environment). Days 01–02 kept as they were.
+- **2026-12-08:** extended from 30 to 60 days and upgraded to a **live public product** plus **serious ML** (probabilistic forecasts, calibration, experiment tracking, monitoring, retraining). The old week 3 price analysis (JEPX) was dropped to make room; it can come back as a stretch.
 
 ---
 
@@ -21,68 +22,113 @@ Days 01–02 were planned around listed companies and their filings (EDINET). On
 
 | source | what | access | credit |
 |---|---|---|---|
-| **Area supply and demand results** (エリア需給実績), published by each of the ten general transmission and distribution operators | 30-minute demand and generation by fuel, including **solar and wind curtailed** (太陽光出力制御量, 風力出力制御量), one CSV per month in a standard format | Kyushu: <https://www.kyuden.co.jp/td_area_jukyu/jukyu.html>, monthly files `csv/eria_jukyu_YYYYMM_09.csv` from 2024-03, Shift-JIS, MW averages; the other areas' pages are recorded in `data/grid/sources.json` on day 05 | credit each operator as the source |
-| **Open-Meteo** weather APIs | hourly shortwave radiation, temperature, cloud cover; historical weather (`/v1/archive`) and archived past forecasts (Historical Forecast API) | <https://open-meteo.com/>, no API key | CC BY 4.0, "Weather data by Open-Meteo.com" |
-| **JEPX** day-ahead spot market | 30-minute prices, system and area | <https://www.jepx.jp/en/electricpower/market-data/spot/> | credit JEPX |
-| **METI FIT/FIP certified facilities** (事業計画認定情報) | every certified solar and wind facility: capacity, municipality, status | <https://www.fit-portal.go.jp/PublicInfo> | Government Standard Terms of Use 2.0: credit + "processed data" notice |
+| **Area supply and demand results** (エリア需給実績), each of the ten grid operators | 30-minute demand and generation by fuel, including **solar and wind curtailed** (太陽光出力制御量, 風力出力制御量), one CSV per month | Kyushu: <https://www.kyuden.co.jp/td_area_jukyu/jukyu.html>, `csv/eria_jukyu_YYYYMM_09.csv` from 2024-03, Shift-JIS, MW averages, current month updated within about an hour of real time; other areas in `data/grid/sources.json` | credit each operator |
+| **Open-Meteo** | observed hourly weather (`/v1/archive`), archived past forecasts (historical forecast data), and the live forecast | <https://open-meteo.com/>, no API key | CC BY 4.0, "Weather data by Open-Meteo.com" |
+| **METI FIT/FIP certified facilities** (事業計画認定情報) | certified solar facilities and capacity by municipality | <https://www.fit-portal.go.jp/PublicInfo> | Government Standard Terms of Use 2.0: credit + "processed data" notice |
 
-Notes already known from checking the Kyushu files: solar and wind figures are **after** curtailment, so potential output = generated + curtailed; the interconnector column (連系線) is positive for export from Kyushu; the current month is provisional and gets overwritten with final values about a month later.
+Known from the real Kyushu files: solar and wind are **after** curtailment, so potential output = generated + curtailed; the interconnector column (連系線) is positive for export; the current month is provisional and gets overwritten later.
+
+## Stack
+Python 3.11+, pandas, DuckDB + Parquet, pvlib, LightGBM, scikit-learn, Optuna, SHAP, pytest, ruff; GitHub Actions for every scheduled job; a static site with no build step on GitHub Pages. Each library is added on the day it's first needed, with a line in LOG.md.
 
 ---
 
-## Week 1: the grid (how much of the power is solar, and how much gets thrown away?)
+## Phase 1 · the data foundation (days 04–14)
+
+Get every area's half-hourly grid data into one clean, validated, queryable store, and see what's in it.
 
 | Day | Date | Task | Done when |
 |---|---|---|---|
-| 01 | 12-06 | Roadmap, repo scaffold, CI | `pytest` green in CI |
-| 02 | 12-07 | EDINET reader as a reusable package | 36 tests passing (kept from the original plan) |
-| 03 | 12-08 | `fetch-grid.yml` + `kaze/grid/fetch.py`: download Kyushu's monthly area files (2024-03 → now) into `data/grid/raw/09/`, raw bytes untouched | workflow runs on `workflow_dispatch` + daily; only changed files are re-committed; URL builder and change detection unit-tested |
-| 04 | 12-09 | `kaze/grid/parse.py`: Shift-JIS CSV → tidy table (timestamp JST, area, demand, each fuel, solar, solar_curtailed, wind, wind_curtailed) with validation | 48 slots a day, supply total = demand check, sign of the interconnector documented; `data/grid/tidy/09.csv`; tests on a synthetic fixture |
-| 05 | 12-10 | All ten areas: find each operator's page, add the URLs to `data/grid/sources.json`, extend the fetch and parser | files for every area that publishes the standard format; any area that differs is flagged, not forced |
-| 06 | 12-11 | First look: solar share of demand by area × month × time of day | `data/grid/summary.json`; an hour × month heatmap per area |
-| 07 | 12-12 | Curtailment ledger: curtailment rate = curtailed ÷ (generated + curtailed), curtailment days and hours, by area and month | numbers sanity-checked against the operators' own published rates where they exist; differences explained |
-| 08 | 12-13 | `site/grid.html`: heatmaps and the curtailment chart, no build step | renders from committed JSON; checked at 390px and 1440px |
-| 09 | 12-14 | Note, `notes/01-when-japan-throws-away-sunshine.md` | 500–800 words; every number traced to `data/` |
+| 01 | 12-06 | Roadmap, repo scaffold, CI | `pytest` green in CI ✅ |
+| 02 | 12-07 | EDINET reader as a reusable package (first plan) | 36 tests passing ✅ |
+| 03 | 12-08 | `fetch-grid.yml` + `kaze/grid/fetch.py`: Kyushu's monthly area files | 64 tests; first real files landed 2026-12-08 (2024-03 → 2026-12) ✅ |
+| 04 | 12-09 | `kaze/grid/parse.py`: Shift-JIS CSV → tidy, validated half-hour table for Kyushu | 48 slots a day, supply total = demand check, interconnector sign documented; tests on a synthetic fixture plus a check on the real files |
+| 05 | 12-10 | All ten areas: find each operator's page, record URLs + credit in `data/grid/sources.json`, extend fetch and parser | files for every area that publishes the standard format; any area that differs is flagged, not forced |
+| 06 | 12-11 | First look: solar share by area × month × time of day | `data/grid/summary.json`; an hour × month heatmap per area |
+| 07 | 12-12 | Curtailment ledger: curtailment rate = curtailed ÷ (generated + curtailed), days and hours, by area and month | sanity-checked against the operators' own published figures where they exist; differences explained |
+| 08 | 12-13 | One store: tidy data for all areas in partitioned Parquet, queried with DuckDB; `kaze.data.load()` as the single entry point | one query reproduces day 07's ledger; load time and file sizes logged |
+| 09 | 12-14 | Data contracts: schema and range checks on every load (types, slot count, non-negative curtailment, totals), failing loudly | a deliberately broken fixture fails the check with a clear message |
+| 10 | 12-15 | Provisional vs final data: the current month is provisional and gets overwritten; keep snapshots and measure how much values change | a revision report: how big revisions are and which columns move; the rule the models will follow |
+| 11 | 12-16 | Calendar features: japanese public holidays, golden week, obon, new year, school holidays where documented | `kaze/calendar.py` with tests against known dates, sources cited |
+| 12 | 12-17 | `site/` skeleton on GitHub Pages at hiroyukisen.com/kaze: one static page with the week's heatmaps, no build step | page live, mobile-checked at 390px and 1440px |
+| 13 | 12-18 | Week note, `notes/01-when-japan-throws-away-sunshine.md` | 500–800 words; every number traced to `data/` |
+| 14 | 12-19 | Buffer / catch-up day: fix whatever slipped, tidy tests, README pass | tests green; LOG says what was caught up |
 
-## Week 2: why it happens (weather, demand and the calendar)
+## Phase 2 · weather and physics (days 15–24)
 
-| Day | Date | Task | Done when |
-|---|---|---|---|
-| 10 | 12-15 | `fetch-weather.yml` + `kaze/weather.py`: hourly radiation, temperature and cloud cover from Open-Meteo for a documented set of points across Kyushu, 2024-03 → now | raw JSON committed; point list and attribution in `data/weather/sources.json` |
-| 11 | 12-16 | Weather → area index: combine points into one Kyushu irradiance index (weights documented), align time conventions (Open-Meteo's hourly value is the mean of the *preceding* hour; grid slots are 30 minutes) | alignment unit-tested on hand-made cases |
-| 12 | 12-17 | One modelling table: grid + weather + calendar (weekday, japanese public holidays, golden week, obon) | `data/model/kyushu_daily.csv` and a data-quality report (gaps, outliers, provisional months) |
-| 13 | 12-18 | What makes a curtailment day: compare curtailed vs normal days on sunshine, demand, temperature, weekday and month | charts + simple statistics in `notes/` draft; no model yet |
-| 14 | 12-19 | First model: logistic regression for "curtailment day, yes or no", time-based train/test split | precision, recall and a confusion matrix on the test period; a dumb baseline (e.g. "sunny weekend in spring") to beat |
-| 15 | 12-20 | Read the model: coefficients, where it's wrong and why | an error table of the worst misses with the day's actual conditions |
-| 16 | 12-21 | Note, `notes/02-why-the-sun-gets-switched-off.md` | the story told with the week's numbers, limits written down |
-
-## Week 3: forecasting tomorrow's sun
+Bring in the weather that was actually *forecast* at the time, and a physics model of what panels should produce.
 
 | Day | Date | Task | Done when |
 |---|---|---|---|
-| 17 | 12-22 | Set up the forecasting problem: target = tomorrow's 48 half-hours of **potential** solar (generated + curtailed) in Kyushu; rolling-origin backtest; MAE and normalised MAE | two baselines scored: persistence (same as today) and the 7-day average for each slot |
-| 18 | 12-23 | Use the forecast that was actually available the day before: fetch archived past forecasts (Open-Meteo Historical Forecast API) so the backtest doesn't cheat by using observed weather | leakage check written as a test |
-| 19 | 12-24 | Model 1: linear regression on forecast radiation + sun position (computed in code, tested against a known reference) | backtest score vs both baselines |
-| 20 | 12-25 | Model 2: gradient boosting (scikit-learn) with the same features | backtest score; the comparison table updated |
-| 21 | 12-26 | Error analysis: by season, cloudiness and time of day | where each model fails, with plots |
-| 22 | 12-27 | The price side: `fetch-jepx.yml`, then Kyushu's midday price vs solar share | a chart of the midday price dip next to the solar share; method written down |
-| 23 | 12-28 | Note, `notes/03-forecasting-kyushus-sun.md` | honest results, including anything that didn't work |
+| 15 | 12-20 | `fetch-weather.yml` + `kaze/weather/`: observed hourly radiation, temperature, cloud cover from Open-Meteo for a documented point grid per area | raw JSON committed; point list and attribution in `data/weather/sources.json` |
+| 16 | 12-21 | Archived forecasts: Open-Meteo's historical forecast data, i.e. what the forecast said the day before, for the same points | stored separately from observed weather; a leakage test proves models can only see data issued before the cut-off |
+| 17 | 12-22 | Where the panels are: METI's certified solar facilities per prefecture (fit-portal), aggregated to capacity per area and municipality | tidy capacity table with attribution; if a download isn't machine-readable, the fallback (documented weights) is logged |
+| 18 | 12-23 | Capacity-weighted weather: combine points into one irradiance index per area, weighted by installed solar capacity | weights documented; index unit-tested on hand-made cases |
+| 19 | 12-24 | Sun geometry and clear-sky with `pvlib`: sun elevation, clear-sky irradiance, clear-sky index per slot | checked against pvlib's reference examples |
+| 20 | 12-25 | Physics baseline: a simple PV model (irradiance → expected solar output per area, scaled to history) | a first forecast that needs no machine learning; its error measured |
+| 21 | 12-26 | Time alignment: hourly weather (backward-averaged) vs 30-minute grid slots, JST throughout | alignment tests on hand-made cases, including the slot that ends at 0:00 |
+| 22 | 12-27 | Feature pipeline: one function builds the feature table for any area and date range from raw data, cached by input hash | same inputs → same features, byte for byte (test) |
+| 23 | 12-28 | Week note, `notes/02-weather-physics-and-the-panels.md` | what the physics baseline gets right and wrong, with numbers |
+| 24 | 12-29 | Buffer / catch-up day | tests green; LOG says what was caught up |
 
-## Week 4: the map and the capstone
+## Phase 3 · serious ML (days 25–38)
+
+Forecast tomorrow properly: honest backtests, uncertainty, calibrated probabilities, every experiment recorded.
 
 | Day | Date | Task | Done when |
 |---|---|---|---|
-| 24 | 12-29 | `fetch-fit.yml` + `kaze/fit.py`: METI's certified solar and wind facilities for Kyushu's seven prefectures | tidy table; counts match the source files; attribution text in the repo |
-| 25 | 12-30 | Where the panels are: capacity by prefecture, municipality and technology; certified vs operating | summary JSON plus the method for messy fields |
-| 26 | 12-31 | `site/map.html`: a hand-made SVG map of solar capacity across Kyushu | renders from committed JSON; mobile-checked |
-| 27 | 01-01 | Capstone model: "will tomorrow be a curtailment day?" from forecast weather, calendar and recent demand | backtested; probabilities checked for calibration |
-| 28 | 01-02 | `predict.yml` + `site/tomorrow.html`: an evening GitHub Action runs the model on the latest forecast and commits the prediction; the page shows tomorrow's probability and the track record so far | the page updates by itself; past predictions are kept, never edited |
-| 29 | 01-03 | Note, `notes/04-will-tomorrow-be-curtailed.md` | results, accuracy so far, limits, what i'd do next |
-| 30 | 01-04 | Launch: `site/index.html`, README rewrite, LOG wrap-up, deploy to hiroyukisen.com/kaze | live link works; the README tells the story in 2 minutes |
+| 25 | 12-30 | Backtest harness: rolling-origin evaluation (train on the past, predict the next day, step forward), never a random split | harness tested on a toy series where the right answer is known |
+| 26 | 12-31 | Baselines in the harness: persistence, 7-day slot average, physics baseline | scores on MAE, normalised MAE, per area and season |
+| 27 | 01-01 | Experiment ledger: every run records config, data hash, code version and metrics in `experiments/ledger.jsonl`; a `kaze report` command compares runs | two runs with different settings compared in one table |
+| 28 | 01-02 | Gradient boosting (LightGBM) on the feature table for tomorrow's 48 solar slots | backtest vs baselines; feature importance saved |
+| 29 | 01-03 | Probabilistic forecasts: quantile models (10th, 50th, 90th percentile) | pinball loss and interval coverage reported |
+| 30 | 01-04 | Calibration: conformal prediction on top of the quantiles so an 80% range really contains the truth about 80% of the time | coverage on held-out days close to target; reliability plot |
+| 31 | 01-05 | Curtailment classifier: probability that tomorrow (and each slot) is curtailed, from the solar forecast, demand forecast inputs and calendar | Brier score, ROC-AUC, precision/recall vs a simple rule baseline |
+| 32 | 01-06 | Probability calibration for the classifier (isotonic / Platt) and a reliability diagram | calibrated probabilities beat raw ones on held-out data, or the log says they didn't |
+| 33 | 01-07 | Hyperparameter search with Optuna inside the backtest (time-aware, small budget) | best settings recorded in the ledger; gain vs default reported honestly |
+| 34 | 01-08 | Explainability: SHAP values for the solar and curtailment models; which features drive a curtailment day | plots + a short write-up of what the model learned and whether it makes physical sense |
+| 35 | 01-09 | Error analysis: worst days by season, cloud regime, holiday; where uncertainty is too narrow | an error table with each bad day's actual conditions |
+| 36 | 01-10 | All areas: train and backtest the pipeline for every area with enough curtailment history | one comparison table across areas; areas with too little data are named, not hidden |
+| 37 | 01-11 | Model card: what the models do, data, metrics, limits, intended use | `MODEL_CARD.md` reviewed against the ledger |
+| 38 | 01-12 | Phase note, `notes/03-forecasting-tomorrows-sun.md` | honest results, including what didn't work |
 
-New dependencies (pandas, scikit-learn) are added on the day they're first needed, with a line in LOG.md.
+## Phase 4 · the live product (days 39–52)
+
+Run it for real every evening, in public, and keep score.
+
+| Day | Date | Task | Done when |
+|---|---|---|---|
+| 39 | 01-13 | Live weather: fetch the newest Open-Meteo forecast for tomorrow for every area's points | workflow runs on a schedule; failures don't commit half-files |
+| 40 | 01-14 | `predict.yml`: every evening, build tomorrow's features, run the saved models, commit `predictions/YYYY-MM-DD.json` (append-only, never edited) | two consecutive nightly runs produce valid predictions |
+| 41 | 01-15 | Model packaging: versioned model files with the ledger entry they came from; the predictor refuses a model without one | test: missing or mismatched model metadata fails loudly |
+| 42 | 01-16 | `score.yml`: once actual grid data for a day lands, score that day's prediction and append to `predictions/scores.jsonl` | yesterday scored automatically; metrics match the backtest code |
+| 43 | 01-17 | Site: tomorrow page, the forecast for each area with its uncertainty band and curtailment probability, updated nightly | live at hiroyukisen.com/kaze; mobile-checked |
+| 44 | 01-18 | Site: track record, every past prediction vs what happened, rolling accuracy, calibration of the live probabilities | page builds from committed JSON only |
+| 45 | 01-19 | Site: area pages and a methods page (data, models, limits, credits) | all source credits shown; mobile-checked |
+| 46 | 01-20 | Monitoring: data freshness and drift checks (input ranges vs training data); a failing check opens a GitHub issue automatically | a simulated stale-data day opens an issue |
+| 47 | 01-21 | Retraining policy: monthly scheduled retrain in Actions, new model only goes live if it beats the current one in the backtest | retrain run logged in the ledger with the go/no-go decision |
+| 48 | 01-22 | Performance and cost: run times, repo size budget, what gets pruned | numbers logged; the repo stays small |
+| 49 | 01-23 | Accessibility and speed pass on the site (contrast, keyboard, page weight) | Lighthouse-style checks recorded |
+| 50 | 01-24 | End-to-end test: one command runs fetch → features → predict → score on a fixture day | green in CI |
+| 51 | 01-25 | Live-run review: first full week of live predictions vs backtest expectations | a short write-up in LOG.md, good or bad |
+| 52 | 01-26 | Buffer / catch-up day | tests green; LOG says what was caught up |
+
+## Phase 5 · hardening and launch (days 53–60)
+
+Make it something you'd be proud to put in front of an interviewer.
+
+| Day | Date | Task | Done when |
+|---|---|---|---|
+| 53 | 01-27 | Ablations: what each feature group (weather forecast, physics, calendar, demand) is worth | a table of backtest scores with each group removed |
+| 54 | 01-28 | Robustness: the model on extreme days (typhoons, heat waves, golden week) and on a fresh area | findings logged, no hiding |
+| 55 | 01-29 | Code quality: type hints, ruff, docstrings on the public API, CI matrix | linters green in CI |
+| 56 | 01-30 | Reproducibility: `make all` rebuilds data, features, models and site from raw files | fresh clone reproduces the ledger's best scores |
+| 57 | 01-31 | Final note, `notes/04-will-tomorrow-be-curtailed.md`: the full story, results and live track record so far | every number traced; limits and next steps |
+| 58 | 02-01 | README rewrite: the story in 2 minutes, an architecture diagram, how to run it | a friend can understand it without asking you anything |
+| 59 | 02-02 | Launch: hiroyukisen.com/kaze linked from the portfolio, GitHub profile and project page; LOG wrap-up | all links work |
+| 60 | 02-03 | Retro: what i'd do differently, in your own words | written by Hiro |
 
 ---
 
 ### If a day slips
-Don't stack two days into one commit. Move the remaining days down, and note in `LOG.md` what changed and why. A fetch that fails (site changed, blocked) is a real result: log it, add a fallback, keep going.
+Don't stack two days into one PR. Use the buffer days, move the remaining days down, and note in `LOG.md` what changed and why. A fetch that fails (site changed, blocked) is a real result: log it, add a fallback, keep going.

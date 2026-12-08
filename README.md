@@ -2,15 +2,16 @@
 
 **japan's shift to renewables, in data.**
 
-> 🚧 **status: day 2 of 30, re-planned on day 2 around grid and weather data.** This is a 30-day build in public, with one shippable step per day. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
+> 🚧 **status: day 3 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
 
 ## the idea
 
 On sunny days, parts of Japan already make more solar power than the grid can use, so the grid operators switch solar farms off (出力制御, curtailment). Kyushu does it most. kaze uses only public data to answer three questions:
 
-1. **when and where does it happen?** 30-minute demand, generation and curtailment from the grid operators' own published files.
-2. **why?** join it with weather (sunshine, temperature) and the calendar, and see what separates a curtailment day from a normal one.
-3. **can we see it coming?** forecast tomorrow's solar output and the chance of curtailment, backtested honestly against simple baselines, then run it every evening on a live page.
+1. **when and where does it happen?** 30-minute demand, generation and curtailment from the grid operators' own published files, for every area.
+2. **why?** join it with the weather that was forecast at the time, a physics model of the panels (pvlib) and the calendar.
+3. **can we see it coming?** probabilistic forecasts of tomorrow's solar output and calibrated curtailment probabilities, backtested honestly against simple and physics baselines, with every experiment recorded.
+4. **run it for real.** every evening a GitHub Action predicts tomorrow for each area and publishes it at hiroyukisen.com/kaze; once the real data lands, it scores itself in public. predictions are never edited after the fact.
 
 | source | what |
 |---|---|
