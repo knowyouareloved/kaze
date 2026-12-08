@@ -1,0 +1,253 @@
+"""Download Kyushu's monthly area supply-and-demand files (エリア需給実績).
+
+九州電力送配電 publishes one CSV per month from 2024-03:
+
+    https://www.kyuden.co.jp/td_area_jukyu/csv/eria_jukyu_YYYYMM_09.csv
+
+(`09` is Kyushu's area code). The files are Shift-JIS and are kept exactly as
+downloaded under `data/grid/raw/09/`; parsing happens later (kaze/grid/parse.py).
+
+Why re-download everything every day: the current month is provisional and is
+overwritten with final values about a month later, and older months can be
+corrected too. So the fetch compares the downloaded bytes with what is already
+on disk and only rewrites a file whose bytes changed. Unchanged files are left
+alone, so git only sees (and the workflow only commits) real changes.
+
+`manifest.json` records url, size and sha256 per file. It has no "fetched at"
+time on purpose: a timestamp would change every run and create a commit a day
+even when the data didn't move.
+
+Run it (the workflow does this; the build machine's shell can't reach kyuden.co.jp):
+
+    python -m kaze.grid.fetch --area 09 --start 2024-03 --dest data/grid/raw/09
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import sys
+import time
+from dataclasses import dataclass
+from pathlib import Path
+
+BASE_URLS = {
+    # area code -> base url of the monthly files
+    "09": "https://www.kyuden.co.jp/td_area_jukyu/csv/",
+}
+FIRST_MONTH = {"09": (2024, 3)}  # first month in the standard monthly format
+
+JST = dt.timezone(dt.timedelta(hours=9))
+USER_AGENT = "kaze/0.1 (+https://github.com/knowyouareloved/kaze; open-data research)"
+
+
+class FetchError(RuntimeError):
+    """A download that failed for a reason other than 'not published yet'."""
+
+
+# ---------------------------------------------------------------- months & urls
+
+def parse_month(text: str) -> tuple[int, int]:
+    """'2024-03' or '202403' -> (2024, 3)."""
+    s = text.strip().replace("-", "").replace("/", "")
+    if len(s) != 6 or not s.isdigit():
+        raise ValueError(f"not a month: {text!r} (use YYYY-MM)")
+    year, month = int(s[:4]), int(s[4:])
+    if not 1 <= month <= 12:
+        raise ValueError(f"not a month: {text!r}")
+    return year, month
+
+
+def month_range(start: tuple[int, int], end: tuple[int, int]) -> list[tuple[int, int]]:
+    """All months from start to end, both included. Empty if end < start."""
+    out = []
+    y, m = start
+    while (y, m) <= end:
+        out.append((y, m))
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
+def current_month(now: dt.datetime | None = None) -> tuple[int, int]:
+    """This month in Japan time (the files are named by JST month)."""
+    now = now or dt.datetime.now(tz=JST)
+    if now.tzinfo is None:
+        raise ValueError("now must be timezone-aware")
+    now = now.astimezone(JST)
+    return now.year, now.month
+
+
+def file_name(year: int, month: int, area: str = "09") -> str:
+    """eria_jukyu_YYYYMM_<area>.csv"""
+    if area not in BASE_URLS:
+        raise ValueError(f"unknown area {area!r}; known: {sorted(BASE_URLS)}")
+    if not 1 <= month <= 12:
+        raise ValueError(f"bad month {month}")
+    return f"eria_jukyu_{year:04d}{month:02d}_{area}.csv"
+
+
+def file_url(year: int, month: int, area: str = "09") -> str:
+    return BASE_URLS[area] + file_name(year, month, area)
+
+
+# ---------------------------------------------------------------- change detection
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def looks_like_csv(data: bytes) -> bool:
+    """Guard against an HTML error page served with status 200: a real area
+    file is non-empty text with commas and doesn't start with '<'."""
+    head = data[:2048].lstrip()
+    if not head or head.startswith(b"<"):
+        return False
+    low = head.lower()
+    if b"<html" in low or b"<!doctype" in low:
+        return False
+    return b"," in head
+
+
+def write_if_changed(path: Path, data: bytes) -> str:
+    """Write `data` to `path` only if the bytes differ from what's there.
+    Returns 'new', 'changed' or 'unchanged'."""
+    path = Path(path)
+    if path.exists():
+        if path.read_bytes() == data:
+            return "unchanged"
+        status = "changed"
+    else:
+        status = "new"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".part")
+    tmp.write_bytes(data)
+    tmp.replace(path)
+    return status
+
+
+# ---------------------------------------------------------------- fetching
+
+@dataclass
+class Result:
+    name: str
+    url: str
+    status: str  # new | changed | unchanged | missing | error
+    size: int | None = None
+    sha256: str | None = None
+    error: str | None = None
+
+
+def fetch_one(session, url: str, timeout: float = 60) -> bytes | None:
+    """GET one file. Returns the bytes, None for 404 (not published yet),
+    raises FetchError for anything else."""
+    try:
+        resp = session.get(url, timeout=timeout, headers={"User-Agent": USER_AGENT})
+    except Exception as exc:  # network errors from requests or a fake session
+        raise FetchError(f"{url}: {type(exc).__name__}: {exc}") from exc
+    if resp.status_code == 404:
+        return None
+    if resp.status_code != 200:
+        raise FetchError(f"{url}: HTTP {resp.status_code}")
+    data = resp.content
+    if not looks_like_csv(data):
+        raise FetchError(f"{url}: response doesn't look like a CSV ({len(data)} bytes)")
+    return data
+
+
+def fetch_area(session, dest: Path, area: str = "09",
+               start: tuple[int, int] | None = None,
+               end: tuple[int, int] | None = None,
+               pause: float = 1.0) -> list[Result]:
+    """Fetch every monthly file for `area` from start to end into `dest`,
+    rewriting only files whose bytes changed. One bad month doesn't stop the rest."""
+    dest = Path(dest)
+    start = start or FIRST_MONTH[area]
+    end = end or current_month()
+    results = []
+    for i, (y, m) in enumerate(month_range(start, end)):
+        if i and pause:
+            time.sleep(pause)
+        name, url = file_name(y, m, area), file_url(y, m, area)
+        try:
+            data = fetch_one(session, url)
+        except FetchError as exc:
+            results.append(Result(name, url, "error", error=str(exc)))
+            continue
+        if data is None:
+            results.append(Result(name, url, "missing"))
+            continue
+        status = write_if_changed(dest / name, data)
+        results.append(Result(name, url, status, len(data), sha256(data)))
+    return results
+
+
+def update_manifest(path: Path, results: list[Result], area: str) -> str:
+    """Merge this run into manifest.json (one entry per file: url, bytes,
+    sha256). Files that errored or are missing this run keep their old entry.
+    Written only if it changed; returns write_if_changed's status."""
+    path = Path(path)
+    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    files = dict(old.get("files", {}))
+    for r in results:
+        if r.sha256:
+            files[r.name] = {"url": r.url, "bytes": r.size, "sha256": r.sha256}
+    manifest = {
+        "area": area,
+        "note": "raw files exactly as downloaded; see data/grid/sources.json for the source and credit",
+        "files": dict(sorted(files.items())),
+    }
+    text = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
+    return write_if_changed(path, text.encode("utf-8"))
+
+
+def summarize(results: list[Result]) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for r in results:
+        counts[r.status] = counts.get(r.status, 0) + 1
+    return counts
+
+
+def exit_code(results: list[Result], end: tuple[int, int], area: str = "09") -> int:
+    """1 if anything errored, or if a month other than the newest one is
+    missing (only the current month may legitimately not exist yet)."""
+    last = file_name(*end, area=area)
+    for r in results:
+        if r.status == "error":
+            return 1
+        if r.status == "missing" and r.name != last:
+            return 1
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--area", default="09", choices=sorted(BASE_URLS))
+    ap.add_argument("--start", help="first month, YYYY-MM (default: first standard-format month)")
+    ap.add_argument("--end", help="last month, YYYY-MM (default: this month in JST)")
+    ap.add_argument("--dest", help="folder for raw files (default: data/grid/raw/<area>)")
+    ap.add_argument("--pause", type=float, default=1.0, help="seconds between requests")
+    args = ap.parse_args(argv)
+
+    import requests  # only needed for real runs
+
+    start = parse_month(args.start) if args.start else FIRST_MONTH[args.area]
+    end = parse_month(args.end) if args.end else current_month()
+    dest = Path(args.dest or Path("data/grid/raw") / args.area)
+
+    with requests.Session() as session:
+        results = fetch_area(session, dest, args.area, start, end, args.pause)
+    for r in results:
+        extra = f" ({r.error})" if r.error else ""
+        print(f"{r.status:9} {r.name}{extra}")
+    manifest_path = dest / "manifest.json"
+    if any(r.sha256 for r in results) or manifest_path.exists():
+        manifest_status = update_manifest(manifest_path, results, args.area)
+    else:
+        manifest_status = "skipped (nothing downloaded)"
+    print("summary:", json.dumps(summarize(results)), "| manifest:", manifest_status)
+    return exit_code(results, end, args.area)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
