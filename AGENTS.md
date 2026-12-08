@@ -1,6 +1,6 @@
 # AGENTS.md: how an automated session picks up the next day
 
-This repo is a 30-day build. A scheduled session may run once a day to do that day's step if Hiro hasn't already done it with a human-in-the-loop session. Follow this exactly.
+This repo is a 60-day build (day 01 = 2026-12-06, day 60 = 2027-02-03). A scheduled session may run once a day to do that day's step if Hiro hasn't already done it with a human-in-the-loop session. Follow this exactly.
 
 ## 0. How work flows (pull requests)
 Since day 03 every day ships as a **pull request**, never as a direct push to `main`:
@@ -14,7 +14,7 @@ Since day 03 every day ships as a **pull request**, never as a direct push to `m
 1. `git fetch origin` and list remote branches `origin/day-*`. The latest day is the highest `NN` across `main`'s `LOG.md` **and** any `day-NN-*` branch.
 2. Read `LOG.md` on that latest branch (or `main`). Find the highest `**day NN · YYYY-MM-DD**` entry.
 3. If an entry already exists with **today's date** (Europe/Madrid), **stop. Do nothing.** One day = one step.
-4. Otherwise the task is day `NN+1` in `ROADMAP.md`. If `NN` is 30, stop: the project is done.
+4. Otherwise the task is day `NN+1` in `ROADMAP.md`. If `NN` is 60, stop: the project is done.
 
 ## 2. Do the day's task completely
 - Read the day's row in `ROADMAP.md`, including its "done when", plus anything earlier days left in `notes/` or `LOG.md`.
@@ -52,6 +52,9 @@ and the filled-in PR description (from `.github/pull_request_template.md`), so H
 
 ## 5. Hiro's 20 minutes
 Every PR description includes a **"your 20 minutes"** section with one small hands-on task tied to the day's change that Hiro does himself before merging. For example: run one command and read the output, change one parameter and predict the result, answer two "why" questions in a PR comment, or rewrite the LOG "what i learned" line in his own words. The goal is that he can explain every day of this project in an interview.
+
+## Repo settings
+Some days need a repo setting changed (turning on GitHub Pages for `site/`, adding a workflow permission). An agent never changes settings: say in the PR exactly what Hiro needs to click, and build the day so it works once he has.
 
 ## Secrets
 `EDINET_API_KEY` is a repo secret used only by workflows (only the EDINET package needs it; the re-planned days 03–30 don't). Never print it, never write it to a file, never ask for it. Open-Meteo, the grid operators, JEPX and fit-portal need no key.
