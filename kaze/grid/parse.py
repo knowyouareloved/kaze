@@ -1,0 +1,349 @@
+"""Parse the area supply-and-demand files (エリア需給実績) into one tidy,
+validated half-hour table.
+
+Input: the monthly Shift-JIS CSVs that `kaze.grid.fetch` keeps byte for byte
+under `data/grid/raw/<area>/`. Output: a pandas DataFrame with one row per
+30-minute slot and one column per quantity, in MW (30-minute averages).
+
+What the real Kyushu files look like (checked on every file 2024-03 → 2026-12,
+see `data/grid/FORMAT.md`):
+
+- row 1 is a banner: `単位[MW平均]`, then `供給力(確報)` (final) or just
+  `供給力` (provisional). row 2 is the header. data starts on row 3.
+- `DATE` is `YYYYMMDD`, except 2025-12 which uses `YYYY/M/D`.
+- `TIME` is the **end** of the slot: `0:30` is 00:00-00:30, and the last slot
+  of the day is written `24:00` or `24:00:00`. So a day has 48 rows.
+- the columns are not fixed: files from 2026-04 to 2026-10 have two extra
+  columns (火力出力制御量, バイオマス出力制御量), the files from 2026-11 don't.
+  So columns are matched **by header name**, never by position, and an
+  unknown header is an error rather than something we quietly drop.
+- some files quote every field, some don't. Full-width brackets and letters
+  in the header (`火力（ＬＮＧ）`) are normalised with NFKC before matching.
+- solar and wind are **after** curtailment; the 出力制御量 columns are what
+  was switched off. potential solar = solar_mw + solar_curtailed_mw.
+- the supply side balances exactly:
+
+      supply_total = sum(generation incl. storage and その他) - interconnector
+
+  so `interconnector_mw` (連系線) is **positive when power leaves the area**
+  (export) and negative for import. the curtailment columns are not part of
+  the sum: they were never generated.
+
+Run it on the committed files:
+
+    python -m kaze.grid.parse data/grid/raw/09
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import io
+import re
+import sys
+import unicodedata
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import pandas as pd
+
+JST = "Asia/Tokyo"
+SLOTS_PER_DAY = 48
+
+# Japanese header (after NFKC) -> tidy column name. MW averages throughout.
+COLUMNS: dict[str, str] = {
+    "エリア需要": "demand_mw",
+    "原子力": "nuclear_mw",
+    "火力(LNG)": "thermal_lng_mw",
+    "火力(石炭)": "thermal_coal_mw",
+    "火力(石油)": "thermal_oil_mw",
+    "火力(その他)": "thermal_other_mw",
+    "火力出力制御量": "thermal_curtailed_mw",
+    "水力": "hydro_mw",
+    "地熱": "geothermal_mw",
+    "バイオマス": "biomass_mw",
+    "バイオマス出力制御量": "biomass_curtailed_mw",
+    "太陽光発電実績": "solar_mw",
+    "太陽光出力制御量": "solar_curtailed_mw",
+    "風力発電実績": "wind_mw",
+    "風力出力制御量": "wind_curtailed_mw",
+    "揚水": "pumped_hydro_mw",
+    "蓄電池": "battery_mw",
+    "連系線": "interconnector_mw",
+    "その他": "other_mw",
+    "合計": "supply_total_mw",
+}
+# every file must have these; the rest are optional (NaN when a file lacks them)
+REQUIRED = [
+    "demand_mw", "nuclear_mw", "thermal_lng_mw", "thermal_coal_mw",
+    "thermal_oil_mw", "thermal_other_mw", "hydro_mw", "geothermal_mw",
+    "biomass_mw", "solar_mw", "solar_curtailed_mw", "wind_mw",
+    "wind_curtailed_mw", "pumped_hydro_mw", "battery_mw", "interconnector_mw",
+    "other_mw", "supply_total_mw",
+]
+VALUE_COLUMNS = list(COLUMNS.values())
+CURTAILED = [c for c in VALUE_COLUMNS if c.endswith("_curtailed_mw")]
+# what adds up to supply_total (interconnector is subtracted, see module doc)
+SUPPLY_PARTS = [
+    c for c in VALUE_COLUMNS
+    if c not in CURTAILED and c not in ("demand_mw", "interconnector_mw", "supply_total_mw")
+]
+OUTPUT_COLUMNS = ["start", "date", "slot", "area", "final", "source_file", *VALUE_COLUMNS]
+
+_TIME = re.compile(r"^(\d{1,2}):(\d{2})(?::00)?$")
+_DATE = re.compile(r"^(\d{4})/(\d{1,2})/(\d{1,2})$|^(\d{4})(\d{2})(\d{2})$")
+
+
+class ParseError(ValueError):
+    """The file isn't in the format this parser knows. Fails loudly on purpose."""
+
+
+def _norm(text: str) -> str:
+    return unicodedata.normalize("NFKC", text).strip()
+
+
+def slot_from_time(text: str) -> int:
+    """End-of-slot time -> slot index 0..47. '0:30' -> 0, '24:00(:00)' -> 47."""
+    m = _TIME.match(text.strip())
+    if not m:
+        raise ParseError(f"unexpected TIME {text!r}")
+    minutes = int(m.group(1)) * 60 + int(m.group(2))
+    if minutes % 30 or not 30 <= minutes <= 24 * 60:
+        raise ParseError(f"TIME {text!r} is not a 30-minute slot end between 0:30 and 24:00")
+    return minutes // 30 - 1
+
+
+def date_from_text(text: str) -> dt.date:
+    """'20240301' or '2025/12/1' -> date. (2025-12 is the one file so far that
+    uses slashes, without zero padding.)"""
+    m = _DATE.match(text.strip())
+    if not m:
+        raise ParseError(f"unexpected DATE {text!r}")
+    y, mo, d = (int(g) for g in (m.groups()[:3] if m.group(1) else m.groups()[3:]))
+    try:
+        return dt.date(y, mo, d)
+    except ValueError:
+        raise ParseError(f"unexpected DATE {text!r}") from None
+
+
+def _decode(data: bytes) -> str:
+    # UTF-8 Japanese can decode as cp932 without an error and turn into
+    # mojibake, so catch it explicitly instead of failing later on headers.
+    if not data.isascii():
+        try:
+            data.decode("utf-8")
+        except UnicodeDecodeError:
+            pass
+        else:
+            raise ParseError("file is UTF-8, expected Shift-JIS/cp932")
+    try:
+        return data.decode("cp932")  # Shift-JIS as Windows writes it
+    except UnicodeDecodeError as e:
+        raise ParseError(f"not Shift-JIS/cp932: {e}") from None
+
+
+def parse_bytes(data: bytes, area: str = "09", source_file: str = "",
+                month: tuple[int, int] | None = None) -> pd.DataFrame:
+    """One monthly file's raw bytes -> tidy DataFrame (see module doc).
+    If `month` is given, every row must fall in that (year, month)."""
+    rows = [r for r in csv.reader(io.StringIO(_decode(data))) if any(c.strip() for c in r)]
+    if len(rows) < 2:
+        raise ParseError(f"{source_file or 'file'}: fewer than two rows")
+    banner, header = [_norm(c) for c in rows[0]], [_norm(c) for c in rows[1]]
+    if not banner or "MW" not in banner[0]:
+        raise ParseError(f"{source_file or 'file'}: first row isn't the 単位[MW平均] banner: {rows[0]!r}")
+    final = any("確報" in c for c in banner)
+    if header[:2] != ["DATE", "TIME"]:
+        raise ParseError(f"{source_file or 'file'}: header doesn't start DATE,TIME: {rows[1][:3]!r}")
+    unknown = [h for h in header[2:] if h not in COLUMNS]
+    if unknown:
+        raise ParseError(f"{source_file or 'file'}: unknown column(s) {unknown}; add them to COLUMNS")
+    names = [COLUMNS[h] for h in header[2:]]
+    if len(set(names)) != len(names):
+        raise ParseError(f"{source_file or 'file'}: duplicate columns in header")
+    missing = [c for c in REQUIRED if c not in names]
+    if missing:
+        raise ParseError(f"{source_file or 'file'}: missing required column(s) {missing}")
+
+    records = []
+    for i, r in enumerate(rows[2:], start=3):
+        if len(r) != len(header):
+            raise ParseError(f"{source_file or 'file'} row {i}: {len(r)} fields, header has {len(header)}")
+        try:
+            day = date_from_text(r[0])
+        except ParseError as e:
+            raise ParseError(f"{source_file or 'file'} row {i}: {e}") from None
+        if month is not None and (day.year, day.month) != month:
+            raise ParseError(f"{source_file or 'file'} row {i}: {day} is outside the file's month "
+                             f"{month[0]}-{month[1]:02d}")
+        rec = {"date": day, "slot": slot_from_time(r[1])}
+        for name, cell in zip(names, r[2:]):
+            cell = cell.strip().replace(",", "")
+            try:
+                rec[name] = float(cell) if cell else float("nan")
+            except ValueError:
+                raise ParseError(f"{source_file or 'file'} row {i}: {name} is not a number: {cell!r}") from None
+        records.append(rec)
+
+    df = pd.DataFrame.from_records(records)
+    for c in VALUE_COLUMNS:
+        if c not in df:
+            df[c] = float("nan")  # column not published in this file
+    if df.empty:
+        df = pd.DataFrame(columns=["date", "slot", *VALUE_COLUMNS])
+    df["start"] = (pd.to_datetime(df["date"]) + pd.to_timedelta(df["slot"].astype(int) * 30, unit="min")
+                   ).dt.tz_localize(JST)
+    df["slot"] = df["slot"].astype(int)
+    df["area"] = area
+    df["final"] = final
+    df["source_file"] = source_file
+    return df[OUTPUT_COLUMNS].sort_values("start").reset_index(drop=True)
+
+
+def parse_file(path: str | Path, area: str | None = None) -> pd.DataFrame:
+    """Parse one file. Area and month come from a name like
+    `eria_jukyu_YYYYMM_NN.csv`; rows outside that month are an error."""
+    path = Path(path)
+    m = re.search(r"_(\d{4})(\d{2})_(\d{2})\.csv$", path.name)
+    month = (int(m.group(1)), int(m.group(2))) if m else None
+    if area is None:
+        area = m.group(3) if m else ""
+    return parse_bytes(path.read_bytes(), area=area, source_file=path.name, month=month)
+
+
+def parse_dir(folder: str | Path, pattern: str = "eria_jukyu_*.csv") -> pd.DataFrame:
+    """Parse every monthly file in a folder into one table, oldest first."""
+    files = sorted(Path(folder).glob(pattern))
+    if not files:
+        raise ParseError(f"no files matching {pattern} in {folder}")
+    df = pd.concat([parse_file(f) for f in files], ignore_index=True)
+    return df.sort_values(["area", "start"]).reset_index(drop=True)
+
+
+# ---------------------------------------------------------------- validation
+
+@dataclass
+class Report:
+    """What `validate` found. Errors mean the table can't be trusted;
+    warnings are real quirks of the published data, kept and counted."""
+    rows: int = 0
+    days: int = 0
+    first: str = ""
+    last: str = ""
+    errors: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+
+    @property
+    def ok(self) -> bool:
+        return not self.errors
+
+    def raise_if_failed(self) -> None:
+        if self.errors:
+            raise ParseError("validation failed:\n  " + "\n  ".join(self.errors))
+
+    def text(self) -> str:
+        lines = [f"{self.rows} rows, {self.days} days, {self.first} → {self.last}",
+                 f"errors: {len(self.errors)}", *[f"  ✗ {e}" for e in self.errors],
+                 f"warnings: {len(self.warnings)}", *[f"  ! {w}" for w in self.warnings]]
+        return "\n".join(lines)
+
+
+def balance_residual(df: pd.DataFrame) -> pd.Series:
+    """sum(generation) - interconnector - supply_total, per row (MW). 0 when the
+    file balances; missing optional columns count as 0."""
+    parts = df[SUPPLY_PARTS].fillna(0).sum(axis=1)
+    return parts - df["interconnector_mw"] - df["supply_total_mw"]
+
+
+def validate(df: pd.DataFrame, tol_mw: float = 2.0) -> Report:
+    """Check the table the roadmap's day-04 way:
+
+    - errors: duplicate slots; a day that isn't 48 slots (except the newest day
+      of a provisional file, which is still being filled in); missing values in
+      required columns; missing days; supply parts not adding up to supply_total; negative
+      curtailment; on *final* data, supply_total != demand.
+    - warnings: provisional rows where supply_total != demand (the operator
+      fixes these when the month goes final); negative generation values.
+    """
+    rep = Report(rows=len(df))
+    if df.empty:
+        rep.errors.append("empty table")
+        return rep
+    rep.days = df.groupby(["area", "date"]).ngroups
+    rep.first, rep.last = str(df["start"].min()), str(df["start"].max())
+
+    dup = df.duplicated(["area", "date", "slot"])
+    if dup.any():
+        rep.errors.append(f"{int(dup.sum())} duplicate (area, date, slot) rows, e.g. "
+                          f"{df.loc[dup, 'date'].iloc[0]}")
+
+    counts = df.groupby(["area", "date"]).agg(n=("slot", "nunique"), final=("final", "all"),
+                                              top=("slot", "max"))
+    newest = counts.reset_index().groupby("area")["date"].transform("max").values
+    is_newest = (counts.reset_index()["date"].values == newest)
+    short = counts[(counts["n"] != SLOTS_PER_DAY)].copy()
+    short_newest = short.index.isin(counts.index[is_newest])
+    partial_ok = short_newest & ~short["final"].values & (short["n"].values == short["top"].values + 1)
+    for (area, day), row in short[~partial_ok].iterrows():
+        rep.errors.append(f"area {area} {day}: {row['n']} slots, expected {SLOTS_PER_DAY}")
+    for (area, day), row in short[partial_ok].iterrows():
+        rep.warnings.append(f"area {area} {day}: partial day, {row['n']} of {SLOTS_PER_DAY} slots "
+                            "(newest provisional day, still being published)")
+
+    for area, days in df.groupby("area")["date"]:
+        have = pd.to_datetime(pd.Series(days.unique()))
+        want = pd.date_range(have.min(), have.max(), freq="D")
+        missing_days = want.difference(have)
+        if len(missing_days):
+            rep.errors.append(f"area {area}: {len(missing_days)} missing day(s) between "
+                              f"{have.min().date()} and {have.max().date()}, e.g. {missing_days[0].date()}")
+
+    for c in REQUIRED:
+        n = int(df[c].isna().sum())
+        if n:
+            rep.errors.append(f"{n} missing values in {c}")
+
+    res = balance_residual(df)
+    bad = res.abs() > tol_mw
+    if bad.any():
+        rep.errors.append(f"{int(bad.sum())} rows where generation - interconnector != supply_total "
+                          f"(max |residual| {res.abs().max():.0f} MW)")
+
+    for c in CURTAILED:
+        neg = df[c] < 0
+        if neg.any():
+            rep.errors.append(f"{int(neg.sum())} negative values in {c}")
+
+    gap = (df["supply_total_mw"] - df["demand_mw"]).abs()
+    final_gap = gap[df["final"]] > tol_mw
+    if final_gap.any():
+        rep.errors.append(f"{int(final_gap.sum())} final rows where supply_total != demand "
+                          f"(max {gap[df['final']].max():.0f} MW)")
+    prov = ~df["final"]
+    prov_gap = gap[prov] > tol_mw
+    if prov_gap.any():
+        rep.warnings.append(f"{int(prov_gap.sum())} of {int(prov.sum())} provisional rows where "
+                            f"supply_total != demand (max {gap[prov].max():.0f} MW)")
+
+    for c in ("solar_mw", "wind_mw", "nuclear_mw", "demand_mw"):
+        neg = df[c] < 0
+        if neg.any():
+            rep.warnings.append(f"{int(neg.sum())} negative values in {c} "
+                                f"(min {df.loc[neg, c].min():.0f} MW), kept as published")
+    return rep
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Parse and validate area supply-and-demand files.")
+    ap.add_argument("folder", help="e.g. data/grid/raw/09")
+    args = ap.parse_args(argv)
+    df = parse_dir(args.folder)
+    rep = validate(df)
+    print(rep.text())
+    files = df.groupby("source_file")["final"].first()
+    print(f"files: {len(files)} ({int(files.sum())} final, {int((~files).sum())} provisional)")
+    return 0 if rep.ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
