@@ -42,7 +42,7 @@ Get every area's half-hourly grid data into one clean, validated, queryable stor
 | 01 | 12-06 | Roadmap, repo scaffold, CI | `pytest` green in CI ✅ |
 | 02 | 12-07 | EDINET reader as a reusable package (first plan) | 36 tests passing ✅ |
 | 03 | 12-08 | `fetch-grid.yml` + `kaze/grid/fetch.py`: Kyushu's monthly area files | 64 tests; first real files landed 2026-12-08 (2024-03 → 2026-12) ✅ |
-| 04 | 12-09 | `kaze/grid/parse.py`: Shift-JIS CSV → tidy, validated half-hour table for Kyushu | 48 slots a day, supply total = demand check, interconnector sign documented; tests on a synthetic fixture plus a check on the real files |
+| 04 | 12-09 | `kaze/grid/parse.py`: Shift-JIS CSV → tidy, validated half-hour table for Kyushu | 48 slots a day, supply total = demand check, interconnector sign documented; tests on a synthetic fixture plus a check on the real files ✅ (118 tests; all 34 real files validate, sign in `data/grid/FORMAT.md`) |
 | 05 | 12-10 | All ten areas: find each operator's page, record URLs + credit in `data/grid/sources.json`, extend fetch and parser | files for every area that publishes the standard format; any area that differs is flagged, not forced |
 | 06 | 12-11 | First look: solar share by area × month × time of day | `data/grid/summary.json`; an hour × month heatmap per area |
 | 07 | 12-12 | Curtailment ledger: curtailment rate = curtailed ÷ (generated + curtailed), days and hours, by area and month | sanity-checked against the operators' own published figures where they exist; differences explained |

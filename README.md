@@ -2,7 +2,7 @@
 
 **japan's shift to renewables, in data.**
 
-> 🚧 **status: day 3 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
+> 🚧 **status: day 4 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
 
 ## the idea
 
@@ -32,6 +32,20 @@ site/            static pages (GitHub Pages), no build step
 tests/           pytest, with synthetic fixtures only and no network
 .github/workflows/  CI + one fetch workflow per source
 ```
+
+## kaze.grid
+
+Kyushu's half-hourly area files, fetched by GitHub Actions (`kaze.grid.fetch`, day 03) and parsed into one tidy table (`kaze.grid.parse`, day 04):
+
+```python
+from kaze.grid import parse as gp
+
+df = gp.parse_dir("data/grid/raw/09")   # one row per 30-min slot, MW, start in JST
+rep = gp.validate(df)                   # 48 slots a day, supply balance, total vs demand
+print(rep.text())
+```
+
+The format quirks (end-of-slot times, two column layouts, the interconnector sign) are written down in [`data/grid/FORMAT.md`](data/grid/FORMAT.md).
 
 ## kaze.edinet
 
