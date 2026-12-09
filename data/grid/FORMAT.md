@@ -1,0 +1,74 @@
+# the area supply-and-demand files (エリア需給実績): format notes
+
+What `kaze/grid/parse.py` expects, written down from the real Kyushu files in
+`raw/09/` (34 files, 2024-03 → 2026-12, as committed on 2026-12-09). Run
+`python -m kaze.grid.parse data/grid/raw/09` to re-check.
+
+## layout
+
+| row | content |
+|---|---|
+| 1 | banner: `単位[MW平均]`, then `供給力(確報)` (final) or `供給力` (provisional) |
+| 2 | header, starting `DATE,TIME` |
+| 3+ | one row per 30-minute slot, values are MW averages over the slot |
+
+- **encoding:** Shift-JIS (read as cp932), CRLF line endings.
+- **DATE:** `YYYYMMDD`. one file, 2025-12, uses `YYYY/M/D` instead.
+- **TIME:** the **end** of the slot. `0:30` is 00:00–00:30 JST; the last slot of
+  a day is written `24:00:00` in most files and `24:00` in some (2024-07,
+  2025-09, 2026-11, 2026-12). the parser turns it into `slot` 0–47 and `start`
+  (slot start, Asia/Tokyo), so `24:00` stays on the same date.
+- **quoting:** files up to 2026-10 are unquoted; 2026-11 and 2026-12 quote every field.
+- **columns:** matched by name (after NFKC, so `火力（ＬＮＧ）` = `火力(LNG)`), never by position:
+  - 2024-03 → 2026-03 and 2026-11 → 2026-12: 20 columns.
+  - 2026-04 → 2026-10: 22 columns, adding `火力出力制御量` (thermal curtailed)
+    and `バイオマス出力制御量` (biomass curtailed). these are NaN for files without them.
+  - a header the parser doesn't know is an error, not silently dropped.
+
+## columns
+
+| header | tidy name | note |
+|---|---|---|
+| エリア需要 | `demand_mw` | area demand |
+| 原子力 | `nuclear_mw` | |
+| 火力（ＬＮＧ）/（石炭）/（石油）/（その他） | `thermal_lng_mw` / `thermal_coal_mw` / `thermal_oil_mw` / `thermal_other_mw` | |
+| 火力出力制御量 | `thermal_curtailed_mw` | 2026-04 → 2026-10 only |
+| 水力 | `hydro_mw` | |
+| 地熱 | `geothermal_mw` | |
+| バイオマス | `biomass_mw` | |
+| バイオマス出力制御量 | `biomass_curtailed_mw` | 2026-04 → 2026-10 only |
+| 太陽光発電実績 | `solar_mw` | **after** curtailment |
+| 太陽光出力制御量 | `solar_curtailed_mw` | what was switched off |
+| 風力発電実績 | `wind_mw` | **after** curtailment |
+| 風力出力制御量 | `wind_curtailed_mw` | |
+| 揚水 | `pumped_hydro_mw` | negative when pumping (storing) |
+| 蓄電池 | `battery_mw` | negative when charging |
+| 連系線 | `interconnector_mw` | **positive = export** (see below) |
+| その他 | `other_mw` | |
+| 合計 | `supply_total_mw` | |
+
+## the balance, and the interconnector sign
+
+On every row of every file:
+
+    合計 = 原子力 + 火力(all four) + 水力 + 地熱 + バイオマス + 太陽光 + 風力 + 揚水 + 蓄電池 + その他 − 連系線
+
+with a residual of exactly 0 MW on all 48,655 rows. the curtailment columns
+are not in the sum (that power was never generated). because 連系線 is
+*subtracted*, a positive value is power leaving Kyushu: **positive = export,
+negative = import**. in the committed files it is positive on about 98% of
+slots (Kyushu mostly exports to the rest of Japan).
+
+On **final** files `合計 = エリア需要` exactly. On the two **provisional**
+files (2026-11, 2026-12) they differ by more than 2 MW on 1,161 of 1,855 rows,
+by up to 40 MW. the parser keeps them as published and reports them as a
+warning; the operator replaces provisional months with final ones later.
+
+## known quirks (kept as published)
+
+- `solar_mw` is −2 MW on 3 night-time slots in 2026-11 (provisional).
+- the newest day of the current month is partial (the operator publishes
+  through the day); the validator accepts a partial newest day only on a
+  provisional file.
+- the two extra curtailment columns (2026-04 → 2026-10) often have one decimal
+  place (e.g. 50.2); every other column is whole MW.
