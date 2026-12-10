@@ -101,3 +101,22 @@ that may matter for the parser, **not yet checked on real files**:
 The fetch workflow runs the parser on every area after each fetch and writes
 the result to the run summary. an area whose files don't parse is flagged
 there and fixed on its own day, not forced.
+
+## first real files from other areas (2026-12-10, not handled by the parser yet)
+
+The first full fetch of Hokkaido (01), Tohoku (02), Tokyo (03) and Shikoku (08),
+run by hand after day 05 merged, committed their files. Running
+`python -m kaze.grid.parse data/grid/raw/NN` on them fails, on purpose,
+for these reasons (checked on the committed files):
+
+- **TIME is the slot *start* in all four:** the first row of a day is `0:00`
+  (Hokkaido writes `00:00`) and the last is `23:30`. Kyushu writes the slot
+  *end* (`0:30` … `24:00`). Reading them the Kyushu way would shift every
+  value by 30 minutes. The parser has to know the convention per area.
+- **Tokyo's files are UTF-8**, not Shift-JIS; the parser rejects UTF-8 on purpose.
+- **Shikoku leaves cells blank** in 地熱, 蓄電池 and その他 (e.g. 2025-01);
+  blank in a required column is an error today. whether blank means 0 has to
+  be decided and written down, not assumed.
+- **same everywhere so far:** the banner is `単位[MW平均]` (MW, like Kyushu),
+  the 20-column header matches Kyushu's, the demand column is plain
+  `エリア需要` (also in Tokyo), and dates are `YYYY/M/D` or `YYYY/MM/DD`.

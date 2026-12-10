@@ -56,7 +56,10 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.probe
         env:
           AREAS: ${{ inputs.areas }}
-        run: python -m kaze.grid.fetch --area "$AREAS" --probe | tee -a "$GITHUB_STEP_SUMMARY"
+        # pipefail: without it, tee's success hid a failed probe (green run, okinawa 403)
+        run: |
+          set -o pipefail
+          python -m kaze.grid.fetch --area "$AREAS" --probe | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Download area files
         id: fetch
