@@ -43,8 +43,6 @@ def test_file_name_rejects_unknown_area_and_bad_month():
     with pytest.raises(ValueError):
         gf.file_name(2024, 3, area="11")  # there are only ten areas
     with pytest.raises(ValueError):
-        gf.file_name(2024, 3, area="04")  # chubu: no file url found yet
-    with pytest.raises(ValueError):
         gf.file_name(2024, 13)
 
 
@@ -219,21 +217,22 @@ def test_every_area_with_a_url_uses_the_standard_file_name():
 
 
 def test_area_statuses():
-    assert gf.areas_with("verified") == ["01", "02", "03", "08", "09"]
-    assert gf.areas_with("unknown") == ["04"]
-    assert set(gf.areas_with("unverified")) == {"05", "06", "07", "10"}
+    assert gf.areas_with("verified") == ["01", "02", "03", "04", "05", "06", "07", "08", "09"]
+    assert gf.areas_with("unknown") == []
+    assert gf.areas_with("unverified") == ["10"]
     with pytest.raises(ValueError):
         gf.areas_with("maybe")
 
 
 @pytest.mark.parametrize("arg,expected", [
     ("09", ["09"]), ("1,3", ["01", "03"]), ("01, 08", ["01", "08"]),
-    ("verified", ["01", "02", "03", "08", "09"])])
+    ("verified", ["01", "02", "03", "04", "05", "06", "07", "08", "09"]),
+    ("unverified", ["10"])])
 def test_resolve_areas(arg, expected):
     assert gf.resolve_areas(arg) == expected
 
 
-@pytest.mark.parametrize("bad", ["", "11", "04", "kyushu"])
+@pytest.mark.parametrize("bad", ["", "11", "kyushu"])
 def test_resolve_areas_rejects(bad):
     with pytest.raises(ValueError):
         gf.resolve_areas(bad)
@@ -290,9 +289,20 @@ def test_probe_area_crosses_new_year():
     assert [r.name for r in res] == ["eria_jukyu_202701_05.csv", "eria_jukyu_202612_05.csv"]
 
 
+def test_chubu_url_matches_the_links_copied_from_its_page():
+    assert gf.file_url(2026, 12, "04") == (
+        "https://powergrid.chuden.co.jp/denki_yoho_content_data/eria_jukyu_202612_04.csv")
+
+
+def test_resolve_areas_rejects_an_area_without_url(monkeypatch):
+    monkeypatch.setitem(gf.AREAS, "04", gf.Area("Chubu", None, (2024, 4), "unknown"))
+    monkeypatch.delitem(gf.BASE_URLS, "04")
+    with pytest.raises(ValueError, match="no known file url"):
+        gf.resolve_areas("04")
+
+
 def test_main_rejects_unknown_area_and_multi_area_dest(capsys):
     with pytest.raises(SystemExit):
-        gf.main(["--area", "04"])
-    assert "no known file url" in capsys.readouterr().err
+        gf.main(["--area", "11"])
     with pytest.raises(SystemExit):
         gf.main(["--area", "01,09", "--dest", "x"])

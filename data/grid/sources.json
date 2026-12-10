@@ -46,48 +46,48 @@
     "04": {
       "name": "Chubu",
       "operator": "中部電力パワーグリッド株式会社 (Chubu Electric Power Grid)",
-      "status": "unknown",
+      "status": "verified",
       "page": "https://powergrid.chuden.co.jp/denkiyoho/",
-      "file_url": null,
+      "file_url": "https://powergrid.chuden.co.jp/denki_yoho_content_data/eria_jukyu_YYYYMM_04.csv",
       "first_month": "2024-04",
       "credit": "Source: 中部電力パワーグリッド株式会社, エリア需給実績",
-      "evidence": "2026-12-10: the でんき予報 page links an エリア需給実績 page (https://powergrid.chuden.co.jp/denkiyoho/eriajukyu_data/) but i couldn't load it, so no file url is known. FLAGGED: not fetched until someone opens that page and finds the csv link.",
-      "fetched_by": null
+      "evidence": "2026-12-10: Hiro copied the CSV links for 2026-11 and 2026-12 from the operator's エリア需給実績 page (powergrid.chuden.co.jp/denki_yoho_content_data/eria_jukyu_202611_04.csv and …202612_04.csv). first_month 2024-04 is an assumption (the nationwide format change); the first full fetch will show if earlier or later months exist.",
+      "fetched_by": ".github/workflows/fetch-grid.yml"
     },
     "05": {
       "name": "Hokuriku",
       "operator": "北陸電力送配電株式会社 (Hokuriku Electric Power Transmission & Distribution)",
-      "status": "unverified",
+      "status": "verified",
       "page": "https://www.rikuden.co.jp/nw/denki-yoho/results_jyukyu.html",
       "file_url": "https://www.rikuden.co.jp/nw/denki-yoho/csv/eria_jukyu_YYYYMM_05.csv",
       "first_month": "2024-04",
       "credit": "Source: 北陸電力送配電株式会社, エリア需給実績",
-      "evidence": "2026-12-10: the page links the current month, csv/eria_jukyu_202612_05.csv, at this url. past months sit behind a 過去実績ダウンロード button (javascript), so whether they use the same url is UNVERIFIED. data up to 2024-03 is on a separate archive page. first_month 2024-04 is an assumption (the nationwide format change), not checked.",
+      "evidence": "2026-12-10: confirmed by the probe run https://github.com/knowyouareloved/kaze/actions/runs/48631784061, which found the 2026-12 file at this url. earlier: 2026-12-10: the page links the current month, csv/eria_jukyu_202612_05.csv, at this url. past months sit behind a 過去実績ダウンロード button (javascript), so whether they use the same url is UNVERIFIED. data up to 2024-03 is on a separate archive page. first_month 2024-04 is an assumption (the nationwide format change), not checked.",
       "notes": "the page says values are 30-minute averages of kW readings.",
-      "fetched_by": null
+      "fetched_by": ".github/workflows/fetch-grid.yml"
     },
     "06": {
       "name": "Kansai",
       "operator": "関西電力送配電株式会社 (Kansai Transmission and Distribution)",
-      "status": "unverified",
+      "status": "verified",
       "page": "https://www.kansai-td.co.jp/denkiyoho/area-performance/index.html",
       "file_url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_YYYYMM_06.csv",
       "first_month": "2024-04",
       "credit": "Source: 関西電力送配電株式会社, エリア需給実績",
-      "evidence": "2026-12-10: the operator's page has a CSV download for エリア需給実績 but the link isn't visible without javascript. the url pattern here is from a third-party page (everylastjoule.com/region/japan-kansai), so it is UNVERIFIED. FY2016–2023 are yearly area_jyukyu_jisseki_YYYY.csv files on past.html (different format, not fetched). first_month 2024-04 is an assumption.",
-      "fetched_by": null
+      "evidence": "2026-12-10: confirmed by the probe run https://github.com/knowyouareloved/kaze/actions/runs/48631784061, which found the 2026-12 file at this url. earlier: 2026-12-10: the operator's page has a CSV download for エリア需給実績 but the link isn't visible without javascript. the url pattern here is from a third-party page (everylastjoule.com/region/japan-kansai), so it is UNVERIFIED. FY2016–2023 are yearly area_jyukyu_jisseki_YYYY.csv files on past.html (different format, not fetched). first_month 2024-04 is an assumption.",
+      "fetched_by": ".github/workflows/fetch-grid.yml"
     },
     "07": {
       "name": "Chugoku",
       "operator": "中国電力ネットワーク株式会社 (Chugoku Electric Power Transmission & Distribution)",
-      "status": "unverified",
+      "status": "verified",
       "page": "https://www.energia.co.jp/nw/jukyuu/eria_jukyu.html",
       "file_url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_YYYYMM_07.csv",
       "first_month": "2024-04",
       "credit": "Source: 中国電力ネットワーク株式会社, エリア需給実績",
-      "evidence": "2026-12-10: the operator's page has a year/month/day selector, no plain links. the url pattern here is from a third-party page (everylastjoule.com/region/japan-chugoku), so it is UNVERIFIED. FY2023 and earlier are on a separate page. first_month 2024-04 is an assumption.",
+      "evidence": "2026-12-10: confirmed by the probe run https://github.com/knowyouareloved/kaze/actions/runs/48631784061, which found the 2026-12 file at this url. earlier: 2026-12-10: the operator's page has a year/month/day selector, no plain links. the url pattern here is from a third-party page (everylastjoule.com/region/japan-chugoku), so it is UNVERIFIED. FY2023 and earlier are on a separate page. first_month 2024-04 is an assumption.",
       "notes": "the page says values are 30-minute averages of kW readings and exclude self-consumed solar.",
-      "fetched_by": null
+      "fetched_by": ".github/workflows/fetch-grid.yml"
     },
     "08": {
       "name": "Shikoku",
@@ -120,7 +120,7 @@
       "file_url": "https://www.okiden.co.jp/business-support/service/supply-and-demand/csv/eria_jukyu_YYYYMM_10.csv",
       "first_month": "2024-04",
       "credit": "Source: 沖縄電力株式会社, エリア需給実績",
-      "evidence": "2026-12-10: the operator's page didn't load from here. the url pattern is from a third-party page (everylastjoule.com/region/japan-okinawa), so it is UNVERIFIED. first_month 2024-04 is an assumption. okinawa's grid is not connected to the mainland, so it has no interconnector.",
+      "evidence": "2026-12-10: the probe run https://github.com/knowyouareloved/kaze/actions/runs/48631784061 got HTTP 403 for 2026-12, 2026-11 and 2026-10 at this url, so it stays unverified (wrong path, or the site refuses automated downloads). earlier: 2026-12-10: the operator's page didn't load from here. the url pattern is from a third-party page (everylastjoule.com/region/japan-okinawa), so it is UNVERIFIED. first_month 2024-04 is an assumption. okinawa's grid is not connected to the mainland, so it has no interconnector.",
       "fetched_by": null
     }
   }
