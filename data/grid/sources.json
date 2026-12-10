@@ -51,8 +51,11 @@
       "file_url": "https://powergrid.chuden.co.jp/denki_yoho_content_data/eria_jukyu_YYYYMM_04.csv",
       "first_month": "2024-04",
       "credit": "Source: 中部電力パワーグリッド株式会社, エリア需給実績",
-      "evidence": "2026-12-10: Hiro copied the CSV links for 2026-11 and 2026-12 from the operator's エリア需給実績 page (powergrid.chuden.co.jp/denki_yoho_content_data/eria_jukyu_202611_04.csv and …202612_04.csv). first_month 2024-04 is an assumption (the nationwide format change); the first full fetch will show if earlier or later months exist.",
-      "fetched_by": ".github/workflows/fetch-grid.yml"
+      "evidence": "2026-12-10: Hiro copied the links from the operator's エリア需給実績 page. the monthly folder only keeps the newest two months (eria_jukyu_202611_04.csv, …202612_04.csv); the first full fetch (https://github.com/knowyouareloved/kaze/actions/runs/48635574984) got 404 for every month 2024-04 → 2026-10. older months are in yearly zips in the same folder: eria_jukyu_2023.zip … eria_jukyu_2026.zip (FY2022 and earlier are YYYY_areabalance_current_term.csv files, a different format, not fetched). what's inside the zips, and whether the year is calendar or fiscal, hasn't been checked yet.",
+      "fetched_by": ".github/workflows/fetch-grid.yml",
+      "archive_url": "https://powergrid.chuden.co.jp/denki_yoho_content_data/eria_jukyu_YYYY.zip",
+      "archive_first_year": 2023,
+      "notes": "fetch keeps only the newest two monthly csvs (window=2) plus the yearly zips, all as downloaded."
     },
     "05": {
       "name": "Hokuriku",

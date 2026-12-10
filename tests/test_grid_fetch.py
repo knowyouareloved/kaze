@@ -306,3 +306,64 @@ def test_main_rejects_unknown_area_and_multi_area_dest(capsys):
         gf.main(["--area", "11"])
     with pytest.raises(SystemExit):
         gf.main(["--area", "01,09", "--dest", "x"])
+
+
+# ---------------------------------------------------------------- chubu: rolling window + yearly zips
+
+SYNTHETIC_ZIP = b"PK\x03\x04SYNTHETIC not a real archive"
+
+
+@pytest.mark.parametrize("month,n,expected", [
+    ((2026, 12), 1, (2026, 11)), ((2027, 1), 1, (2026, 12)), ((2026, 12), 0, (2026, 12)),
+    ((2026, 3), 15, (2024, 12))])
+def test_months_before(month, n, expected):
+    assert gf.months_before(month, n) == expected
+
+
+def test_looks_like_zip():
+    assert gf.looks_like_zip(SYNTHETIC_ZIP)
+    assert not gf.looks_like_zip(SYNTHETIC_CSV)
+    assert not gf.looks_like_zip(b"<!DOCTYPE html>")
+
+
+def test_archive_url_only_for_areas_with_archives():
+    assert gf.archive_url(2025, "04") == (
+        "https://powergrid.chuden.co.jp/denki_yoho_content_data/eria_jukyu_2025.zip")
+    with pytest.raises(ValueError):
+        gf.archive_name(2025, "09")
+
+
+def test_chubu_monthly_fetch_only_asks_for_the_newest_two_months(tmp_path):
+    nov, dec = gf.file_url(2026, 11, "04"), gf.file_url(2026, 12, "04")
+    s = FakeSession({nov: FakeResponse(200, SYNTHETIC_CSV), dec: FakeResponse(200, SYNTHETIC_CSV)})
+    res = gf.fetch_area(s, tmp_path, area="04", end=(2026, 12), pause=0)
+    assert [r.name for r in res] == ["eria_jukyu_202611_04.csv", "eria_jukyu_202612_04.csv"]
+    assert [r.status for r in res] == ["new", "new"]
+    assert gf.exit_code(res, (2026, 12), "04") == 0  # the 31 older months aren't "missing" any more
+
+
+def test_window_does_not_affect_other_areas(tmp_path):
+    res = gf.fetch_area(FakeSession({}), tmp_path, area="09", start=(2026, 9), end=(2026, 12), pause=0)
+    assert len(res) == 4
+
+
+def test_fetch_archives_keeps_zips_as_downloaded(tmp_path):
+    urls = {y: gf.archive_url(y, "04") for y in (2023, 2024, 2025, 2026)}
+    routes = {u: FakeResponse(200, SYNTHETIC_ZIP + str(y).encode()) for y, u in urls.items()}
+    res = gf.fetch_archives(FakeSession(routes), tmp_path, "04", end_year=2026, pause=0)
+    assert [r.status for r in res] == ["new"] * 4
+    assert (tmp_path / "eria_jukyu_2025.zip").read_bytes() == SYNTHETIC_ZIP + b"2025"
+    again = gf.fetch_archives(FakeSession(routes), tmp_path, "04", end_year=2026, pause=0)
+    assert [r.status for r in again] == ["unchanged"] * 4
+    assert gf.archives_exit_code(res) == 0
+
+
+def test_fetch_archives_rejects_html_and_flags_gaps(tmp_path):
+    u23, u24 = gf.archive_url(2023, "04"), gf.archive_url(2024, "04")
+    routes = {u23: FakeResponse(200, b"<html>moved</html>"), u24: FakeResponse(200, SYNTHETIC_ZIP)}
+    res = gf.fetch_archives(FakeSession(routes), tmp_path, "04", end_year=2025, pause=0)
+    assert [r.status for r in res] == ["error", "new", "missing"]
+    assert "zip" in res[0].error
+    assert gf.archives_exit_code(res) == 1
+    assert gf.archives_exit_code(res[1:]) == 0  # only the newest year missing is fine (january)
+    assert gf.fetch_archives(FakeSession({}), tmp_path, "09", end_year=2026) == []
