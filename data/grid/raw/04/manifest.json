@@ -2,6 +2,26 @@
   "area": "04",
   "note": "raw files exactly as downloaded; see data/grid/sources.json for the source and credit",
   "files": {
+    "eria_jukyu_2023.zip": {
+      "url": "https://powergrid.chuden.co.jp/denki_yoho_content_data/eria_jukyu_2023.zip",
+      "bytes": 39152,
+      "sha256": "39f5e54b0e2bfbc3b026f0dbbe6f7a5bb8b47970d0a8386d647a15358b863f80"
+    },
+    "eria_jukyu_2024.zip": {
+      "url": "https://powergrid.chuden.co.jp/denki_yoho_content_data/eria_jukyu_2024.zip",
+      "bytes": 459227,
+      "sha256": "a7956417303b3050c5b089f48167d081012ae61bcc222393a409fb16d8b4ee1a"
+    },
+    "eria_jukyu_2025.zip": {
+      "url": "https://powergrid.chuden.co.jp/denki_yoho_content_data/eria_jukyu_2025.zip",
+      "bytes": 465421,
+      "sha256": "8ef8369731eb850aed39f7e3df6680a2f3a60834c50f56d1f03696fea1675944"
+    },
+    "eria_jukyu_2026.zip": {
+      "url": "https://powergrid.chuden.co.jp/denki_yoho_content_data/eria_jukyu_2026.zip",
+      "bytes": 320078,
+      "sha256": "75eac0b9378903d57d818690e244446b7022103b28e16519f0364aa68cfe7727"
+    },
     "eria_jukyu_202611_04.csv": {
       "url": "https://powergrid.chuden.co.jp/denki_yoho_content_data/eria_jukyu_202611_04.csv",
       "bytes": 127659,
