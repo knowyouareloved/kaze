@@ -55,6 +55,8 @@ class Area:
     first_month: tuple[int, int]  # first month in the standard monthly format
     status: str                   # verified | unverified | unknown (see module doc)
     lag: int = 0                  # extra trailing months that may legitimately be missing
+    window: int | None = None     # monthly folder only keeps the newest N months (older ones 404)
+    archive_first_year: int | None = None  # yearly eria_jukyu_YYYY.zip in the same folder, from this year
 
 
 # Sources checked on 2026-12-10; see data/grid/sources.json for the pages and credits.
@@ -66,7 +68,11 @@ AREAS: dict[str, Area] = {
     # three months are routinely missing here.
     "02": Area("Tohoku", "https://setsuden.nw.tohoku-epco.co.jp/common/demand/", (2024, 2), "verified", lag=2),
     "03": Area("Tokyo", "https://www.tepco.co.jp/forecast/html/images/", (2024, 2), "verified"),
-    "04": Area("Chubu", "https://powergrid.chuden.co.jp/denki_yoho_content_data/", (2024, 4), "verified"),
+    # Chubu keeps only the newest two months as monthly csvs; everything
+    # older is in yearly zips (eria_jukyu_YYYY.zip) in the same folder.
+    # The zips are kept as downloaded; what's inside is for the parser.
+    "04": Area("Chubu", "https://powergrid.chuden.co.jp/denki_yoho_content_data/", (2024, 4), "verified",
+               window=2, archive_first_year=2023),
     "05": Area("Hokuriku", "https://www.rikuden.co.jp/nw/denki-yoho/csv/", (2024, 4), "verified"),
     "06": Area("Kansai", "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/", (2024, 4),
                "verified"),
@@ -203,7 +209,23 @@ class Result:
     error: str | None = None
 
 
-def fetch_one(session, url: str, timeout: float = 60) -> bytes | None:
+def looks_like_zip(data: bytes) -> bool:
+    """A zip archive starts with the local-file-header magic 'PK\\x03\\x04'."""
+    return data[:4] == b"PK\x03\x04"
+
+
+def archive_name(year: int, area: str) -> str:
+    """eria_jukyu_YYYY.zip (Chubu's yearly archive; the name has no area code)."""
+    if AREAS.get(area) is None or AREAS[area].archive_first_year is None:
+        raise ValueError(f"area {area!r} has no yearly archives")
+    return f"eria_jukyu_{year:04d}.zip"
+
+
+def archive_url(year: int, area: str) -> str:
+    return BASE_URLS[area] + archive_name(year, area)
+
+
+def fetch_one(session, url: str, timeout: float = 60, check=None) -> bytes | None:
     """GET one file. Returns the bytes, None for 404 (not published yet),
     raises FetchError for anything else."""
     try:
@@ -215,8 +237,10 @@ def fetch_one(session, url: str, timeout: float = 60) -> bytes | None:
     if resp.status_code != 200:
         raise FetchError(f"{url}: HTTP {resp.status_code}")
     data = resp.content
-    if not looks_like_csv(data):
-        raise FetchError(f"{url}: response doesn't look like a CSV ({len(data)} bytes)")
+    check = check or looks_like_csv
+    if not check(data):
+        kind = "a zip" if check is looks_like_zip else "a CSV"
+        raise FetchError(f"{url}: response doesn't look like {kind} ({len(data)} bytes)")
     return data
 
 
@@ -228,6 +252,9 @@ def fetch_area(session, dest: Path, area: str = "09",
     rewriting only files whose bytes changed. One bad month doesn't stop the rest."""
     dest = Path(dest)
     start = start or FIRST_MONTH[area]
+    window = AREAS[area].window if area in AREAS else None
+    if window:
+        start = max(start, months_before(end, window - 1))
     end = end or current_month()
     results = []
     for i, (y, m) in enumerate(month_range(start, end)):
@@ -245,6 +272,49 @@ def fetch_area(session, dest: Path, area: str = "09",
         status = write_if_changed(dest / name, data)
         results.append(Result(name, url, status, len(data), sha256(data)))
     return results
+
+
+def months_before(month: tuple[int, int], n: int) -> tuple[int, int]:
+    """The month `n` months before `month`. months_before((2027, 1), 1) == (2026, 12)."""
+    y, m = month
+    total = y * 12 + (m - 1) - n
+    return total // 12, total % 12 + 1
+
+
+def fetch_archives(session, dest: Path, area: str, end_year: int, pause: float = 1.0) -> list[Result]:
+    """Fetch an area's yearly zips (first year → end_year) into `dest`, bytes
+    untouched, rewriting only changed ones. The current year's zip grows as
+    months are added, so it's re-checked every run like a provisional month."""
+    first = AREAS[area].archive_first_year
+    if first is None:
+        return []
+    results = []
+    for i, year in enumerate(range(first, end_year + 1)):
+        if i and pause:
+            time.sleep(pause)
+        name, url = archive_name(year, area), archive_url(year, area)
+        try:
+            data = fetch_one(session, url, check=looks_like_zip)
+        except FetchError as exc:
+            results.append(Result(name, url, "error", error=str(exc)))
+            continue
+        if data is None:
+            results.append(Result(name, url, "missing"))
+            continue
+        status = write_if_changed(Path(dest) / name, data)
+        results.append(Result(name, url, status, len(data), sha256(data)))
+    return results
+
+
+def archives_exit_code(results: list[Result]) -> int:
+    """1 if a zip errored, or one other than the newest year is missing
+    (the new year's zip may not exist yet in early January)."""
+    for i, r in enumerate(results):
+        if r.status == "error":
+            return 1
+        if r.status == "missing" and i != len(results) - 1:
+            return 1
+    return 0
 
 
 def update_manifest(path: Path, results: list[Result], area: str) -> str:
@@ -327,16 +397,17 @@ def _run_area(session, area: str, args, end: tuple[int, int]) -> int:
     start = parse_month(args.start) if args.start else a.first_month
     dest = Path(args.dest) if args.dest else Path("data/grid/raw") / area
     results = fetch_area(session, dest, area, start, end, args.pause)
-    for r in results:
+    archives = fetch_archives(session, dest, area, end[0], args.pause)
+    for r in results + archives:
         extra = f" ({r.error})" if r.error else ""
         print(f"  {r.status:9} {r.name}{extra}")
     manifest_path = dest / "manifest.json"
-    if any(r.sha256 for r in results) or manifest_path.exists():
-        manifest_status = update_manifest(manifest_path, results, area)
+    if any(r.sha256 for r in results + archives) or manifest_path.exists():
+        manifest_status = update_manifest(manifest_path, results + archives, area)
     else:
         manifest_status = "skipped (nothing downloaded)"
-    code = exit_code(results, end, area)
-    print(f"area {area} {a.name}:", json.dumps(summarize(results)), "| manifest:", manifest_status,
+    code = exit_code(results, end, area) or archives_exit_code(archives)
+    print(f"area {area} {a.name}:", json.dumps(summarize(results + archives)), "| manifest:", manifest_status,
           "| OK" if code == 0 else "| FAILED")
     return code
 

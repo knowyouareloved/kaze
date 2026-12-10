@@ -120,3 +120,12 @@ for these reasons (checked on the committed files):
 - **same everywhere so far:** the banner is `単位[MW平均]` (MW, like Kyushu),
   the 20-column header matches Kyushu's, the demand column is plain
   `エリア需要` (also in Tokyo), and dates are `YYYY/M/D` or `YYYY/MM/DD`.
+
+## chubu (04) is packaged differently
+
+Chubu's monthly folder keeps only the newest two months as
+`eria_jukyu_YYYYMM_04.csv`; everything older is in yearly zips in the same
+folder (`eria_jukyu_2023.zip` … `eria_jukyu_2026.zip`). The fetch keeps both,
+bytes untouched. Not checked yet: what the zips contain (monthly csvs in the
+standard format?), and whether "2025" means calendar 2025 or fiscal 2025
+(April 2025 → March 2026). The parser doesn't read zips yet.
