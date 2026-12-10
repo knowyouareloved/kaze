@@ -41,7 +41,9 @@ def test_file_name_and_url():
 
 def test_file_name_rejects_unknown_area_and_bad_month():
     with pytest.raises(ValueError):
-        gf.file_name(2024, 3, area="03")
+        gf.file_name(2024, 3, area="11")  # there are only ten areas
+    with pytest.raises(ValueError):
+        gf.file_name(2024, 3, area="04")  # chubu: no file url found yet
     with pytest.raises(ValueError):
         gf.file_name(2024, 13)
 
@@ -186,10 +188,111 @@ def test_summarize():
         "new": 2, "missing": 1}
 
 
+def _sources():
+    return json.loads((gf.Path(__file__).resolve().parent.parent
+                       / "data" / "grid" / "sources.json").read_text(encoding="utf-8"))
+
+
 def test_sources_json_matches_code():
-    sources = json.loads((gf.Path(__file__).resolve().parent.parent
-                          / "data" / "grid" / "sources.json").read_text(encoding="utf-8"))
-    kyushu = sources["areas"]["09"]
-    assert kyushu["file_url"].replace("eria_jukyu_YYYYMM_09.csv", "") == gf.BASE_URLS["09"]
-    assert gf.parse_month(kyushu["first_month"]) == gf.FIRST_MONTH["09"]
-    assert kyushu["credit"]
+    areas = _sources()["areas"]
+    assert sorted(areas) == sorted(gf.AREAS) == [f"{i:02d}" for i in range(1, 11)]
+    for code, a in gf.AREAS.items():
+        src = areas[code]
+        assert src["name"] == a.name
+        assert src["status"] == a.status
+        assert gf.parse_month(src["first_month"]) == a.first_month
+        assert src["credit"] and src["page"], code
+        if a.base_url:
+            assert src["file_url"] == a.base_url + f"eria_jukyu_YYYYMM_{code}.csv"
+        else:
+            assert src["file_url"] is None
+        assert src.get("evidence"), f"{code}: say how the url was found"
+
+
+# ---------------------------------------------------------------- all ten areas
+
+def test_every_area_with_a_url_uses_the_standard_file_name():
+    for code in gf.BASE_URLS:
+        url = gf.file_url(2025, 7, code)
+        assert url.startswith("https://")
+        assert url.endswith(f"/eria_jukyu_202507_{code}.csv")
+
+
+def test_area_statuses():
+    assert gf.areas_with("verified") == ["01", "02", "03", "08", "09"]
+    assert gf.areas_with("unknown") == ["04"]
+    assert set(gf.areas_with("unverified")) == {"05", "06", "07", "10"}
+    with pytest.raises(ValueError):
+        gf.areas_with("maybe")
+
+
+@pytest.mark.parametrize("arg,expected", [
+    ("09", ["09"]), ("1,3", ["01", "03"]), ("01, 08", ["01", "08"]),
+    ("verified", ["01", "02", "03", "08", "09"])])
+def test_resolve_areas(arg, expected):
+    assert gf.resolve_areas(arg) == expected
+
+
+@pytest.mark.parametrize("bad", ["", "11", "04", "kyushu"])
+def test_resolve_areas_rejects(bad):
+    with pytest.raises(ValueError):
+        gf.resolve_areas(bad)
+
+
+def test_exit_code_allows_late_months_only_for_laggy_areas():
+    R = gf.Result
+    end = (2026, 12)
+    names = [gf.file_name(2026, m, "02") for m in (9, 10, 11, 12)]
+    late = [R(names[0], "u", "new"), R(names[1], "u", "new"),
+            R(names[2], "u", "missing"), R(names[3], "u", "missing")]
+    assert gf.exit_code(late, end, "02") == 0  # tohoku: lag=2, two trailing months fine
+    three = [R(names[0], "u", "new")] + [R(n, "u", "missing") for n in names[1:]]
+    assert gf.exit_code(three, end, "02") == 0  # newest + 2 more
+    four = [R(n, "u", "missing") for n in names]
+    assert gf.exit_code(four, end, "02") == 1  # four in a row is too many
+    k = [gf.file_name(2026, m, "09") for m in (11, 12)]
+    assert gf.exit_code([R(k[0], "u", "missing"), R(k[1], "u", "missing")], end, "09") == 1  # kyushu: no lag
+    gap = [R(names[0], "u", "missing"), R(names[1], "u", "new"),
+           R(names[2], "u", "missing"), R(names[3], "u", "missing")]
+    assert gf.exit_code(gap, end, "02") == 1  # a hole in the middle is never fine
+
+
+def test_fetch_area_for_another_area_writes_its_own_names(tmp_path):
+    url = gf.file_url(2024, 4, "01")
+    assert url.startswith("https://www.hepco.co.jp/")
+    res = gf.fetch_area(FakeSession({url: FakeResponse(200, SYNTHETIC_CSV)}), tmp_path,
+                        area="01", start=(2024, 4), end=(2024, 4), pause=0)
+    assert [r.status for r in res] == ["new"]
+    assert (tmp_path / "eria_jukyu_202404_01.csv").read_bytes() == SYNTHETIC_CSV
+
+
+def test_probe_area_stops_at_first_file_and_writes_nothing(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    nov = gf.file_url(2026, 11, "06")
+    s = FakeSession({nov: FakeResponse(200, SYNTHETIC_CSV)})
+    res = gf.probe_area(s, "06", end=(2026, 12))
+    assert [r.status for r in res] == ["missing", "found"]
+    assert len(s.calls) == 2  # stopped after the first hit
+    assert not list(tmp_path.iterdir())
+
+
+def test_probe_area_reports_html_and_misses():
+    dec = gf.file_url(2026, 12, "10")
+    s = FakeSession({dec: FakeResponse(200, b"<!DOCTYPE html><html>moved</html>")})
+    res = gf.probe_area(s, "10", end=(2026, 12), months=3)
+    assert [r.status for r in res] == ["error", "missing", "missing"]
+    assert gf.file_name(2026, 10, "10") == res[-1].name  # walked back across months
+
+
+def test_probe_area_crosses_new_year():
+    s = FakeSession({})
+    res = gf.probe_area(s, "05", end=(2027, 1), months=2)
+    assert [r.name for r in res] == ["eria_jukyu_202701_05.csv", "eria_jukyu_202612_05.csv"]
+
+
+def test_main_rejects_unknown_area_and_multi_area_dest(capsys):
+    with pytest.raises(SystemExit):
+        gf.main(["--area", "04"])
+    assert "no known file url" in capsys.readouterr().err
+    with pytest.raises(SystemExit):
+        gf.main(["--area", "01,09", "--dest", "x"])

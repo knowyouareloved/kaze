@@ -1,18 +1,35 @@
-name: Fetch grid data (Kyushu)
+name: Fetch grid data (all areas)
 
-# Downloads 九州電力送配電's monthly area supply-and-demand files
-# (eria_jukyu_YYYYMM_09.csv, 2024-03 -> this month) into data/grid/raw/09/,
-# bytes untouched, and commits only files whose bytes changed.
+# Downloads the grid operators' monthly area supply-and-demand files
+# (eria_jukyu_YYYYMM_NN.csv) into data/grid/raw/NN/, bytes untouched, and
+# commits only files whose bytes changed.
+#
+# - scheduled runs fetch every area whose url is "verified" in
+#   kaze/grid/fetch.py (AREAS) and data/grid/sources.json.
+# - a manual run can fetch other areas, or with probe=true only check that an
+#   area's url pattern works (newest months, nothing written or committed).
+# - after fetching, each area's files go through the parser and validator.
+#   That step never blocks the commit: a format difference is flagged in the
+#   run summary, not forced into the data.
 
 on:
   schedule:
-    - cron: "23 22 * * *"   # daily 22:23 UTC = 07:23 JST, after the operator's morning update
+    - cron: "23 22 * * *"   # daily 22:23 UTC = 07:23 JST, after the operators' morning update
   workflow_dispatch:
     inputs:
+      areas:
+        description: "area codes (e.g. 01,03), 'verified' or 'unverified'"
+        required: false
+        default: "verified"
       start:
-        description: "first month, YYYY-MM (empty = 2024-03)"
+        description: "first month, YYYY-MM (empty = each area's first standard-format month)"
         required: false
         default: ""
+      probe:
+        description: "only check the urls work (download nothing to data/)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -24,7 +41,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -35,30 +52,54 @@ jobs:
 
       - run: pip install -e .
 
-      - name: Download Kyushu area files
-        id: fetch
+      - name: Probe area urls
+        if: github.event_name == 'workflow_dispatch' && inputs.probe
         env:
+          AREAS: ${{ inputs.areas }}
+        run: python -m kaze.grid.fetch --area "$AREAS" --probe | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Download area files
+        id: fetch
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        env:
+          AREAS: ${{ github.event_name == 'workflow_dispatch' && inputs.areas || 'verified' }}
           START: ${{ github.event_name == 'workflow_dispatch' && inputs.start || '' }}
         run: |
           if [ -n "$START" ]; then
-            python -m kaze.grid.fetch --area 09 --start "$START" --dest data/grid/raw/09
+            python -m kaze.grid.fetch --area "$AREAS" --start "$START"
           else
-            python -m kaze.grid.fetch --area 09 --dest data/grid/raw/09
+            python -m kaze.grid.fetch --area "$AREAS"
           fi
+
+      # a report, not a gate: flags areas whose files differ from the format
+      # kaze/grid/parse.py knows (see data/grid/FORMAT.md)
+      - name: Parse and validate each area
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        continue-on-error: true
+        run: |
+          echo "## parse + validate" >> "$GITHUB_STEP_SUMMARY"
+          for dir in data/grid/raw/*/; do
+            ls "$dir"eria_jukyu_*.csv >/dev/null 2>&1 || continue
+            echo "### area $(basename "$dir")" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            python -m kaze.grid.parse "$dir" 2>&1 | tail -n 25 >> "$GITHUB_STEP_SUMMARY" || true
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          done
 
       # runs even if some months failed, so the months that did download are kept;
       # the job is still marked failed so a broken fetch gets noticed
       - name: Commit changed files
-        if: always()
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/grid/raw/09
+          git add data/grid/raw
           if git diff --cached --quiet; then
             echo "No grid data changes."
           else
-            git diff --cached --stat
-            git commit -m "data: kyushu area files ($(date -u +%Y-%m-%d))"
+            git diff --cached --stat | tail -n 5
+            areas=$(git diff --cached --name-only | cut -d/ -f4 | sort -u | paste -sd, -)
+            git commit -m "data: grid area files, areas ${areas} ($(date -u +%Y-%m-%d))"
             git pull --rebase --autostash
             git push
           fi

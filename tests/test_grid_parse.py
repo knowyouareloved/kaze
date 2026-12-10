@@ -176,6 +176,53 @@ def test_unknown_column_fails_loudly():
         gp.parse_bytes(make_csv(days=1, header=header, tweak=tweak))
 
 
+def test_area_prefixed_demand_header_is_demand():
+    # SYNTHETIC: tokyo's page names its demand column 東京エリア需要
+    header = ["DATE", "TIME", "東京エリア需要", *HEADER_20[3:]]
+
+    def tweak(row, d, s):
+        row["東京エリア需要"] = row["エリア需要"]
+    data = make_csv(days=1, header=header, tweak=tweak)
+    df = gp.parse_bytes(data, area="03")
+    ref = gp.parse_bytes(make_csv(days=1), area="03")
+    assert df["demand_mw"].tolist() == ref["demand_mw"].tolist()
+    assert gp.validate(df).ok
+
+
+def test_area_prefixed_demand_must_match_the_files_area():
+    header = ["DATE", "TIME", "東京エリア需要", *HEADER_20[3:]]
+
+    def tweak(row, d, s):
+        row["東京エリア需要"] = row["エリア需要"]
+    with pytest.raises(gp.ParseError, match="unknown column"):
+        gp.parse_bytes(make_csv(days=1, header=header, tweak=tweak), area="09")
+
+
+@pytest.mark.parametrize("header,area,expected", [
+    ("エリア需要", "09", "demand_mw"), ("北海道エリア需要", "01", "demand_mw"),
+    ("沖縄エリア需要", "10", "demand_mw"), ("中国エリア需要", "06", None),
+    ("エリア需要", "", "demand_mw"), ("東京エリア需要", "", None), ("太陽光発電実績", "03", "solar_mw"),
+    ("新しい列", "03", None)])
+def test_column_name(header, area, expected):
+    assert gp.column_name(header, area) == expected
+
+
+def test_parse_file_takes_area_from_file_name(tmp_path):
+    header = ["DATE", "TIME", "四国エリア需要", *HEADER_20[3:]]
+
+    def tweak(row, d, s):
+        row["四国エリア需要"] = row["エリア需要"]
+    f = tmp_path / "eria_jukyu_209901_08.csv"
+    f.write_bytes(make_csv(days=1, header=header, tweak=tweak))
+    df = gp.parse_file(f)
+    assert (df["area"] == "08").all() and len(df) == 48
+
+
+def test_area_names_cover_all_ten_areas():
+    from kaze.grid import fetch as gf
+    assert sorted(gp.AREA_NAMES_JA) == sorted(gf.AREAS)
+
+
 def test_missing_required_column_fails():
     header = [h for h in HEADER_20 if h != "太陽光出力制御量"]
     with pytest.raises(gp.ParseError, match="missing required"):

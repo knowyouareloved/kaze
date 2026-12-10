@@ -2,7 +2,7 @@
 
 **japan's shift to renewables, in data.**
 
-> 🚧 **status: day 4 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
+> 🚧 **status: day 5 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
 
 ## the idea
 
@@ -35,7 +35,7 @@ tests/           pytest, with synthetic fixtures only and no network
 
 ## kaze.grid
 
-Kyushu's half-hourly area files, fetched by GitHub Actions (`kaze.grid.fetch`, day 03) and parsed into one tidy table (`kaze.grid.parse`, day 04):
+Each grid area's half-hourly files (エリア需給実績), fetched by GitHub Actions (`kaze.grid.fetch`, days 03 and 05) and parsed into one tidy table (`kaze.grid.parse`, day 04). Kyushu's files have been checked end to end. Hokkaido, Tohoku, Tokyo and Shikoku have urls confirmed on the operators' own pages and are fetched every day. Hokuriku, Kansai, Chugoku and Okinawa are flagged until a probe confirms their urls, and Chubu's url hasn't been found yet (see `data/grid/sources.json`):
 
 ```python
 from kaze.grid import parse as gp
