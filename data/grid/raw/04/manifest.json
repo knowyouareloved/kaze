@@ -1,0 +1,16 @@
+{
+  "area": "04",
+  "note": "raw files exactly as downloaded; see data/grid/sources.json for the source and credit",
+  "files": {
+    "eria_jukyu_202611_04.csv": {
+      "url": "https://powergrid.chuden.co.jp/denki_yoho_content_data/eria_jukyu_202611_04.csv",
+      "bytes": 127659,
+      "sha256": "855e4f0ab178ec0cf63a6be0b9e4419541ac0838b0c8e6aa88b2625d0dbc887e"
+    },
+    "eria_jukyu_202612_04.csv": {
+      "url": "https://powergrid.chuden.co.jp/denki_yoho_content_data/eria_jukyu_202612_04.csv",
+      "bytes": 43600,
+      "sha256": "d9591407c721023f058aab7316f4d5756cbdd0ef15469c2f83328b6d880adfa1"
+    }
+  }
+}

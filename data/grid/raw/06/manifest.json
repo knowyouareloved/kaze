@@ -1,0 +1,171 @@
+{
+  "area": "06",
+  "note": "raw files exactly as downloaded; see data/grid/sources.json for the source and credit",
+  "files": {
+    "eria_jukyu_202404_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202404_06.csv",
+      "bytes": 123500,
+      "sha256": "2e2978c9a733995f2e89d2bddba69beb12baae05e24523128b5888409af2b0b0"
+    },
+    "eria_jukyu_202405_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202405_06.csv",
+      "bytes": 127936,
+      "sha256": "36f373e8d751b16dba57d8d76bb80cfd446eea46114ec695d16bdbaf399d2f1f"
+    },
+    "eria_jukyu_202406_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202406_06.csv",
+      "bytes": 122882,
+      "sha256": "f706ff5e457086f5d945c4d6b56e7fcfe7f42077ac6ffc31a9f5215f91fb4ada"
+    },
+    "eria_jukyu_202407_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202407_06.csv",
+      "bytes": 127849,
+      "sha256": "8d33c429afbff89151b0b592666d4c32b3a63e27d256a2a07eff52a735c1aa50"
+    },
+    "eria_jukyu_202408_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202408_06.csv",
+      "bytes": 127353,
+      "sha256": "70a649e174e0314fc1739ef03827673d6f7cda49410bc3096c331ac9427598ff"
+    },
+    "eria_jukyu_202409_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202409_06.csv",
+      "bytes": 123057,
+      "sha256": "b8858ca5810a4c6338a3a4d31a0ec6bebc6d98ca9b6d9b09024dfeac26f7a596"
+    },
+    "eria_jukyu_202410_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202410_06.csv",
+      "bytes": 127719,
+      "sha256": "bc3c67ca087c4e6b80ca2ab1912b73eecd1d5850a0cf62fcbaac586f29487961"
+    },
+    "eria_jukyu_202411_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202411_06.csv",
+      "bytes": 123265,
+      "sha256": "91ba7fa5e27e6bb5fe31fde90a0c259091101ac81416a55207cb552a6c1f1420"
+    },
+    "eria_jukyu_202412_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202412_06.csv",
+      "bytes": 127718,
+      "sha256": "7d3fe43fbd956c9a77f47aa0a911504eb5095d0c934dea0e38ff68e0967eb3e4"
+    },
+    "eria_jukyu_202501_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202501_06.csv",
+      "bytes": 127393,
+      "sha256": "6ae74722a194085e85d2b881662d0f174325dec83ce1295f49ec3d6b774afd79"
+    },
+    "eria_jukyu_202502_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202502_06.csv",
+      "bytes": 115214,
+      "sha256": "7557b12cc7e9afc5280c2e231413b177a734e6159ba5f87889ecb829f3354592"
+    },
+    "eria_jukyu_202503_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202503_06.csv",
+      "bytes": 127488,
+      "sha256": "f1bda7bdef1dc46b9850b574f089ecd1505d30a1b1c3b585b0f714d7972c20cc"
+    },
+    "eria_jukyu_202504_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202504_06.csv",
+      "bytes": 121815,
+      "sha256": "14197a6591334565ed6ce498be3325e02e0a8da27fdc2b3cff761a8b091ea465"
+    },
+    "eria_jukyu_202505_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202505_06.csv",
+      "bytes": 125272,
+      "sha256": "b320f4b924a2001bc440df6218c5ba4a3f9b80a3564b4d6f689f88e3278c625f"
+    },
+    "eria_jukyu_202506_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202506_06.csv",
+      "bytes": 123343,
+      "sha256": "080ea56ca7fdc57bce8da263ffd4946d401d64887faa942a3e7e3531f99b5973"
+    },
+    "eria_jukyu_202507_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202507_06.csv",
+      "bytes": 128735,
+      "sha256": "ae9c2fe4b92d1adf332879a6fe112a59e0fce7e680e43c6a049133d825297b2f"
+    },
+    "eria_jukyu_202508_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202508_06.csv",
+      "bytes": 126977,
+      "sha256": "b4322942721cc79ce829992d5df84ec26ec5a45a14ae5838c65f87c0c5fa5c60"
+    },
+    "eria_jukyu_202509_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202509_06.csv",
+      "bytes": 123811,
+      "sha256": "38bfe5984c08c40f316bb589220597fb1424b341e04b333dc4ff5458950e3126"
+    },
+    "eria_jukyu_202510_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202510_06.csv",
+      "bytes": 127432,
+      "sha256": "00492530c207ed7af69b8020dc4f796c058622dec05949cb0ec9809fbb7ce06d"
+    },
+    "eria_jukyu_202511_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202511_06.csv",
+      "bytes": 122956,
+      "sha256": "aaa4d143bb2f2d1db72ce86cef89201dee7f4631658004f654e48bec69deaabd"
+    },
+    "eria_jukyu_202512_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202512_06.csv",
+      "bytes": 127412,
+      "sha256": "f18b72bef29ff32861827840f2248d3f89c371284cfb904dd6f6c1b933a3283e"
+    },
+    "eria_jukyu_202601_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202601_06.csv",
+      "bytes": 127181,
+      "sha256": "682671a69bee30cb4b70c1118dca31470d65330599b4dc1e52e5994cbebe0ea0"
+    },
+    "eria_jukyu_202602_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202602_06.csv",
+      "bytes": 114794,
+      "sha256": "e489e48c77e2238568a9968aa607f530dadb56afaf4919fa7f17a208be0b154e"
+    },
+    "eria_jukyu_202603_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202603_06.csv",
+      "bytes": 126053,
+      "sha256": "c334d139e7718554b7b11249f861ce58ffa6b309275fe820d313bba065ac0c4c"
+    },
+    "eria_jukyu_202604_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202604_06.csv",
+      "bytes": 122199,
+      "sha256": "6863f1399c3d900137ebb9f19043082984571c5b957ef56976738f3f2c26e9ee"
+    },
+    "eria_jukyu_202605_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202605_06.csv",
+      "bytes": 126864,
+      "sha256": "08edd075a0e85655d043a96e049f54b51181f60ad4d2f066c8c83a54fe97b786"
+    },
+    "eria_jukyu_202606_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202606_06.csv",
+      "bytes": 123325,
+      "sha256": "3be9449d106ee45124afe74decd58e53c7e587466a4efc4f0714a92bd92ee8b6"
+    },
+    "eria_jukyu_202607_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202607_06.csv",
+      "bytes": 126323,
+      "sha256": "96eb20b681baccb8881bc5514b481a38df0d6b4760007ce3b5ca2d9e91a8e600"
+    },
+    "eria_jukyu_202608_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202608_06.csv",
+      "bytes": 126899,
+      "sha256": "219216e43d21b9f66b6af91b1f23fe865f86bc7a1d8a4622c0ca2768b23995d8"
+    },
+    "eria_jukyu_202609_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202609_06.csv",
+      "bytes": 121977,
+      "sha256": "9ee4b7606ef18d80737a243bebe866bcd110bf2a7014bf32f7173c8ca21d4683"
+    },
+    "eria_jukyu_202610_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202610_06.csv",
+      "bytes": 128501,
+      "sha256": "34125a7a713fe0949b47fd79c56dd64503aebe15e416e073aab77fffb69e3235"
+    },
+    "eria_jukyu_202611_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202611_06.csv",
+      "bytes": 124712,
+      "sha256": "1fe365a91044390f46b6f2f01087efb537bb586d685d333789a56a1039044f49"
+    },
+    "eria_jukyu_202612_06.csv": {
+      "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202612_06.csv",
+      "bytes": 42254,
+      "sha256": "dbc493589cf82a7020b63b66ae703fa7eacab6dfedf9f1ed82ccdc5e053e65f5"
+    }
+  }
+}

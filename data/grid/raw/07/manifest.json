@@ -1,0 +1,171 @@
+{
+  "area": "07",
+  "note": "raw files exactly as downloaded; see data/grid/sources.json for the source and credit",
+  "files": {
+    "eria_jukyu_202404_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202404_07.csv",
+      "bytes": 112498,
+      "sha256": "248b5042e25b57d4f6fa3ede892572e70614f0a0e21f1918ee6a6c4443990635"
+    },
+    "eria_jukyu_202405_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202405_07.csv",
+      "bytes": 116882,
+      "sha256": "29923cca2c90029f5264a51f20578a841fb74cd70ebb74d27e88d76e3c16cae2"
+    },
+    "eria_jukyu_202406_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202406_07.csv",
+      "bytes": 113128,
+      "sha256": "1ffde57f9a72a566e760bc9b7f20f828c8592b7d1de27c816397a85c03ab4496"
+    },
+    "eria_jukyu_202407_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202407_07.csv",
+      "bytes": 117631,
+      "sha256": "b2e8d9066f2b5a0d9795de7cc10e113dfe145309f7dee5ae214035e0bf34ec18"
+    },
+    "eria_jukyu_202408_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202408_07.csv",
+      "bytes": 117419,
+      "sha256": "68eea0ce59bd299a87c3dd78d9d3936897084f688fde67cf8deb3e46d0aa9f41"
+    },
+    "eria_jukyu_202409_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202409_07.csv",
+      "bytes": 113242,
+      "sha256": "97329402c32d95c8ef0dc8df8f8023d1248fa79362c3c95d5bbaf691ed97e437"
+    },
+    "eria_jukyu_202410_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202410_07.csv",
+      "bytes": 123296,
+      "sha256": "c87f046cdf91bfe2bcfe299203bab460cb7e964ff47dae6503c7cc6620563a30"
+    },
+    "eria_jukyu_202411_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202411_07.csv",
+      "bytes": 121325,
+      "sha256": "d5f084787d80feb3975492aaf71202e7118e70cca4eb5ce78433bb67b6bd0e35"
+    },
+    "eria_jukyu_202412_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202412_07.csv",
+      "bytes": 125805,
+      "sha256": "12dd245cafa0757fdbad4150dd27bd12d2cb4c7ce13fc10d63cd90d303c61a9c"
+    },
+    "eria_jukyu_202501_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202501_07.csv",
+      "bytes": 126363,
+      "sha256": "9e557decc7c9315be1bd618769295a542a5b992a751325710ee92e30d4c57c86"
+    },
+    "eria_jukyu_202502_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202502_07.csv",
+      "bytes": 113461,
+      "sha256": "dc7bc74f80c4e3d8474f5fba9b3c86e6af7ede8db34a70efa1d00024d940864d"
+    },
+    "eria_jukyu_202503_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202503_07.csv",
+      "bytes": 126885,
+      "sha256": "8fe40357f08a28902a1f65a8219149aea2730de12b0b0fc6c5afebb8af1fa893"
+    },
+    "eria_jukyu_202504_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202504_07.csv",
+      "bytes": 123918,
+      "sha256": "cc12c21de4b10e5a83f1186f0eb15efb03890661fb7ef0de34e71cd721b67106"
+    },
+    "eria_jukyu_202505_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202505_07.csv",
+      "bytes": 128432,
+      "sha256": "e1869d89a9b2bfda56f935dacaae4a985a248163737fe1810a8aa2ad333de985"
+    },
+    "eria_jukyu_202506_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202506_07.csv",
+      "bytes": 124049,
+      "sha256": "01265f48932ac1e8cab04ab12f46194c8f6980c50446b99446049dbd0c66c854"
+    },
+    "eria_jukyu_202507_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202507_07.csv",
+      "bytes": 127028,
+      "sha256": "31e43da3db63e661e849ae76481aaea828c21b89fb72307512026be33d930e0a"
+    },
+    "eria_jukyu_202508_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202508_07.csv",
+      "bytes": 127384,
+      "sha256": "8c0a0aedb0638e1af6d2be4666dafe38ba08e49af2dc48bf0d45a5dcd58c3443"
+    },
+    "eria_jukyu_202509_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202509_07.csv",
+      "bytes": 123548,
+      "sha256": "74da5fc448dcfc68b92c3144db86052f98f4cff02d9aa184f1b6c5b9427fa6d3"
+    },
+    "eria_jukyu_202510_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202510_07.csv",
+      "bytes": 127494,
+      "sha256": "ba58d32756ce5630de302d3b73e4027f192246748b1895121b6242bf42dc905a"
+    },
+    "eria_jukyu_202511_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202511_07.csv",
+      "bytes": 124331,
+      "sha256": "1c8884b62cae57875fae13fe1daef1a0b8302e28a0d76c6319f03be87c2d43b2"
+    },
+    "eria_jukyu_202512_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202512_07.csv",
+      "bytes": 127436,
+      "sha256": "9c3d2fc510bc7733714c9609fddb14e886a46914a07098758444621eebedb5e6"
+    },
+    "eria_jukyu_202601_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202601_07.csv",
+      "bytes": 126596,
+      "sha256": "838b52616b04d079bca720eeeeecfd65f3510a3762a5654c8d067e7a010998ca"
+    },
+    "eria_jukyu_202602_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202602_07.csv",
+      "bytes": 111229,
+      "sha256": "16ec7d464dcdf6df8fce5c566ad207043ba81b0f691eef5fe8585979f60ea903"
+    },
+    "eria_jukyu_202603_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202603_07.csv",
+      "bytes": 122606,
+      "sha256": "5e2f55becdf5f1574d345f7fca4adb6d028a5ae0e2bcf14f71a82d755ad24e7b"
+    },
+    "eria_jukyu_202604_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202604_07.csv",
+      "bytes": 119029,
+      "sha256": "6ae3daa30a9e92ac77f5ae31c83a07d5117a72a3f1b4a610e84fb466e59d87be"
+    },
+    "eria_jukyu_202605_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202605_07.csv",
+      "bytes": 124762,
+      "sha256": "b5abe3fa906ffe55366502f9d16da4efe8387ddd5a37b48e717576b005da6459"
+    },
+    "eria_jukyu_202606_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202606_07.csv",
+      "bytes": 119761,
+      "sha256": "6459356855a510e547bd7b9d0e41f0e244763eec788e1337dff43ab8e21300b8"
+    },
+    "eria_jukyu_202607_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202607_07.csv",
+      "bytes": 124205,
+      "sha256": "4e547947fdf4b434f17e81c4bfb133360befcbe58d94863a52ffcf5570ef1c44"
+    },
+    "eria_jukyu_202608_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202608_07.csv",
+      "bytes": 124611,
+      "sha256": "515cb711e022f9434777b3cddc33c4abb64130c61a818a52390fa86c01d996ee"
+    },
+    "eria_jukyu_202609_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202609_07.csv",
+      "bytes": 121944,
+      "sha256": "0c789a04f520c22f72d943a94228f04f94fccc72ac2854724bf84b6401f729dc"
+    },
+    "eria_jukyu_202610_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202610_07.csv",
+      "bytes": 127238,
+      "sha256": "aa7a3ab769172e0460dc453b19e6056a91068dc099a121464375bcb1828ea309"
+    },
+    "eria_jukyu_202611_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202611_07.csv",
+      "bytes": 123686,
+      "sha256": "81e51f53d3618542c2c21a3c0db7d5b57cb59790af4298383748c4c2977ce2f5"
+    },
+    "eria_jukyu_202612_07.csv": {
+      "url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_202612_07.csv",
+      "bytes": 42148,
+      "sha256": "a03f724dc9cf009f7a9d34ca5c0db40d859b47afa68ac0f319cf8951fd921dc4"
+    }
+  }
+}
