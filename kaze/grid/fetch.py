@@ -1,11 +1,25 @@
-"""Download Kyushu's monthly area supply-and-demand files (エリア需給実績).
+"""Download the monthly area supply-and-demand files (エリア需給実績) of
+Japan's ten grid areas.
 
-九州電力送配電 publishes one CSV per month from 2024-03:
+Since 2024 every operator publishes one CSV per month with the same name,
 
-    https://www.kyuden.co.jp/td_area_jukyu/csv/eria_jukyu_YYYYMM_09.csv
+    <base url>/eria_jukyu_YYYYMM_NN.csv
 
-(`09` is Kyushu's area code). The files are Shift-JIS and are kept exactly as
-downloaded under `data/grid/raw/09/`; parsing happens later (kaze/grid/parse.py).
+where NN is the area code (01 Hokkaido … 09 Kyushu, 10 Okinawa). Only the
+base url and the first month differ, and they live in `AREAS` below (and,
+with the credit, in `data/grid/sources.json`; a test keeps the two in sync).
+The files are kept exactly as downloaded under `data/grid/raw/NN/`; parsing
+happens later (kaze/grid/parse.py).
+
+Not every area is fetched every day. `AREAS[code].status` says how much we
+know about its url:
+
+- "verified": the operator's own page lists the monthly files at that url.
+  The daily workflow fetches these.
+- "unverified": the url pattern comes from a current-month link only or from
+  a third-party page. `--probe` checks it (newest months only, writes
+  nothing) before it's promoted to "verified". Never forced.
+- "unknown": no file url found yet. Flagged, not fetched.
 
 Why re-download everything every day: the current month is provisional and is
 overwritten with final values about a month later, and older months can be
@@ -17,9 +31,11 @@ alone, so git only sees (and the workflow only commits) real changes.
 time on purpose: a timestamp would change every run and create a commit a day
 even when the data didn't move.
 
-Run it (the workflow does this; the build machine's shell can't reach kyuden.co.jp):
+Run it (the workflow does this; the build machine's shell can't reach the operators):
 
     python -m kaze.grid.fetch --area 09 --start 2024-03 --dest data/grid/raw/09
+    python -m kaze.grid.fetch --area verified          # every verified area
+    python -m kaze.grid.fetch --area unverified --probe  # check urls, write nothing
 """
 from __future__ import annotations
 
@@ -32,11 +48,60 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-BASE_URLS = {
-    # area code -> base url of the monthly files
-    "09": "https://www.kyuden.co.jp/td_area_jukyu/csv/",
+@dataclass(frozen=True)
+class Area:
+    name: str
+    base_url: str | None          # folder holding eria_jukyu_YYYYMM_NN.csv; None = unknown
+    first_month: tuple[int, int]  # first month in the standard monthly format
+    status: str                   # verified | unverified | unknown (see module doc)
+    lag: int = 0                  # extra trailing months that may legitimately be missing
+
+
+# Sources checked on 2026-12-10; see data/grid/sources.json for the pages and credits.
+AREAS: dict[str, Area] = {
+    "01": Area("Hokkaido", "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/",
+               (2024, 4), "verified"),
+    # Tohoku moves a month into the monthly file around the 25th of the next
+    # month; until then it's only in daily zip files. So the newest two or
+    # three months are routinely missing here.
+    "02": Area("Tohoku", "https://setsuden.nw.tohoku-epco.co.jp/common/demand/", (2024, 2), "verified", lag=2),
+    "03": Area("Tokyo", "https://www.tepco.co.jp/forecast/html/images/", (2024, 2), "verified"),
+    "04": Area("Chubu", None, (2024, 4), "unknown"),
+    "05": Area("Hokuriku", "https://www.rikuden.co.jp/nw/denki-yoho/csv/", (2024, 4), "unverified"),
+    "06": Area("Kansai", "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/", (2024, 4),
+               "unverified"),
+    "07": Area("Chugoku", "https://www.energia.co.jp/nw/jukyuu/sys/", (2024, 4), "unverified"),
+    "08": Area("Shikoku", "https://www.yonden.co.jp/nw/supply_demand/csv/", (2024, 3), "verified"),
+    "09": Area("Kyushu", "https://www.kyuden.co.jp/td_area_jukyu/csv/", (2024, 3), "verified"),
+    "10": Area("Okinawa", "https://www.okiden.co.jp/business-support/service/supply-and-demand/csv/", (2024, 4),
+               "unverified"),
 }
-FIRST_MONTH = {"09": (2024, 3)}  # first month in the standard monthly format
+# kept for older callers: only areas with a known url
+BASE_URLS = {code: a.base_url for code, a in AREAS.items() if a.base_url}
+FIRST_MONTH = {code: a.first_month for code, a in AREAS.items()}
+
+
+def areas_with(status: str) -> list[str]:
+    """Area codes whose url status is `status` (verified | unverified | unknown)."""
+    if status not in ("verified", "unverified", "unknown"):
+        raise ValueError(f"unknown status {status!r}")
+    return [code for code, a in AREAS.items() if a.status == status]
+
+
+def resolve_areas(arg: str) -> list[str]:
+    """'09' -> ['09']; '01,03' -> ['01', '03']; 'verified' / 'unverified' -> those areas.
+    An area without a url (status 'unknown') can't be fetched and is an error."""
+    if arg in ("verified", "unverified"):
+        return areas_with(arg)
+    codes = [c.strip().zfill(2) for c in arg.split(",") if c.strip()]
+    if not codes:
+        raise ValueError("no area given")
+    for c in codes:
+        if c not in AREAS:
+            raise ValueError(f"unknown area {c!r}; known: {sorted(AREAS)}")
+        if c not in BASE_URLS:
+            raise ValueError(f"area {c} ({AREAS[c].name}) has no known file url yet")
+    return codes
 
 JST = dt.timezone(dt.timedelta(hours=9))
 USER_AGENT = "kaze/0.1 (+https://github.com/knowyouareloved/kaze; open-data research)"
@@ -209,44 +274,102 @@ def summarize(results: list[Result]) -> dict[str, int]:
 
 
 def exit_code(results: list[Result], end: tuple[int, int], area: str = "09") -> int:
-    """1 if anything errored, or if a month other than the newest one is
-    missing (only the current month may legitimately not exist yet)."""
-    last = file_name(*end, area=area)
-    for r in results:
+    """1 if anything errored, or if a month is missing that should exist.
+    Only a trailing run of missing months is fine: the newest month (not out
+    yet), plus `AREAS[area].lag` more for operators that publish late."""
+    allowed = 1 + (AREAS[area].lag if area in AREAS else 0)
+    trailing = 0
+    for r in reversed(results):
+        if r.status != "missing":
+            break
+        trailing += 1
+    for i, r in enumerate(results):
         if r.status == "error":
             return 1
-        if r.status == "missing" and r.name != last:
+        if r.status == "missing" and i < len(results) - min(trailing, allowed):
             return 1
     return 0
 
 
+def probe_area(session, area: str, end: tuple[int, int], months: int = 3) -> list[Result]:
+    """Check an area's url pattern without writing anything: try the newest
+    `months` months (newest first) and stop at the first file that looks like
+    a CSV. Used to vet 'unverified' areas before fetching their history."""
+    results = []
+    y, m = end
+    for _ in range(months):
+        name, url = file_name(y, m, area), file_url(y, m, area)
+        try:
+            data = fetch_one(session, url)
+        except FetchError as exc:
+            results.append(Result(name, url, "error", error=str(exc)))
+        else:
+            if data is None:
+                results.append(Result(name, url, "missing"))
+            else:
+                results.append(Result(name, url, "found", len(data), sha256(data)))
+                break
+        y, m = (y - 1, 12) if m == 1 else (y, m - 1)
+    return results
+
+
+def _run_area(session, area: str, args, end: tuple[int, int]) -> int:
+    a = AREAS[area]
+    if args.probe:
+        results = probe_area(session, area, end)
+        for r in results:
+            extra = f" ({r.error})" if r.error else ""
+            print(f"  {r.status:9} {r.url}{extra}")
+        ok = any(r.status == "found" for r in results)
+        print(f"probe {area} {a.name}: {'OK, url pattern works' if ok else 'NO FILE FOUND, keep it flagged'}")
+        return 0 if ok else 1
+
+    start = parse_month(args.start) if args.start else a.first_month
+    dest = Path(args.dest) if args.dest else Path("data/grid/raw") / area
+    results = fetch_area(session, dest, area, start, end, args.pause)
+    for r in results:
+        extra = f" ({r.error})" if r.error else ""
+        print(f"  {r.status:9} {r.name}{extra}")
+    manifest_path = dest / "manifest.json"
+    if any(r.sha256 for r in results) or manifest_path.exists():
+        manifest_status = update_manifest(manifest_path, results, area)
+    else:
+        manifest_status = "skipped (nothing downloaded)"
+    code = exit_code(results, end, area)
+    print(f"area {area} {a.name}:", json.dumps(summarize(results)), "| manifest:", manifest_status,
+          "| OK" if code == 0 else "| FAILED")
+    return code
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--area", default="09", choices=sorted(BASE_URLS))
-    ap.add_argument("--start", help="first month, YYYY-MM (default: first standard-format month)")
+    ap.add_argument("--area", default="09",
+                    help="area code(s) like 09 or 01,03, or 'verified' / 'unverified'")
+    ap.add_argument("--start", help="first month, YYYY-MM (default: the area's first standard-format month)")
     ap.add_argument("--end", help="last month, YYYY-MM (default: this month in JST)")
-    ap.add_argument("--dest", help="folder for raw files (default: data/grid/raw/<area>)")
+    ap.add_argument("--dest", help="folder for raw files (default: data/grid/raw/<area>; one area only)")
     ap.add_argument("--pause", type=float, default=1.0, help="seconds between requests")
+    ap.add_argument("--probe", action="store_true",
+                    help="only check the newest months exist; download nothing to disk")
     args = ap.parse_args(argv)
+    try:
+        areas = resolve_areas(args.area)
+    except ValueError as e:
+        ap.error(str(e))
+    if args.dest and len(areas) != 1:
+        ap.error("--dest only works with a single area")
 
     import requests  # only needed for real runs
 
-    start = parse_month(args.start) if args.start else FIRST_MONTH[args.area]
     end = parse_month(args.end) if args.end else current_month()
-    dest = Path(args.dest or Path("data/grid/raw") / args.area)
-
+    failed = []
     with requests.Session() as session:
-        results = fetch_area(session, dest, args.area, start, end, args.pause)
-    for r in results:
-        extra = f" ({r.error})" if r.error else ""
-        print(f"{r.status:9} {r.name}{extra}")
-    manifest_path = dest / "manifest.json"
-    if any(r.sha256 for r in results) or manifest_path.exists():
-        manifest_status = update_manifest(manifest_path, results, args.area)
-    else:
-        manifest_status = "skipped (nothing downloaded)"
-    print("summary:", json.dumps(summarize(results)), "| manifest:", manifest_status)
-    return exit_code(results, end, args.area)
+        for area in areas:
+            if _run_area(session, area, args, end):
+                failed.append(area)
+    if failed:
+        print("failed areas:", ", ".join(f"{c} {AREAS[c].name}" for c in failed))
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

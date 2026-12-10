@@ -1,14 +1,127 @@
 {
-  "description": "Area supply and demand results (エリア需給実績), 30-minute averages in MW, one CSV per month, Shift-JIS. Raw files are kept exactly as downloaded under data/grid/raw/<area>/.",
+  "description": "Area supply and demand results (エリア需給実績), 30-minute averages, one CSV per month per area (eria_jukyu_YYYYMM_NN.csv), Shift-JIS. Raw files are kept exactly as downloaded under data/grid/raw/<area>/.",
+  "status_meaning": {
+    "verified": "the operator's own page lists the monthly files at file_url; fetched daily by fetch-grid.yml",
+    "unverified": "url pattern from a current-month link or a third-party page; checked with `python -m kaze.grid.fetch --area unverified --probe` (fetch-grid.yml, run manually with probe=true) before being promoted",
+    "unknown": "no file url found yet; flagged, not fetched"
+  },
+  "checked": "2026-12-10",
   "areas": {
+    "01": {
+      "name": "Hokkaido",
+      "operator": "北海道電力ネットワーク株式会社 (Hokkaido Electric Power Network)",
+      "status": "verified",
+      "page": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/index.html",
+      "file_url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_YYYYMM_01.csv",
+      "first_month": "2024-04",
+      "credit": "Source: 北海道電力ネットワーク株式会社, エリア需給実績",
+      "evidence": "2026-12-10: the operator's page links eria_jukyu_YYYYMM_01.csv for every month 2024-04 → 2026-12 at this url. it says the format changed with the 2024-04 data; older data is in quarterly sup_dem_results_*.csv files (different format, not fetched).",
+      "notes": "values are 送電端 (after in-plant use); solar self-consumption shows up as lower demand.",
+      "fetched_by": ".github/workflows/fetch-grid.yml"
+    },
+    "02": {
+      "name": "Tohoku",
+      "operator": "東北電力ネットワーク株式会社 (Tohoku Electric Power Network)",
+      "status": "verified",
+      "page": "https://setsuden.nw.tohoku-epco.co.jp/download.html",
+      "file_url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_YYYYMM_02.csv",
+      "first_month": "2024-02",
+      "credit": "Source: 東北電力ネットワーク株式会社, エリア需給実績",
+      "evidence": "2026-12-10: the download page links eria_jukyu_YYYYMM_02.csv for 2024-02 → 2026-10 at this url. 2026-11 and 2026-12 are not monthly files yet: the current and previous month are only on https://setsuden.nw.tohoku-epco.co.jp/realtime_jukyu.html as daily realtime_jukyu_YYYYMMDD_02.csv files and zip archives (different format, not fetched).",
+      "notes": "monthly file lands around the 25th of the following month, so the fetch allows two extra missing trailing months (lag=2). the realtime page says values are 30-minute averages of kW readings; check the units banner when the files land.",
+      "fetched_by": ".github/workflows/fetch-grid.yml"
+    },
+    "03": {
+      "name": "Tokyo",
+      "operator": "東京電力パワーグリッド株式会社 (TEPCO Power Grid)",
+      "status": "verified",
+      "page": "https://www.tepco.co.jp/forecast/html/area_jukyu-j.html",
+      "file_url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_YYYYMM_03.csv",
+      "first_month": "2024-02",
+      "credit": "Source: 東京電力パワーグリッド株式会社, エリア需給実績",
+      "evidence": "2026-12-10: the page links eria_jukyu_YYYYMM_03.csv for 2024-02 → 2026-12 at this url. FY2016–2023 are on area_jukyu_p-j.html as yearly area-YYYY.csv files (different format, not fetched).",
+      "notes": "updated every 30 minutes; includes estimated values; revised without notice. the page names the demand column 東京エリア需要 (kyushu's is just エリア需要).",
+      "fetched_by": ".github/workflows/fetch-grid.yml"
+    },
+    "04": {
+      "name": "Chubu",
+      "operator": "中部電力パワーグリッド株式会社 (Chubu Electric Power Grid)",
+      "status": "unknown",
+      "page": "https://powergrid.chuden.co.jp/denkiyoho/",
+      "file_url": null,
+      "first_month": "2024-04",
+      "credit": "Source: 中部電力パワーグリッド株式会社, エリア需給実績",
+      "evidence": "2026-12-10: the でんき予報 page links an エリア需給実績 page (https://powergrid.chuden.co.jp/denkiyoho/eriajukyu_data/) but i couldn't load it, so no file url is known. FLAGGED: not fetched until someone opens that page and finds the csv link.",
+      "fetched_by": null
+    },
+    "05": {
+      "name": "Hokuriku",
+      "operator": "北陸電力送配電株式会社 (Hokuriku Electric Power Transmission & Distribution)",
+      "status": "unverified",
+      "page": "https://www.rikuden.co.jp/nw/denki-yoho/results_jyukyu.html",
+      "file_url": "https://www.rikuden.co.jp/nw/denki-yoho/csv/eria_jukyu_YYYYMM_05.csv",
+      "first_month": "2024-04",
+      "credit": "Source: 北陸電力送配電株式会社, エリア需給実績",
+      "evidence": "2026-12-10: the page links the current month, csv/eria_jukyu_202612_05.csv, at this url. past months sit behind a 過去実績ダウンロード button (javascript), so whether they use the same url is UNVERIFIED. data up to 2024-03 is on a separate archive page. first_month 2024-04 is an assumption (the nationwide format change), not checked.",
+      "notes": "the page says values are 30-minute averages of kW readings.",
+      "fetched_by": null
+    },
+    "06": {
+      "name": "Kansai",
+      "operator": "関西電力送配電株式会社 (Kansai Transmission and Distribution)",
+      "status": "unverified",
+      "page": "https://www.kansai-td.co.jp/denkiyoho/area-performance/index.html",
+      "file_url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_YYYYMM_06.csv",
+      "first_month": "2024-04",
+      "credit": "Source: 関西電力送配電株式会社, エリア需給実績",
+      "evidence": "2026-12-10: the operator's page has a CSV download for エリア需給実績 but the link isn't visible without javascript. the url pattern here is from a third-party page (everylastjoule.com/region/japan-kansai), so it is UNVERIFIED. FY2016–2023 are yearly area_jyukyu_jisseki_YYYY.csv files on past.html (different format, not fetched). first_month 2024-04 is an assumption.",
+      "fetched_by": null
+    },
+    "07": {
+      "name": "Chugoku",
+      "operator": "中国電力ネットワーク株式会社 (Chugoku Electric Power Transmission & Distribution)",
+      "status": "unverified",
+      "page": "https://www.energia.co.jp/nw/jukyuu/eria_jukyu.html",
+      "file_url": "https://www.energia.co.jp/nw/jukyuu/sys/eria_jukyu_YYYYMM_07.csv",
+      "first_month": "2024-04",
+      "credit": "Source: 中国電力ネットワーク株式会社, エリア需給実績",
+      "evidence": "2026-12-10: the operator's page has a year/month/day selector, no plain links. the url pattern here is from a third-party page (everylastjoule.com/region/japan-chugoku), so it is UNVERIFIED. FY2023 and earlier are on a separate page. first_month 2024-04 is an assumption.",
+      "notes": "the page says values are 30-minute averages of kW readings and exclude self-consumed solar.",
+      "fetched_by": null
+    },
+    "08": {
+      "name": "Shikoku",
+      "operator": "四国電力送配電株式会社 (Shikoku Electric Power Transmission & Distribution)",
+      "status": "verified",
+      "page": "https://www.yonden.co.jp/nw/supply_demand/data_download.html",
+      "file_url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_YYYYMM_08.csv",
+      "first_month": "2024-03",
+      "credit": "Source: 四国電力送配電株式会社, エリア需給実績",
+      "evidence": "2026-12-10: the download page links eria_jukyu_YYYYMM_08.csv for 2024-03 → 2026-11 at this url, and https://www.yonden.co.jp/nw/supply_demand/index.html links the current month (202612) in the same folder.",
+      "notes": "the page says values are 30-minute averages of kW readings. terms: https://www.yonden.co.jp/nw/supply_demand/site_info.html",
+      "fetched_by": ".github/workflows/fetch-grid.yml"
+    },
     "09": {
       "name": "Kyushu",
       "operator": "九州電力送配電株式会社 (Kyushu Electric Power Transmission and Distribution)",
+      "status": "verified",
       "page": "https://www.kyuden.co.jp/td_area_jukyu/jukyu.html",
       "file_url": "https://www.kyuden.co.jp/td_area_jukyu/csv/eria_jukyu_YYYYMM_09.csv",
       "first_month": "2024-03",
       "credit": "Source: 九州電力送配電株式会社, エリア需給実績",
+      "evidence": "day 03 (2026-12-08): the operator's page links the monthly files from 2024-03; 34 real files fetched by fetch-grid.yml and validated on day 04.",
       "fetched_by": ".github/workflows/fetch-grid.yml"
+    },
+    "10": {
+      "name": "Okinawa",
+      "operator": "沖縄電力株式会社 (Okinawa Electric Power)",
+      "status": "unverified",
+      "page": "https://www.okiden.co.jp/business-support/service/supply-and-demand/",
+      "file_url": "https://www.okiden.co.jp/business-support/service/supply-and-demand/csv/eria_jukyu_YYYYMM_10.csv",
+      "first_month": "2024-04",
+      "credit": "Source: 沖縄電力株式会社, エリア需給実績",
+      "evidence": "2026-12-10: the operator's page didn't load from here. the url pattern is from a third-party page (everylastjoule.com/region/japan-okinawa), so it is UNVERIFIED. first_month 2024-04 is an assumption. okinawa's grid is not connected to the mainland, so it has no interconnector.",
+      "fetched_by": null
     }
   }
 }
