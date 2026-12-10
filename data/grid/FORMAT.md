@@ -72,3 +72,32 @@ warning; the operator replaces provisional months with final ones later.
   provisional file.
 - the two extra curtailment columns (2026-04 → 2026-10) often have one decimal
   place (e.g. 50.2); every other column is whole MW.
+
+## the other nine areas (day 05, from the operators' pages, not yet from files)
+
+Every operator names its monthly file `eria_jukyu_YYYYMM_NN.csv` with its
+area code (01 Hokkaido, 02 Tohoku, 03 Tokyo, 04 Chubu, 05 Hokuriku, 06 Kansai,
+07 Chugoku, 08 Shikoku, 09 Kyushu, 10 Okinawa). Where each one lives, and how
+sure we are, is in `sources.json` (`status`, `evidence`). What the pages say
+that may matter for the parser, **not yet checked on real files**:
+
+- **demand header:** Tokyo's page calls it `東京エリア需要`. the parser accepts
+  `<area name>エリア需要` only when the name matches the file's area code.
+- **units:** Tohoku, Hokuriku, Chugoku and Shikoku describe the values as
+  "30-minute averages of kW readings". Kyushu's banner says `単位[MW平均]`. if
+  another area's banner says something else, the parser fails on the banner
+  row instead of guessing a unit.
+- **balance:** those pages say supply total − demand = interconnector +
+  pumping + battery charging (Kansai adds "other transmission"). that looks
+  like the balance Kyushu's files satisfy, but it has to be checked on the
+  real files, area by area.
+- **solar self-consumption:** Hokkaido, Tohoku and Chugoku say rooftop
+  self-consumption isn't in solar or demand (it shows up as lower demand).
+- **okinawa** has no link to the mainland grid, so it may have no 連系線 column,
+  which the parser currently requires.
+- **before 2024:** every operator kept an older, different format (quarterly or
+  yearly files with other names). those aren't fetched.
+
+The fetch workflow runs the parser on every area after each fetch and writes
+the result to the run summary. an area whose files don't parse is flagged
+there and fixed on its own day, not forced.
