@@ -1,0 +1,171 @@
+{
+  "area": "02",
+  "note": "raw files exactly as downloaded; see data/grid/sources.json for the source and credit",
+  "files": {
+    "eria_jukyu_202402_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202402_02.csv",
+      "bytes": 119114,
+      "sha256": "b6d4a8c0583b5b184419231b0fbb4b37a812ea38d4ebbfd79e76c7b5eabdb2f8"
+    },
+    "eria_jukyu_202403_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202403_02.csv",
+      "bytes": 127911,
+      "sha256": "daeee8003ef1d00dc9fd132fe63e0dd5163c875dcbb515df42ab100dd87ec2eb"
+    },
+    "eria_jukyu_202404_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202404_02.csv",
+      "bytes": 121692,
+      "sha256": "61dcab1220489e50f46fbcd7bc8d3328e64d2ceacda8090fa206fe6fca84d2be"
+    },
+    "eria_jukyu_202405_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202405_02.csv",
+      "bytes": 126102,
+      "sha256": "2305496ec3689ab50c396c2b80b0070f2d6b4f38d820ad4a84c38bc7ad065c7e"
+    },
+    "eria_jukyu_202406_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202406_02.csv",
+      "bytes": 121588,
+      "sha256": "ca64246eb86748a5b29090c4e4ea322a916846edcec048df8886a294cf307e92"
+    },
+    "eria_jukyu_202407_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202407_02.csv",
+      "bytes": 124789,
+      "sha256": "2d1cc9970eb2a2f8a4dfe3e1cfdef3ba876ced78f57f59de8b54aeda6905ddfa"
+    },
+    "eria_jukyu_202408_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202408_02.csv",
+      "bytes": 124172,
+      "sha256": "6e65cc0227469f239b993c626bc5e58800e7e48b76433cc62ed5793dfa36732a"
+    },
+    "eria_jukyu_202409_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202409_02.csv",
+      "bytes": 120257,
+      "sha256": "cfbd27ef85b5e6e2d3f75f7b785ad8cbcc2b04dd68fd59190098b07621c2c1cc"
+    },
+    "eria_jukyu_202410_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202410_02.csv",
+      "bytes": 124490,
+      "sha256": "a57cf1e250adcfc0fc70e3ffebab8eee5964827b96a18e6fa6d93ccde56e587d"
+    },
+    "eria_jukyu_202411_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202411_02.csv",
+      "bytes": 122204,
+      "sha256": "ac78f1c2881b775ae55275e1a0d5f366c7949019e921069e6277394eef0fe63d"
+    },
+    "eria_jukyu_202412_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202412_02.csv",
+      "bytes": 130019,
+      "sha256": "3e726d765197fc6b36ae22dc203917c749c939a9d1f2a25853e7f41c6cd41410"
+    },
+    "eria_jukyu_202501_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202501_02.csv",
+      "bytes": 128920,
+      "sha256": "cbea3bed46b24ef214a9a5c6d62b9c25601fbcacdacab872d21fb6c4260e9104"
+    },
+    "eria_jukyu_202502_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202502_02.csv",
+      "bytes": 117044,
+      "sha256": "e40c61b7efc8a7ee0a910373d08698cf8a0c21626a568e0169a7eed9229eba97"
+    },
+    "eria_jukyu_202503_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202503_02.csv",
+      "bytes": 129323,
+      "sha256": "3c357524b9f473df07f5063b653f44d744d1437917901c5932ac6457d95b9a50"
+    },
+    "eria_jukyu_202504_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202504_02.csv",
+      "bytes": 125029,
+      "sha256": "57e9d0ee90ef7b52f4a90020f48a782be9fa23644693f31f2ceaaea8e4b6bcf0"
+    },
+    "eria_jukyu_202505_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202505_02.csv",
+      "bytes": 128776,
+      "sha256": "9695ef718124225c6dddb08b32589a98f3fe6685cfd3b67ad02a7d8205ea7e0f"
+    },
+    "eria_jukyu_202506_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202506_02.csv",
+      "bytes": 123997,
+      "sha256": "bc1de1106058ae9eeb228905d01d096e63f82ace8fbcdede953dc531aa2066e1"
+    },
+    "eria_jukyu_202507_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202507_02.csv",
+      "bytes": 128477,
+      "sha256": "3921b03fac8c6098030284989dbdaed55794b75aabf1081712c5b50faf76b9cc"
+    },
+    "eria_jukyu_202508_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202508_02.csv",
+      "bytes": 127251,
+      "sha256": "64784302884488e20a080b014e0f0f3a7d8d764885399f350dab0bb819c9c314"
+    },
+    "eria_jukyu_202509_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202509_02.csv",
+      "bytes": 123061,
+      "sha256": "1c4c60673c1e4fc02e826e5a24d0c7fc62085f3c95ad2b3ea51c3e6aec0c92f7"
+    },
+    "eria_jukyu_202510_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202510_02.csv",
+      "bytes": 127551,
+      "sha256": "abd2cf33d1c533e04f31a59620242cc6f4b9504ac92b4c76c2d79ad97565502e"
+    },
+    "eria_jukyu_202511_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202511_02.csv",
+      "bytes": 124824,
+      "sha256": "486b04152934006ead892dde19b51bc8d8aec1c243e7babdcc11547beae5f434"
+    },
+    "eria_jukyu_202512_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202512_02.csv",
+      "bytes": 131031,
+      "sha256": "10ff05602f96556f8b250c3bdf5feb4707ce5a52558832bc24d8172ab0860528"
+    },
+    "eria_jukyu_202601_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202601_02.csv",
+      "bytes": 128683,
+      "sha256": "1ff3e4fd5d2d125c1dadab09e5a619c3ea8d7075f55a298dd6f8d400afdb85ce"
+    },
+    "eria_jukyu_202602_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202602_02.csv",
+      "bytes": 114332,
+      "sha256": "7e1af984359fb8fe3c48812b4ecca28da2c027382420c1565e02462673576880"
+    },
+    "eria_jukyu_202603_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202603_02.csv",
+      "bytes": 133552,
+      "sha256": "d73204c97ed73a41f820b32ad2a8c2dca8e495ba9e70bad96e7e5594e274c4b0"
+    },
+    "eria_jukyu_202604_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202604_02.csv",
+      "bytes": 130309,
+      "sha256": "3d10775c7ee2e94509f8be435fba311afbd9a029cba158fcf9c26d154a85ce8f"
+    },
+    "eria_jukyu_202605_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202605_02.csv",
+      "bytes": 135712,
+      "sha256": "78f725acffd67309ff24ae86ac8012b277132d05c1653130819ba3d2a6761e2b"
+    },
+    "eria_jukyu_202606_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202606_02.csv",
+      "bytes": 131777,
+      "sha256": "8f6721fbb6159f2110396449ffd1de05d28e351011bf3c3a2f0ea31d7d94c288"
+    },
+    "eria_jukyu_202607_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202607_02.csv",
+      "bytes": 135335,
+      "sha256": "d52fdecb6d0fc3acef053e0f9305376f217c0adec1fd72e1079f5a8e9880e413"
+    },
+    "eria_jukyu_202608_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202608_02.csv",
+      "bytes": 134398,
+      "sha256": "d0f7e88545e3e7c26931f252b360e21d090c957672e74c4b3d5d95fe2cc962f2"
+    },
+    "eria_jukyu_202609_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202609_02.csv",
+      "bytes": 129731,
+      "sha256": "9c3da1a4159d42c43f2e818c305599bc32c4dcfff3d6ca6ad549472170569bc9"
+    },
+    "eria_jukyu_202610_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202610_02.csv",
+      "bytes": 134520,
+      "sha256": "6df0147dac55406ee3b467fd5bb05161e24545b0cf50a61090afae850b776722"
+    }
+  }
+}

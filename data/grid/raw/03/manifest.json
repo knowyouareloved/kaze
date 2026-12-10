@@ -1,0 +1,181 @@
+{
+  "area": "03",
+  "note": "raw files exactly as downloaded; see data/grid/sources.json for the source and credit",
+  "files": {
+    "eria_jukyu_202402_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202402_03.csv",
+      "bytes": 119968,
+      "sha256": "ab2ed507f71d27fda850de425fe0d76ca0e6051de0ab36a3b143f93c4409010b"
+    },
+    "eria_jukyu_202403_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202403_03.csv",
+      "bytes": 127023,
+      "sha256": "6cd5ebb1e06cbcbe51c1c403bd1feae7924f037d4c4a6c386e8fda5e36607133"
+    },
+    "eria_jukyu_202404_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202404_03.csv",
+      "bytes": 121877,
+      "sha256": "6a39aafa5f675a600ed966400bc6d4afe7c66ea8bee689a4a188ef76de84e15f"
+    },
+    "eria_jukyu_202405_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202405_03.csv",
+      "bytes": 127341,
+      "sha256": "df4c00f94186e84aee1b03f1c22e5e87719df7334e4bb36325dc36a8609d5c8c"
+    },
+    "eria_jukyu_202406_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202406_03.csv",
+      "bytes": 123626,
+      "sha256": "6021609890e5f74e88562a99e30433e5ac6b302ad87946825214d654027b7780"
+    },
+    "eria_jukyu_202407_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202407_03.csv",
+      "bytes": 129583,
+      "sha256": "63873a8a9d216f4a8af3124f25ab34685ab2c4169959311ca09aa4532d3688bc"
+    },
+    "eria_jukyu_202408_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202408_03.csv",
+      "bytes": 128762,
+      "sha256": "a9f44ec26b8941de562351403567584dd0ae6b3f228120988fecdcdd2cf55def"
+    },
+    "eria_jukyu_202409_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202409_03.csv",
+      "bytes": 124569,
+      "sha256": "eb82c87e6eed3816859927aaf995ad33380bc3eb163546ce50fd4d0aaadb41c6"
+    },
+    "eria_jukyu_202410_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202410_03.csv",
+      "bytes": 129827,
+      "sha256": "da4e84e1691d0a855b9ee65ae35cf729c534e688052dea6a0754606462082c8f"
+    },
+    "eria_jukyu_202411_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202411_03.csv",
+      "bytes": 124882,
+      "sha256": "b14e98312bb43fd76e01eee85857fcfc6545aa36e5655d6c5c2b791321a5a062"
+    },
+    "eria_jukyu_202412_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202412_03.csv",
+      "bytes": 129642,
+      "sha256": "127349337e3c02a3009a948453d3d7b956673a4d760d1fc028f457c348bd9498"
+    },
+    "eria_jukyu_202501_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202501_03.csv",
+      "bytes": 128207,
+      "sha256": "bbcd4c0995b23a235916cb38717878be1669ea8aa02abc6c64fa5e2aaa15ff93"
+    },
+    "eria_jukyu_202502_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202502_03.csv",
+      "bytes": 116474,
+      "sha256": "849d762ea3e2c1c3139b147984a9944ad805b936ee6a1e9ff2ac60ef9ed749f4"
+    },
+    "eria_jukyu_202503_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202503_03.csv",
+      "bytes": 128032,
+      "sha256": "3948bb5f1aa9f9cffe849476949b6771a27a8945bf381af6346837b88411e023"
+    },
+    "eria_jukyu_202504_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202504_03.csv",
+      "bytes": 123633,
+      "sha256": "45d310fb51ef43be1fb93269542ed514f4b94129b007459cbca9fcada3ac7fed"
+    },
+    "eria_jukyu_202505_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202505_03.csv",
+      "bytes": 128006,
+      "sha256": "821636f22c31dbb94c01cb19b9f457790d91bf61ea0e7bed9c84297dea268b54"
+    },
+    "eria_jukyu_202506_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202506_03.csv",
+      "bytes": 124850,
+      "sha256": "fd12e5b2034adf0cdab04df13cd8e02c3a63963dcfe8f432c531440290ff793e"
+    },
+    "eria_jukyu_202507_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202507_03.csv",
+      "bytes": 129167,
+      "sha256": "065a61d9f92e89c8d3ad5763d3a5c30d4d5dd5548c8e5c35cf1e2b48eb629f04"
+    },
+    "eria_jukyu_202508_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202508_03.csv",
+      "bytes": 129620,
+      "sha256": "d0873e058047f0dea53e55ef0789a96ddf0d695bce5f37627b9bba7d8018e29b"
+    },
+    "eria_jukyu_202509_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202509_03.csv",
+      "bytes": 124280,
+      "sha256": "20e9b6473b454d59539ccbdd1c10ed051d5b7bda91fe3f972179ba8c5bacfd90"
+    },
+    "eria_jukyu_202510_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202510_03.csv",
+      "bytes": 128788,
+      "sha256": "22be391ac1ad7bcec0ade39f0e6a219413bc5d1cb4c5f6e0eb1279c385e96e1e"
+    },
+    "eria_jukyu_202511_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202511_03.csv",
+      "bytes": 124103,
+      "sha256": "8a46f8ee8304f66b9cab06827b30c711f88a32a4362835247748ff9cfa12f5e8"
+    },
+    "eria_jukyu_202512_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202512_03.csv",
+      "bytes": 129199,
+      "sha256": "b726956e4e2ba66712f55fc595912a14998ba84b5d5062077363f6d214d6fe8c"
+    },
+    "eria_jukyu_202601_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202601_03.csv",
+      "bytes": 128258,
+      "sha256": "af6e103d2a18b7a59784d9d89bd7e3b0b3afef484b64f2227e15e2def9e84e09"
+    },
+    "eria_jukyu_202602_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202602_03.csv",
+      "bytes": 116020,
+      "sha256": "0ed5e0b1c6321785804b13cb4dfee8ebbb11fd9036f1b55aa066dec5b06183a5"
+    },
+    "eria_jukyu_202603_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202603_03.csv",
+      "bytes": 131025,
+      "sha256": "540a14c242bf4837b0f8cfbc533dd038ccd9ad54ea08533060030b917b86330a"
+    },
+    "eria_jukyu_202604_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202604_03.csv",
+      "bytes": 128128,
+      "sha256": "23d7a2310b7ef3b4cb30a0cedb797d9c203a5b5e0a7444801074e7be57761af9"
+    },
+    "eria_jukyu_202605_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202605_03.csv",
+      "bytes": 132774,
+      "sha256": "319f6809df7d0df27a93f15b45cabe6e8d9c4a25d7d0c9fb75deb6e36cb162bb"
+    },
+    "eria_jukyu_202606_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202606_03.csv",
+      "bytes": 127330,
+      "sha256": "b923acfbb026bb52fa313af9f23a2856c02da83ffc8808a9b2eaac09c5c1d616"
+    },
+    "eria_jukyu_202607_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202607_03.csv",
+      "bytes": 135620,
+      "sha256": "38fe5914dc460f1449b17f656ba2f89457115ea3bb2b788e70f48e578919bfc1"
+    },
+    "eria_jukyu_202608_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202608_03.csv",
+      "bytes": 135875,
+      "sha256": "054a12b9d500e26a043c45985330249b241c21e77322af769f55b1006e0ee3a5"
+    },
+    "eria_jukyu_202609_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202609_03.csv",
+      "bytes": 130546,
+      "sha256": "3e5f2c1b061d70da24f26d62b9a7aae141ead7183c79ef21e4a3106eaeb2c248"
+    },
+    "eria_jukyu_202610_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202610_03.csv",
+      "bytes": 136134,
+      "sha256": "c8cf7fc1d0b58444c71ccc696f986bccc06396d94cdcb485fc5fef68ef4c9aaa"
+    },
+    "eria_jukyu_202611_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202611_03.csv",
+      "bytes": 131794,
+      "sha256": "28b9e52659f99c8e9b0d4715591bb86c6190d4dd12db7eac936253a046b3cdb3"
+    },
+    "eria_jukyu_202612_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202612_03.csv",
+      "bytes": 44978,
+      "sha256": "9484d519d1849e90c4d8f368fbd20115635e8400729c86d89177fbd19db297b2"
+    }
+  }
+}

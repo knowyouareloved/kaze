@@ -1,0 +1,171 @@
+{
+  "area": "01",
+  "note": "raw files exactly as downloaded; see data/grid/sources.json for the source and credit",
+  "files": {
+    "eria_jukyu_202404_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202404_01.csv",
+      "bytes": 118176,
+      "sha256": "8b2ee9decd3b44759c510afa817c9bf951f53ece1dac5243a92f72e8ba9a9688"
+    },
+    "eria_jukyu_202405_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202405_01.csv",
+      "bytes": 119357,
+      "sha256": "2d7536d0998c794c5a73a36a1853b05c61f791f1cab0106f3d3a495961e7fa0f"
+    },
+    "eria_jukyu_202406_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202406_01.csv",
+      "bytes": 117762,
+      "sha256": "29aac0f15f1bf47ca4d700c2440cdcb185dd46fa05242f56d1e7b700c86190ed"
+    },
+    "eria_jukyu_202407_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202407_01.csv",
+      "bytes": 118849,
+      "sha256": "9466cc6b5c7b1fb609b8160eae66f565a50718f7a93aef1d9f6d022185826e95"
+    },
+    "eria_jukyu_202408_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202408_01.csv",
+      "bytes": 119980,
+      "sha256": "fed849d581525df4877ba7a96e6d93d4fec9c8cb361d7f593d7589f46de7aba3"
+    },
+    "eria_jukyu_202409_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202409_01.csv",
+      "bytes": 118412,
+      "sha256": "6eae465962fe73557fb9c24913103ef3ae61f7a2d46a13836549fd855287c8f5"
+    },
+    "eria_jukyu_202410_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202410_01.csv",
+      "bytes": 121379,
+      "sha256": "b577520d5c32e85cf7ac160bb50ea47bb519eb41eafe9b4811125ac53d011f04"
+    },
+    "eria_jukyu_202411_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202411_01.csv",
+      "bytes": 118146,
+      "sha256": "9718326287841f3970c632497c6e79f30fa97d33e43f0b680afe590401ef60a1"
+    },
+    "eria_jukyu_202412_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202412_01.csv",
+      "bytes": 119969,
+      "sha256": "d187b3fbe92218776054760b513e06677213557412d4b8ee4f5ba88c84a3f5c5"
+    },
+    "eria_jukyu_202501_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202501_01.csv",
+      "bytes": 120380,
+      "sha256": "be9028a67e439f163ef2648a8fc5ac5c1801c78584017d7c218365b2e50ba4e4"
+    },
+    "eria_jukyu_202502_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202502_01.csv",
+      "bytes": 112593,
+      "sha256": "350dea2fa03417f4e77950f6e94d2bc292c5ea44eef93b64a6ae14be350e0dcb"
+    },
+    "eria_jukyu_202503_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202503_01.csv",
+      "bytes": 120678,
+      "sha256": "d762a4d196ddbf1ef604fcc96603726dd1a9ad7c61d9d415b85a7ba34d7eb281"
+    },
+    "eria_jukyu_202504_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202504_01.csv",
+      "bytes": 123829,
+      "sha256": "73a3f3cd312aa973b560f0a1655d492c15bb68cf3eaaf04b09efdb031c019c76"
+    },
+    "eria_jukyu_202505_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202505_01.csv",
+      "bytes": 127038,
+      "sha256": "17a01bc268c334906389b80f1c0ec5307cffda9af6a5718a2e4c8329964da3f6"
+    },
+    "eria_jukyu_202506_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202506_01.csv",
+      "bytes": 124182,
+      "sha256": "59e4a527912d13e4361a9ceca1a7fde81dccc7465c15dafe8fc2b7a434a74dce"
+    },
+    "eria_jukyu_202507_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202507_01.csv",
+      "bytes": 124844,
+      "sha256": "21e5b19e6331c6ae9fbf6bf3be40416d092f7ca47294e6ae40f95d68a8fefdf2"
+    },
+    "eria_jukyu_202508_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202508_01.csv",
+      "bytes": 123664,
+      "sha256": "df5cfab9d14b3c0c0fe807a74e539b7651ecbac800474e252c9118db0de02859"
+    },
+    "eria_jukyu_202509_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202509_01.csv",
+      "bytes": 121041,
+      "sha256": "951c14d46a649647e892db987690bc2df01b37b9318cc6c62d73c886e84a1042"
+    },
+    "eria_jukyu_202510_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202510_01.csv",
+      "bytes": 123743,
+      "sha256": "27f71b6e6f8679cf2f7e5aae10175c9cdcedbd72b04121207c448f785fdcb0c2"
+    },
+    "eria_jukyu_202511_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202511_01.csv",
+      "bytes": 121952,
+      "sha256": "87dd6ca2ce6faa38128beff6f772a82098e43fca3fad9bb8e38b21af69e8a1dd"
+    },
+    "eria_jukyu_202512_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202512_01.csv",
+      "bytes": 125147,
+      "sha256": "103e338bd0c3ae60c1041d3d65b7ad2101b185caa042280c83fba6ceb07ce325"
+    },
+    "eria_jukyu_202601_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202601_01.csv",
+      "bytes": 126037,
+      "sha256": "8928c204fe342cec1e7993ed65b44ad45676da32b03ed5edefdf963ff579b76b"
+    },
+    "eria_jukyu_202602_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202602_01.csv",
+      "bytes": 117765,
+      "sha256": "1f1676ae42370df1a35cc272d95d0a2dc11064d691a74d832bcc2dd7f0678781"
+    },
+    "eria_jukyu_202603_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202603_01.csv",
+      "bytes": 126971,
+      "sha256": "337331a597fbfe08d4d78de88169c79c4718aa7b44dc5fb25d33eaef413dd750"
+    },
+    "eria_jukyu_202604_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202604_01.csv",
+      "bytes": 124600,
+      "sha256": "f7b7ca9338dd127972bd2f2c6e9543b38e31a465ea366fa71e25ad4a7596b089"
+    },
+    "eria_jukyu_202605_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202605_01.csv",
+      "bytes": 126720,
+      "sha256": "0a80d2edb798b41d0178fde377aaa2f4504812f29e77e1641d39a35361f86e1c"
+    },
+    "eria_jukyu_202606_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202606_01.csv",
+      "bytes": 122998,
+      "sha256": "86d31a14e7af903228957b233ce58b4432d750c4094c393618f461ff22c3b917"
+    },
+    "eria_jukyu_202607_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202607_01.csv",
+      "bytes": 125590,
+      "sha256": "b1e2ceaeb07bf6ce31935afad0af94c81617e7537ea9b3e249592eea665f6a7e"
+    },
+    "eria_jukyu_202608_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202608_01.csv",
+      "bytes": 127286,
+      "sha256": "e395cf90531d2bfe2be07989f3d50840a9c307aff36c5850596a52d04090ffe3"
+    },
+    "eria_jukyu_202609_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202609_01.csv",
+      "bytes": 123269,
+      "sha256": "ce7a3c2119618793e010fd75121a85b1974e30536387c089cb7f4265e8440c9d"
+    },
+    "eria_jukyu_202610_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202610_01.csv",
+      "bytes": 126591,
+      "sha256": "d6592aebfb282c76b9b155e8639c9c9cbf725e70d101e01a34456badcc50fea5"
+    },
+    "eria_jukyu_202611_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202611_01.csv",
+      "bytes": 123302,
+      "sha256": "d11d4fe3b552404d6d426bfaeb5e667c8cf66f3fdb0026315dd53315084b2847"
+    },
+    "eria_jukyu_202612_01.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202612_01.csv",
+      "bytes": 70069,
+      "sha256": "38e7b0753b35b0c6fb8b655ec5c19882153300841c8d1c95efe9fe63b6b38df8"
+    }
+  }
+}

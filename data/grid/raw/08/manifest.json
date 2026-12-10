@@ -1,0 +1,176 @@
+{
+  "area": "08",
+  "note": "raw files exactly as downloaded; see data/grid/sources.json for the source and credit",
+  "files": {
+    "eria_jukyu_202403_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202403_08.csv",
+      "bytes": 112655,
+      "sha256": "7596df5f3615c7cce8122eb7cf35131c5563384456ed47879ddebab99a7773d9"
+    },
+    "eria_jukyu_202404_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202404_08.csv",
+      "bytes": 106644,
+      "sha256": "04cc825c2f1e9abdf9763048ebbdd48e8f60929f728856658e11796f28863dbd"
+    },
+    "eria_jukyu_202405_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202405_08.csv",
+      "bytes": 111628,
+      "sha256": "19f30767f92af284514bf289e3f4d4a5b8e38e574f1b20f5377dbdc30e477617"
+    },
+    "eria_jukyu_202406_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202406_08.csv",
+      "bytes": 107254,
+      "sha256": "1d60392f7a3244e13e7382f3d202d93eb93e9bca0ec570a08a59eea10ac0c7be"
+    },
+    "eria_jukyu_202407_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202407_08.csv",
+      "bytes": 110963,
+      "sha256": "2f233dd13720e19534a7229f348951f3b828f414f991f25323b393e4ba73c5db"
+    },
+    "eria_jukyu_202408_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202408_08.csv",
+      "bytes": 108719,
+      "sha256": "5ae03496fdd317ce874a017aa56ca09b953ad3267b589ef08967eede2c5259ef"
+    },
+    "eria_jukyu_202409_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202409_08.csv",
+      "bytes": 105291,
+      "sha256": "dd4cfadb0559685bea9bd5b368c1fc4c0751b397d718c016bb29e384cabf55b7"
+    },
+    "eria_jukyu_202410_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202410_08.csv",
+      "bytes": 112494,
+      "sha256": "b736c8f00f56634e203f47cae2bae6d65ec9c0c9bea85ca1769c218100b3e013"
+    },
+    "eria_jukyu_202411_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202411_08.csv",
+      "bytes": 111301,
+      "sha256": "5da5e14b129070342fe449a01776920cf4377399ca5c5d4070dcf5db9778550c"
+    },
+    "eria_jukyu_202412_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202412_08.csv",
+      "bytes": 114912,
+      "sha256": "8badffea2d14d9cc7f92013c84a75bcd4990aeab7fdf279020e72af2494c7d3d"
+    },
+    "eria_jukyu_202501_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202501_08.csv",
+      "bytes": 112935,
+      "sha256": "7264222ac6cd7a6b18884f4ce53cb40b0fca7b6c09e788ac907ab9c8c9997a6b"
+    },
+    "eria_jukyu_202502_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202502_08.csv",
+      "bytes": 101757,
+      "sha256": "3be3027f2427fbef9ff9bb858321cf158305f78d0b78159eab3924d3f251d094"
+    },
+    "eria_jukyu_202503_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202503_08.csv",
+      "bytes": 111004,
+      "sha256": "c58d8fb0c4ab75395ae7054139eae03f18a800bb0be8ca24adc0bef6da9310b2"
+    },
+    "eria_jukyu_202504_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202504_08.csv",
+      "bytes": 107400,
+      "sha256": "74c6109cd1e4f018b186cececd0fb9b4417837281daa65e8fd32853c85fe03fa"
+    },
+    "eria_jukyu_202505_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202505_08.csv",
+      "bytes": 110211,
+      "sha256": "60ffa3fb1c23068fa43e646acfcdb53a1423a6d01b5d5d5668d07035d8bd370e"
+    },
+    "eria_jukyu_202506_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202506_08.csv",
+      "bytes": 106130,
+      "sha256": "31e8de7068be4e849e33dc9030f60a163cd75e1f0123748034dc8585117f537a"
+    },
+    "eria_jukyu_202507_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202507_08.csv",
+      "bytes": 113454,
+      "sha256": "7110cceef95c3bd1b8470ba5b096163dd672887586dc01855edb76715bedd1b9"
+    },
+    "eria_jukyu_202508_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202508_08.csv",
+      "bytes": 112184,
+      "sha256": "e1eb2d141230784904093856a75440bdab0b465a657201981416baf7aab184e8"
+    },
+    "eria_jukyu_202509_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202509_08.csv",
+      "bytes": 108395,
+      "sha256": "57147a5d4e11e2da319af66a389f3400516a3648e31520bf11acf902001903a7"
+    },
+    "eria_jukyu_202510_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202510_08.csv",
+      "bytes": 111345,
+      "sha256": "75a45de3abf0fb1d1e8b0e67bd38a27060f7c16b4f56dea0cb2d58ef03becf36"
+    },
+    "eria_jukyu_202511_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202511_08.csv",
+      "bytes": 107759,
+      "sha256": "9ac6b2b18ee92e7e2ac25114568a2fd3a92cfd5b79898c1a809918fbb1e40c20"
+    },
+    "eria_jukyu_202512_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202512_08.csv",
+      "bytes": 109871,
+      "sha256": "b71122cbbbd0962e9adb81441c3c7274dfb5fbee8c16326c8ff645f4f084ca48"
+    },
+    "eria_jukyu_202601_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202601_08.csv",
+      "bytes": 111801,
+      "sha256": "94f00a5c2746e13b6d6645114e979da93d40d6c672fb2032d7ac4aa6002fcdd8"
+    },
+    "eria_jukyu_202602_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202602_08.csv",
+      "bytes": 100750,
+      "sha256": "605642f9fc299f495af248e8756821571d7069369fae46953d9fb49b5ec167df"
+    },
+    "eria_jukyu_202603_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202603_08.csv",
+      "bytes": 113733,
+      "sha256": "bfaf7df29ba50c34c5e99b907245b694fd1bc055ecd68eb4ba11e4b912940e76"
+    },
+    "eria_jukyu_202604_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202604_08.csv",
+      "bytes": 109818,
+      "sha256": "7e9a7979614c9682b3dd4afee677764fcb5be09aa500fc58148b2cf9a6a26f5f"
+    },
+    "eria_jukyu_202605_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202605_08.csv",
+      "bytes": 114125,
+      "sha256": "ffb4de3bc91670b19fdc59dc4c1cd120a7ebb0317cbb56eebd88044684fba63d"
+    },
+    "eria_jukyu_202606_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202606_08.csv",
+      "bytes": 108344,
+      "sha256": "7853ac77fcdfd66e37abb9b7c72d75fef75bfa0aad38160dd8cbb222c2edc540"
+    },
+    "eria_jukyu_202607_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202607_08.csv",
+      "bytes": 113398,
+      "sha256": "d019a79de9fad20c3d9f686b1a3f3ab8dbca3959e7217d1322fe10f65dd04789"
+    },
+    "eria_jukyu_202608_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202608_08.csv",
+      "bytes": 113536,
+      "sha256": "172844d6504059fd0d9b57ec4f8fc65af0c9dcff23f37ef5fc56b8c508a36709"
+    },
+    "eria_jukyu_202609_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202609_08.csv",
+      "bytes": 108304,
+      "sha256": "dfa8728f692bf1baf8e24bd35a407c3fd16000c446fb92ba5267214bf3395e4b"
+    },
+    "eria_jukyu_202610_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202610_08.csv",
+      "bytes": 114653,
+      "sha256": "45d41680237310b609973c0a790910ac3c9c5687fd6da422bff102363db8bd11"
+    },
+    "eria_jukyu_202611_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202611_08.csv",
+      "bytes": 111061,
+      "sha256": "c1f3f24d133a8283aaed3e91fb4a8516b22aff34a5c20e3e6960ffa834e56fca"
+    },
+    "eria_jukyu_202612_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202612_08.csv",
+      "bytes": 37215,
+      "sha256": "17bb291c51a4eca4722ae8b5cae1fd6e069d128837a9f062726d03cf888cc776"
+    }
+  }
+}
