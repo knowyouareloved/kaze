@@ -19,6 +19,12 @@ see `data/grid/FORMAT.md`):
   unknown header is an error rather than something we quietly drop.
 - some files quote every field, some don't. Full-width brackets and letters
   in the header (`火力（ＬＮＧ）`) are normalised with NFKC before matching.
+- other areas use the same file name and (as far as the operators' pages
+  say) the same layout, but the demand header may carry the area's name:
+  Tokyo's page calls it `東京エリア需要`. `<area name>エリア需要` is accepted
+  when the name matches the file's area code (AREA_NAMES_JA); anything else
+  unknown is still an error. Day 05 only checked this against the pages,
+  not real files from other areas; see data/grid/FORMAT.md.
 - solar and wind are **after** curtailment; the 出力制御量 columns are what
   was switched off. potential solar = solar_mw + solar_curtailed_mw.
 - the supply side balances exactly:
@@ -73,6 +79,12 @@ COLUMNS: dict[str, str] = {
     "その他": "other_mw",
     "合計": "supply_total_mw",
 }
+# area code -> the area's name as operators write it in front of エリア需要
+AREA_NAMES_JA: dict[str, str] = {
+    "01": "北海道", "02": "東北", "03": "東京", "04": "中部", "05": "北陸",
+    "06": "関西", "07": "中国", "08": "四国", "09": "九州", "10": "沖縄",
+}
+
 # every file must have these; the rest are optional (NaN when a file lacks them)
 REQUIRED = [
     "demand_mw", "nuclear_mw", "thermal_lng_mw", "thermal_coal_mw",
@@ -126,6 +138,20 @@ def date_from_text(text: str) -> dt.date:
         raise ParseError(f"unexpected DATE {text!r}") from None
 
 
+def column_name(header: str, area: str = "") -> str | None:
+    """Japanese header (already NFKC-normalised) -> tidy column name, or None
+    if unknown. `<area name>エリア需要` (e.g. 東京エリア需要) is demand, but only
+    for that area: a Tokyo demand column in a Kyushu file is unknown, not
+    silently accepted."""
+    if header in COLUMNS:
+        return COLUMNS[header]
+    if header.endswith("エリア需要"):
+        prefix = header[: -len("エリア需要")]
+        if prefix and AREA_NAMES_JA.get(area) == prefix:
+            return "demand_mw"
+    return None
+
+
 def _decode(data: bytes) -> str:
     # UTF-8 Japanese can decode as cp932 without an error and turn into
     # mojibake, so catch it explicitly instead of failing later on headers.
@@ -155,10 +181,11 @@ def parse_bytes(data: bytes, area: str = "09", source_file: str = "",
     final = any("確報" in c for c in banner)
     if header[:2] != ["DATE", "TIME"]:
         raise ParseError(f"{source_file or 'file'}: header doesn't start DATE,TIME: {rows[1][:3]!r}")
-    unknown = [h for h in header[2:] if h not in COLUMNS]
+    names = [column_name(h, area) for h in header[2:]]
+    unknown = [h for h, n in zip(header[2:], names) if n is None]
     if unknown:
-        raise ParseError(f"{source_file or 'file'}: unknown column(s) {unknown}; add them to COLUMNS")
-    names = [COLUMNS[h] for h in header[2:]]
+        raise ParseError(f"{source_file or 'file'}: unknown column(s) {unknown} for area {area!r}; "
+                         "add them to COLUMNS")
     if len(set(names)) != len(names):
         raise ParseError(f"{source_file or 'file'}: duplicate columns in header")
     missing = [c for c in REQUIRED if c not in names]
