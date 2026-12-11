@@ -35,7 +35,7 @@ tests/           pytest, with synthetic fixtures only and no network
 
 ## kaze.grid
 
-Each grid area's half-hourly files (エリア需給実績), fetched by GitHub Actions (`kaze.grid.fetch`, days 03 and 05) and parsed into one tidy table (`kaze.grid.parse`, day 04). Nine areas have confirmed urls and are fetched every day; Okinawa's url is refused (HTTP 403) and stays flagged (see `data/grid/sources.json`). Only Kyushu's files parse so far: the others differ in ways written down in [`data/grid/FORMAT.md`](data/grid/FORMAT.md) and get fixed next:
+Each grid area's half-hourly files (エリア需給実績), fetched by GitHub Actions (`kaze.grid.fetch`, days 03 and 05) and parsed into one tidy table (`kaze.grid.parse`, day 04). Nine areas have confirmed urls and are fetched every day; Okinawa's url is refused (HTTP 403) and stays flagged (see `data/grid/sources.json`). Since day 06 every area with files parses and balances (Chubu: only its two monthly csvs so far, the yearly zips aren't read yet). The areas differ in ways written down in [`data/grid/FORMAT.md`](data/grid/FORMAT.md); the tidy table hides them (slot start in JST, interconnector positive = export everywhere):
 
 ```python
 from kaze.grid import parse as gp
@@ -46,6 +46,8 @@ print(rep.text())
 ```
 
 The format quirks (end-of-slot times, two column layouts, the interconnector sign) are written down in [`data/grid/FORMAT.md`](data/grid/FORMAT.md).
+
+A first look (day 06): `python -m kaze.grid.summary` writes the solar share of demand by area × month × hour of day to [`data/grid/summary.json`](data/grid/summary.json) and an hour × month heatmap per area to [`site/heatmaps/`](site/heatmaps/), e.g. [Kyushu](site/heatmaps/solar-share-09.svg). The fetch workflow rebuilds both after each fetch.
 
 ## kaze.edinet
 
