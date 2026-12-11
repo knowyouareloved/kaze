@@ -37,6 +37,9 @@ Python 3.11+, pandas, DuckDB + Parquet, pvlib, LightGBM, scikit-learn, Optuna, S
 
 Get every area's half-hourly grid data into one clean, validated, queryable store, and see what's in it.
 
+
+> **Plan change 2026-12-11 (plan/scale-up):** my direction is big data engineering with a focus on ML, so kaze should show the data engineering, not only the forecast. Changes: day 08 (incremental, partitioned store), day 14 (history backfill instead of a buffer day), day 22 (features in DuckDB SQL), day 48 (scale report with benchmarks), day 50 and 56 (Docker), day 58 (architecture + "how it scales"). Honest about size: about ten areas × ten years × 48 slots a day is a few million rows, medium data, so the point is clean engineering that would scale, not pretending it's huge. Days 24 and 52 stay buffer days.
+
 | Day | Date | Task | Done when |
 |---|---|---|---|
 | 01 | 12-06 | Roadmap, repo scaffold, CI | `pytest` green in CI ✅ |
@@ -46,13 +49,13 @@ Get every area's half-hourly grid data into one clean, validated, queryable stor
 | 05 | 12-10 | All ten areas: find each operator's page, record URLs + credit in `data/grid/sources.json`, extend fetch and parser | files for every area that publishes the standard format; any area that differs is flagged, not forced ✅ (all ten in `sources.json`; 5 urls verified on the operators' pages and fetched daily, 4 flagged until probed, Chubu's url not found; 146 tests. real files land when the workflow runs on main) |
 | 06 | 12-11 | First look: solar share by area × month × time of day | `data/grid/summary.json`; an hour × month heatmap per area |
 | 07 | 12-12 | Curtailment ledger: curtailment rate = curtailed ÷ (generated + curtailed), days and hours, by area and month | sanity-checked against the operators' own published figures where they exist; differences explained |
-| 08 | 12-13 | One store: tidy data for all areas in partitioned Parquet, queried with DuckDB; `kaze.data.load()` as the single entry point | one query reproduces day 07's ledger; load time and file sizes logged |
+| 08 | 12-13 | One store, built to scale: every area's tidy data in Parquet partitioned by area/year/month, rebuilt **incrementally** from the fetch manifest (only months whose bytes changed are rewritten); DuckDB as the query layer; `kaze.data.load()` as the single entry point | one DuckDB query reproduces day 07's ledger; a test proves an unchanged month is not rewritten; rows, file sizes and load time logged in `data/STORE.md` |
 | 09 | 12-14 | Data contracts: schema and range checks on every load (types, slot count, non-negative curtailment, totals), failing loudly | a deliberately broken fixture fails the check with a clear message |
 | 10 | 12-15 | Provisional vs final data: the current month is provisional and gets overwritten; keep snapshots and measure how much values change | a revision report: how big revisions are and which columns move; the rule the models will follow |
 | 11 | 12-16 | Calendar features: japanese public holidays, golden week, obon, new year, school holidays where documented | `kaze/calendar.py` with tests against known dates, sources cited |
 | 12 | 12-17 | `site/` skeleton on GitHub Pages at hiroyukisen.com/kaze: one static page with the week's heatmaps, no build step | page live, mobile-checked at 390px and 1440px |
 | 13 | 12-18 | Week note, `notes/01-when-japan-throws-away-sunshine.md` | 500–800 words; every number traced to `data/` |
-| 14 | 12-19 | Buffer / catch-up day: fix whatever slipped, tidy tests, README pass | tests green; LOG says what was caught up |
+| 14 | 12-19 | History backfill: every month each operator still publishes before 2024-03 (older formats back to 2016 where available), parsed by format-specific readers into the same store | each older format has its own reader and tests on a synthetic fixture; rows per area per year logged; areas or years that can't be read are listed, not dropped silently |
 
 ## Phase 2 · weather and physics (days 15–24)
 
@@ -67,7 +70,7 @@ Bring in the weather that was actually *forecast* at the time, and a physics mod
 | 19 | 12-24 | Sun geometry and clear-sky with `pvlib`: sun elevation, clear-sky irradiance, clear-sky index per slot | checked against pvlib's reference examples |
 | 20 | 12-25 | Physics baseline: a simple PV model (irradiance → expected solar output per area, scaled to history) | a first forecast that needs no machine learning; its error measured |
 | 21 | 12-26 | Time alignment: hourly weather (backward-averaged) vs 30-minute grid slots, JST throughout | alignment tests on hand-made cases, including the slot that ends at 0:00 |
-| 22 | 12-27 | Feature pipeline: one function builds the feature table for any area and date range from raw data, cached by input hash | same inputs → same features, byte for byte (test) |
+| 22 | 12-27 | Feature pipeline as DuckDB SQL over the Parquet store (not row-by-row pandas): one function builds the feature table for any area and date range, cached by input hash | same inputs → same features, byte for byte (test); build time for all areas × all years logged |
 | 23 | 12-28 | Week note, `notes/02-weather-physics-and-the-panels.md` | what the physics baseline gets right and wrong, with numbers |
 | 24 | 12-29 | Buffer / catch-up day | tests green; LOG says what was caught up |
 
@@ -107,9 +110,9 @@ Run it for real every evening, in public, and keep score.
 | 45 | 01-19 | Site: area pages and a methods page (data, models, limits, credits) | all source credits shown; mobile-checked |
 | 46 | 01-20 | Monitoring: data freshness and drift checks (input ranges vs training data); a failing check opens a GitHub issue automatically | a simulated stale-data day opens an issue |
 | 47 | 01-21 | Retraining policy: monthly scheduled retrain in Actions, new model only goes live if it beats the current one in the backtest | retrain run logged in the ledger with the go/no-go decision |
-| 48 | 01-22 | Performance and cost: run times, repo size budget, what gets pruned | numbers logged; the repo stays small |
+| 48 | 01-22 | Scale report: the same jobs in pandas, Polars and DuckDB on the full store (time, memory); run times of every workflow; repo size budget; what would change at 100× the data (object storage, a warehouse, Spark) and why it isn't needed yet | `notes/scale.md` with the benchmark table and honest conclusions |
 | 49 | 01-23 | Accessibility and speed pass on the site (contrast, keyboard, page weight) | Lighthouse-style checks recorded |
-| 50 | 01-24 | End-to-end test: one command runs fetch → features → predict → score on a fixture day | green in CI |
+| 50 | 01-24 | Containerised end to end: a `Dockerfile`, and one `docker run` does fetch → store → features → predict → score on a fixture day; CI builds the image and runs it | green in CI; image size logged |
 | 51 | 01-25 | Live-run review: first full week of live predictions vs backtest expectations | a short write-up in LOG.md, good or bad |
 | 52 | 01-26 | Buffer / catch-up day | tests green; LOG says what was caught up |
 
@@ -122,9 +125,9 @@ Make it something you'd be proud to put in front of an interviewer.
 | 53 | 01-27 | Ablations: what each feature group (weather forecast, physics, calendar, demand) is worth | a table of backtest scores with each group removed |
 | 54 | 01-28 | Robustness: the model on extreme days (typhoons, heat waves, golden week) and on a fresh area | findings logged, no hiding |
 | 55 | 01-29 | Code quality: type hints, ruff, docstrings on the public API, CI matrix | linters green in CI |
-| 56 | 01-30 | Reproducibility: `make all` rebuilds data, features, models and site from raw files | fresh clone reproduces the ledger's best scores |
+| 56 | 01-30 | Reproducibility: `docker run kaze make all` rebuilds store, features, models and site from the raw files on a fresh machine | a fresh clone in the container reproduces the ledger's best scores |
 | 57 | 01-31 | Final note, `notes/04-will-tomorrow-be-curtailed.md`: the full story, results and live track record so far | every number traced; limits and next steps |
-| 58 | 02-01 | README rewrite: the story in 2 minutes, an architecture diagram, how to run it | a friend can understand it without asking you anything |
+| 58 | 02-01 | README rewrite: the story in 2 minutes, an architecture diagram (sources → raw → Parquet store → features → models → predictions → site), a "how it scales" section, how to run it | a friend can understand it without asking you anything |
 | 59 | 02-02 | Launch: hiroyukisen.com/kaze linked from the portfolio, GitHub profile and project page; LOG wrap-up | all links work |
 | 60 | 02-03 | Retro: what i'd do differently, in your own words | written by Hiro |
 
