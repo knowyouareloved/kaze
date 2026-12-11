@@ -89,6 +89,13 @@ jobs:
             echo '```' >> "$GITHUB_STEP_SUMMARY"
           done
 
+      # day 06: solar share by area x month x hour, rebuilt from whatever parses;
+      # no timestamp inside, so it only changes when the data does
+      - name: Rebuild solar-share summary and heatmaps
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        continue-on-error: true
+        run: python -m kaze.grid.summary | tee -a "$GITHUB_STEP_SUMMARY"
+
       # runs even if some months failed, so the months that did download are kept;
       # the job is still marked failed so a broken fetch gets noticed
       - name: Commit changed files
@@ -96,13 +103,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/grid/raw
+          git add data/grid/raw data/grid/summary.json site/heatmaps
           if git diff --cached --quiet; then
             echo "No grid data changes."
           else
             git diff --cached --stat | tail -n 5
-            areas=$(git diff --cached --name-only | cut -d/ -f4 | sort -u | paste -sd, -)
-            git commit -m "data: grid area files, areas ${areas} ($(date -u +%Y-%m-%d))"
+            areas=$(git diff --cached --name-only -- data/grid/raw | cut -d/ -f4 | sort -u | paste -sd, -)
+            git commit -m "data: grid area files, areas ${areas:-none} ($(date -u +%Y-%m-%d))"
             git pull --rebase --autostash
             git push
           fi

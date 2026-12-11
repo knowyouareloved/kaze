@@ -2,5 +2,8 @@
 general transmission and distribution operator publishes as 30-minute CSVs.
 
   fetch  - download the monthly files, raw bytes untouched (day 03, Kyushu)
-  parse  - Shift-JIS CSV -> tidy, validated half-hour table (day 04, Kyushu)
+  parse  - CSV -> tidy, validated half-hour table (day 04 Kyushu, day 06 all
+           areas with files: slot start/end, UTF-8, per-area 連系線 sign)
+  summary - solar share by area x month x hour -> data/grid/summary.json and
+           site/heatmaps/ (day 06)
 """
