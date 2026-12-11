@@ -1,8 +1,9 @@
 # the area supply-and-demand files (エリア需給実績): format notes
 
 What `kaze/grid/parse.py` expects, written down from the real Kyushu files in
-`raw/09/` (34 files, 2024-03 → 2026-12, as committed on 2026-12-09). Run
-`python -m kaze.grid.parse data/grid/raw/09` to re-check.
+`raw/09/` (34 files, 2024-03 → 2026-12, as committed on 2026-12-09); the other areas
+are in the section further down. Run
+`python -m kaze.grid.parse data/grid/raw/NN` to re-check an area.
 
 ## layout
 
@@ -102,24 +103,42 @@ The fetch workflow runs the parser on every area after each fetch and writes
 the result to the run summary. an area whose files don't parse is flagged
 there and fixed on its own day, not forced.
 
-## first real files from other areas (2026-12-10, not handled by the parser yet)
+## the other areas' files (handled since day 06, 2026-12-11)
 
-The first full fetch of Hokkaido (01), Tohoku (02), Tokyo (03) and Shikoku (08),
-run by hand after day 05 merged, committed their files. Running
-`python -m kaze.grid.parse data/grid/raw/NN` on them fails, on purpose,
-for these reasons (checked on the committed files):
+The first real files from Hokkaido (01), Tohoku (02), Tokyo (03), Chubu (04,
+the two monthly csvs only), Hokuriku (05), Kansai (06), Chugoku (07) and
+Shikoku (08) all parse and balance now. What differs from Kyushu, checked on
+every committed file on 2026-12-11:
 
-- **TIME is the slot *start* in all four:** the first row of a day is `0:00`
-  (Hokkaido writes `00:00`) and the last is `23:30`. Kyushu writes the slot
-  *end* (`0:30` … `24:00`). Reading them the Kyushu way would shift every
-  value by 30 minutes. The parser has to know the convention per area.
-- **Tokyo's files are UTF-8**, not Shift-JIS; the parser rejects UTF-8 on purpose.
-- **Shikoku leaves cells blank** in 地熱, 蓄電池 and その他 (e.g. 2025-01);
-  blank in a required column is an error today. whether blank means 0 has to
-  be decided and written down, not assumed.
-- **same everywhere so far:** the banner is `単位[MW平均]` (MW, like Kyushu),
-  the 20-column header matches Kyushu's, the demand column is plain
-  `エリア需要` (also in Tokyo), and dates are `YYYY/M/D` or `YYYY/MM/DD`.
+| | Kyushu (09) | the other eight |
+|---|---|---|
+| TIME | slot **end**: `0:30` … `24:00` | slot **start**: `0:00` (Hokkaido, Chugoku, Chubu: `00:00`) … `23:30` |
+| 連系線 sign | **positive = export**: 合計 = generation − 連系線 | **positive = import**: 合計 = generation + 連系線 |
+| banner | `供給力(確報)` on final months | `供給力` (Kansai: nothing), so never marked final |
+| DATE | `YYYYMMDD` (one month `YYYY/M/D`) | `YYYY/M/D` or `YYYY/MM/DD` |
+
+- **slot start vs end:** `parse.time_label()` reads it from the file itself
+  (a `0:00` exists only as a start, a `24:00` only as an end) and checks it
+  against `AREA_TIME_LABEL`, so an operator switching convention fails loudly
+  instead of shifting every value by 30 minutes.
+- **連系線 sign:** with Kyushu's sign the other eight areas don't balance on
+  almost any row; with the opposite sign they balance with residual 0 MW on
+  every row (Hokuriku: 52 rows off by exactly ±3 MW, rounding). The tidy
+  column `interconnector_mw` is flipped for those areas, so it is **positive =
+  export everywhere** (`AREA_INTERCONNECTOR_SIGN`). Sanity check from the
+  data: Tokyo exports on 6 of 50,153 slots, Tohoku imports on 10 of 48,192.
+- **encoding:** Tokyo's files are UTF-8 for 2024-02 → 2026-06 (29 files) and
+  Shift-JIS again from 2026-07; the parser tries strict UTF-8 first, then cp932.
+- **line endings:** Kansai's files for 2026-03 → 2026-09 use bare CR; the
+  parser splits lines itself.
+- **future rows:** Hokkaido and Hokuriku list every slot of the current month
+  in advance with blank values; rows with no values at all are dropped.
+- **blank cells:** Shikoku leaves 地熱 and その他 blank on every row and
+  蓄電池 on about half. Kept as NaN (not 0) and reported as a warning; the
+  balance counts them as 0 and still holds.
+- **kept as published:** one negative wind curtailment value in Kansai
+  (−3 MW, 2026-03-01 08:00 slot), which the validator reports as an error;
+  76 slots of −1/−2 MW wind in Shikoku (warning).
 
 ## chubu (04) is packaged differently
 

@@ -176,8 +176,16 @@ def test_unknown_column_fails_loudly():
         gp.parse_bytes(make_csv(days=1, header=header, tweak=tweak))
 
 
-def test_area_prefixed_demand_header_is_demand():
+def _kyushu_style(monkeypatch, area):
+    """make_csv writes Kyushu's conventions (slot end, export positive); let
+    a header test use it for another area code."""
+    monkeypatch.delitem(gp.AREA_TIME_LABEL, area)
+    monkeypatch.delitem(gp.AREA_INTERCONNECTOR_SIGN, area)
+
+
+def test_area_prefixed_demand_header_is_demand(monkeypatch):
     # SYNTHETIC: tokyo's page names its demand column 東京エリア需要
+    _kyushu_style(monkeypatch, "03")
     header = ["DATE", "TIME", "東京エリア需要", *HEADER_20[3:]]
 
     def tweak(row, d, s):
@@ -207,7 +215,8 @@ def test_column_name(header, area, expected):
     assert gp.column_name(header, area) == expected
 
 
-def test_parse_file_takes_area_from_file_name(tmp_path):
+def test_parse_file_takes_area_from_file_name(tmp_path, monkeypatch):
+    _kyushu_style(monkeypatch, "08")
     header = ["DATE", "TIME", "四国エリア需要", *HEADER_20[3:]]
 
     def tweak(row, d, s):
@@ -230,14 +239,14 @@ def test_missing_required_column_fails():
 
 
 @pytest.mark.parametrize("bad,match", [
-    ("utf8", "Shift-JIS"),
+    ("not_text", "neither UTF-8 nor Shift-JIS"),
     ("no_banner", "banner"),
     ("short_row", "fields"),
     ("text_value", "not a number"),
 ])
 def test_broken_files_fail(bad, match):
-    if bad == "utf8":
-        data = "単位[MW平均]\nDATE,TIME\n".encode("utf-8")
+    if bad == "not_text":
+        data = b"\xff\xfe\xfd\x80\x81"
     else:
         lines = make_csv(days=1).decode("cp932").split("\r\n")
         if bad == "no_banner":
@@ -399,3 +408,146 @@ def test_real_kyushu_files_parse_and_validate():
     # curtailment is never negative; potential solar is never below generated solar
     assert (df["solar_curtailed_mw"] >= 0).all()
     assert not math.isnan(df["solar_mw"].max())
+
+
+# ---------------------------------------------------------------- day 06: the other areas
+# SYNTHETIC files in the shape of the other operators' files: TIME is the slot
+# start (0:00 … 23:30), 連系線 is positive for import (合計 = generation + 連系線).
+
+def start_csv(days: int = 1, *, area_sign: str = "import", encoding: str = "cp932",
+              newline: str = "\r\n", future_rows: int = 0, tweak=None, zero_pad: bool = False) -> bytes:
+    """SYNTHETIC monthly file the way Hokkaido … Shikoku write it."""
+    lines = [["単位[MW平均]", "", "", "供給力"], HEADER_20]
+    for d in range(1, days + 1):
+        for s in range(48):
+            v = synthetic_slot(s)
+            if area_sign == "import":
+                # same physical flows, published with the other sign
+                v["連系線"] = -v["連系線"]
+            t = f"{s // 2:02d}:{30 * (s % 2):02d}" if zero_pad else f"{s // 2}:{30 * (s % 2):02d}"
+            row = {"DATE": f"2099/1/{d}", "TIME": t, **{k: str(x) for k, x in v.items()}}
+            if tweak:
+                tweak(row, d, s)
+            lines.append([row[h] for h in HEADER_20])
+    for s in range(future_rows):  # future slots of the current month: date and time only
+        lines.append([f"2099/1/{days + 1}", f"{s // 2}:{30 * (s % 2):02d}"] + [""] * (len(HEADER_20) - 2))
+    text = newline.join(",".join(line) for line in lines) + newline
+    return text.encode(encoding)
+
+
+@pytest.mark.parametrize("text,slot", [("0:00", 0), ("00:00", 0), ("0:30", 1), ("12:00", 24), ("23:30", 47)])
+def test_slot_from_time_start_label(text, slot):
+    assert gp.slot_from_time(text, "start") == slot
+
+
+@pytest.mark.parametrize("text", ["24:00", "23:45", "-1:00"])
+def test_slot_from_time_start_label_rejects(text):
+    with pytest.raises(gp.ParseError):
+        gp.slot_from_time(text, "start")
+
+
+def test_time_label_from_the_times_themselves():
+    assert gp.time_label(["0:00", "0:30"]) == "start"
+    assert gp.time_label(["23:30", "24:00"]) == "end"
+    assert gp.time_label(["9:00"], area="08") == "start"     # no 0:00/24:00: falls back to the area
+    with pytest.raises(gp.ParseError, match="both"):
+        gp.time_label(["0:00", "24:00"])
+    with pytest.raises(gp.ParseError, match="can't tell"):
+        gp.time_label(["9:00"], area="10")
+
+
+def test_time_label_must_agree_with_the_area():
+    with pytest.raises(gp.ParseError, match="documented as slot end"):
+        gp.time_label(["0:00", "0:30"], area="09")
+    with pytest.raises(gp.ParseError, match="documented as slot start"):
+        gp.time_label(["0:30", "24:00"], area="03")
+
+
+def test_area_tables_cover_the_areas_with_files():
+    for area in ("01", "02", "03", "04", "05", "06", "07", "08", "09"):
+        assert gp.AREA_TIME_LABEL[area] in ("start", "end")
+        assert gp.AREA_INTERCONNECTOR_SIGN[area] in ("import", "export")
+
+
+def test_start_labelled_file_gives_the_same_table_as_kyushu_style():
+    kyushu = gp.parse_bytes(make_csv(days=1, final=False), area="09")
+    other = gp.parse_bytes(start_csv(days=1), area="08")
+    assert other["slot"].tolist() == list(range(48))
+    assert str(other["start"].iloc[0]) == "2099-01-01 00:00:00+09:00"
+    for c in ("solar_mw", "demand_mw", "interconnector_mw", "supply_total_mw"):
+        assert other[c].tolist() == kyushu[c].tolist(), c
+
+
+def test_import_positive_sign_is_flipped_to_export_positive():
+    df = gp.parse_bytes(start_csv(days=1), area="08")
+    assert (df["interconnector_mw"] == 1000).all()          # synthetic export of 1000 MW
+    assert gp.validate(df).ok
+    # read with the wrong sign, the balance check catches it
+    wrong = gp.parse_bytes(start_csv(days=1, area_sign="export"), area="08")
+    assert any("supply_total" in e for e in gp.validate(wrong).errors)
+
+
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig", "cp932"])
+def test_utf8_and_shift_jis_give_the_same_table(encoding):
+    ref = gp.parse_bytes(start_csv(), area="03")
+    df = gp.parse_bytes(start_csv(encoding=encoding), area="03")
+    pd.testing.assert_frame_equal(df, ref)
+
+
+@pytest.mark.parametrize("newline", ["\r\n", "\n", "\r"])
+def test_any_line_ending(newline):
+    assert len(gp.parse_bytes(start_csv(newline=newline), area="06")) == 48
+
+
+def test_zero_padded_times():
+    assert gp.parse_bytes(start_csv(zero_pad=True), area="01")["slot"].tolist() == list(range(48))
+
+
+def test_future_rows_with_no_values_are_dropped():
+    df = gp.parse_bytes(start_csv(days=1, future_rows=10), area="01")
+    assert len(df) == 48
+    assert df["date"].nunique() == 1
+
+
+def test_blank_geothermal_battery_other_is_a_warning_not_an_error():
+    def tweak(row, d, s):
+        for h in ("地熱", "蓄電池", "その他"):
+            if h == "その他":
+                # keep the published balance: move その他 into 水力 before blanking it
+                row["水力"] = str(int(row["水力"]) + int(row["その他"]))
+            elif h == "地熱":
+                row["水力"] = str(int(row["水力"]) + int(row["地熱"]))
+            row[h] = ""
+    df = gp.parse_bytes(start_csv(tweak=tweak), area="08")
+    assert df["geothermal_mw"].isna().all()
+    rep = gp.validate(df)
+    assert rep.ok, rep.text()
+    assert any("blank values in geothermal_mw" in w for w in rep.warnings)
+
+
+def test_balance_off_by_3_mw_is_a_rounding_warning_4_is_an_error():
+    def off(n):
+        def tweak(row, d, s):
+            if s == 5:
+                row["合計"] = str(int(row["合計"]) + n)
+                row["エリア需要"] = row["合計"]
+        return tweak
+    rep3 = gp.validate(gp.parse_bytes(start_csv(tweak=off(3)), area="05"))
+    assert rep3.ok and any("rounding" in w for w in rep3.warnings)
+    rep4 = gp.validate(gp.parse_bytes(start_csv(tweak=off(4)), area="05"))
+    assert not rep4.ok
+
+
+RAW = ROOT / "data" / "grid" / "raw"
+
+
+@pytest.mark.skipif(not any(RAW.glob("*/eria_jukyu_*.csv")), reason="real files not committed")
+def test_real_files_of_every_area_parse_and_balance():
+    for folder in sorted(p for p in RAW.iterdir() if p.is_dir() and any(p.glob("eria_jukyu_*.csv"))):
+        df = gp.parse_dir(folder)
+        # the balance holds on every row once the interconnector sign is per area
+        assert gp.balance_residual(df).abs().max() <= 3, folder.name
+        # 48 slots on every day except the newest
+        per_day = df.groupby("date")["slot"].nunique()
+        assert (per_day.iloc[:-1] == 48).all(), folder.name
+        assert df["start"].dt.minute.isin([0, 30]).all()

@@ -25,6 +25,13 @@ see `data/grid/FORMAT.md`):
   when the name matches the file's area code (AREA_NAMES_JA); anything else
   unknown is still an error. Day 05 only checked this against the pages,
   not real files from other areas; see data/grid/FORMAT.md.
+- the other areas (checked on their committed files on 2026-12-11, day 06)
+  differ in three ways, all handled here and written down in FORMAT.md:
+  TIME is the slot **start** (`0:00` … `23:30`) everywhere except Kyushu
+  (AREA_TIME_LABEL; each file's own times must agree with it), Tokyo's files
+  are UTF-8 for 2024-02 → 2026-06 (tried first, strictly, before cp932), and some files
+  have blank cells: rows where every value is blank are future slots of the
+  current month and are dropped; single blank cells are kept as NaN.
 - solar and wind are **after** curtailment; the 出力制御量 columns are what
   was switched off. potential solar = solar_mw + solar_curtailed_mw.
 - the supply side balances exactly:
@@ -44,7 +51,6 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
-import io
 import re
 import sys
 import unicodedata
@@ -102,6 +108,29 @@ SUPPLY_PARTS = [
 ]
 OUTPUT_COLUMNS = ["start", "date", "slot", "area", "final", "source_file", *VALUE_COLUMNS]
 
+# how each area's TIME column labels a slot: "end" means 0:30 … 24:00 (slot
+# 00:00-00:30 is written 0:30), "start" means 0:00 … 23:30. checked on every
+# committed file on 2026-12-11 (data/grid/FORMAT.md). Okinawa (10) has no
+# files yet, so it is not listed: its files must show the convention themselves.
+AREA_TIME_LABEL: dict[str, str] = {
+    "01": "start", "02": "start", "03": "start", "04": "start", "05": "start",
+    "06": "start", "07": "start", "08": "start", "09": "end",
+}
+# the sign of 連系線 as published. Kyushu writes export as positive
+# (合計 = generation − 連系線); the other eight areas with files write import as
+# positive (合計 = generation + 連系線), checked on every committed row on
+# 2026-12-11 (residual 0 MW, Hokuriku ±3 MW rounding). The tidy column
+# `interconnector_mw` is always **positive = export**: import-positive areas
+# are flipped on parse. Okinawa (10) isn't listed: no files, maybe no link.
+AREA_INTERCONNECTOR_SIGN: dict[str, str] = {
+    "01": "import", "02": "import", "03": "import", "04": "import", "05": "import",
+    "06": "import", "07": "import", "08": "import", "09": "export",
+}
+# required columns that some operators leave blank (Shikoku: no geothermal
+# plant, その他 and 蓄電池 often empty). blank stays NaN and is a warning, not
+# an error; the balance check counts it as 0 and still has to hold.
+MAY_BE_BLANK = ["geothermal_mw", "battery_mw", "other_mw"]
+
 _TIME = re.compile(r"^(\d{1,2}):(\d{2})(?::00)?$")
 _DATE = re.compile(r"^(\d{4})/(\d{1,2})/(\d{1,2})$|^(\d{4})(\d{2})(\d{2})$")
 
@@ -114,15 +143,53 @@ def _norm(text: str) -> str:
     return unicodedata.normalize("NFKC", text).strip()
 
 
-def slot_from_time(text: str) -> int:
-    """End-of-slot time -> slot index 0..47. '0:30' -> 0, '24:00(:00)' -> 47."""
+def _minutes(text: str) -> int:
     m = _TIME.match(text.strip())
     if not m:
         raise ParseError(f"unexpected TIME {text!r}")
-    minutes = int(m.group(1)) * 60 + int(m.group(2))
-    if minutes % 30 or not 30 <= minutes <= 24 * 60:
-        raise ParseError(f"TIME {text!r} is not a 30-minute slot end between 0:30 and 24:00")
-    return minutes // 30 - 1
+    return int(m.group(1)) * 60 + int(m.group(2))
+
+
+def slot_from_time(text: str, label: str = "end") -> int:
+    """TIME -> slot index 0..47.
+
+    label="end" (Kyushu): '0:30' -> 0, '24:00(:00)' -> 47.
+    label="start" (the other areas): '0:00' or '00:00' -> 0, '23:30' -> 47."""
+    minutes = _minutes(text)
+    if label == "end":
+        if minutes % 30 or not 30 <= minutes <= 24 * 60:
+            raise ParseError(f"TIME {text!r} is not a 30-minute slot end between 0:30 and 24:00")
+        return minutes // 30 - 1
+    if label == "start":
+        if minutes % 30 or not 0 <= minutes <= 23 * 60 + 30:
+            raise ParseError(f"TIME {text!r} is not a 30-minute slot start between 0:00 and 23:30")
+        return minutes // 30
+    raise ValueError(f"label must be 'start' or 'end', not {label!r}")
+
+
+def time_label(times: list[str], area: str = "", source_file: str = "") -> str:
+    """Work out whether a file's TIME column is slot start or slot end from
+    the times themselves: a 0:00 only exists as a start, a 24:00 only as an
+    end. If the area's convention is known (AREA_TIME_LABEL), the file must
+    agree with it, so an operator changing its format fails loudly instead
+    of shifting every value by 30 minutes."""
+    mins = {_minutes(t) for t in times}
+    seen = {"start"} if 0 in mins else set()
+    if 24 * 60 in mins:
+        seen.add("end")
+    known = AREA_TIME_LABEL.get(area)
+    name = source_file or "file"
+    if len(seen) == 2:
+        raise ParseError(f"{name}: TIME has both 0:00 and 24:00, can't tell slot start from end")
+    if seen and known and seen != {known}:
+        raise ParseError(f"{name}: TIME looks like slot {seen.pop()} but area {area} "
+                         f"is documented as slot {known} (AREA_TIME_LABEL)")
+    if seen:
+        return seen.pop()
+    if known:
+        return known
+    raise ParseError(f"{name}: can't tell whether TIME is slot start or end "
+                     f"(no 0:00 or 24:00 row, area {area!r} not in AREA_TIME_LABEL)")
 
 
 def date_from_text(text: str) -> dt.date:
@@ -153,26 +220,27 @@ def column_name(header: str, area: str = "") -> str | None:
 
 
 def _decode(data: bytes) -> str:
-    # UTF-8 Japanese can decode as cp932 without an error and turn into
-    # mojibake, so catch it explicitly instead of failing later on headers.
-    if not data.isascii():
-        try:
-            data.decode("utf-8")
-        except UnicodeDecodeError:
-            pass
-        else:
-            raise ParseError("file is UTF-8, expected Shift-JIS/cp932")
+    """UTF-8 (Tokyo, 2024-02 → 2026-06; with or without BOM) or Shift-JIS/cp932.
+
+    UTF-8 is tried first and strictly: UTF-8 Japanese can decode as cp932
+    without an error and turn into mojibake, while real Shift-JIS Japanese
+    almost never happens to be valid UTF-8."""
+    try:
+        return data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        pass
     try:
         return data.decode("cp932")  # Shift-JIS as Windows writes it
     except UnicodeDecodeError as e:
-        raise ParseError(f"not Shift-JIS/cp932: {e}") from None
+        raise ParseError(f"neither UTF-8 nor Shift-JIS/cp932: {e}") from None
 
 
 def parse_bytes(data: bytes, area: str = "09", source_file: str = "",
                 month: tuple[int, int] | None = None) -> pd.DataFrame:
     """One monthly file's raw bytes -> tidy DataFrame (see module doc).
     If `month` is given, every row must fall in that (year, month)."""
-    rows = [r for r in csv.reader(io.StringIO(_decode(data))) if any(c.strip() for c in r)]
+    # splitlines: Kansai has files with bare CR line endings
+    rows = [r for r in csv.reader(_decode(data).splitlines()) if any(c.strip() for c in r)]
     if len(rows) < 2:
         raise ParseError(f"{source_file or 'file'}: fewer than two rows")
     banner, header = [_norm(c) for c in rows[0]], [_norm(c) for c in rows[1]]
@@ -192,10 +260,17 @@ def parse_bytes(data: bytes, area: str = "09", source_file: str = "",
     if missing:
         raise ParseError(f"{source_file or 'file'}: missing required column(s) {missing}")
 
-    records = []
+    body = []
     for i, r in enumerate(rows[2:], start=3):
         if len(r) != len(header):
             raise ParseError(f"{source_file or 'file'} row {i}: {len(r)} fields, header has {len(header)}")
+        if all(not c.strip() for c in r[2:]):
+            continue  # a future slot of the current month: date and time, no values yet
+        body.append((i, r))
+    label = time_label([r[1] for _, r in body], area, source_file) if body else "end"
+
+    records = []
+    for i, r in body:
         try:
             day = date_from_text(r[0])
         except ParseError as e:
@@ -203,7 +278,10 @@ def parse_bytes(data: bytes, area: str = "09", source_file: str = "",
         if month is not None and (day.year, day.month) != month:
             raise ParseError(f"{source_file or 'file'} row {i}: {day} is outside the file's month "
                              f"{month[0]}-{month[1]:02d}")
-        rec = {"date": day, "slot": slot_from_time(r[1])}
+        try:
+            rec = {"date": day, "slot": slot_from_time(r[1], label)}
+        except ParseError as e:
+            raise ParseError(f"{source_file or 'file'} row {i}: {e}") from None
         for name, cell in zip(names, r[2:]):
             cell = cell.strip().replace(",", "")
             try:
@@ -221,6 +299,8 @@ def parse_bytes(data: bytes, area: str = "09", source_file: str = "",
     df["start"] = (pd.to_datetime(df["date"]) + pd.to_timedelta(df["slot"].astype(int) * 30, unit="min")
                    ).dt.tz_localize(JST)
     df["slot"] = df["slot"].astype(int)
+    if AREA_INTERCONNECTOR_SIGN.get(area) == "import":
+        df["interconnector_mw"] = -df["interconnector_mw"]  # tidy: positive = export
     df["area"] = area
     df["final"] = final
     df["source_file"] = source_file
@@ -282,12 +362,14 @@ def balance_residual(df: pd.DataFrame) -> pd.Series:
     return parts - df["interconnector_mw"] - df["supply_total_mw"]
 
 
-def validate(df: pd.DataFrame, tol_mw: float = 2.0) -> Report:
+def validate(df: pd.DataFrame, tol_mw: float = 2.0, rounding_mw: float = 3.0) -> Report:
     """Check the table the roadmap's day-04 way:
 
-    - errors: duplicate slots; a day that isn't 48 slots (except the newest day
+    - errors: duplicate slots; supply parts off from supply_total by more than
+      `rounding_mw` (whole-MW rounding; Hokuriku has rows at exactly ±3 MW,
+      reported as a warning above `tol_mw`); a day that isn't 48 slots (except the newest day
       of a provisional file, which is still being filled in); missing values in
-      required columns; missing days; supply parts not adding up to supply_total; negative
+      required columns (blank geothermal/battery/other is a warning); missing days; negative
       curtailment; on *final* data, supply_total != demand.
     - warnings: provisional rows where supply_total != demand (the operator
       fixes these when the month goes final); negative generation values.
@@ -327,14 +409,20 @@ def validate(df: pd.DataFrame, tol_mw: float = 2.0) -> Report:
 
     for c in REQUIRED:
         n = int(df[c].isna().sum())
-        if n:
+        if n and c in MAY_BE_BLANK:
+            rep.warnings.append(f"{n} blank values in {c}, kept as NaN (counted as 0 in the balance)")
+        elif n:
             rep.errors.append(f"{n} missing values in {c}")
 
-    res = balance_residual(df)
-    bad = res.abs() > tol_mw
+    res = balance_residual(df).abs()
+    bad = res > rounding_mw
     if bad.any():
         rep.errors.append(f"{int(bad.sum())} rows where generation - interconnector != supply_total "
-                          f"(max |residual| {res.abs().max():.0f} MW)")
+                          f"(max |residual| {res.max():.0f} MW)")
+    rounding = (res > tol_mw) & ~bad
+    if rounding.any():
+        rep.warnings.append(f"{int(rounding.sum())} rows where the balance is off by more than "
+                            f"{tol_mw:.0f} but at most {rounding_mw:.0f} MW (rounding of whole-MW values)")
 
     for c in CURTAILED:
         neg = df[c] < 0
