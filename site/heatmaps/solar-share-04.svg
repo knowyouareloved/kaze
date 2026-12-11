@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 460" width="460" height="460" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="Chubu: solar share of demand by hour and month">
+<rect width="460" height="460" fill="#ffffff"/>
+<text x="46" y="18" font-size="13" font-weight="600" fill="#1f2328">Chubu (04): solar share of demand</text>
+<text x="46" y="34" font-size="10" fill="#59636e">hour of day (JST) × month · 2026-11 → 2026-12 · solar after curtailment</text>
+<text x="40" y="54.5" font-size="9" fill="#59636e" text-anchor="end">00:00</text>
+<text x="40" y="96.5" font-size="9" fill="#59636e" text-anchor="end">03:00</text>
+<text x="40" y="138.5" font-size="9" fill="#59636e" text-anchor="end">06:00</text>
+<text x="40" y="180.5" font-size="9" fill="#59636e" text-anchor="end">09:00</text>
+<text x="40" y="222.5" font-size="9" fill="#59636e" text-anchor="end">12:00</text>
+<text x="40" y="264.5" font-size="9" fill="#59636e" text-anchor="end">15:00</text>
+<text x="40" y="306.5" font-size="9" fill="#59636e" text-anchor="end">18:00</text>
+<text x="40" y="348.5" font-size="9" fill="#59636e" text-anchor="end">21:00</text>
+<rect x="46" y="44" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-11 00:00–00:59 · 0.0%</title></rect>
+<rect x="46" y="58" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-11 01:00–01:59 · 0.0%</title></rect>
+<rect x="46" y="72" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-11 02:00–02:59 · 0.0%</title></rect>
+<rect x="46" y="86" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-11 03:00–03:59 · 0.0%</title></rect>
+<rect x="46" y="100" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-11 04:00–04:59 · 0.1%</title></rect>
+<rect x="46" y="114" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-11 05:00–05:59 · 0.1%</title></rect>
+<rect x="46" y="128" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-11 06:00–06:59 · 0.5%</title></rect>
+<rect x="46" y="142" width="13" height="13" rx="1" fill="#b6d5f8"><title>2026-11 07:00–07:59 · 7.3%</title></rect>
+<rect x="46" y="156" width="13" height="13" rx="1" fill="#9dc8f7"><title>2026-11 08:00–08:59 · 18.0%</title></rect>
+<rect x="46" y="170" width="13" height="13" rx="1" fill="#6aabf1"><title>2026-11 09:00–09:59 · 27.2%</title></rect>
+<rect x="46" y="184" width="13" height="13" rx="1" fill="#519ced"><title>2026-11 10:00–10:59 · 33.7%</title></rect>
+<rect x="46" y="198" width="13" height="13" rx="1" fill="#519ced"><title>2026-11 11:00–11:59 · 35.7%</title></rect>
+<rect x="46" y="212" width="13" height="13" rx="1" fill="#519ced"><title>2026-11 12:00–12:59 · 34.8%</title></rect>
+<rect x="46" y="226" width="13" height="13" rx="1" fill="#6aabf1"><title>2026-11 13:00–13:59 · 28.0%</title></rect>
+<rect x="46" y="240" width="13" height="13" rx="1" fill="#84b9f3"><title>2026-11 14:00–14:59 · 19.0%</title></rect>
+<rect x="46" y="254" width="13" height="13" rx="1" fill="#b6d5f8"><title>2026-11 15:00–15:59 · 8.0%</title></rect>
+<rect x="46" y="268" width="13" height="13" rx="1" fill="#cce3fd"><title>2026-11 16:00–16:59 · 0.8%</title></rect>
+<rect x="46" y="282" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-11 17:00–17:59 · 0.1%</title></rect>
+<rect x="46" y="296" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-11 18:00–18:59 · 0.1%</title></rect>
+<rect x="46" y="310" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-11 19:00–19:59 · 0.0%</title></rect>
+<rect x="46" y="324" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-11 20:00–20:59 · 0.0%</title></rect>
+<rect x="46" y="338" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-11 21:00–21:59 · 0.0%</title></rect>
+<rect x="46" y="352" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-11 22:00–22:59 · 0.0%</title></rect>
+<rect x="46" y="366" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-11 23:00–23:59 · 0.0%</title></rect>
+<text x="46" y="392" font-size="9" fill="#59636e">2026-11</text>
+<rect x="60" y="44" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 00:00–00:59 · 0.0%</title></rect>
+<rect x="60" y="58" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 01:00–01:59 · 0.0%</title></rect>
+<rect x="60" y="72" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 02:00–02:59 · 0.0%</title></rect>
+<rect x="60" y="86" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 03:00–03:59 · 0.0%</title></rect>
+<rect x="60" y="100" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 04:00–04:59 · 0.0%</title></rect>
+<rect x="60" y="114" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 05:00–05:59 · 0.0%</title></rect>
+<rect x="60" y="128" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 06:00–06:59 · 0.1%</title></rect>
+<rect x="60" y="142" width="13" height="13" rx="1" fill="#cce3fd"><title>2026-12 07:00–07:59 · 2.5%</title></rect>
+<rect x="60" y="156" width="13" height="13" rx="1" fill="#b6d5f8"><title>2026-12 08:00–08:59 · 9.7%</title></rect>
+<rect x="60" y="170" width="13" height="13" rx="1" fill="#9dc8f7"><title>2026-12 09:00–09:59 · 16.7%</title></rect>
+<rect x="60" y="184" width="13" height="13" rx="1" fill="#84b9f3"><title>2026-12 10:00–10:59 · 22.7%</title></rect>
+<rect x="60" y="198" width="13" height="13" rx="1" fill="#6aabf1"><title>2026-12 11:00–11:59 · 25.5%</title></rect>
+<rect x="60" y="212" width="13" height="13" rx="1" fill="#6aabf1"><title>2026-12 12:00–12:59 · 24.9%</title></rect>
+<rect x="60" y="226" width="13" height="13" rx="1" fill="#84b9f3"><title>2026-12 13:00–13:59 · 19.4%</title></rect>
+<rect x="60" y="240" width="13" height="13" rx="1" fill="#9dc8f7"><title>2026-12 14:00–14:59 · 12.5%</title></rect>
+<rect x="60" y="254" width="13" height="13" rx="1" fill="#cce3fd"><title>2026-12 15:00–15:59 · 4.5%</title></rect>
+<rect x="60" y="268" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 16:00–16:59 · 0.3%</title></rect>
+<rect x="60" y="282" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 17:00–17:59 · 0.0%</title></rect>
+<rect x="60" y="296" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 18:00–18:59 · 0.0%</title></rect>
+<rect x="60" y="310" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 19:00–19:59 · 0.0%</title></rect>
+<rect x="60" y="324" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 20:00–20:59 · 0.0%</title></rect>
+<rect x="60" y="338" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 21:00–21:59 · 0.0%</title></rect>
+<rect x="60" y="352" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 22:00–22:59 · 0.0%</title></rect>
+<rect x="60" y="366" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 23:00–23:59 · 0.0%</title></rect>
+<text x="46" y="417" font-size="9" fill="#59636e">0%</text>
+<rect x="64" y="408" width="12" height="10" fill="#f1f3f5"/>
+<rect x="76" y="408" width="12" height="10" fill="#cce3fd"/>
+<rect x="88" y="408" width="12" height="10" fill="#b6d5f8"/>
+<rect x="100" y="408" width="12" height="10" fill="#9dc8f7"/>
+<rect x="112" y="408" width="12" height="10" fill="#84b9f3"/>
+<rect x="124" y="408" width="12" height="10" fill="#6aabf1"/>
+<rect x="136" y="408" width="12" height="10" fill="#519ced"/>
+<rect x="148" y="408" width="12" height="10" fill="#338ced"/>
+<rect x="160" y="408" width="12" height="10" fill="#257de0"/>
+<rect x="172" y="408" width="12" height="10" fill="#2370cd"/>
+<rect x="184" y="408" width="12" height="10" fill="#1b64be"/>
+<rect x="196" y="408" width="12" height="10" fill="#1757ac"/>
+<rect x="208" y="408" width="12" height="10" fill="#0f4a96"/>
+<rect x="220" y="408" width="12" height="10" fill="#0e3d7e"/>
+<text x="236" y="417" font-size="9" fill="#59636e">≥80% of demand</text>
+<text x="46" y="434" font-size="8" fill="#59636e">Source: 中部電力パワーグリッド株式会社, エリア需給実績 · kaze, data/grid/summary.json</text>
+</svg>
