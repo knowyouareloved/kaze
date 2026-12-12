@@ -6,4 +6,7 @@ general transmission and distribution operator publishes as 30-minute CSVs.
            areas with files: slot start/end, UTF-8, per-area 連系線 sign)
   summary - solar share by area x month x hour -> data/grid/summary.json and
            site/heatmaps/ (day 06)
+  curtailment - curtailment ledger by area x month / fiscal year / hour,
+           checked against published figures -> data/grid/curtailment.json,
+           data/grid/CURTAILMENT.md (day 07)
 """
