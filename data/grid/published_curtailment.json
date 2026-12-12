@@ -1,0 +1,160 @@
+{
+ "about": "Curtailment figures published by the government (資源エネルギー庁) and OCCTO, used only to sanity-check kaze's curtailment ledger (kaze/grid/curtailment.py). Every figure is copied as printed, with the source, the page and the date it was read. Nothing here is computed. The PDFs were read through a text extraction on 2026-12-12; check a figure against the PDF itself before quoting it.",
+ "sources": {
+  "anre_2026_03_16": {
+   "publisher": "資源エネルギー庁 (Agency for Natural Resources and Energy)",
+   "title": "再生可能エネルギー出力制御の長期見通し等について",
+   "date": "2026-03-16",
+   "where": "slide 9, 【参考】再エネ出力制御の実施状況等, 2024年度 column (its own source: 第3回次世代系統WG, 2025-06-27, 資料1)",
+   "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/008_01_00.pdf",
+   "read_on": "2026-12-12",
+   "definition": "※2: 出力制御率[%] = 変動再エネ出力制御量[kWh] ÷ (変動再エネ出力制御量[kWh] + 変動再エネ発電量[kWh]) × 100",
+   "footnotes": {
+    "※5": "淡路島南部地域は四国に含む。 (southern Awaji island is counted in Shikoku; applies to Kansai and Shikoku)",
+    "※6": "2025年6月時点では、東京エリアにおいて再エネ出力制御は実施していない。"
+   }
+  },
+  "occto_2025_08_27": {
+   "publisher": "電力広域的運営推進機関 (OCCTO)",
+   "title": "九州エリアの需給バランス制約による再生可能エネルギー発電設備(自然変動電源)の出力抑制における公平性の検証結果 ～2024年度実施分～",
+   "date": "2025-08-27",
+   "where": "slide 4, 2024年度の出力抑制実績, row 抑制実績日数",
+   "url": "https://www.occto.or.jp/oshirase/shutsuryokuyokusei/2025/files/250827_kenshokekka_kyushu_kouhei2024.pdf",
+   "read_on": "2026-12-12",
+   "definition": "抑制実績日数: days curtailment for the supply-demand balance actually happened (not days instructed; days where the instruction was cancelled are not counted), 九州エリア excluding islands, solar and wind"
+  }
+ },
+ "fiscal_year": [
+  {
+   "areas": [
+    "01"
+   ],
+   "fiscal_year": 2024,
+   "source": "anre_2026_03_16",
+   "rate_pct": "0.04",
+   "curtailed": "269万kWh"
+  },
+  {
+   "areas": [
+    "02"
+   ],
+   "fiscal_year": 2024,
+   "source": "anre_2026_03_16",
+   "rate_pct": "1.3",
+   "curtailed": "2.1億kWh"
+  },
+  {
+   "areas": [
+    "03"
+   ],
+   "fiscal_year": 2024,
+   "source": "anre_2026_03_16",
+   "rate_pct": null,
+   "curtailed": "0kWh",
+   "note": "Tokyo has no 2024 figure in the table; ※6 says it had not curtailed as of June 2025"
+  },
+  {
+   "areas": [
+    "04"
+   ],
+   "fiscal_year": 2024,
+   "source": "anre_2026_03_16",
+   "rate_pct": "0.3",
+   "curtailed": "5,099万kWh"
+  },
+  {
+   "areas": [
+    "05"
+   ],
+   "fiscal_year": 2024,
+   "source": "anre_2026_03_16",
+   "rate_pct": "0.9",
+   "curtailed": "1,652万kWh",
+   "why_ours_differs": "not explained yet. ours is 21.9 GWh, published 16.5 GWh; 19.3 GWh of ours is in april and may 2024. candidates, none checked: the published figure may count only supply-demand-balance curtailment, or Hokuriku's monthly files (never marked final) still hold provisional values."
+  },
+  {
+   "areas": [
+    "06"
+   ],
+   "fiscal_year": 2024,
+   "source": "anre_2026_03_16",
+   "rate_pct": "2.1",
+   "curtailed": "2.0億kWh",
+   "note": "※5: southern Awaji is counted in Shikoku here, but it is in Kansai's area file",
+   "why_ours_differs": "Kansai is 15 GWh above the published figure and Shikoku 13 GWh below; the two together agree (next rows). consistent with ※5 (southern Awaji's curtailment is in Kansai's area file but in Shikoku's published figure); not proven, the area files don't split Awaji out."
+  },
+  {
+   "areas": [
+    "07"
+   ],
+   "fiscal_year": 2024,
+   "source": "anre_2026_03_16",
+   "rate_pct": "2.3",
+   "curtailed": "2.1億kWh"
+  },
+  {
+   "areas": [
+    "08"
+   ],
+   "fiscal_year": 2024,
+   "source": "anre_2026_03_16",
+   "rate_pct": "3.2",
+   "curtailed": "1.6億kWh",
+   "note": "※5: includes southern Awaji, which is in Kansai's area file",
+   "why_ours_differs": "see Kansai: Shikoku is 13 GWh below, Kansai 15 GWh above, together they agree."
+  },
+  {
+   "areas": [
+    "06",
+    "08"
+   ],
+   "fiscal_year": 2024,
+   "source": "anre_2026_03_16",
+   "rate_pct": null,
+   "curtailed": "3.6億kWh",
+   "tolerance_kwh": 10000000,
+   "note": "Kansai + Shikoku together (2.0 + 1.6億kWh), so where southern Awaji is counted doesn't matter; tolerance is two roundings of ±0.05億kWh"
+  },
+  {
+   "areas": [
+    "09"
+   ],
+   "fiscal_year": 2024,
+   "source": "anre_2026_03_16",
+   "rate_pct": "4.8",
+   "curtailed": "7.5億kWh"
+  },
+  {
+   "areas": [
+    "10"
+   ],
+   "fiscal_year": 2024,
+   "source": "anre_2026_03_16",
+   "rate_pct": "0.15",
+   "curtailed": "70万kWh"
+  }
+ ],
+ "days": [
+  {
+   "area": "09",
+   "fiscal_year": 2024,
+   "source": "occto_2025_08_27",
+   "scope": "OCCTO 抑制実績日数, 九州エリア excluding islands, solar and wind, FY2024 total 128 days; July and August are printed as － (no curtailment) and recorded here as 0",
+   "by_month": {
+    "2024-04": 15,
+    "2024-05": 21,
+    "2024-06": 11,
+    "2024-07": 0,
+    "2024-08": 0,
+    "2024-09": 5,
+    "2024-10": 9,
+    "2024-11": 15,
+    "2024-12": 10,
+    "2025-01": 10,
+    "2025-02": 14,
+    "2025-03": 18
+   },
+   "why_ours_differs": "counting every day with any curtailed slot gives 148 days, 20 more than OCCTO. each of those 20 days has under 20 MWh of solar + wind curtailed (3 to 17 MWh, a few slots of a few MW), and with a 20 MWh threshold the count matches OCCTO in all 12 months. the threshold was picked by looking at this one table (anything in (17, 60] MWh works), so it is a fit to one area and one year until another published count confirms it."
+  }
+ ]
+}
