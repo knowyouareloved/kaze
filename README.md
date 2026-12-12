@@ -2,7 +2,7 @@
 
 **japan's shift to renewables, in data.**
 
-> 🚧 **status: day 5 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
+> 🚧 **status: day 7 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
 
 ## the idea
 
@@ -48,6 +48,8 @@ print(rep.text())
 The format quirks (end-of-slot times, two column layouts, the interconnector sign) are written down in [`data/grid/FORMAT.md`](data/grid/FORMAT.md).
 
 A first look (day 06): `python -m kaze.grid.summary` writes the solar share of demand by area × month × hour of day to [`data/grid/summary.json`](data/grid/summary.json) and an hour × month heatmap per area to [`site/heatmaps/`](site/heatmaps/), e.g. [Kyushu](site/heatmaps/solar-share-09.svg). The fetch workflow rebuilds both after each fetch.
+
+The curtailment ledger (day 07): `python -m kaze.grid.curtailment` writes how much solar and wind each area switched off, by month, fiscal year and hour of day, to [`data/grid/curtailment.json`](data/grid/curtailment.json) and readable tables in [`data/grid/CURTAILMENT.md`](data/grid/CURTAILMENT.md). It checks itself against the figures the government and OCCTO publish ([`data/grid/published_curtailment.json`](data/grid/published_curtailment.json), each with its source and page): for FY2024 the curtailment rate agrees in Hokkaido, Tohoku, Chugoku and Kyushu (4.76% vs 4.8%), Kansai + Shikoku agree together, and Hokuriku differs, not explained yet.
 
 ## kaze.edinet
 
