@@ -341,26 +341,28 @@ def test_real_store_builds_without_errors_and_loads_like_the_parser(real_store):
     pd.testing.assert_frame_equal(data.load("09", store=store, refresh=False), gp.parse_dir(RAW / "09"))
 
 
-LEDGER = ROOT / "data" / "grid" / "curtailment.json"
-
-
-@pytest.mark.skipif(not (HAS_REAL and LEDGER.exists()), reason="real files or ledger not committed")
-def test_real_ledger_sql_reproduces_the_committed_ledger(real_store):
+@pytest.mark.skipif(not HAS_REAL, reason="real files not committed")
+def test_real_ledger_sql_reproduces_day_07s_ledger(real_store):
+    """The SQL ledger vs day 07's pandas ledger, both computed now from the same
+    raw files. (Not vs the committed curtailment.json: that file is rebuilt by
+    the fetch workflow and lags the raw files whenever new data lands before it
+    runs, which made this test fail on 2026-12-13.)"""
     store, _ = real_store
-    led = json.loads(LEDGER.read_text(encoding="utf-8"))
     q = dsql.ledger("fiscal_year", store=store, raw=RAW, refresh=False)
     n = 0
-    for r in q.to_dict("records"):
-        if r["area"] not in led["areas"]:
-            continue
-        (j,) = [x for x in led["areas"][r["area"]]["by_fiscal_year"] if x["fiscal_year"] == r["period"]]
-        assert round(r["solar_curtailed_mwh"]) == j["solar_curtailed_mwh"]
-        assert round(r["solar_mwh"]) == j["solar_mwh"]
-        assert (r["curtailed_days"], r["material_days"]) == (j["curtailed_days"], j["material_days"])
-        if j["vre_rate"] is not None:
-            assert abs(r["vre_rate"] - j["vre_rate"]) <= 5e-6
-        n += 1
-    assert n == sum(len(b["by_fiscal_year"]) for b in led["areas"].values())
+    for area in sorted(q["area"].unique()):
+        ref = gc.ledger(gp.parse_dir(RAW / area))["by_fiscal_year"]
+        got = q[q["area"] == area].to_dict("records")
+        assert [r["period"] for r in got] == [j["fiscal_year"] for j in ref], area
+        for r, j in zip(got, ref):
+            for f in ("solar_mwh", "solar_curtailed_mwh", "wind_mwh", "wind_curtailed_mwh"):
+                assert abs(r[f] - j[f]) <= 0.5, (area, j["fiscal_year"], f)
+            for f in ("days", "curtailed_days", "material_days", "curtailed_hours"):
+                assert r[f] == j[f], (area, j["fiscal_year"], f)
+            if j["vre_rate"] is not None:
+                assert abs(r["vre_rate"] - j["vre_rate"]) <= 5e-6
+            n += 1
+    assert n >= 20                                              # nine areas, two or three fiscal years each
 
 
 # ---------------------------------------------------------------- STORE.md
