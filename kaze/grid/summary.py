@@ -35,6 +35,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from kaze import data
 from kaze.grid import parse as gp
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -117,23 +118,22 @@ def summarize(df: pd.DataFrame) -> dict:
     }
 
 
-def build(raw: Path = RAW, sources: Path = SOURCES) -> dict:
-    """Parse and validate every area folder that has monthly CSVs, summarise each."""
+def build(raw: Path = RAW, sources: Path = SOURCES, store: Path | None = None) -> dict:
+    """Validate and summarise every area folder that has monthly CSVs. Since
+    day 08 the rows come through `kaze.data.load()` (the Parquet store,
+    refreshed from `raw` first); an area with a file that doesn't parse is
+    still skipped whole."""
     credits = {}
     if sources.exists():
         meta = json.loads(sources.read_text(encoding="utf-8"))
         credits = {a: v.get("credit", "") for a, v in meta.get("areas", {}).items()}
     out = {"definitions": DEFINITIONS, "areas": {}, "skipped": {}}
-    for folder in sorted(p for p in raw.iterdir() if p.is_dir()):
-        area = folder.name
-        if not any(folder.glob("eria_jukyu_*.csv")):
-            out["skipped"][area] = "no monthly csv files"
+    data.build(raw, store)
+    for area, why in data.areas(raw, store).items():
+        if why:
+            out["skipped"][area] = why
             continue
-        try:
-            df = gp.parse_dir(folder)
-        except gp.ParseError as e:
-            out["skipped"][area] = f"parse error: {e}"
-            continue
+        df = data.load(area, raw=raw, store=store, refresh=False)
         rep = gp.validate(df)
         block = {
             "name": AREA_NAMES_EN.get(area, area),

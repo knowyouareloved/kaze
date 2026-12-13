@@ -52,6 +52,17 @@ jobs:
 
       - run: pip install -e .
 
+      # day 08: the Parquet store (data/grid/store/, not in git) is a cache of
+      # the raw files. actions/cache carries it from run to run, so the refresh
+      # below is really incremental: only months whose bytes changed are rewritten.
+      - name: Restore Parquet store
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        uses: actions/cache/restore@v4
+        with:
+          path: data/grid/store
+          key: grid-store-${{ github.run_id }}
+          restore-keys: grid-store-
+
       - name: Probe area urls
         if: github.event_name == 'workflow_dispatch' && inputs.probe
         env:
@@ -89,6 +100,18 @@ jobs:
             echo '```' >> "$GITHUB_STEP_SUMMARY"
           done
 
+      # day 08: bring the store in line with the raw files; the summary and the
+      # ledger below read their data from it through kaze.data.load()
+      - name: Refresh Parquet store
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          echo "## parquet store" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python -m kaze.data 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
       # day 06: solar share by area x month x hour, rebuilt from whatever parses;
       # no timestamp inside, so it only changes when the data does
       - name: Rebuild solar-share summary and heatmaps
@@ -120,3 +143,10 @@ jobs:
             git pull --rebase --autostash
             git push
           fi
+
+      - name: Save Parquet store
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        uses: actions/cache/save@v4
+        with:
+          path: data/grid/store
+          key: grid-store-${{ github.run_id }}
