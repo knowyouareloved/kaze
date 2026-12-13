@@ -96,6 +96,13 @@ jobs:
         continue-on-error: true
         run: python -m kaze.grid.summary | tee -a "$GITHUB_STEP_SUMMARY"
 
+      # day 07: curtailment ledger by area x month / fiscal year / hour, checked
+      # against the published figures in data/grid/published_curtailment.json
+      - name: Rebuild curtailment ledger
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        continue-on-error: true
+        run: python -m kaze.grid.curtailment | tee -a "$GITHUB_STEP_SUMMARY"
+
       # runs even if some months failed, so the months that did download are kept;
       # the job is still marked failed so a broken fetch gets noticed
       - name: Commit changed files
@@ -103,7 +110,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/grid/raw data/grid/summary.json site/heatmaps
+          git add data/grid/raw data/grid/summary.json site/heatmaps data/grid/curtailment.json data/grid/CURTAILMENT.md
           if git diff --cached --quiet; then
             echo "No grid data changes."
           else
