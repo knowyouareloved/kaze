@@ -77,7 +77,9 @@ def test_store_lives_next_to_raw(tmp_path):
 def test_partition_file_has_no_partition_columns_and_jst_wall_clock(raw):
     ds.build(raw)
     import pyarrow.parquet as pq
-    t = pq.read_table(part(raw, "09", 2099, 1))
+    # ParquetFile reads only the file: pq.read_table() may add the hive keys it
+    # sees in the folder names (area=09/...) as columns, depending on the pyarrow version
+    t = pq.ParquetFile(part(raw, "09", 2099, 1)).read()
     assert "area" not in t.column_names and "year" not in t.column_names
     assert str(t.schema.field("start").type) == "timestamp[us]"      # no zone: JST wall clock
     assert t.column("start")[0].as_py().isoformat() == "2099-01-01T00:00:00"
