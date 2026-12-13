@@ -47,6 +47,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from kaze import data
 from kaze.grid import parse as gp
 from kaze.grid.summary import AREA_NAMES_EN
 
@@ -255,18 +256,17 @@ def compare_days(ledgers: dict, published: dict) -> list[dict]:
 # ------------------------------------------------------------------ build
 
 def build(raw: Path = RAW, published_path: Path = PUBLISHED,
-          min_day_mwh: float = MATERIAL_DAY_MWH) -> dict:
+          min_day_mwh: float = MATERIAL_DAY_MWH, store: Path | None = None) -> dict:
+    """Since day 08 the data comes through `kaze.data.load()` (the Parquet
+    store, refreshed from `raw` first); an area with a file that doesn't parse
+    is still skipped whole, as before."""
     out = {"definitions": DEFINITIONS, "material_day_mwh": min_day_mwh, "areas": {}, "skipped": {}}
-    for folder in sorted(p for p in raw.iterdir() if p.is_dir()):
-        area = folder.name
-        if not any(folder.glob("eria_jukyu_*.csv")):
-            out["skipped"][area] = "no monthly csv files"
+    data.build(raw, store)
+    for area, why in data.areas(raw, store).items():
+        if why:
+            out["skipped"][area] = why
             continue
-        try:
-            df = gp.parse_dir(folder)
-        except gp.ParseError as e:
-            out["skipped"][area] = f"parse error: {e}"
-            continue
+        df = data.load(area, raw=raw, store=store, refresh=False)
         out["areas"][area] = {"name": AREA_NAMES_EN.get(area, area),
                               "first": str(df["start"].min()), "last": str(df["start"].max()),
                               **ledger(df, min_day_mwh)}

@@ -2,7 +2,7 @@
 
 **japan's shift to renewables, in data.**
 
-> 🚧 **status: day 7 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
+> 🚧 **status: day 8 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
 
 ## the idea
 
@@ -25,7 +25,7 @@ The full source table with terms and credits is in [`ROADMAP.md`](ROADMAP.md#sou
 ## layout
 
 ```
-kaze/            python package (grid, weather, jepx, fit, models, plus the edinet reader)
+kaze/            python package (grid, data = the Parquet store, then weather, models; plus the edinet reader)
 data/            committed data: universe.json, then raw + tidy data per source
 notes/           weekly analysis notes
 site/            static pages (GitHub Pages), no build step
@@ -50,6 +50,21 @@ The format quirks (end-of-slot times, two column layouts, the interconnector sig
 A first look (day 06): `python -m kaze.grid.summary` writes the solar share of demand by area × month × hour of day to [`data/grid/summary.json`](data/grid/summary.json) and an hour × month heatmap per area to [`site/heatmaps/`](site/heatmaps/), e.g. [Kyushu](site/heatmaps/solar-share-09.svg). The fetch workflow rebuilds both after each fetch.
 
 The curtailment ledger (day 07): `python -m kaze.grid.curtailment` writes how much solar and wind each area switched off, by month, fiscal year and hour of day, to [`data/grid/curtailment.json`](data/grid/curtailment.json) and readable tables in [`data/grid/CURTAILMENT.md`](data/grid/CURTAILMENT.md). It checks itself against the figures the government and OCCTO publish ([`data/grid/published_curtailment.json`](data/grid/published_curtailment.json), each with its source and page): for FY2024 the curtailment rate agrees in Hokkaido, Tohoku, Chugoku and Kyushu (4.76% vs 4.8%), Kansai + Shikoku agree together, and Hokuriku differs, not explained yet.
+
+## kaze.data: one store, one way in
+
+Since day 08 every area's tidy table also lives in a Parquet store, `data/grid/store/area=NN/year=YYYY/month=MM/part-0.parquet`: one file per raw monthly csv, rebuilt **incrementally** (a month is rewritten only when its raw bytes change, by the fetch manifest's sha256, or when the parser changes) and queried with DuckDB. The store is a cache of `data/grid/raw/`, so it isn't in git; `python -m kaze.data` builds it (about 9 s from scratch, about 0.01 s when nothing changed), and the fetch workflow keeps it between runs with `actions/cache`.
+
+```python
+from kaze import data
+
+kyushu = data.load("09")                                   # same table as parse_dir, from Parquet
+may = data.load(["06", "09"], "2026-05-01", "2026-06-01")  # [start, end) in JST
+data.query("SELECT area, hour(start) AS h, sum(solar_curtailed_mw) * 0.5 AS mwh "
+           "FROM grid GROUP BY ALL ORDER BY mwh DESC LIMIT 5")
+```
+
+`load()` is the one entry point: the day 06 summary and the day 07 ledger read through it now (same output, byte for byte). Day 07's ledger is also one DuckDB query, [`kaze/data/sql.py`](kaze/data/sql.py), and agrees with `data/grid/curtailment.json` on every area × fiscal year. Rows, sizes and timings: [`data/STORE.md`](data/STORE.md).
 
 ## kaze.edinet
 
