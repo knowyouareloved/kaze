@@ -9,7 +9,12 @@ reads it from the Parquet store (`data/grid/store/`, partitioned by
 area/year/month) through DuckDB, after an incremental refresh from the raw
 files. `query(sql)` runs SQL on the `grid` view; `build()` refreshes the
 store. Details: `kaze/data/store.py`; sizes and timings: `data/STORE.md`.
+
+Since day 09 every `load()` checks its rows against the data contract
+(`kaze/data/contract.py`, results in `data/CONTRACT.md`) and raises
+`ContractError` instead of returning a table that breaks it.
 """
+from kaze.data.contract import ContractError, check
 from kaze.data.store import StoreError, areas, build, connect, load, query
 
-__all__ = ["StoreError", "areas", "build", "connect", "load", "query"]
+__all__ = ["ContractError", "StoreError", "areas", "build", "check", "connect", "load", "query"]
