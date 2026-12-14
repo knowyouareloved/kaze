@@ -90,6 +90,7 @@ def test_broken_fixture_messages_name_the_row_and_the_file():
     assert "2099-01-01 20:00" in msg["finite_and_bounded"] and "100,000 MW" in msg["finite_and_bounded"]
     assert "2099-01-02 15:00" in msg["balance"] and "off 500 MW" in msg["balance"]
     assert "area 09 2099-01-02: 47 slots" in msg["slots_per_day"]
+    assert "first missing slot 10 (05:00)" in msg["slots_per_day"]
 
 
 def test_load_refuses_the_broken_fixture_loudly(tmp_path):

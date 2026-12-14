@@ -304,11 +304,14 @@ def _check_completeness(df: pd.DataFrame, out: list[Finding], start, end) -> Non
     filling = newest & ~g["final"] & (g["lo"] == exp_lo) & (g["n"] == g["hi"] - g["lo"] + 1) & ~full
     short = g[~full & ~filling]
     if len(short):
-        r = short.iloc[0]
+        r, i = short.iloc[0], short.index[0]
+        have = set(df.loc[(df["area"] == r["area"]) & (df["date"] == r["date"]), "slot"])
+        gone = [k for k in range(int(exp_lo[i]), int(exp_hi[i]) + 1) if k not in have]
+        first_gone = f", first missing slot {gone[0]} ({gone[0] // 2:02d}:{gone[0] % 2 * 30:02d})" if gone else ""
         out.append(Finding("slots_per_day", len(short),
                            f"{len(short)} day(s) without every slot, first area {r['area']} {r['date']}: "
                            f"{int(r['n'])} slots ({int(r['lo'])}..{int(r['hi'])}), expected "
-                           f"{int(exp_hi[short.index[0]] - exp_lo[short.index[0]] + 1)}"))
+                           f"{int(exp_hi[i] - exp_lo[i] + 1)}{first_gone}"))
     for _, r in g[filling].iterrows():
         out.append(Finding("partial_newest_day", int(r["n"]),
                            f"area {r['area']} {r['date']}: {int(r['n'])} of {SLOTS} slots so far "
