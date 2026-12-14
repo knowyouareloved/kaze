@@ -66,6 +66,8 @@ data.query("SELECT area, hour(start) AS h, sum(solar_curtailed_mw) * 0.5 AS mwh 
 
 `load()` is the one entry point: the day 06 summary and the day 07 ledger read through it now (same output, byte for byte). Day 07's ledger is also one DuckDB query, [`kaze/data/sql.py`](kaze/data/sql.py), and agrees with `data/grid/curtailment.json` on every area × fiscal year. Rows, sizes and timings: [`data/STORE.md`](data/STORE.md).
 
+Since day 09 every `load()` checks its rows against a **data contract** before handing them out ([`kaze/data/contract.py`](kaze/data/contract.py)): schema and types, one row per slot, 48 slots a day, no missing days, values in range (curtailment never negative, no kW/MW slip, solar peaks around noon JST), and the totals balance. A broken rule raises `ContractError` naming the rule, the row and its source file; real quirks of the published files are warnings, and the one value that breaks a rule but is what the operator published is listed as a known exception. The fetch workflow runs `python -m kaze.data --check` after every refresh and turns red if an area fails. Rules and today's results: [`data/CONTRACT.md`](data/CONTRACT.md).
+
 ## kaze.edinet
 
 The reader for Japanese annual reports (有価証券報告書), extracted from [tokyo-comps](https://github.com/knowyouareloved/tokyo-comps) on day 02, before the re-plan. It's kept as a tested, reusable package but isn't the focus of days 03–30. It knows nothing about a particular universe or output path: you pass codes, a cache folder and state in.

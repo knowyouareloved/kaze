@@ -112,6 +112,21 @@ jobs:
           python -m kaze.data 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
+      # day 09: a gate, not a report. every area is checked against the data
+      # contract (kaze/data/contract.py) and the results go to data/CONTRACT.md.
+      # no continue-on-error: a broken rule turns the run red. the steps below
+      # still run, but load() refuses an area that breaks the contract, so the
+      # summary and the ledger aren't rebuilt and keep their last good version
+      # (raw files are still committed: they are what the operator published).
+      - name: Check data contract
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        run: |
+          set -o pipefail
+          echo "## data contract" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python -m kaze.data --check --contract-report data/CONTRACT.md 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
       # day 06: solar share by area x month x hour, rebuilt from whatever parses;
       # no timestamp inside, so it only changes when the data does
       - name: Rebuild solar-share summary and heatmaps
@@ -133,7 +148,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/grid/raw data/grid/summary.json site/heatmaps data/grid/curtailment.json data/grid/CURTAILMENT.md
+          git add data/grid/raw data/grid/summary.json site/heatmaps data/grid/curtailment.json data/grid/CURTAILMENT.md data/CONTRACT.md
           if git diff --cached --quiet; then
             echo "No grid data changes."
           else
