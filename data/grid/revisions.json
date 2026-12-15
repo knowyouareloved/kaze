@@ -1,0 +1,1343 @@
+{
+ "settle_days": 2,
+ "fetches": ["2026-12-08T19:47:14+00:00", "2026-12-09T06:50:56+00:00", "2026-12-10T10:31:39+00:00", "2026-12-10T19:51:08+00:00", "2026-12-10T20:12:19+00:00", "2026-12-10T20:25:49+00:00", "2026-12-11T11:44:04+00:00", "2026-12-12T12:00:14+00:00", "2026-12-13T09:50:19+00:00", "2026-12-13T18:50:30+00:00", "2026-12-14T10:09:18+00:00", "2026-12-15T16:12:24+00:00"],
+ "areas": {
+  "01": {
+   "name": "Hokkaido",
+   "first_snapshot": "2026-12-10T19:51:08+00:00",
+   "files": 33,
+   "files_changed": 1,
+   "past_month_files_changed": [],
+   "delay": {"fetches": 9, "min_hours": 19.2, "median_hours": 101.4, "max_hours": 171.8, "newest_slot_end": "2026-12-14 00:00"},
+   "columns": {
+    "demand_mw": {"compared": 624, "nonzero": 624, "changed": 2, "changed_share": 0.0032, "flipped": 0, "mean_abs_mw": 0.071, "net_mean_mw": 0.0, "max_abs_mw": 22.0, "abs_share": 1.8e-05},
+    "nuclear_mw": {"compared": 624, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "thermal_lng_mw": {"compared": 624, "nonzero": 624, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_coal_mw": {"compared": 624, "nonzero": 624, "changed": 2, "changed_share": 0.0032, "flipped": 0, "mean_abs_mw": 0.071, "net_mean_mw": 0.0, "max_abs_mw": 22.0, "abs_share": 4.3e-05},
+    "thermal_oil_mw": {"compared": 624, "nonzero": 624, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_other_mw": {"compared": 624, "nonzero": 624, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_curtailed_mw": {"compared": 624, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "hydro_mw": {"compared": 624, "nonzero": 624, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "geothermal_mw": {"compared": 624, "nonzero": 624, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "biomass_mw": {"compared": 624, "nonzero": 624, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "biomass_curtailed_mw": {"compared": 624, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "solar_mw": {"compared": 624, "nonzero": 245, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "solar_curtailed_mw": {"compared": 624, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "wind_mw": {"compared": 624, "nonzero": 624, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "wind_curtailed_mw": {"compared": 624, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "pumped_hydro_mw": {"compared": 624, "nonzero": 492, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "battery_mw": {"compared": 624, "nonzero": 617, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "interconnector_mw": {"compared": 624, "nonzero": 620, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "other_mw": {"compared": 624, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "supply_total_mw": {"compared": 624, "nonzero": 624, "changed": 2, "changed_share": 0.0032, "flipped": 0, "mean_abs_mw": 0.071, "net_mean_mw": 0.0, "max_abs_mw": 22.0, "abs_share": 1.8e-05}
+   },
+   "by_age": {
+    "demand_mw": {
+     "D+1": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 960, "nonzero": 960, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 14, "changed_share": 0.0088, "flipped": 0, "mean_abs_mw": 0.194, "net_mean_mw": 0.0, "max_abs_mw": 22.0, "abs_share": 5e-05}
+    },
+    "nuclear_mw": {
+     "D+1": {"compared": 48, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 48, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 960, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1584, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "thermal_lng_mw": {
+     "D+1": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 960, "nonzero": 960, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_coal_mw": {
+     "D+1": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 960, "nonzero": 960, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 14, "changed_share": 0.0088, "flipped": 0, "mean_abs_mw": 0.194, "net_mean_mw": 0.0, "max_abs_mw": 22.0, "abs_share": 0.000123}
+    },
+    "thermal_oil_mw": {
+     "D+1": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 960, "nonzero": 960, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_other_mw": {
+     "D+1": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 960, "nonzero": 960, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_curtailed_mw": {
+     "D+1": {"compared": 48, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 48, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 960, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1584, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "hydro_mw": {
+     "D+1": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 960, "nonzero": 960, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "geothermal_mw": {
+     "D+1": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 960, "nonzero": 960, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "biomass_mw": {
+     "D+1": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 960, "nonzero": 960, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "biomass_curtailed_mw": {
+     "D+1": {"compared": 48, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 48, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 960, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1584, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "solar_mw": {
+     "D+1": {"compared": 48, "nonzero": 19, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 48, "nonzero": 18, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 960, "nonzero": 376, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 630, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "solar_curtailed_mw": {
+     "D+1": {"compared": 48, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 48, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 960, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1584, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "wind_mw": {
+     "D+1": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 960, "nonzero": 960, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "wind_curtailed_mw": {
+     "D+1": {"compared": 48, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 48, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 960, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1584, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "pumped_hydro_mw": {
+     "D+1": {"compared": 48, "nonzero": 47, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 48, "nonzero": 36, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 960, "nonzero": 763, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1172, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "battery_mw": {
+     "D+1": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 960, "nonzero": 948, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1554, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "interconnector_mw": {
+     "D+1": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 960, "nonzero": 957, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1576, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "other_mw": {
+     "D+1": {"compared": 48, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 48, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 960, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1584, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "supply_total_mw": {
+     "D+1": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 48, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 960, "nonzero": 960, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 14, "changed_share": 0.0088, "flipped": 0, "mean_abs_mw": 0.194, "net_mean_mw": 0.0, "max_abs_mw": 22.0, "abs_share": 5e-05}
+    }
+   },
+   "blanks": {}
+  },
+  "02": {
+   "name": "Tohoku",
+   "first_snapshot": "2026-12-10T19:51:08+00:00",
+   "files": 33,
+   "files_changed": 0,
+   "past_month_files_changed": [],
+   "delay": {"fetches": 9, "min_hours": 964.9, "median_hours": 1005.0, "max_hours": 1081.2, "newest_slot_end": "2026-11-01 00:00"},
+   "columns": {},
+   "by_age": {},
+   "blanks": {}
+  },
+  "03": {
+   "name": "Tokyo",
+   "first_snapshot": "2026-12-10T19:51:08+00:00",
+   "files": 35,
+   "files_changed": 1,
+   "past_month_files_changed": [],
+   "delay": {"fetches": 9, "min_hours": 0.2, "median_hours": 0.4, "max_hours": 0.7, "newest_slot_end": "2026-12-16 00:30"},
+   "columns": {
+    "demand_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "nuclear_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_lng_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_coal_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_oil_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_other_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "hydro_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "geothermal_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "biomass_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "solar_mw": {"compared": 661, "nonzero": 280, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "solar_curtailed_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "wind_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "wind_curtailed_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "pumped_hydro_mw": {"compared": 661, "nonzero": 639, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "battery_mw": {"compared": 661, "nonzero": 653, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "interconnector_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "other_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "supply_total_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+   },
+   "by_age": {
+    "demand_mw": {
+     "D+0": {"compared": 192, "nonzero": 192, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "nuclear_mw": {
+     "D+0": {"compared": 192, "nonzero": 192, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_lng_mw": {
+     "D+0": {"compared": 192, "nonzero": 192, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_coal_mw": {
+     "D+0": {"compared": 192, "nonzero": 192, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_oil_mw": {
+     "D+0": {"compared": 192, "nonzero": 192, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_other_mw": {
+     "D+0": {"compared": 192, "nonzero": 192, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "hydro_mw": {
+     "D+0": {"compared": 192, "nonzero": 192, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "geothermal_mw": {
+     "D+0": {"compared": 192, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 384, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 384, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1584, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "biomass_mw": {
+     "D+0": {"compared": 192, "nonzero": 192, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "solar_mw": {
+     "D+0": {"compared": 192, "nonzero": 80, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 160, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 160, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 800, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 660, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "solar_curtailed_mw": {
+     "D+0": {"compared": 192, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 384, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 384, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1584, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "wind_mw": {
+     "D+0": {"compared": 192, "nonzero": 192, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "wind_curtailed_mw": {
+     "D+0": {"compared": 192, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 384, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 384, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1584, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "pumped_hydro_mw": {
+     "D+0": {"compared": 192, "nonzero": 186, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 375, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 372, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1911, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1477, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "battery_mw": {
+     "D+0": {"compared": 192, "nonzero": 187, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 381, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 383, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1902, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1552, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "interconnector_mw": {
+     "D+0": {"compared": 192, "nonzero": 192, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "other_mw": {
+     "D+0": {"compared": 192, "nonzero": 192, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "supply_total_mw": {
+     "D+0": {"compared": 192, "nonzero": 192, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    }
+   },
+   "blanks": {}
+  },
+  "04": {
+   "name": "Chubu",
+   "first_snapshot": "2026-12-10T20:12:19+00:00",
+   "files": 2,
+   "files_changed": 1,
+   "past_month_files_changed": [],
+   "delay": {"fetches": 8, "min_hours": 0.7, "median_hours": 0.8, "max_hours": 1.0, "newest_slot_end": "2026-12-16 00:30"},
+   "columns": {
+    "demand_mw": {"compared": 661, "nonzero": 661, "changed": 165, "changed_share": 0.2496, "flipped": 0, "mean_abs_mw": 12.185, "net_mean_mw": 10.877, "max_abs_mw": 190.0, "abs_share": 0.000863},
+    "nuclear_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "thermal_lng_mw": {"compared": 661, "nonzero": 661, "changed": 2, "changed_share": 0.003, "flipped": 0, "mean_abs_mw": 0.014, "net_mean_mw": -0.014, "max_abs_mw": 6.0, "abs_share": 3e-06},
+    "thermal_coal_mw": {"compared": 661, "nonzero": 661, "changed": 1, "changed_share": 0.0015, "flipped": 0, "mean_abs_mw": 0.003, "net_mean_mw": 0.003, "max_abs_mw": 2.0, "abs_share": 1e-06},
+    "thermal_oil_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "thermal_other_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_curtailed_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "hydro_mw": {"compared": 661, "nonzero": 661, "changed": 209, "changed_share": 0.3162, "flipped": 0, "mean_abs_mw": 9.812, "net_mean_mw": -9.256, "max_abs_mw": 88.0, "abs_share": 0.007315},
+    "geothermal_mw": {"compared": 661, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "biomass_mw": {"compared": 661, "nonzero": 661, "changed": 8, "changed_share": 0.0121, "flipped": 0, "mean_abs_mw": 0.023, "net_mean_mw": -0.002, "max_abs_mw": 2.0, "abs_share": 4.3e-05},
+    "biomass_curtailed_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "solar_mw": {"compared": 661, "nonzero": 419, "changed": 57, "changed_share": 0.0862, "flipped": 0, "mean_abs_mw": 0.197, "net_mean_mw": 0.039, "max_abs_mw": 6.0, "abs_share": 0.000214},
+    "solar_curtailed_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "wind_mw": {"compared": 661, "nonzero": 657, "changed": 33, "changed_share": 0.0499, "flipped": 0, "mean_abs_mw": 0.098, "net_mean_mw": -0.008, "max_abs_mw": 2.0, "abs_share": 0.001535},
+    "wind_curtailed_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "pumped_hydro_mw": {"compared": 661, "nonzero": 660, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "battery_mw": {"compared": 661, "nonzero": 633, "changed": 10, "changed_share": 0.0151, "flipped": 1, "mean_abs_mw": 0.03, "net_mean_mw": -0.006, "max_abs_mw": 2.0, "abs_share": 0.00139},
+    "interconnector_mw": {"compared": 661, "nonzero": 661, "changed": 158, "changed_share": 0.239, "flipped": 0, "mean_abs_mw": 3.862, "net_mean_mw": 0.159, "max_abs_mw": 172.0, "abs_share": 0.001688},
+    "other_mw": {"compared": 661, "nonzero": 661, "changed": 213, "changed_share": 0.3222, "flipped": 0, "mean_abs_mw": 20.278, "net_mean_mw": 20.278, "max_abs_mw": 88.0, "abs_share": 0.110145},
+    "supply_total_mw": {"compared": 661, "nonzero": 661, "changed": 165, "changed_share": 0.2496, "flipped": 0, "mean_abs_mw": 12.185, "net_mean_mw": 10.877, "max_abs_mw": 190.0, "abs_share": 0.000863}
+   },
+   "by_age": {
+    "demand_mw": {
+     "D+0": {"compared": 177, "nonzero": 177, "changed": 177, "changed_share": 1.0, "flipped": 0, "mean_abs_mw": 48.181, "net_mean_mw": 43.299, "max_abs_mw": 190.0, "abs_share": 0.003645},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 48, "changed_share": 0.1429, "flipped": 0, "mean_abs_mw": 6.774, "net_mean_mw": 6.143, "max_abs_mw": 130.0, "abs_share": 0.000486},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "nuclear_mw": {
+     "D+0": {"compared": 177, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1440, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "thermal_lng_mw": {
+     "D+0": {"compared": 177, "nonzero": 177, "changed": 3, "changed_share": 0.0169, "flipped": 0, "mean_abs_mw": 0.068, "net_mean_mw": -0.068, "max_abs_mw": 6.0, "abs_share": 1.4e-05},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_coal_mw": {
+     "D+0": {"compared": 177, "nonzero": 177, "changed": 2, "changed_share": 0.0113, "flipped": 0, "mean_abs_mw": 0.023, "net_mean_mw": 0.023, "max_abs_mw": 2.0, "abs_share": 6e-06},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_oil_mw": {
+     "D+0": {"compared": 177, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1440, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "thermal_other_mw": {
+     "D+0": {"compared": 177, "nonzero": 177, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_curtailed_mw": {
+     "D+0": {"compared": 177, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1440, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "hydro_mw": {
+     "D+0": {"compared": 177, "nonzero": 177, "changed": 173, "changed_share": 0.9774, "flipped": 0, "mean_abs_mw": 17.175, "net_mean_mw": -15.141, "max_abs_mw": 52.0, "abs_share": 0.011287},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 144, "changed_share": 0.4286, "flipped": 0, "mean_abs_mw": 24.696, "net_mean_mw": -24.208, "max_abs_mw": 88.0, "abs_share": 0.016294},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "geothermal_mw": {
+     "D+0": {"compared": 177, "nonzero": 131, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 257, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 271, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1420, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1152, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "biomass_mw": {
+     "D+0": {"compared": 177, "nonzero": 177, "changed": 8, "changed_share": 0.0452, "flipped": 0, "mean_abs_mw": 0.085, "net_mean_mw": -0.006, "max_abs_mw": 2.0, "abs_share": 0.000173},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "biomass_curtailed_mw": {
+     "D+0": {"compared": 177, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1440, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "solar_mw": {
+     "D+0": {"compared": 177, "nonzero": 119, "changed": 57, "changed_share": 0.322, "flipped": 0, "mean_abs_mw": 0.729, "net_mean_mw": 0.153, "max_abs_mw": 6.0, "abs_share": 0.000726},
+     "D+1": {"compared": 336, "nonzero": 210, "changed": 13, "changed_share": 0.0387, "flipped": 0, "mean_abs_mw": 0.089, "net_mean_mw": 0.006, "max_abs_mw": 6.0, "abs_share": 0.000149},
+     "D+2": {"compared": 336, "nonzero": 210, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1050, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 900, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "solar_curtailed_mw": {
+     "D+0": {"compared": 177, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1440, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "wind_mw": {
+     "D+0": {"compared": 177, "nonzero": 176, "changed": 31, "changed_share": 0.1751, "flipped": 0, "mean_abs_mw": 0.339, "net_mean_mw": -0.023, "max_abs_mw": 2.0, "abs_share": 0.004685},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 9, "changed_share": 0.0268, "flipped": 0, "mean_abs_mw": 0.054, "net_mean_mw": -0.006, "max_abs_mw": 2.0, "abs_share": 0.000852},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1419, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "wind_curtailed_mw": {
+     "D+0": {"compared": 177, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1440, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "pumped_hydro_mw": {
+     "D+0": {"compared": 177, "nonzero": 177, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1433, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "battery_mw": {
+     "D+0": {"compared": 177, "nonzero": 171, "changed": 10, "changed_share": 0.0565, "flipped": 1, "mean_abs_mw": 0.113, "net_mean_mw": -0.023, "max_abs_mw": 2.0, "abs_share": 0.00744},
+     "D+1": {"compared": 336, "nonzero": 314, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 307, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1585, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1427, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "interconnector_mw": {
+     "D+0": {"compared": 177, "nonzero": 177, "changed": 171, "changed_share": 0.9661, "flipped": 0, "mean_abs_mw": 14.921, "net_mean_mw": 0.638, "max_abs_mw": 172.0, "abs_share": 0.009779},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 47, "changed_share": 0.1399, "flipped": 0, "mean_abs_mw": 2.304, "net_mean_mw": 0.054, "max_abs_mw": 130.0, "abs_share": 0.001289},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "other_mw": {
+     "D+0": {"compared": 177, "nonzero": 177, "changed": 177, "changed_share": 1.0, "flipped": 0, "mean_abs_mw": 59.023, "net_mean_mw": 59.023, "max_abs_mw": 72.0, "abs_share": 0.292387},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 144, "changed_share": 0.4286, "flipped": 0, "mean_abs_mw": 30.405, "net_mean_mw": 30.405, "max_abs_mw": 88.0, "abs_share": 0.149997},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "supply_total_mw": {
+     "D+0": {"compared": 177, "nonzero": 177, "changed": 177, "changed_share": 1.0, "flipped": 0, "mean_abs_mw": 48.181, "net_mean_mw": 43.299, "max_abs_mw": 190.0, "abs_share": 0.003645},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 48, "changed_share": 0.1429, "flipped": 0, "mean_abs_mw": 6.774, "net_mean_mw": 6.143, "max_abs_mw": 130.0, "abs_share": 0.000486},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    }
+   },
+   "blanks": {}
+  },
+  "05": {
+   "name": "Hokuriku",
+   "first_snapshot": "2026-12-10T20:12:19+00:00",
+   "files": 33,
+   "files_changed": 1,
+   "past_month_files_changed": [],
+   "delay": {"fetches": 8, "min_hours": 0.4, "median_hours": 0.7, "max_hours": 0.8, "newest_slot_end": "2026-12-16 00:30"},
+   "columns": {
+    "demand_mw": {"compared": 661, "nonzero": 661, "changed": 613, "changed_share": 0.9274, "flipped": 0, "mean_abs_mw": 3.428, "net_mean_mw": -0.811, "max_abs_mw": 128.0, "abs_share": 0.00112},
+    "nuclear_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "thermal_lng_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_coal_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_oil_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "thermal_other_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_curtailed_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "hydro_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "geothermal_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "biomass_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "biomass_curtailed_mw": {"compared": 661, "nonzero": 6, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "solar_mw": {"compared": 661, "nonzero": 357, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "solar_curtailed_mw": {"compared": 661, "nonzero": 16, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "wind_mw": {"compared": 661, "nonzero": 655, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "wind_curtailed_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "pumped_hydro_mw": {"compared": 661, "nonzero": 112, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "battery_mw": {"compared": 661, "nonzero": 140, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "interconnector_mw": {"compared": 661, "nonzero": 660, "changed": 46, "changed_share": 0.0696, "flipped": 0, "mean_abs_mw": 1.162, "net_mean_mw": -0.036, "max_abs_mw": 128.0, "abs_share": 0.001874},
+    "other_mw": {"compared": 661, "nonzero": 661, "changed": 614, "changed_share": 0.9289, "flipped": 0, "mean_abs_mw": 2.49, "net_mean_mw": -0.838, "max_abs_mw": 15.0, "abs_share": 0.024503},
+    "supply_total_mw": {"compared": 661, "nonzero": 661, "changed": 613, "changed_share": 0.9274, "flipped": 0, "mean_abs_mw": 3.428, "net_mean_mw": -0.811, "max_abs_mw": 128.0, "abs_share": 0.00112}
+   },
+   "by_age": {
+    "demand_mw": {
+     "D+0": {"compared": 179, "nonzero": 179, "changed": 163, "changed_share": 0.9106, "flipped": 0, "mean_abs_mw": 5.648, "net_mean_mw": 2.207, "max_abs_mw": 128.0, "abs_share": 0.001843},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 118, "changed_share": 0.3512, "flipped": 0, "mean_abs_mw": 1.08, "net_mean_mw": 0.789, "max_abs_mw": 19.0, "abs_share": 0.000345},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 144, "changed_share": 0.4286, "flipped": 0, "mean_abs_mw": 1.036, "net_mean_mw": -1.036, "max_abs_mw": 4.0, "abs_share": 0.000324},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 1277, "changed_share": 0.7601, "flipped": 0, "mean_abs_mw": 1.839, "net_mean_mw": -1.808, "max_abs_mw": 8.0, "abs_share": 0.000609},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 1111, "changed_share": 0.7715, "flipped": 0, "mean_abs_mw": 2.388, "net_mean_mw": -1.866, "max_abs_mw": 15.0, "abs_share": 0.00078}
+    },
+    "nuclear_mw": {
+     "D+0": {"compared": 179, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1440, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "thermal_lng_mw": {
+     "D+0": {"compared": 179, "nonzero": 179, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_coal_mw": {
+     "D+0": {"compared": 179, "nonzero": 179, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_oil_mw": {
+     "D+0": {"compared": 179, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1440, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "thermal_other_mw": {
+     "D+0": {"compared": 179, "nonzero": 179, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_curtailed_mw": {
+     "D+0": {"compared": 179, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1440, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "hydro_mw": {
+     "D+0": {"compared": 179, "nonzero": 179, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "geothermal_mw": {
+     "D+0": {"compared": 179, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1440, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "biomass_mw": {
+     "D+0": {"compared": 179, "nonzero": 179, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "biomass_curtailed_mw": {
+     "D+0": {"compared": 179, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 24, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 18, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "solar_mw": {
+     "D+0": {"compared": 179, "nonzero": 93, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 169, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 176, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 937, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 768, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "solar_curtailed_mw": {
+     "D+0": {"compared": 179, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 64, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "wind_mw": {
+     "D+0": {"compared": 179, "nonzero": 179, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1662, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1416, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "wind_curtailed_mw": {
+     "D+0": {"compared": 179, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1440, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "pumped_hydro_mw": {
+     "D+0": {"compared": 179, "nonzero": 41, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 91, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 110, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 241, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 124, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "battery_mw": {
+     "D+0": {"compared": 179, "nonzero": 41, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 84, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 96, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 363, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 227, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "interconnector_mw": {
+     "D+0": {"compared": 179, "nonzero": 179, "changed": 39, "changed_share": 0.2179, "flipped": 0, "mean_abs_mw": 3.933, "net_mean_mw": -0.045, "max_abs_mw": 128.0, "abs_share": 0.005902},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 19, "changed_share": 0.0565, "flipped": 0, "mean_abs_mw": 0.476, "net_mean_mw": -0.048, "max_abs_mw": 16.0, "abs_share": 0.000677},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1675, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1438, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "other_mw": {
+     "D+0": {"compared": 179, "nonzero": 179, "changed": 162, "changed_share": 0.905, "flipped": 0, "mean_abs_mw": 2.324, "net_mean_mw": 2.302, "max_abs_mw": 7.0, "abs_share": 0.01926},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 115, "changed_share": 0.3423, "flipped": 0, "mean_abs_mw": 0.726, "net_mean_mw": 0.726, "max_abs_mw": 4.0, "abs_share": 0.0058},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 144, "changed_share": 0.4286, "flipped": 0, "mean_abs_mw": 1.009, "net_mean_mw": -1.009, "max_abs_mw": 4.0, "abs_share": 0.008097},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 1281, "changed_share": 0.7625, "flipped": 0, "mean_abs_mw": 1.877, "net_mean_mw": -1.846, "max_abs_mw": 8.0, "abs_share": 0.016712},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 1107, "changed_share": 0.7688, "flipped": 0, "mean_abs_mw": 2.425, "net_mean_mw": -1.911, "max_abs_mw": 15.0, "abs_share": 0.035242}
+    },
+    "supply_total_mw": {
+     "D+0": {"compared": 179, "nonzero": 179, "changed": 163, "changed_share": 0.9106, "flipped": 0, "mean_abs_mw": 5.648, "net_mean_mw": 2.207, "max_abs_mw": 128.0, "abs_share": 0.001843},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 118, "changed_share": 0.3512, "flipped": 0, "mean_abs_mw": 1.08, "net_mean_mw": 0.789, "max_abs_mw": 19.0, "abs_share": 0.000345},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 144, "changed_share": 0.4286, "flipped": 0, "mean_abs_mw": 1.036, "net_mean_mw": -1.036, "max_abs_mw": 4.0, "abs_share": 0.000324},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 1277, "changed_share": 0.7601, "flipped": 0, "mean_abs_mw": 1.839, "net_mean_mw": -1.808, "max_abs_mw": 8.0, "abs_share": 0.000609},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 1111, "changed_share": 0.7715, "flipped": 0, "mean_abs_mw": 2.388, "net_mean_mw": -1.866, "max_abs_mw": 15.0, "abs_share": 0.00078}
+    }
+   },
+   "blanks": {}
+  },
+  "06": {
+   "name": "Kansai",
+   "first_snapshot": "2026-12-10T20:12:19+00:00",
+   "files": 33,
+   "files_changed": 1,
+   "past_month_files_changed": [],
+   "delay": {"fetches": 8, "min_hours": 0.5, "median_hours": 0.7, "max_hours": 0.9, "newest_slot_end": "2026-12-16 00:30"},
+   "columns": {
+    "demand_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "nuclear_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_lng_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_coal_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_oil_mw": {"compared": 661, "nonzero": 466, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_other_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "hydro_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "geothermal_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "biomass_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "solar_mw": {"compared": 661, "nonzero": 281, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "solar_curtailed_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "wind_mw": {"compared": 661, "nonzero": 615, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "wind_curtailed_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "pumped_hydro_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "battery_mw": {"compared": 661, "nonzero": 515, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "interconnector_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "other_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "supply_total_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+   },
+   "by_age": {
+    "demand_mw": {
+     "D+0": {"compared": 178, "nonzero": 178, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "nuclear_mw": {
+     "D+0": {"compared": 178, "nonzero": 178, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_lng_mw": {
+     "D+0": {"compared": 178, "nonzero": 178, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_coal_mw": {
+     "D+0": {"compared": 178, "nonzero": 178, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_oil_mw": {
+     "D+0": {"compared": 178, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 138, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 190, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1527, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1407, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_other_mw": {
+     "D+0": {"compared": 178, "nonzero": 178, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "hydro_mw": {
+     "D+0": {"compared": 178, "nonzero": 178, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "geothermal_mw": {
+     "D+0": {"compared": 178, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1440, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "biomass_mw": {
+     "D+0": {"compared": 178, "nonzero": 178, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "solar_mw": {
+     "D+0": {"compared": 178, "nonzero": 80, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 140, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 140, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 695, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 612, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "solar_curtailed_mw": {
+     "D+0": {"compared": 178, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1440, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "wind_mw": {
+     "D+0": {"compared": 178, "nonzero": 175, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 320, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 330, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1579, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1244, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "wind_curtailed_mw": {
+     "D+0": {"compared": 178, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1440, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "pumped_hydro_mw": {
+     "D+0": {"compared": 178, "nonzero": 178, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "battery_mw": {
+     "D+0": {"compared": 178, "nonzero": 121, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 254, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 266, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1367, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1095, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "interconnector_mw": {
+     "D+0": {"compared": 178, "nonzero": 178, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "other_mw": {
+     "D+0": {"compared": 178, "nonzero": 178, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "supply_total_mw": {
+     "D+0": {"compared": 178, "nonzero": 178, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1440, "nonzero": 1440, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    }
+   },
+   "blanks": {}
+  },
+  "07": {
+   "name": "Chugoku",
+   "first_snapshot": "2026-12-10T20:12:19+00:00",
+   "files": 33,
+   "files_changed": 2,
+   "past_month_files_changed": ["eria_jukyu_202611_07.csv"],
+   "delay": {"fetches": 8, "min_hours": 0.2, "median_hours": 0.3, "max_hours": 0.5, "newest_slot_end": "2026-12-16 01:00"},
+   "columns": {
+    "demand_mw": {"compared": 2102, "nonzero": 2102, "changed": 353, "changed_share": 0.1679, "flipped": 0, "mean_abs_mw": 1.894, "net_mean_mw": -1.78, "max_abs_mw": 89.0, "abs_share": 0.000304},
+    "nuclear_mw": {"compared": 2102, "nonzero": 2102, "changed": 16, "changed_share": 0.0076, "flipped": 0, "mean_abs_mw": 0.01, "net_mean_mw": 0.002, "max_abs_mw": 2.0, "abs_share": 1.3e-05},
+    "thermal_lng_mw": {"compared": 2102, "nonzero": 2102, "changed": 2, "changed_share": 0.001, "flipped": 0, "mean_abs_mw": 0.056, "net_mean_mw": -0.056, "max_abs_mw": 80.0, "abs_share": 7.5e-05},
+    "thermal_coal_mw": {"compared": 2102, "nonzero": 2102, "changed": 150, "changed_share": 0.0714, "flipped": 0, "mean_abs_mw": 0.575, "net_mean_mw": -0.216, "max_abs_mw": 24.0, "abs_share": 0.000176},
+    "thermal_oil_mw": {"compared": 2102, "nonzero": 2102, "changed": 119, "changed_share": 0.0566, "flipped": 0, "mean_abs_mw": 0.068, "net_mean_mw": 0.007, "max_abs_mw": 2.0, "abs_share": 0.000482},
+    "thermal_other_mw": {"compared": 2102, "nonzero": 2102, "changed": 124, "changed_share": 0.059, "flipped": 0, "mean_abs_mw": 0.118, "net_mean_mw": 0.047, "max_abs_mw": 5.0, "abs_share": 0.000216},
+    "thermal_curtailed_mw": {"compared": 2102, "nonzero": 219, "changed": 2, "changed_share": 0.001, "flipped": 0, "mean_abs_mw": 0.042, "net_mean_mw": -0.042, "max_abs_mw": 64.0, "abs_share": 0.001779},
+    "hydro_mw": {"compared": 2102, "nonzero": 2102, "changed": 157, "changed_share": 0.0747, "flipped": 0, "mean_abs_mw": 0.652, "net_mean_mw": 0.652, "max_abs_mw": 11.0, "abs_share": 0.00197},
+    "geothermal_mw": {"compared": 2102, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "biomass_mw": {"compared": 2102, "nonzero": 2102, "changed": 157, "changed_share": 0.0747, "flipped": 0, "mean_abs_mw": 0.203, "net_mean_mw": -0.203, "max_abs_mw": 3.0, "abs_share": 0.000726},
+    "biomass_curtailed_mw": {"compared": 2102, "nonzero": 129, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "solar_mw": {"compared": 2102, "nonzero": 927, "changed": 98, "changed_share": 0.0466, "flipped": 16, "mean_abs_mw": 0.195, "net_mean_mw": -0.153, "max_abs_mw": 21.0, "abs_share": 0.000285},
+    "solar_curtailed_mw": {"compared": 2102, "nonzero": 31, "changed": 2, "changed_share": 0.001, "flipped": 0, "mean_abs_mw": 0.02, "net_mean_mw": -0.02, "max_abs_mw": 21.0, "abs_share": 0.002517},
+    "wind_mw": {"compared": 2102, "nonzero": 2091, "changed": 337, "changed_share": 0.1603, "flipped": 0, "mean_abs_mw": 1.098, "net_mean_mw": -1.076, "max_abs_mw": 11.0, "abs_share": 0.022083},
+    "wind_curtailed_mw": {"compared": 2102, "nonzero": 16, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "pumped_hydro_mw": {"compared": 2102, "nonzero": 1576, "changed": 85, "changed_share": 0.0404, "flipped": 0, "mean_abs_mw": 0.108, "net_mean_mw": -0.004, "max_abs_mw": 8.0, "abs_share": 0.000336},
+    "battery_mw": {"compared": 2102, "nonzero": 912, "changed": 157, "changed_share": 0.0747, "flipped": 89, "mean_abs_mw": 0.755, "net_mean_mw": -0.755, "max_abs_mw": 12.0, "abs_share": 0.064234},
+    "interconnector_mw": {"compared": 2102, "nonzero": 2098, "changed": 2, "changed_share": 0.001, "flipped": 0, "mean_abs_mw": 0.002, "net_mean_mw": -0.002, "max_abs_mw": 2.0, "abs_share": 3e-06},
+    "other_mw": {"compared": 2102, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "supply_total_mw": {"compared": 2102, "nonzero": 2102, "changed": 353, "changed_share": 0.1679, "flipped": 0, "mean_abs_mw": 1.885, "net_mean_mw": -1.754, "max_abs_mw": 90.0, "abs_share": 0.000302}
+   },
+   "by_age": {
+    "demand_mw": {
+     "D+0": {"compared": 184, "nonzero": 184, "changed": 180, "changed_share": 0.9783, "flipped": 0, "mean_abs_mw": 14.592, "net_mean_mw": -12.549, "max_abs_mw": 89.0, "abs_share": 0.002416},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 217, "changed_share": 0.6458, "flipped": 0, "mean_abs_mw": 4.065, "net_mean_mw": -4.065, "max_abs_mw": 11.0, "abs_share": 0.000655},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 167, "changed_share": 0.497, "flipped": 0, "mean_abs_mw": 3.964, "net_mean_mw": -3.964, "max_abs_mw": 11.0, "abs_share": 0.000636},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 338, "changed_share": 0.2012, "flipped": 0, "mean_abs_mw": 1.74, "net_mean_mw": -1.74, "max_abs_mw": 30.0, "abs_share": 0.000281},
+     "D+8 and later": {"compared": 11520, "nonzero": 11520, "changed": 6, "changed_share": 0.0005, "flipped": 0, "mean_abs_mw": 0.001, "net_mean_mw": 0.001, "max_abs_mw": 2.0, "abs_share": 0.0}
+    },
+    "nuclear_mw": {
+     "D+0": {"compared": 184, "nonzero": 184, "changed": 18, "changed_share": 0.0978, "flipped": 0, "mean_abs_mw": 0.141, "net_mean_mw": 0.043, "max_abs_mw": 2.0, "abs_share": 0.000174},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 5, "changed_share": 0.0149, "flipped": 0, "mean_abs_mw": 0.018, "net_mean_mw": 0.018, "max_abs_mw": 2.0, "abs_share": 2.2e-05},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 5, "changed_share": 0.0149, "flipped": 0, "mean_abs_mw": 0.018, "net_mean_mw": 0.018, "max_abs_mw": 2.0, "abs_share": 2.2e-05},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 11520, "nonzero": 11520, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_lng_mw": {
+     "D+0": {"compared": 184, "nonzero": 184, "changed": 2, "changed_share": 0.0109, "flipped": 0, "mean_abs_mw": 0.641, "net_mean_mw": -0.641, "max_abs_mw": 80.0, "abs_share": 0.002157},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 11520, "nonzero": 11520, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_coal_mw": {
+     "D+0": {"compared": 184, "nonzero": 184, "changed": 173, "changed_share": 0.9402, "flipped": 0, "mean_abs_mw": 7.799, "net_mean_mw": -1.777, "max_abs_mw": 24.0, "abs_share": 0.002057},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 11520, "nonzero": 11520, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_oil_mw": {
+     "D+0": {"compared": 184, "nonzero": 184, "changed": 135, "changed_share": 0.7337, "flipped": 0, "mean_abs_mw": 0.886, "net_mean_mw": 0.092, "max_abs_mw": 2.0, "abs_share": 0.005963},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 11520, "nonzero": 11520, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_other_mw": {
+     "D+0": {"compared": 184, "nonzero": 184, "changed": 141, "changed_share": 0.7663, "flipped": 0, "mean_abs_mw": 1.533, "net_mean_mw": 0.598, "max_abs_mw": 5.0, "abs_share": 0.002004},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 11520, "nonzero": 11520, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_curtailed_mw": {
+     "D+0": {"compared": 184, "nonzero": 15, "changed": 2, "changed_share": 0.0109, "flipped": 0, "mean_abs_mw": 0.478, "net_mean_mw": -0.478, "max_abs_mw": 64.0, "abs_share": 0.020123},
+     "D+1": {"compared": 336, "nonzero": 15, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 30, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 33, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 11520, "nonzero": 1395, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "hydro_mw": {
+     "D+0": {"compared": 184, "nonzero": 184, "changed": 180, "changed_share": 0.9783, "flipped": 0, "mean_abs_mw": 8.549, "net_mean_mw": 8.549, "max_abs_mw": 11.0, "abs_share": 0.017766},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 11520, "nonzero": 11520, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "geothermal_mw": {
+     "D+0": {"compared": 184, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 11520, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "biomass_mw": {
+     "D+0": {"compared": 184, "nonzero": 184, "changed": 180, "changed_share": 0.9783, "flipped": 0, "mean_abs_mw": 2.679, "net_mean_mw": -2.679, "max_abs_mw": 3.0, "abs_share": 0.009123},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 11520, "nonzero": 11520, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "biomass_curtailed_mw": {
+     "D+0": {"compared": 184, "nonzero": 9, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 336, "nonzero": 9, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 18, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 24, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 11520, "nonzero": 816, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "solar_mw": {
+     "D+0": {"compared": 184, "nonzero": 81, "changed": 94, "changed_share": 0.5109, "flipped": 18, "mean_abs_mw": 2.082, "net_mean_mw": -1.69, "max_abs_mw": 21.0, "abs_share": 0.003573},
+     "D+1": {"compared": 336, "nonzero": 141, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 142, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 700, "changed": 12, "changed_share": 0.0071, "flipped": 0, "mean_abs_mw": 0.031, "net_mean_mw": -0.019, "max_abs_mw": 21.0, "abs_share": 8.1e-05},
+     "D+8 and later": {"compared": 11520, "nonzero": 5122, "changed": 6, "changed_share": 0.0005, "flipped": 6, "mean_abs_mw": 0.002, "net_mean_mw": 0.002, "max_abs_mw": 3.0, "abs_share": 2e-06}
+    },
+    "solar_curtailed_mw": {
+     "D+0": {"compared": 184, "nonzero": 2, "changed": 2, "changed_share": 0.0109, "flipped": 0, "mean_abs_mw": 0.223, "net_mean_mw": -0.223, "max_abs_mw": 21.0, "abs_share": 0.121662},
+     "D+1": {"compared": 336, "nonzero": 2, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 4, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 11520, "nonzero": 203, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "wind_mw": {
+     "D+0": {"compared": 184, "nonzero": 184, "changed": 166, "changed_share": 0.9022, "flipped": 0, "mean_abs_mw": 4.799, "net_mean_mw": -4.473, "max_abs_mw": 11.0, "abs_share": 0.099426},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 217, "changed_share": 0.6458, "flipped": 0, "mean_abs_mw": 4.06, "net_mean_mw": -4.06, "max_abs_mw": 11.0, "abs_share": 0.123696},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 167, "changed_share": 0.497, "flipped": 0, "mean_abs_mw": 4.006, "net_mean_mw": -4.006, "max_abs_mw": 11.0, "abs_share": 0.078654},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 338, "changed_share": 0.2012, "flipped": 0, "mean_abs_mw": 1.721, "net_mean_mw": -1.721, "max_abs_mw": 11.0, "abs_share": 0.039228},
+     "D+8 and later": {"compared": 11520, "nonzero": 11443, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "wind_curtailed_mw": {
+     "D+0": {"compared": 184, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 11520, "nonzero": 112, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "pumped_hydro_mw": {
+     "D+0": {"compared": 184, "nonzero": 170, "changed": 93, "changed_share": 0.5054, "flipped": 0, "mean_abs_mw": 1.321, "net_mean_mw": -0.092, "max_abs_mw": 8.0, "abs_share": 0.004133},
+     "D+1": {"compared": 336, "nonzero": 308, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 288, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1474, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 11520, "nonzero": 8198, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "battery_mw": {
+     "D+0": {"compared": 184, "nonzero": 78, "changed": 180, "changed_share": 0.9783, "flipped": 106, "mean_abs_mw": 10.12, "net_mean_mw": -10.12, "max_abs_mw": 12.0, "abs_share": 0.822802},
+     "D+1": {"compared": 336, "nonzero": 152, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 161, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 743, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 11520, "nonzero": 4936, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "interconnector_mw": {
+     "D+0": {"compared": 184, "nonzero": 184, "changed": 2, "changed_share": 0.0109, "flipped": 0, "mean_abs_mw": 0.022, "net_mean_mw": -0.022, "max_abs_mw": 2.0, "abs_share": 2e-05},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1677, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 11520, "nonzero": 11495, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "other_mw": {
+     "D+0": {"compared": 184, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 336, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 11520, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "supply_total_mw": {
+     "D+0": {"compared": 184, "nonzero": 184, "changed": 180, "changed_share": 0.9783, "flipped": 0, "mean_abs_mw": 14.451, "net_mean_mw": -12.168, "max_abs_mw": 90.0, "abs_share": 0.002392},
+     "D+1": {"compared": 336, "nonzero": 336, "changed": 217, "changed_share": 0.6458, "flipped": 0, "mean_abs_mw": 4.042, "net_mean_mw": -4.042, "max_abs_mw": 11.0, "abs_share": 0.000651},
+     "D+2": {"compared": 336, "nonzero": 336, "changed": 167, "changed_share": 0.497, "flipped": 0, "mean_abs_mw": 3.988, "net_mean_mw": -3.988, "max_abs_mw": 11.0, "abs_share": 0.00064},
+     "D+3 to D+7": {"compared": 1680, "nonzero": 1680, "changed": 338, "changed_share": 0.2012, "flipped": 0, "mean_abs_mw": 1.74, "net_mean_mw": -1.74, "max_abs_mw": 30.0, "abs_share": 0.000281},
+     "D+8 and later": {"compared": 11520, "nonzero": 11520, "changed": 6, "changed_share": 0.0005, "flipped": 0, "mean_abs_mw": 0.002, "net_mean_mw": 0.002, "max_abs_mw": 3.0, "abs_share": 0.0}
+    }
+   },
+   "blanks": {}
+  },
+  "08": {
+   "name": "Shikoku",
+   "first_snapshot": "2026-12-10T19:51:08+00:00",
+   "files": 34,
+   "files_changed": 1,
+   "past_month_files_changed": [],
+   "delay": {"fetches": 9, "min_hours": 0.3, "median_hours": 0.5, "max_hours": 0.7, "newest_slot_end": "2026-12-16 00:30"},
+   "columns": {
+    "demand_mw": {"compared": 661, "nonzero": 661, "changed": 95, "changed_share": 0.1437, "flipped": 0, "mean_abs_mw": 0.877, "net_mean_mw": -0.145, "max_abs_mw": 60.0, "abs_share": 0.000324},
+    "nuclear_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_lng_mw": {"compared": 661, "nonzero": 661, "changed": 3, "changed_share": 0.0045, "flipped": 0, "mean_abs_mw": 0.005, "net_mean_mw": -0.002, "max_abs_mw": 1.0, "abs_share": 2.8e-05},
+    "thermal_coal_mw": {"compared": 661, "nonzero": 661, "changed": 11, "changed_share": 0.0166, "flipped": 0, "mean_abs_mw": 0.024, "net_mean_mw": -0.006, "max_abs_mw": 2.0, "abs_share": 1.2e-05},
+    "thermal_oil_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "thermal_other_mw": {"compared": 661, "nonzero": 661, "changed": 28, "changed_share": 0.0424, "flipped": 0, "mean_abs_mw": 0.41, "net_mean_mw": -0.05, "max_abs_mw": 60.0, "abs_share": 0.001794},
+    "hydro_mw": {"compared": 661, "nonzero": 661, "changed": 28, "changed_share": 0.0424, "flipped": 0, "mean_abs_mw": 0.085, "net_mean_mw": -0.085, "max_abs_mw": 2.0, "abs_share": 0.00025},
+    "biomass_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "solar_mw": {"compared": 661, "nonzero": 280, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "solar_curtailed_mw": {"compared": 661, "nonzero": 11, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "wind_mw": {"compared": 661, "nonzero": 652, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "wind_curtailed_mw": {"compared": 661, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+    "pumped_hydro_mw": {"compared": 661, "nonzero": 411, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "battery_mw": {"compared": 661, "nonzero": 371, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "interconnector_mw": {"compared": 661, "nonzero": 661, "changed": 83, "changed_share": 0.1256, "flipped": 0, "mean_abs_mw": 0.499, "net_mean_mw": 0.003, "max_abs_mw": 6.0, "abs_share": 0.000308},
+    "supply_total_mw": {"compared": 661, "nonzero": 661, "changed": 95, "changed_share": 0.1437, "flipped": 0, "mean_abs_mw": 0.877, "net_mean_mw": -0.145, "max_abs_mw": 60.0, "abs_share": 0.000324}
+   },
+   "by_age": {
+    "demand_mw": {
+     "D+0": {"compared": 190, "nonzero": 190, "changed": 122, "changed_share": 0.6421, "flipped": 0, "mean_abs_mw": 3.621, "net_mean_mw": -0.737, "max_abs_mw": 60.0, "abs_share": 0.00139},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "nuclear_mw": {
+     "D+0": {"compared": 190, "nonzero": 190, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_lng_mw": {
+     "D+0": {"compared": 190, "nonzero": 190, "changed": 9, "changed_share": 0.0474, "flipped": 0, "mean_abs_mw": 0.047, "net_mean_mw": -0.016, "max_abs_mw": 1.0, "abs_share": 0.000255},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_coal_mw": {
+     "D+0": {"compared": 190, "nonzero": 190, "changed": 27, "changed_share": 0.1421, "flipped": 0, "mean_abs_mw": 0.2, "net_mean_mw": -0.011, "max_abs_mw": 2.0, "abs_share": 0.00014},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_oil_mw": {
+     "D+0": {"compared": 190, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 384, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 384, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1584, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "thermal_other_mw": {
+     "D+0": {"compared": 190, "nonzero": 190, "changed": 40, "changed_share": 0.2105, "flipped": 0, "mean_abs_mw": 1.532, "net_mean_mw": -0.258, "max_abs_mw": 60.0, "abs_share": 0.006346},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "hydro_mw": {
+     "D+0": {"compared": 190, "nonzero": 190, "changed": 38, "changed_share": 0.2, "flipped": 0, "mean_abs_mw": 0.4, "net_mean_mw": -0.4, "max_abs_mw": 2.0, "abs_share": 0.001013},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "biomass_mw": {
+     "D+0": {"compared": 190, "nonzero": 190, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "solar_mw": {
+     "D+0": {"compared": 190, "nonzero": 80, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 160, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 160, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 800, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 660, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "solar_curtailed_mw": {
+     "D+0": {"compared": 190, "nonzero": 5, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 5, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 10, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1584, "nonzero": 48, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "wind_mw": {
+     "D+0": {"compared": 190, "nonzero": 190, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1892, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1540, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "wind_curtailed_mw": {
+     "D+0": {"compared": 190, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+1": {"compared": 384, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+2": {"compared": 384, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1584, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "pumped_hydro_mw": {
+     "D+0": {"compared": 190, "nonzero": 104, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 253, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 223, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1208, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1208, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "battery_mw": {
+     "D+0": {"compared": 190, "nonzero": 82, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 384, "nonzero": 206, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 239, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1194, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 887, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "interconnector_mw": {
+     "D+0": {"compared": 190, "nonzero": 190, "changed": 110, "changed_share": 0.5789, "flipped": 0, "mean_abs_mw": 2.242, "net_mean_mw": 0.053, "max_abs_mw": 6.0, "abs_share": 0.00185},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "supply_total_mw": {
+     "D+0": {"compared": 190, "nonzero": 190, "changed": 122, "changed_share": 0.6421, "flipped": 0, "mean_abs_mw": 3.621, "net_mean_mw": -0.737, "max_abs_mw": 60.0, "abs_share": 0.00139},
+     "D+1": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 384, "nonzero": 384, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 1920, "nonzero": 1920, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1584, "nonzero": 1584, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    }
+   },
+   "blanks": {
+    "thermal_curtailed_mw": {"filled": 661, "blanked": 0},
+    "biomass_curtailed_mw": {"filled": 661, "blanked": 0}
+   }
+  },
+  "09": {
+   "name": "Kyushu",
+   "first_snapshot": "2026-12-08T19:47:14+00:00",
+   "files": 34,
+   "files_changed": 1,
+   "past_month_files_changed": [],
+   "delay": {"fetches": 12, "min_hours": 0.3, "median_hours": 0.5, "max_hours": 0.7, "newest_slot_end": "2026-12-16 00:30"},
+   "columns": {
+    "demand_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "nuclear_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_lng_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_coal_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_oil_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "thermal_other_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "hydro_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "geothermal_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "biomass_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "solar_mw": {"compared": 661, "nonzero": 495, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "solar_curtailed_mw": {"compared": 661, "nonzero": 47, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "wind_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "wind_curtailed_mw": {"compared": 661, "nonzero": 16, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "pumped_hydro_mw": {"compared": 661, "nonzero": 406, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "battery_mw": {"compared": 661, "nonzero": 624, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "interconnector_mw": {"compared": 661, "nonzero": 659, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "other_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+    "supply_total_mw": {"compared": 661, "nonzero": 661, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+   },
+   "by_age": {
+    "demand_mw": {
+     "D+0": {"compared": 268, "nonzero": 268, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 2640, "nonzero": 2640, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1776, "nonzero": 1776, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "nuclear_mw": {
+     "D+0": {"compared": 268, "nonzero": 268, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 2640, "nonzero": 2640, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1776, "nonzero": 1776, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_lng_mw": {
+     "D+0": {"compared": 268, "nonzero": 268, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 2640, "nonzero": 2640, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1776, "nonzero": 1776, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_coal_mw": {
+     "D+0": {"compared": 268, "nonzero": 268, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 2640, "nonzero": 2640, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1776, "nonzero": 1776, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_oil_mw": {
+     "D+0": {"compared": 268, "nonzero": 268, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 2640, "nonzero": 2640, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1776, "nonzero": 1776, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "thermal_other_mw": {
+     "D+0": {"compared": 268, "nonzero": 268, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 2640, "nonzero": 2640, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1776, "nonzero": 1776, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "hydro_mw": {
+     "D+0": {"compared": 268, "nonzero": 268, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 2640, "nonzero": 2640, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1776, "nonzero": 1776, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "geothermal_mw": {
+     "D+0": {"compared": 268, "nonzero": 268, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 2640, "nonzero": 2640, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1776, "nonzero": 1776, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "biomass_mw": {
+     "D+0": {"compared": 268, "nonzero": 268, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 2640, "nonzero": 2640, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1776, "nonzero": 1776, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "solar_mw": {
+     "D+0": {"compared": 268, "nonzero": 180, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 528, "nonzero": 315, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 528, "nonzero": 328, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 2640, "nonzero": 1931, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1776, "nonzero": 1532, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "solar_curtailed_mw": {
+     "D+0": {"compared": 268, "nonzero": 10, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 528, "nonzero": 10, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 528, "nonzero": 20, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 2640, "nonzero": 170, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1776, "nonzero": 237, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "wind_mw": {
+     "D+0": {"compared": 268, "nonzero": 268, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 2640, "nonzero": 2640, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1776, "nonzero": 1776, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "wind_curtailed_mw": {
+     "D+0": {"compared": 268, "nonzero": 16, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 528, "nonzero": 16, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 528, "nonzero": 32, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 2640, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null},
+     "D+8 and later": {"compared": 1776, "nonzero": 0, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": null}
+    },
+    "pumped_hydro_mw": {
+     "D+0": {"compared": 268, "nonzero": 143, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 528, "nonzero": 308, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 528, "nonzero": 304, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 2640, "nonzero": 1549, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1776, "nonzero": 1249, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "battery_mw": {
+     "D+0": {"compared": 268, "nonzero": 255, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 528, "nonzero": 506, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 528, "nonzero": 492, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 2640, "nonzero": 2496, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1776, "nonzero": 1659, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "interconnector_mw": {
+     "D+0": {"compared": 268, "nonzero": 265, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 528, "nonzero": 525, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 528, "nonzero": 524, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 2640, "nonzero": 2636, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1776, "nonzero": 1776, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "other_mw": {
+     "D+0": {"compared": 268, "nonzero": 268, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 2640, "nonzero": 2640, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1776, "nonzero": 1776, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    },
+    "supply_total_mw": {
+     "D+0": {"compared": 268, "nonzero": 268, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+1": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+2": {"compared": 528, "nonzero": 528, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+3 to D+7": {"compared": 2640, "nonzero": 2640, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0},
+     "D+8 and later": {"compared": 1776, "nonzero": 1776, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0}
+    }
+   },
+   "blanks": {}
+  }
+ },
+ "settled_check": {
+  "solar_mw": {"compared": 39216, "nonzero": 19507, "changed": 18, "changed_share": 0.0005, "flipped": 0, "mean_abs_mw": 0.002, "net_mean_mw": -0.0, "max_abs_mw": 21.0, "abs_share": 3e-06, "worst_area": "07", "worst_area_abs_share": 7e-06},
+  "solar_curtailed_mw": {"compared": 39216, "nonzero": 804, "changed": 0, "changed_share": 0.0, "flipped": 0, "mean_abs_mw": 0.0, "net_mean_mw": 0.0, "max_abs_mw": 0.0, "abs_share": 0.0, "worst_area": null, "worst_area_abs_share": null},
+  "wind_mw": {"compared": 39216, "nonzero": 38701, "changed": 505, "changed_share": 0.0129, "flipped": 0, "mean_abs_mw": 0.108, "net_mean_mw": -0.108, "max_abs_mw": 11.0, "abs_share": 0.001074, "worst_area": "07", "worst_area_abs_share": 0.006159},
+  "demand_mw": {"compared": 39216, "nonzero": 39216, "changed": 3057, "changed_share": 0.078, "flipped": 0, "mean_abs_mw": 0.292, "net_mean_mw": -0.263, "max_abs_mw": 30.0, "abs_share": 3e-05, "worst_area": "05", "worst_area_abs_share": 0.000652}
+ },
+ "events": [
+  {"seen_at": "2026-12-11T11:44:04+00:00", "area": "04", "file": "eria_jukyu_202612_04.csv", "slots_changed": 49, "oldest_day": "2026-12-10", "reaches_back_days": 1, "columns": ["thermal_lng_mw", "thermal_coal_mw", "hydro_mw", "solar_mw", "wind_mw", "interconnector_mw", "other_mw"], "max_abs_mw": 88.0, "max_column": "hydro_mw", "max_slot": "2026-12-10 19:00"},
+  {"seen_at": "2026-12-11T11:44:04+00:00", "area": "05", "file": "eria_jukyu_202612_05.csv", "slots_changed": 48, "oldest_day": "2026-12-10", "reaches_back_days": 1, "columns": ["demand_mw", "interconnector_mw", "other_mw", "supply_total_mw"], "max_abs_mw": 8.0, "max_column": "demand_mw", "max_slot": "2026-12-10 19:30"},
+  {"seen_at": "2026-12-11T11:44:04+00:00", "area": "07", "file": "eria_jukyu_202612_07.csv", "slots_changed": 172, "oldest_day": "2026-12-06", "reaches_back_days": 5, "columns": ["demand_mw", "solar_mw", "wind_mw", "supply_total_mw"], "max_abs_mw": 30.0, "max_column": "demand_mw", "max_slot": "2026-12-07 14:00"},
+  {"seen_at": "2026-12-11T11:44:04+00:00", "area": "08", "file": "eria_jukyu_202612_08.csv", "slots_changed": 10, "oldest_day": "2026-12-11", "reaches_back_days": 0, "columns": ["demand_mw", "thermal_lng_mw", "thermal_coal_mw", "thermal_other_mw", "hydro_mw", "interconnector_mw", "supply_total_mw"], "max_abs_mw": 6.0, "max_column": "demand_mw", "max_slot": "2026-12-11 04:00"},
+  {"seen_at": "2026-12-12T12:00:14+00:00", "area": "04", "file": "eria_jukyu_202612_04.csv", "slots_changed": 40, "oldest_day": "2026-12-11", "reaches_back_days": 1, "columns": ["demand_mw", "hydro_mw", "biomass_mw", "solar_mw", "wind_mw", "interconnector_mw", "other_mw", "supply_total_mw"], "max_abs_mw": 72.0, "max_column": "demand_mw", "max_slot": "2026-12-11 14:00"},
+  {"seen_at": "2026-12-12T12:00:14+00:00", "area": "05", "file": "eria_jukyu_202612_05.csv", "slots_changed": 38, "oldest_day": "2026-12-11", "reaches_back_days": 1, "columns": ["demand_mw", "interconnector_mw", "other_mw", "supply_total_mw"], "max_abs_mw": 10.0, "max_column": "demand_mw", "max_slot": "2026-12-11 14:00"},
+  {"seen_at": "2026-12-12T12:00:14+00:00", "area": "07", "file": "eria_jukyu_202612_07.csv", "slots_changed": 41, "oldest_day": "2026-12-11", "reaches_back_days": 1, "columns": ["demand_mw", "nuclear_mw", "thermal_coal_mw", "thermal_oil_mw", "thermal_other_mw", "hydro_mw", "biomass_mw", "solar_mw", "wind_mw", "pumped_hydro_mw", "battery_mw", "interconnector_mw", "supply_total_mw"], "max_abs_mw": 24.0, "max_column": "thermal_coal_mw", "max_slot": "2026-12-11 03:30"},
+  {"seen_at": "2026-12-12T12:00:14+00:00", "area": "08", "file": "eria_jukyu_202612_08.csv", "slots_changed": 21, "oldest_day": "2026-12-11", "reaches_back_days": 1, "columns": ["demand_mw", "thermal_coal_mw", "thermal_other_mw", "hydro_mw", "interconnector_mw", "supply_total_mw"], "max_abs_mw": 60.0, "max_column": "demand_mw", "max_slot": "2026-12-11 16:30"},
+  {"seen_at": "2026-12-13T09:50:19+00:00", "area": "04", "file": "eria_jukyu_202612_04.csv", "slots_changed": 40, "oldest_day": "2026-12-12", "reaches_back_days": 1, "columns": ["demand_mw", "hydro_mw", "solar_mw", "wind_mw", "battery_mw", "interconnector_mw", "other_mw", "supply_total_mw"], "max_abs_mw": 90.0, "max_column": "demand_mw", "max_slot": "2026-12-12 19:00"},
+  {"seen_at": "2026-12-13T09:50:19+00:00", "area": "05", "file": "eria_jukyu_202612_05.csv", "slots_changed": 41, "oldest_day": "2026-12-12", "reaches_back_days": 1, "columns": ["demand_mw", "interconnector_mw", "other_mw", "supply_total_mw"], "max_abs_mw": 11.0, "max_column": "demand_mw", "max_slot": "2026-12-12 19:30"},
+  {"seen_at": "2026-12-13T09:50:19+00:00", "area": "07", "file": "eria_jukyu_202612_07.csv", "slots_changed": 41, "oldest_day": "2026-12-12", "reaches_back_days": 1, "columns": ["demand_mw", "thermal_coal_mw", "thermal_oil_mw", "thermal_other_mw", "thermal_curtailed_mw", "hydro_mw", "biomass_mw", "solar_mw", "solar_curtailed_mw", "wind_mw", "pumped_hydro_mw", "battery_mw", "supply_total_mw"], "max_abs_mw": 64.0, "max_column": "thermal_curtailed_mw", "max_slot": "2026-12-12 10:00"},
+  {"seen_at": "2026-12-13T09:50:19+00:00", "area": "08", "file": "eria_jukyu_202612_08.csv", "slots_changed": 21, "oldest_day": "2026-12-12", "reaches_back_days": 1, "columns": ["demand_mw", "thermal_other_mw", "hydro_mw", "interconnector_mw", "supply_total_mw"], "max_abs_mw": 6.0, "max_column": "demand_mw", "max_slot": "2026-12-12 18:30"},
+  {"seen_at": "2026-12-13T18:50:30+00:00", "area": "05", "file": "eria_jukyu_202612_05.csv", "slots_changed": 11, "oldest_day": "2026-12-13", "reaches_back_days": 1, "columns": ["demand_mw", "interconnector_mw", "supply_total_mw"], "max_abs_mw": 128.0, "max_column": "demand_mw", "max_slot": "2026-12-13 15:30"},
+  {"seen_at": "2026-12-13T18:50:30+00:00", "area": "07", "file": "eria_jukyu_202612_07.csv", "slots_changed": 37, "oldest_day": "2026-12-13", "reaches_back_days": 1, "columns": ["demand_mw", "nuclear_mw", "thermal_coal_mw", "thermal_oil_mw", "thermal_other_mw", "hydro_mw", "biomass_mw", "solar_mw", "wind_mw", "pumped_hydro_mw", "battery_mw", "supply_total_mw"], "max_abs_mw": 37.0, "max_column": "demand_mw", "max_slot": "2026-12-13 17:00"},
+  {"seen_at": "2026-12-13T18:50:30+00:00", "area": "08", "file": "eria_jukyu_202612_08.csv", "slots_changed": 23, "oldest_day": "2026-12-13", "reaches_back_days": 1, "columns": ["demand_mw", "thermal_other_mw", "hydro_mw", "interconnector_mw", "supply_total_mw"], "max_abs_mw": 14.0, "max_column": "demand_mw", "max_slot": "2026-12-13 12:00"},
+  {"seen_at": "2026-12-14T10:09:18+00:00", "area": "01", "file": "eria_jukyu_202612_01.csv", "slots_changed": 2, "oldest_day": "2026-12-01", "reaches_back_days": 13, "columns": ["demand_mw", "thermal_coal_mw", "supply_total_mw"], "max_abs_mw": 22.0, "max_column": "demand_mw", "max_slot": "2026-12-01 11:00"},
+  {"seen_at": "2026-12-14T10:09:18+00:00", "area": "04", "file": "eria_jukyu_202612_04.csv", "slots_changed": 48, "oldest_day": "2026-12-13", "reaches_back_days": 1, "columns": ["demand_mw", "hydro_mw", "solar_mw", "wind_mw", "interconnector_mw", "other_mw", "supply_total_mw"], "max_abs_mw": 130.0, "max_column": "demand_mw", "max_slot": "2026-12-13 14:00"},
+  {"seen_at": "2026-12-14T10:09:18+00:00", "area": "05", "file": "eria_jukyu_202612_05.csv", "slots_changed": 478, "oldest_day": "2026-12-01", "reaches_back_days": 13, "columns": ["demand_mw", "interconnector_mw", "other_mw", "supply_total_mw"], "max_abs_mw": 19.0, "max_column": "demand_mw", "max_slot": "2026-12-13 23:00"},
+  {"seen_at": "2026-12-14T10:09:18+00:00", "area": "07", "file": "eria_jukyu_202611_07.csv", "slots_changed": 1, "oldest_day": "2026-11-06", "reaches_back_days": 38, "columns": ["demand_mw", "solar_mw", "supply_total_mw"], "max_abs_mw": 3.0, "max_column": "solar_mw", "max_slot": "2026-11-06 17:30"},
+  {"seen_at": "2026-12-14T10:09:18+00:00", "area": "07", "file": "eria_jukyu_202612_07.csv", "slots_changed": 12, "oldest_day": "2026-12-12", "reaches_back_days": 2, "columns": ["demand_mw", "nuclear_mw", "thermal_coal_mw", "thermal_oil_mw", "thermal_other_mw", "hydro_mw", "biomass_mw", "solar_mw", "pumped_hydro_mw", "battery_mw", "supply_total_mw"], "max_abs_mw": 19.0, "max_column": "demand_mw", "max_slot": "2026-12-14 00:00"},
+  {"seen_at": "2026-12-14T10:09:18+00:00", "area": "08", "file": "eria_jukyu_202612_08.csv", "slots_changed": 6, "oldest_day": "2026-12-14", "reaches_back_days": 0, "columns": ["demand_mw", "thermal_other_mw", "hydro_mw", "supply_total_mw"], "max_abs_mw": 4.0, "max_column": "demand_mw", "max_slot": "2026-12-14 02:00"},
+  {"seen_at": "2026-12-15T16:12:24+00:00", "area": "04", "file": "eria_jukyu_202612_04.csv", "slots_changed": 37, "oldest_day": "2026-12-14", "reaches_back_days": 2, "columns": ["demand_mw", "thermal_lng_mw", "hydro_mw", "biomass_mw", "solar_mw", "battery_mw", "interconnector_mw", "other_mw", "supply_total_mw"], "max_abs_mw": 190.0, "max_column": "demand_mw", "max_slot": "2026-12-14 11:00"},
+  {"seen_at": "2026-12-15T16:12:24+00:00", "area": "05", "file": "eria_jukyu_202612_05.csv", "slots_changed": 37, "oldest_day": "2026-12-14", "reaches_back_days": 2, "columns": ["demand_mw", "interconnector_mw", "other_mw", "supply_total_mw"], "max_abs_mw": 20.0, "max_column": "demand_mw", "max_slot": "2026-12-14 18:00"},
+  {"seen_at": "2026-12-15T16:12:24+00:00", "area": "07", "file": "eria_jukyu_202612_07.csv", "slots_changed": 159, "oldest_day": "2026-12-11", "reaches_back_days": 5, "columns": ["demand_mw", "nuclear_mw", "thermal_lng_mw", "thermal_coal_mw", "thermal_oil_mw", "thermal_other_mw", "hydro_mw", "biomass_mw", "solar_mw", "wind_mw", "pumped_hydro_mw", "battery_mw", "supply_total_mw"], "max_abs_mw": 90.0, "max_column": "supply_total_mw", "max_slot": "2026-12-14 14:30"},
+  {"seen_at": "2026-12-15T16:12:24+00:00", "area": "08", "file": "eria_jukyu_202612_08.csv", "slots_changed": 24, "oldest_day": "2026-12-14", "reaches_back_days": 2, "columns": ["demand_mw", "thermal_coal_mw", "thermal_other_mw", "hydro_mw", "interconnector_mw", "supply_total_mw"], "max_abs_mw": 8.0, "max_column": "demand_mw", "max_slot": "2026-12-14 15:00"}
+ ],
+ "slots_removed": [],
+ "provisional_months": [
+  {"area": "09", "file": "eria_jukyu_202611_09.csv", "slots": 1440, "slots_gap_over_2mw": 901, "max_gap_mw": 40.0},
+  {"area": "09", "file": "eria_jukyu_202612_09.csv", "slots": 721, "slots_gap_over_2mw": 451, "max_gap_mw": 24.0}
+ ],
+ "went_final": []
+}
