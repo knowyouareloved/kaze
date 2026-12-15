@@ -43,7 +43,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # day 10: full history, because the older versions of the raw files in it
+      # are the snapshots kaze/grid/revisions.py compares
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -84,6 +88,12 @@ jobs:
           else
             python -m kaze.grid.fetch --area "$AREAS"
           fi
+
+      # day 10: the moment this data was in hand. used as the author date of the
+      # data commit below, so the history says when we knew each version
+      - name: Note the download time
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        run: echo "SEEN_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
 
       # a report, not a gate: flags areas whose files differ from the format
       # kaze/grid/parse.py knows (see data/grid/FORMAT.md)
@@ -141,6 +151,13 @@ jobs:
         continue-on-error: true
         run: python -m kaze.grid.curtailment | tee -a "$GITHUB_STEP_SUMMARY"
 
+      # day 10: every older version of the raw files vs today's: which columns
+      # move, by how much, for how many days (data/grid/REVISIONS.md)
+      - name: Rebuild revision report
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        continue-on-error: true
+        run: python -m kaze.grid.revisions --seen-at "$SEEN_AT" | tee -a "$GITHUB_STEP_SUMMARY"
+
       # runs even if some months failed, so the months that did download are kept;
       # the job is still marked failed so a broken fetch gets noticed
       - name: Commit changed files
@@ -148,13 +165,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/grid/raw data/grid/summary.json site/heatmaps data/grid/curtailment.json data/grid/CURTAILMENT.md data/CONTRACT.md
+          git add data/grid/raw data/grid/summary.json site/heatmaps data/grid/curtailment.json data/grid/CURTAILMENT.md data/CONTRACT.md data/grid/revisions.json data/grid/REVISIONS.md
           if git diff --cached --quiet; then
             echo "No grid data changes."
           else
             git diff --cached --stat | tail -n 5
             areas=$(git diff --cached --name-only -- data/grid/raw | cut -d/ -f4 | sort -u | paste -sd, -)
-            git commit -m "data: grid area files, areas ${areas:-none} ($(date -u +%Y-%m-%d))"
+            git commit --date "$SEEN_AT" -m "data: grid area files, areas ${areas:-none} ($(date -u +%Y-%m-%d))"
             git pull --rebase --autostash
             git push
           fi

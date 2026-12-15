@@ -9,6 +9,9 @@ general transmission and distribution operator publishes as 30-minute CSVs.
   curtailment - curtailment ledger by area x month / fiscal year / hour,
            checked against published figures -> data/grid/curtailment.json,
            data/grid/CURTAILMENT.md (day 07)
+  revisions - the git history of data/grid/raw/ as a snapshot store: as_of(area,
+           when) and how much published values change after we record them ->
+           data/grid/revisions.json, data/grid/REVISIONS.md (day 10)
 
 Since day 08 summary and curtailment read their rows through kaze.data.load()
 (the Parquet store); fetch and parse still work on the raw files.
