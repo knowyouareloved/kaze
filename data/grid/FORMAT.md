@@ -136,6 +136,11 @@ every committed file on 2026-12-11:
 - **blank cells:** Shikoku leaves 地熱 and その他 blank on every row and
   蓄電池 on about half. Kept as NaN (not 0) and reported as a warning; the
   balance counts them as 0 and still holds.
+- **columns added mid-month:** Shikoku's 2026-12 file gained `火力出力制御量` and
+  `バイオマス出力制御量` between the fetches of 2026-12-14 and 2026-12-16 (JST), filled
+  back to 1 December; its older files don't have them (day 10).
+- **published values change:** which columns, by how much and for how long is
+  measured on every fetch in [`REVISIONS.md`](REVISIONS.md) (day 10).
 - **kept as published:** one negative wind curtailment value in Kansai
   (−3 MW, 2026-03-01 08:00 slot), which the validator reports as an error;
   76 slots of −1/−2 MW wind in Shikoku (warning).
