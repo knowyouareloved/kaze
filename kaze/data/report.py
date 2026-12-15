@@ -22,6 +22,7 @@ import duckdb
 import pandas as pd
 import pyarrow as pa
 
+from kaze.data import contract
 from kaze.data import sql as dsql
 from kaze.data import store as ds
 from kaze.grid import curtailment as gc
@@ -79,10 +80,12 @@ def measure(raw: Path = ds.RAW) -> dict:
 
         one, one_res = _median(one_month)
         csv_all, _ = _median(lambda: [gp.parse_dir(d) for d in area_dirs])
-        load_all, df_all = _median(lambda: ds.load(store=store, raw=raw, refresh=False))
-        load_one, df_one = _median(lambda: ds.load("09", store=store, raw=raw, refresh=False))
+        # timed without the day 09 contract, which gets its own row below
+        load_all, df_all = _median(lambda: ds.load(store=store, raw=raw, refresh=False, check=False))
+        load_one, df_one = _median(lambda: ds.load("09", store=store, raw=raw, refresh=False, check=False))
         load_month, df_month = _median(lambda: ds.load("09", "2026-05-01", "2026-06-01",
-                                                       store=store, raw=raw, refresh=False))
+                                                       store=store, raw=raw, refresh=False, check=False))
+        contract_all, crep = _median(lambda: contract.check(df_all))
         sql_fy, q = _median(lambda: dsql.ledger("fiscal_year", store=store, raw=raw, refresh=False))
         pandas_fy, _ = _median(lambda: [gc.ledger(g) for _, g in df_all.groupby("area")])
         stats = ds.stats(store)
@@ -104,9 +107,12 @@ def measure(raw: Path = ds.RAW) -> dict:
             ("refresh, one month changed (one partition deleted, then refreshed)", one,
              f"{len(one_res.written)} written: {', '.join(one_res.written)}"),
             ("day 06/07 way: parse every raw csv with pandas, no store", csv_all, f"{len(area_dirs)} areas"),
-            ("`load()` all areas from the store", load_all, f"{len(df_all):,} rows"),
-            ("`load(\"09\")` one area", load_one, f"{len(df_one):,} rows"),
-            ("`load(\"09\", \"2026-05-01\", \"2026-06-01\")` one month", load_month, f"{len(df_month):,} rows"),
+            ("`load()` all areas from the store (contract off)", load_all, f"{len(df_all):,} rows"),
+            ("`load(\"09\")` one area (contract off)", load_one, f"{len(df_one):,} rows"),
+            ("`load(\"09\", \"2026-05-01\", \"2026-06-01\")` one month (contract off)", load_month,
+             f"{len(df_month):,} rows"),
+            ("data contract on every loaded row (day 09; `load()` runs it by default)", contract_all,
+             f"{len(crep.errors)} rules broken, {len(crep.warnings)} warnings"),
             ("ledger by area × fiscal year, one DuckDB query", sql_fy, f"{len(q)} rows"),
             ("ledger by area × fiscal year, pandas on the loaded table", pandas_fy,
              "day 07's code; also builds by-month, by-hour and peak times, so not like for like"),

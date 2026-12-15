@@ -37,6 +37,7 @@ Build or refresh it:
     python -m kaze.data             # incremental
     python -m kaze.data --force     # rewrite everything
     python -m kaze.data --report data/STORE.md   # + timings and sizes
+    python -m kaze.data --check --contract-report data/CONTRACT.md   # day 09
 """
 from __future__ import annotations
 
@@ -298,7 +299,7 @@ def _ts(value) -> pd.Timestamp:
 
 def load(area: str | list[str] | None = None, start=None, end=None, *,
          raw: Path = RAW, store: Path | None = None, refresh: bool = True,
-         strict: bool = True) -> pd.DataFrame:
+         strict: bool = True, check: bool = True) -> pd.DataFrame:
     """The single entry point to the grid data: one tidy half-hour table.
 
     area: an area code ("09"), a list of codes, or None for all.
@@ -307,6 +308,9 @@ def load(area: str | list[str] | None = None, start=None, end=None, *,
              nothing changed: it reads the manifests and compares checksums).
     strict: raise StoreError if a requested area has raw files that failed to
             parse, instead of quietly returning the months that did.
+    check: run the data contract (day 09, `kaze/data/contract.py`) on the
+           rows before returning them and raise `ContractError` if any rule
+           is broken. Only turn it off to inspect a table that fails.
     """
     raw = Path(raw)
     store = Path(store) if store is not None else store_for(raw)
@@ -333,8 +337,12 @@ def load(area: str | list[str] | None = None, start=None, end=None, *,
         params += [t.year, t.to_pydatetime()]
     sql = ("SELECT * EXCLUDE (year, month) FROM grid"
            + (" WHERE " + " AND ".join(where) if where else "") + " ORDER BY area, start")
-    df = query(sql, params, store=store)
-    return _to_tidy(df)
+    out = _to_tidy(query(sql, params, store=store))
+    if check:
+        from kaze.data import contract
+        what = f"load(area={area!r}, start={start!r}, end={end!r})"
+        contract.check(out, start, end).raise_if_failed(what)
+    return out
 
 
 def areas(raw: Path = RAW, store: Path | None = None) -> dict[str, str | None]:
@@ -381,6 +389,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--verify", action="store_true", help="hash every raw file and check the manifests")
     ap.add_argument("--report", type=Path, default=None,
                     help="also time a cold build, refreshes and queries, and write a markdown report")
+    ap.add_argument("--check", action="store_true",
+                    help="after the refresh, check every area against the data contract (exit 1 if one fails)")
+    ap.add_argument("--contract-report", type=Path, default=None,
+                    help="with --check: also write the contract results as markdown (data/CONTRACT.md)")
     args = ap.parse_args(argv)
     if args.report:
         from kaze.data.report import write_report
@@ -391,6 +403,9 @@ def main(argv: list[str] | None = None) -> int:
     for a in stats(args.store or store_for(args.raw)):
         print(f"  area {a['area']}: {a['partitions']} months ({a['first']} → {a['last']}), "
               f"{a['rows']:,} rows, {a['parquet_bytes'] / 1e6:.2f} MB parquet vs {a['raw_bytes'] / 1e6:.2f} MB csv")
+    if args.check:
+        from kaze.data import contract
+        return contract.run(args.raw, args.store, args.contract_report) or (1 if res.errors else 0)
     return 1 if res.errors else 0
 
 

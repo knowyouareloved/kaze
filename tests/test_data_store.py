@@ -186,17 +186,20 @@ def test_area_folder_without_monthly_files_is_skipped(raw):
 
 
 # ---------------------------------------------------------------- load / query
+# The SYNTHETIC months below are only 1–3 days long, so the day 09 data
+# contract would (rightly) call the rest of each month missing. Tests about
+# the store itself pass check=False; the contract has tests/test_data_contract.py.
 
 def test_load_is_exactly_what_the_parser_returns(raw):
     write_raw(raw, "10", 2099, 1, make_csv(days=2, slots_last_day=30))   # a provisional, unfinished month
-    df = data.load(raw=raw)
+    df = data.load(raw=raw, check=False)
     ref = pd.concat([gp.parse_dir(raw / "09"), gp.parse_dir(raw / "10")], ignore_index=True)
     ref = ref.sort_values(["area", "start"]).reset_index(drop=True)
     pd.testing.assert_frame_equal(df, ref)
 
 
 def test_load_keeps_missing_columns_as_nan(raw):
-    df = data.load("09", raw=raw)
+    df = data.load("09", raw=raw, check=False)
     assert df["thermal_curtailed_mw"].isna().all()            # the 20-column layout doesn't have it
 
 
@@ -211,11 +214,11 @@ def test_load_filters_by_area_and_time(raw):
 
 
 def test_load_refreshes_the_store_first(raw):
-    assert len(data.load("09", raw=raw)) == 96 + 144
+    assert len(data.load("09", raw=raw, check=False)) == 96 + 144
     write_raw(raw, "09", 2099, 3, make_csv(days=1, month=3))
-    assert len(data.load("09", raw=raw)) == 96 + 144 + 48
+    assert len(data.load("09", raw=raw, check=False)) == 96 + 144 + 48
     write_raw(raw, "09", 2099, 4, make_csv(days=1, month=4))
-    assert len(data.load("09", raw=raw, refresh=False)) == 96 + 144 + 48  # stale on purpose
+    assert len(data.load("09", raw=raw, refresh=False, check=False)) == 96 + 144 + 48  # stale on purpose
 
 
 def test_query_sees_area_as_text_and_partitions_as_columns(raw):

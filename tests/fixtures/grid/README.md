@@ -7,3 +7,10 @@ in the file name is there to make that obvious.
 `SYNTHETIC_eria_jukyu_209901_09.csv` was written by `make_csv()` in
 `tests/test_grid_parse.py` (2 days, final, 20-column layout, unquoted,
 last slot written `24:00:00`, like the 2024-03 → 2026-03 Kyushu files).
+
+`SYNTHETIC_broken_eria_jukyu_209901_09.csv` (day 09) is the same two final
+days, written by `make_broken_csv()` in `tests/test_data_contract.py`, with
+four mistakes planted on purpose: a negative solar curtailment (-40 MW,
+2099-01-01 12:00), one row in kW instead of MW (2099-01-01 20:00), a 合計 500 MW
+too high (2099-01-02 15:00) and a missing row (2099-01-02 05:00). It parses
+fine, so only the data contract (`kaze/data/contract.py`) can catch it.
