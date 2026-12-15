@@ -221,7 +221,7 @@ class _Tally:
     """Running counts for one (area, column[, bucket])."""
 
     def __init__(self):
-        self.n = self.changed = self.nonzero = 0
+        self.n = self.changed = self.nonzero = self.flipped = 0
         self.abs_sum = self.net_sum = self.level = self.max = 0.0
 
     def add(self, rows: pd.DataFrame) -> None:
@@ -229,6 +229,7 @@ class _Tally:
         self.n += len(rows)
         self.changed += int((d > 0).sum())
         self.nonzero += int((rows["new"] != 0).sum())
+        self.flipped += int(((rows["old"] > 0) != (rows["new"] > 0)).sum())
         self.abs_sum += float(d.sum())
         self.net_sum += float(rows["delta"].sum())
         self.level += float(rows["new"].abs().sum())
@@ -238,6 +239,8 @@ class _Tally:
         return {
             "compared": self.n, "nonzero": self.nonzero, "changed": self.changed,
             "changed_share": round(self.changed / self.n, 4) if self.n else None,
+            # zero <-> above zero: for curtailment, whether it happened at all
+            "flipped": self.flipped,
             "mean_abs_mw": round(self.abs_sum / self.n, 3) if self.n else None,
             "net_mean_mw": round(self.net_sum / self.n, 3) if self.n else None,
             "max_abs_mw": round(self.max, 1),
@@ -448,6 +451,10 @@ def report_md(rep: dict) -> str:
         L.append(f"| `{c}` | {r['compared']:,} | {r['nonzero']:,} | {r['changed']:,} | {_p(r['changed_share'], 2)} | {r['mean_abs_mw']:g} "
                  f"| {r['max_abs_mw']:g} | {_p(r['abs_share'], 3)} | {worst} |")
 
+    flips = [i["columns"]["solar_curtailed_mw"] for i in areas.values() if "solar_curtailed_mw" in i["columns"]]
+    L += ["", f"whether a half hour had any solar curtailment at all, first number vs newest: {sum(r['flipped'] for r in flips):,} "
+          f"of {sum(r['compared'] for r in flips):,} slots flipped ({sum(r['nonzero'] for r in flips):,} have any now)."]
+
     L += ["", "## how late each area is", "",
           "hours from the end of the newest half hour we had to the moment we fetched, over every fetch.", "",
           "| area | first snapshot (JST) | fetches | min h | median h | max h | newest half hour ends |",
@@ -519,6 +526,20 @@ def report_md(rep: dict) -> str:
     return "\n".join(L) + "\n"
 
 
+def _dumps(x, depth: int = 0) -> str:
+    """JSON with one row per line: a dict or list without nested ones stays on one
+    line, so the daily diff shows rows, not single numbers."""
+    items = list(x.values()) if isinstance(x, dict) else x if isinstance(x, list) else []
+    nested = any(isinstance(i, dict) or (isinstance(i, list) and depth < 2) for i in items)
+    if not nested:
+        return json.dumps(x, ensure_ascii=False)
+    pad = " " * (depth + 1)
+    body = [f"{pad}{json.dumps(k, ensure_ascii=False)}: {_dumps(v, depth + 1)}" for k, v in x.items()] \
+        if isinstance(x, dict) else [pad + _dumps(v, depth + 1) for v in x]
+    ends = "{}" if isinstance(x, dict) else "[]"
+    return ends[0] + "\n" + ",\n".join(body) + "\n" + " " * depth + ends[1]
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="How much the published grid data changes after it's first recorded.")
     ap.add_argument("--raw", type=Path, default=RAW)
@@ -527,7 +548,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seen-at", help="when uncommitted files were downloaded, ISO with timezone (default: now)")
     args = ap.parse_args(argv)
     rep = build(args.raw, args.seen_at)
-    args.out_json.write_text(json.dumps(rep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    args.out_json.write_text(_dumps(rep) + "\n", encoding="utf-8")
     args.out_md.write_text(report_md(rep), encoding="utf-8")
     print(f"wrote {args.out_json}\nwrote {args.out_md}")
     print(f"{len(rep['fetches'])} fetches with new data, {len(rep['events'])} files × fetches with changed numbers")

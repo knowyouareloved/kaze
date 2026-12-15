@@ -234,6 +234,25 @@ def test_report_counts_by_hand(raw):
     assert check["demand_mw"]["worst_area"] == "09"
 
 
+def test_a_curtailment_that_disappears_is_a_flip(raw):
+    """a size correction keeps the yes/no label, a correction to zero flips it"""
+    def cut(values):
+        def tweak(row, d, s):
+            if (d, s) in values:
+                row["太陽光出力制御量"] = str(values[(d, s)])
+        return tweak
+    put(raw, make_csv(days=7, final=False, tweak=cut({(7, 20): 0, (7, 24): 157, (7, 25): 30})))
+    commit(raw, "2099-01-07T16:00:00+00:00")
+    put(raw, make_csv(days=7, final=False, tweak=cut({(7, 20): 0, (7, 24): 137, (7, 25): 0})))
+    commit(raw, "2099-01-08T10:00:00+00:00")
+    from kaze.grid.revisions import compare, history, read_version
+    old, new = (read_version(v, raw) for v in history(raw)[("09", JAN)][-2:])
+    rows = compare(old, new).query("column == 'solar_curtailed_mw' and date == date.max()")
+    t = gr._Tally()
+    t.add(rows)
+    assert (t.changed, t.flipped) == (2, 1)
+
+
 def test_report_events_say_how_far_back_a_fetch_reached(raw):
     ev = gr.build(raw)["events"]
     assert [(e["seen_at"], e["oldest_day"], e["reaches_back_days"]) for e in ev] == [
@@ -297,7 +316,7 @@ def test_month_going_final_is_recorded(raw):
 def test_main_writes_both_files(raw, tmp_path, capsys):
     j, m = tmp_path / "r.json", tmp_path / "R.md"
     assert gr.main(["--raw", str(raw), "--out-json", str(j), "--out-md", str(m)]) == 0
-    assert json.loads(j.read_text(encoding="utf-8"))["settle_days"] == gr.SETTLE_DAYS
+    assert json.loads(j.read_text(encoding="utf-8")) == gr.build(raw)  # one row per line, nothing lost
     text = m.read_text(encoding="utf-8")
     for rule in gr.RULES:
         assert rule in text
