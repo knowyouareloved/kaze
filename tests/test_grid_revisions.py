@@ -245,9 +245,8 @@ def test_a_curtailment_that_disappears_is_a_flip(raw):
     commit(raw, "2099-01-07T16:00:00+00:00")
     put(raw, make_csv(days=7, final=False, tweak=cut({(7, 20): 0, (7, 24): 137, (7, 25): 0})))
     commit(raw, "2099-01-08T10:00:00+00:00")
-    from kaze.grid.revisions import compare, history, read_version
-    old, new = (read_version(v, raw) for v in history(raw)[("09", JAN)][-2:])
-    rows = compare(old, new).query("column == 'solar_curtailed_mw' and date == date.max()")
+    old, new = (gr.read_version(v, raw) for v in gr.history(raw)[("09", JAN)][-2:])
+    rows = gr.compare(old, new).query("column == 'solar_curtailed_mw' and date == date.max()")
     t = gr._Tally()
     t.add(rows)
     assert (t.changed, t.flipped) == (2, 1)
