@@ -2,7 +2,7 @@
 
 **japan's shift to renewables, in data.**
 
-> 🚧 **status: day 10 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
+> 🚧 **status: day 11 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
 
 ## the idea
 
@@ -18,6 +18,7 @@ On sunny days, parts of Japan already make more solar power than the grid can us
 | area supply and demand results (エリア需給実績), each grid operator | 30-min demand, generation by fuel, solar and wind curtailed |
 | [Open-Meteo](https://open-meteo.com/) | hourly radiation, temperature, cloud cover; archived past forecasts |
 | [JEPX](https://www.jepx.jp/en/electricpower/market-data/spot/) | day-ahead power prices, 30-min, by area |
+| [Cabinet Office](https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html) (CC BY) | the official list of national holidays, 1955 to 2027 |
 | [METI FIT/FIP portal](https://www.fit-portal.go.jp/PublicInfo) | certified solar and wind facilities, by municipality |
 
 The full source table with terms and credits is in [`ROADMAP.md`](ROADMAP.md#sources). Fetching runs in GitHub Actions and the raw data is committed under `data/`, so every chart can be traced back to a file.
@@ -75,6 +76,19 @@ data.query("SELECT area, hour(start) AS h, sum(solar_curtailed_mw) * 0.5 AS mwh 
 `load()` is the one entry point: the day 06 summary and the day 07 ledger read through it now (same output, byte for byte). Day 07's ledger is also one DuckDB query, [`kaze/data/sql.py`](kaze/data/sql.py), and agrees with `data/grid/curtailment.json` on every area × fiscal year. Rows, sizes and timings: [`data/STORE.md`](data/STORE.md).
 
 Since day 09 every `load()` checks its rows against a **data contract** before handing them out ([`kaze/data/contract.py`](kaze/data/contract.py)): schema and types, one row per slot, 48 slots a day, no missing days, values in range (curtailment never negative, no kW/MW slip, solar peaks around noon JST), and the totals balance. A broken rule raises `ContractError` naming the rule, the row and its source file; real quirks of the published files are warnings, and the one value that breaks a rule but is what the operator published is listed as a known exception. The fetch workflow runs `python -m kaze.data --check` after every refresh and turns red if an area fails. Rules and today's results: [`data/CONTRACT.md`](data/CONTRACT.md).
+
+## kaze.calendar
+
+Demand depends on whether people work, and low demand plus sun is when solar gets switched off. Since day 11 [`kaze/calendar.py`](kaze/calendar.py) turns a date into what's known about it in advance: weekday, national holiday, new year, golden week, obon, bridge days, how long the run of days off is, and school breaks where a date is documented.
+
+```python
+from kaze import calendar as kc
+
+kc.days("2026-04-25", "2026-05-10", area="09")   # one row per date
+kc.for_slots(kyushu["start"], area="09")          # the same features for each half hour
+```
+
+Holidays are read from the Cabinet Office's own list ([`data/calendar/raw/`](data/calendar/raw/), refreshed monthly by `fetch-calendar.yml`), never computed, because special laws moved them in 2019, 2020 and 2021. A date past the end of the list is an error, not "no holiday". Sources: [`data/calendar/sources.json`](data/calendar/sources.json). What each kind of day does to demand and curtailment: [`data/CALENDAR.md`](data/CALENDAR.md).
 
 ## kaze.edinet
 
