@@ -1,0 +1,209 @@
+{
+  "note": "school breaks per grid area, month-day, both ends included. one documented place stands in for the whole area: every municipality sets its own dates, and a school can move them. the dates are the ones in force on read_on, applied to every year. null = nothing documented, so the feature is missing there",
+  "undocumented_periods": [
+    {
+      "from": "2020-03-01",
+      "to": "2020-08-31",
+      "why": "covid-19: schools closed and summer breaks were cut short, so the rules don't say what happened"
+    }
+  ],
+  "areas": {
+    "01": {
+      "place": "Sapporo",
+      "kind": "municipal rule",
+      "url": "https://www.city.sapporo.jp/ncms/reiki/d1w_reiki_nonframe/H332920100006/H332920100006_j.html",
+      "read_on": "2026-12-16",
+      "text": "夏季休業日 7月10日から8月31日までの間において25日 / 冬季休業日 12月20日から翌年2月10日までの間において25日 / 春季休業日 3月26日から4月7日まで",
+      "breaks": {
+        "spring": [
+          "03-26",
+          "04-07"
+        ]
+      },
+      "undated": {
+        "summer": [
+          "07-10",
+          "08-31"
+        ],
+        "winter": [
+          "12-20",
+          "02-10"
+        ]
+      },
+      "note": "each principal picks 25 days inside the window, so inside it the value is missing, not guessed"
+    },
+    "02": {
+      "place": "Sendai",
+      "kind": "city page",
+      "url": "https://www.city.sendai.jp/kyoikukate/kurashi/manabu/kyoiku/inkai/kanren/kyugyobi.html",
+      "read_on": "2026-12-16",
+      "text": "夏休み 7月21日～8月24日 / 冬休み 12月24日～1月7日 / 春休み 3月25日～4月7日",
+      "breaks": {
+        "summer": [
+          "07-21",
+          "08-24"
+        ],
+        "winter": [
+          "12-24",
+          "01-07"
+        ],
+        "spring": [
+          "03-25",
+          "04-07"
+        ]
+      },
+      "note": "the two-day autumn break after sports day isn't used"
+    },
+    "03": {
+      "place": "Yokohama",
+      "kind": "municipal rule",
+      "url": "https://cgi.city.yokohama.lg.jp/somu/reiki/reiki_honbun/g202RG00001153.html",
+      "read_on": "2026-12-16",
+      "text": "春季休業日 4月1日から同月6日まで / 夏季休業日 7月21日から8月26日まで / 冬季休業日 12月26日から翌年1月6日まで / 学年末休業日 3月26日から同月31日まで",
+      "breaks": {
+        "summer": [
+          "07-21",
+          "08-26"
+        ],
+        "winter": [
+          "12-26",
+          "01-06"
+        ],
+        "spring": [
+          "03-26",
+          "04-06"
+        ]
+      }
+    },
+    "04": {
+      "place": "Nagoya",
+      "kind": "city page, school years 2026 and 2027",
+      "url": "https://www.city.nagoya.jp/kodomo/schools/1027693/1016802/1016803/1016804.html",
+      "read_on": "2026-12-16",
+      "text": "令和9年度夏休み 令和9年7月21日から令和9年8月31日 / 令和8年度冬休み 令和8年12月24日から令和9年1月6日 / 修了式 小・中学校 令和9年3月24日 / 始業式 中学校 令和9年4月6日、小学校 4月7日",
+      "breaks": {
+        "summer": [
+          "07-21",
+          "08-31"
+        ],
+        "winter": [
+          "12-24",
+          "01-06"
+        ],
+        "spring": [
+          "03-25",
+          "04-05"
+        ]
+      },
+      "note": "the page gives the last and first school days around spring, not the break itself: spring is the days in between"
+    },
+    "05": {
+      "place": "Kanazawa",
+      "kind": "city page",
+      "url": "https://www4.city.kanazawa.lg.jp/soshikikarasagasu/gakkoshidoka/yokuarushitsumon/3151.html",
+      "read_on": "2026-12-16",
+      "text": "夏季休業日は7月21日から8月31日まで / 冬季休業日は12月26日から翌年1月6日まで / 学年末及び学年始休業日は3月25日から4月6日まで",
+      "breaks": {
+        "summer": [
+          "07-21",
+          "08-31"
+        ],
+        "winter": [
+          "12-26",
+          "01-06"
+        ],
+        "spring": [
+          "03-25",
+          "04-06"
+        ]
+      }
+    },
+    "06": {
+      "place": "Osaka prefecture",
+      "kind": "prefectural rule",
+      "url": "https://www.pref.osaka.lg.jp/houbun/reiki/reiki_honbun/k201RG00001835.html",
+      "read_on": "2026-12-16",
+      "text": "夏季休業日 七月二十一日から八月三十一日まで / 冬季休業日 十二月二十五日から翌年一月七日まで / 春季休業日 三月十六日から四月七日まで ただし、中学校及び特別支援学校については、三月二十五日から四月七日まで",
+      "breaks": {
+        "summer": [
+          "07-21",
+          "08-31"
+        ],
+        "winter": [
+          "12-25",
+          "01-07"
+        ],
+        "spring": [
+          "03-25",
+          "04-07"
+        ]
+      },
+      "note": "spring uses the junior high dates; high schools stop on 16 march"
+    },
+    "07": {
+      "place": "Hiroshima",
+      "kind": "municipal rule",
+      "url": "https://www.city.hiroshima.lg.jp/kikaku/houki/reiki_int/reiki_honbun/r500RG00000673.html",
+      "read_on": "2026-12-16",
+      "text": "学年始休業日 4月1日から4月5日まで / 夏季休業日 7月21日から8月31日まで / 冬季休業日 12月24日から翌年1月6日まで / 学年末休業日 3月26日から3月31日まで",
+      "breaks": {
+        "summer": [
+          "07-21",
+          "08-31"
+        ],
+        "winter": [
+          "12-24",
+          "01-06"
+        ],
+        "spring": [
+          "03-26",
+          "04-05"
+        ]
+      }
+    },
+    "08": {
+      "place": "Masaki (Ehime)",
+      "kind": "municipal rule",
+      "url": "https://www.town.masaki.ehime.jp/reiki_int/reiki_honbun/o242RG00000438.html",
+      "read_on": "2026-12-16",
+      "text": "学年始休業日 4月1日から4月7日まで / 夏季休業日 7月21日から8月31日まで / 冬季休業日 12月26日から翌年1月7日まで / 学年末休業日 3月26日から3月31日まで",
+      "breaks": {
+        "summer": [
+          "07-21",
+          "08-31"
+        ],
+        "winter": [
+          "12-26",
+          "01-07"
+        ],
+        "spring": [
+          "03-26",
+          "04-07"
+        ]
+      },
+      "note": "a small town next to matsuyama: no page with matsuyama's own dates was found"
+    },
+    "09": {
+      "place": "Fukuoka",
+      "kind": "municipal rule",
+      "url": "https://www.city.fukuoka.lg.jp/d1w_reiki/reiki_honbun/q003RG00001078.html",
+      "read_on": "2026-12-16",
+      "text": "学年始休業日 4月1日から4月6日まで / 夏季休業日 7月22日から8月26日まで / 冬季休業日 12月24日から1月6日まで / 学年末休業日 3月25日から3月31日まで",
+      "breaks": {
+        "summer": [
+          "07-22",
+          "08-26"
+        ],
+        "winter": [
+          "12-24",
+          "01-06"
+        ],
+        "spring": [
+          "03-25",
+          "04-06"
+        ]
+      }
+    },
+    "10": null
+  }
+}
