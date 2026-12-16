@@ -1,0 +1,52 @@
+name: Fetch holiday calendar
+
+# Day 11. Refreshes the Cabinet Office list of national holidays
+# (data/calendar/raw/syukujitsu.csv), bytes untouched, and commits it only when
+# it changed. The office adds one year each february, and special laws have
+# moved holidays at short notice (2019-2021), so once a month is enough.
+# A list that doesn't parse, or ends earlier than the one we have, is refused
+# and the run goes red.
+
+on:
+  schedule:
+    - cron: "41 1 4 * *"   # the 4th of each month, 01:41 UTC = 10:41 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-calendar
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -e .
+
+      - name: Download the holiday list
+        run: |
+          set -o pipefail
+          python -m kaze.calendar --fetch | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/calendar/raw
+          if git diff --cached --quiet; then
+            echo "No change."
+          else
+            git commit -m "data: national holiday list ($(date -u +%Y-%m-%d))"
+            git pull --rebase
+            git push
+          fi
