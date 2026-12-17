@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kaze 風 · when japan switches its solar off</title>
+<meta name="description" content="Where and when Japan's grid operators switch solar farms off, from their own half-hourly data. A 60-day open-source build by Hiroyuki Sen.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0e1f">
+<meta property="og:title" content="kaze 風 · when japan switches its solar off">
+<meta property="og:description" content="Where and when Japan's grid operators switch solar farms off, from their own half-hourly data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hiroyukisen.com/kaze/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0e1f'/%3E%3Cg fill='%23519ced'%3E%3Crect x='7' y='7' width='5' height='18' rx='1'/%3E%3Crect x='14' y='7' width='5' height='18' rx='1' opacity='.6'/%3E%3Crect x='21' y='7' width='5' height='18' rx='1' opacity='.3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">skip to the data</a>
+<header>
+  <h1>kaze <span lang="ja">風</span></h1>
+  <p class="lead">on sunny days, parts of japan make more solar power than the grid can use. so the grid operators switch solar farms off. it's called <span class="nowrap" lang="ja">出力制御</span>, or curtailment.</p>
+  <p>this page shows where and when it happens, from the operators' own half-hourly data. there's no forecast here yet: predicting tomorrow is the plan for january 2027.</p>
+</header>
+
+<main id="main">
+  <section aria-labelledby="h-map">
+    <h2 id="h-map">by month and hour</h2>
+    <div id="live" hidden>
+      <div class="controls">
+        <label>area <select id="area"></select></label>
+        <div class="toggle" role="group" aria-label="what to show">
+          <button type="button" data-view="curtailed_share" aria-pressed="true">switched off</button>
+          <button type="button" data-view="solar_share" aria-pressed="false">delivered</button>
+        </div>
+      </div>
+      <p id="headline" class="headline" aria-live="polite"></p>
+      <p id="caption" class="muted"></p>
+      <div id="map"></div>
+      <div id="legend" class="legend" aria-hidden="true"></div>
+      <p class="muted">each column is a month, each row an hour of the day in japan. point at a cell, tap it, or use the arrow keys.</p>
+      <details>
+        <summary>the same data as a table, month by month</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="monthly table">
+          <table id="months">
+            <thead><tr><th scope="col">month</th><th scope="col">delivered, GWh</th><th scope="col">switched off, GWh</th><th scope="col">rate</th><th scope="col">days</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+    <p id="status" class="muted" role="status">loading the data…</p>
+    <noscript>
+      <style>#status{display:none}</style>
+      <p class="muted">the interactive chart needs javascript. here's the solar share of demand for each area as a plain image.</p>
+      <img src="heatmaps/solar-share-01.svg" alt="Hokkaido: solar share of demand by hour and month" loading="lazy">
+      <img src="heatmaps/solar-share-02.svg" alt="Tohoku: solar share of demand by hour and month" loading="lazy">
+      <img src="heatmaps/solar-share-03.svg" alt="Tokyo: solar share of demand by hour and month" loading="lazy">
+      <img src="heatmaps/solar-share-04.svg" alt="Chubu: solar share of demand by hour and month" loading="lazy">
+      <img src="heatmaps/solar-share-05.svg" alt="Hokuriku: solar share of demand by hour and month" loading="lazy">
+      <img src="heatmaps/solar-share-06.svg" alt="Kansai: solar share of demand by hour and month" loading="lazy">
+      <img src="heatmaps/solar-share-07.svg" alt="Chugoku: solar share of demand by hour and month" loading="lazy">
+      <img src="heatmaps/solar-share-08.svg" alt="Shikoku: solar share of demand by hour and month" loading="lazy">
+      <img src="heatmaps/solar-share-09.svg" alt="Kyushu: solar share of demand by hour and month" loading="lazy">
+    </noscript>
+  </section>
+
+  <section aria-labelledby="h-areas" id="areas" hidden>
+    <h2 id="h-areas">area by area</h2>
+    <p>how much of the solar each area could have made was switched off. pick a name to see it above.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="curtailment rate by area and fiscal year">
+      <table id="rates"><thead></thead><tbody></tbody></table>
+    </div>
+    <p class="muted">a fiscal year runs april to march, so 2024 means april 2024 to march 2025. the newest year isn't over: it already has the sunny spring but not the whole winter, so don't compare it with a full year. “–” means there's no data.</p>
+  </section>
+
+  <section aria-labelledby="h-notes">
+    <h2 id="h-notes">what to know before quoting this</h2>
+    <ul>
+      <li><b>delivered</b> is solar ÷ demand in the same hours, after curtailment. <b>switched off</b> is the curtailed solar ÷ demand. the two add up to what solar could have covered.</li>
+      <li>the <b>rate</b> is switched off ÷ (delivered + switched off), solar only. the government's own figure also counts wind.</li>
+      <li>a <b>day</b> counts when 20 MWh or more of solar and wind was switched off. that cut-off matches the official count for kyushu in fiscal 2024, and hasn't been checked anywhere else.</li>
+      <li>recent months are provisional, and the operators can still change them.</li>
+      <li>kyushu's own files report a few MW of solar at night since november 2026. i kept it as published and don't know why yet.</li>
+      <li>for fiscal 2024, five areas agree with the government's table, and kansai and shikoku agree when added together. hokuriku doesn't, and i can't explain it yet. <a href="https://github.com/knowyouareloved/kaze/blob/main/data/grid/CURTAILMENT.md">the full check</a></li>
+      <li>chubu only has its newest months here, because its older files come in yearly zips i don't read yet. okinawa is missing: its server refuses the download.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>built in public by <a href="https://hiroyukisen.com/">hiroyuki sen</a>, december 2026 to february 2027. <a href="https://github.com/knowyouareloved/kaze">code and data</a> · <a href="https://github.com/knowyouareloved/kaze/blob/main/LOG.md">daily log</a></p>
+  <p class="muted">data: the area supply and demand results (<span lang="ja">エリア需給実績</span>) each grid operator publishes, processed by kaze.</p>
+  <p class="muted" id="credits" lang="ja"></p>
+  <p class="muted">for education. not an official source.</p>
+</footer>
+</body>
+</html>
