@@ -2,7 +2,7 @@
 
 **japan's shift to renewables, in data.**
 
-> 🚧 **status: day 11 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
+> 🚧 **status: day 12 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
 
 ## the idea
 
@@ -29,7 +29,7 @@ The full source table with terms and credits is in [`ROADMAP.md`](ROADMAP.md#sou
 kaze/            python package (grid, data = the Parquet store, then weather, models; plus the edinet reader)
 data/            committed data: universe.json, then raw + tidy data per source
 notes/           weekly analysis notes
-site/            static pages (GitHub Pages), no build step
+site/            the web page (GitHub Pages), static files, no build step
 tests/           pytest, with synthetic fixtures only and no network
 .github/workflows/  CI + one fetch workflow per source
 ```
@@ -89,6 +89,16 @@ kc.for_slots(kyushu["start"], area="09")          # the same features for each h
 ```
 
 Holidays are read from the Cabinet Office's own list ([`data/calendar/raw/`](data/calendar/raw/), refreshed monthly by `fetch-calendar.yml`), never computed, because special laws moved them in 2019, 2020 and 2021. A date past the end of the list is an error, not "no holiday". Sources: [`data/calendar/sources.json`](data/calendar/sources.json). What each kind of day does to demand and curtailment: [`data/CALENDAR.md`](data/CALENDAR.md).
+
+## the page
+
+[`site/`](site/) is what hiroyukisen.com/kaze serves: one html file, one stylesheet, one script, no libraries and no build step. It shows how much solar was switched off and delivered, by month and hour, for nine areas, and the curtailment rate per fiscal year. Its numbers come from [`site/data/areas.json`](site/data/areas.json), which `python -m kaze.publish` cuts out of the day 06 summary and the day 07 ledger after every fetch; `pages.yml` then publishes the folder as it is. To see it locally:
+
+```bash
+python -m http.server -d site 8000   # then open http://localhost:8000
+```
+
+The font is [Space Grotesk](https://github.com/floriankarsten/space-grotesk) (SIL Open Font License, in `site/fonts/`), served from here so the page asks no other server for anything.
 
 ## kaze.edinet
 
