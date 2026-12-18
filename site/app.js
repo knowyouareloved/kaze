@@ -34,6 +34,10 @@ const el = (tag, attrs = {}, text) => {
   return n;
 };
 const pct = (v, d = 1) => (v === null || v === undefined ? "–" : (v * 100).toFixed(d) + "%");
+// solar rate from the row's MWh: the stored rate is already rounded to 5 places,
+// and rounding it again for display can be off by one in the last digit
+const solarRate = (r) => (r.solar_rate === null || r.solar_rate === undefined
+  ? null : r.solar_curtailed_mwh / (r.solar_mwh + r.solar_curtailed_mwh));
 const gwh = (mwh) => (mwh / 1000).toLocaleString("en-US", { maximumFractionDigits: mwh < 10000 ? 1 : 0 });
 const monthName = (ym) => `${MONTHS[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)}`;
 const dayName = (iso) => `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}`;
@@ -131,12 +135,12 @@ function drawWords() {
   $("#headline").textContent = fy.solar_rate === null
     ? `${a.name}: no solar data for this fiscal year yet.`
     : `${a.name}, since ${monthName(from)}: ${gwh(fy.solar_curtailed_mwh)} GWh of solar switched off. ` +
-      `that's ${pct(fy.solar_rate)} of what its panels could have made, on ${fy.material_days} ${fy.material_days === 1 ? "day" : "days"}.`;
+      `that's ${pct(solarRate(fy))} of what its panels could have made, on ${fy.material_days} ${fy.material_days === 1 ? "day" : "days"}.`;
   $("#caption").textContent = `${VIEWS[state.view].caption}. data to ${dayName(a.last)}.`;
   $("#months tbody").replaceChildren(...[...a.months].reverse().map((m) => {
     const tr = el("tr");
     tr.append(el("th", { scope: "row" }, monthName(m.month)), el("td", {}, gwh(m.solar_mwh)),
-      el("td", {}, gwh(m.solar_curtailed_mwh)), el("td", {}, pct(m.solar_rate)), el("td", {}, m.material_days));
+      el("td", {}, gwh(m.solar_curtailed_mwh)), el("td", {}, pct(solarRate(m))), el("td", {}, m.material_days));
     return tr;
   }));
 }
@@ -158,7 +162,7 @@ function drawRates() {
     tr.append(th);
     for (const y of years) {
       const r = a.fiscal_years.find((f) => f.fiscal_year === y);
-      tr.append(el("td", {}, r ? pct(r.solar_rate, 2) : "–"));
+      tr.append(el("td", {}, r ? pct(solarRate(r), 2) : "–"));
     }
     tr.append(el("td", {}, dayName(a.last).replace(/ \d{4}$/, "")));
     return tr;

@@ -2,7 +2,7 @@
 
 **japan's shift to renewables, in data.**
 
-> 🚧 **status: day 12 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
+> 🚧 **status: day 13 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
 
 ## the idea
 
@@ -28,7 +28,7 @@ The full source table with terms and credits is in [`ROADMAP.md`](ROADMAP.md#sou
 ```
 kaze/            python package (grid, data = the Parquet store, then weather, models; plus the edinet reader)
 data/            committed data: universe.json, then raw + tidy data per source
-notes/           weekly analysis notes
+notes/           week notes, each with a script that recomputes its numbers
 site/            the web page (GitHub Pages), static files, no build step
 tests/           pytest, with synthetic fixtures only and no network
 .github/workflows/  CI + one fetch workflow per source
@@ -99,6 +99,15 @@ python -m http.server -d site 8000   # then open http://localhost:8000
 ```
 
 The font is [Space Grotesk](https://github.com/floriankarsten/space-grotesk) (SIL Open Font License, in `site/fonts/`), served from here so the page asks no other server for anything.
+
+## notes
+
+Week notes in plain words, starting with [`notes/01-when-japan-throws-away-sunshine.md`](notes/01-when-japan-throws-away-sunshine.md) (day 13): how much solar each area switched off, where and when, and how far the numbers can be trusted. Each note comes with a script that recomputes every number in it from the committed data and checks the claims it makes in words, and [`kaze/notes.py`](kaze/notes.py) fails if the note has a number the script didn't produce:
+
+```bash
+python notes/01-numbers.py --check                                  # has the data moved since the note was written?
+python -m kaze.notes notes/01-when-japan-throws-away-sunshine.md     # is every number in the note traced?
+```
 
 ## kaze.edinet
 
