@@ -154,6 +154,37 @@ def test_fetch_area_keeps_going_after_an_error(tmp_path):
     assert not (tmp_path / "eria_jukyu_202403_09.csv").exists()
 
 
+def test_fetch_area_stops_asking_once_refused(tmp_path):
+    # SYNTHETIC: the server refuses the first month (like Tokyo and Kansai on
+    # 2026-12-18), so the other months aren't requested at all in this run
+    u = {m: gf.file_url(2024, m) for m in (3, 4, 5)}
+    routes = {u[3]: FakeResponse(403), u[4]: FakeResponse(200, SYNTHETIC_CSV),
+              u[5]: FakeResponse(200, SYNTHETIC_CSV)}
+    session = FakeSession(routes)
+    res = gf.fetch_area(session, tmp_path, start=(2024, 3), end=(2024, 5), pause=0)
+    assert [r.status for r in res] == ["error", "error", "error"]   # still a failure, loudly
+    assert "HTTP 403" in res[0].error
+    assert res[1].error.startswith("not asked: eria_jukyu_202403_09.csv was refused (HTTP 403)")
+    assert [url for url, _ in session.calls] == [u[3]]
+    assert gf.exit_code(res, (2024, 5)) != 0
+
+
+def test_fetch_area_too_many_requests_also_stops(tmp_path):
+    u3 = gf.file_url(2024, 3)
+    session = FakeSession({u3: FakeResponse(429)})
+    gf.fetch_area(session, tmp_path, start=(2024, 3), end=(2024, 6), pause=0)
+    assert len(session.calls) == 1
+
+
+def test_fetch_error_keeps_the_status():
+    with pytest.raises(gf.FetchError) as e:
+        gf.fetch_one(FakeSession({"u": FakeResponse(403)}), "u")
+    assert e.value.status == 403
+    with pytest.raises(gf.FetchError) as e:
+        gf.fetch_one(FakeSession({"u": OSError("down")}), "u")
+    assert e.value.status is None
+
+
 def test_exit_code():
     R = gf.Result
     end = (2024, 5)
@@ -367,3 +398,12 @@ def test_fetch_archives_rejects_html_and_flags_gaps(tmp_path):
     assert gf.archives_exit_code(res) == 1
     assert gf.archives_exit_code(res[1:]) == 0  # only the newest year missing is fine (january)
     assert gf.fetch_archives(FakeSession({}), tmp_path, "09", end_year=2026) == []
+
+
+def test_fetch_archives_stops_asking_once_refused(tmp_path):
+    # SYNTHETIC: the first yearly zip is refused, the rest aren't requested
+    first = gf.AREAS["04"].archive_first_year
+    session = FakeSession({gf.archive_url(first, "04"): FakeResponse(403)})
+    res = gf.fetch_archives(session, tmp_path, "04", end_year=first + 2, pause=0)
+    assert [r.status for r in res] == ["error"] * 3
+    assert len(session.calls) == 1

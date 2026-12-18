@@ -290,3 +290,25 @@ def test_committed_ledger_is_consistent():
             assert abs(sum(m["solar_curtailed_mwh"] for m in inside) - fy["solar_curtailed_mwh"]) <= len(inside)
         for h in b["by_hour"][:4]:                          # no sun before 02:00 JST anywhere in japan
             assert h["curtailed_slots"] == 0
+
+
+def test_row_rate_is_worked_out_from_the_mwh_not_the_rounded_rate():
+    # SYNTHETIC row, shaped like Kyushu FY2025: 947,278 / (15,013,514 + 947,278) = 5.935...%
+    r = {"solar_mwh": 15013514, "solar_curtailed_mwh": 947278, "wind_mwh": 0, "wind_curtailed_mwh": 0,
+         "solar_rate": gc.rate(947278, 15013514), "wind_rate": None, "vre_rate": gc.rate(947278, 15013514)}
+    assert r["solar_rate"] == 0.05935
+    assert gc._pct(r["solar_rate"]) == "5.93%"          # rounding twice loses the last digit
+    assert gc._pct(gc.row_rate(r, "solar")) == "5.94%"
+    assert gc.row_rate(r, "vre") == gc.row_rate(r, "solar")
+    assert gc.row_rate(r, "wind") is None               # no rate stored: nothing could be made
+
+
+def test_report_fiscal_year_rates_round_once():
+    led = json.loads((ROOT / "data" / "grid" / "curtailment.json").read_text(encoding="utf-8"))
+    md = gc.report_md(led)
+    for area, b in led["areas"].items():
+        for r in b["by_fiscal_year"]:
+            for kind in ("solar", "wind", "vre"):
+                v = gc.row_rate(r, kind)
+                if v is not None:
+                    assert f"{v * 100:.2f}%" in md

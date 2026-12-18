@@ -287,6 +287,20 @@ def _pct(v: float | None, places: int = 2) -> str:
     return "–" if v is None else f"{v * 100:.{places}f}%"
 
 
+def row_rate(r: dict, kind: str) -> float | None:
+    """A ledger row's rate worked out again from its MWh, unrounded, for display.
+
+    The stored rates are rounded to 5 places, and formatting one of those as a
+    percentage with 2 decimals rounds a second time: Kyushu's FY2025 solar rate
+    is 5.935...%, stored as 0.05935 and shown as 5.93%. kind: solar, wind or vre."""
+    parts = ("solar", "wind") if kind == "vre" else (kind,)
+    cur = sum(r[f"{k}_curtailed_mwh"] for k in parts)
+    den = sum(r[f"{k}_mwh"] for k in parts) + cur
+    if r.get(f"{kind}_rate") is None or not den:
+        return None
+    return cur / den
+
+
 def _gwh(mwh: float) -> str:
     return f"{mwh / 1000:,.1f}"
 
@@ -305,8 +319,8 @@ def report_md(led: dict) -> str:
     for area, b in led["areas"].items():
         for r in b["by_fiscal_year"]:
             L.append(f"| {area} {b['name']} | {r['fiscal_year']} | {'yes' if r['complete'] else 'no'} "
-                     f"| {_gwh(r['solar_mwh'])} | {_gwh(r['solar_curtailed_mwh'])} | {_pct(r['solar_rate'])} "
-                     f"| {_pct(r['wind_rate'])} | {_pct(r['vre_rate'])} | {r['curtailed_days']} "
+                     f"| {_gwh(r['solar_mwh'])} | {_gwh(r['solar_curtailed_mwh'])} | {_pct(row_rate(r, 'solar'))} "
+                     f"| {_pct(row_rate(r, 'wind'))} | {_pct(row_rate(r, 'vre'))} | {r['curtailed_days']} "
                      f"| {r['material_days']} | {r['curtailed_hours']:g} |")
     checks = led.get("checks", {})
     srcs = checks.get("sources", {})

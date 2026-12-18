@@ -114,7 +114,17 @@ USER_AGENT = "kaze/0.1 (+https://github.com/knowyouareloved/kaze; open-data rese
 
 
 class FetchError(RuntimeError):
-    """A download that failed for a reason other than 'not published yet'."""
+    """A download that failed for a reason other than 'not published yet'.
+    `status` is the HTTP status when the server answered, else None."""
+
+    def __init__(self, message: str, status: int | None = None):
+        super().__init__(message)
+        self.status = status
+
+
+# a server that answers these is refusing us, not failing: asking it for every
+# other month of the area in the same run only adds load and can make a block last
+REFUSED = (403, 429)
 
 
 # ---------------------------------------------------------------- months & urls
@@ -235,7 +245,7 @@ def fetch_one(session, url: str, timeout: float = 60, check=None) -> bytes | Non
     if resp.status_code == 404:
         return None
     if resp.status_code != 200:
-        raise FetchError(f"{url}: HTTP {resp.status_code}")
+        raise FetchError(f"{url}: HTTP {resp.status_code}", status=resp.status_code)
     data = resp.content
     check = check or looks_like_csv
     if not check(data):
@@ -257,14 +267,20 @@ def fetch_area(session, dest: Path, area: str = "09",
         start = max(start, months_before(end, window - 1))
     end = end or current_month()
     results = []
+    refused = None
     for i, (y, m) in enumerate(month_range(start, end)):
+        name, url = file_name(y, m, area), file_url(y, m, area)
+        if refused:
+            results.append(Result(name, url, "error", error=f"not asked: {refused}"))
+            continue
         if i and pause:
             time.sleep(pause)
-        name, url = file_name(y, m, area), file_url(y, m, area)
         try:
             data = fetch_one(session, url)
         except FetchError as exc:
             results.append(Result(name, url, "error", error=str(exc)))
+            if exc.status in REFUSED:
+                refused = f"{name} was refused (HTTP {exc.status}) earlier in this run"
             continue
         if data is None:
             results.append(Result(name, url, "missing"))
@@ -289,14 +305,20 @@ def fetch_archives(session, dest: Path, area: str, end_year: int, pause: float =
     if first is None:
         return []
     results = []
+    refused = None
     for i, year in enumerate(range(first, end_year + 1)):
+        name, url = archive_name(year, area), archive_url(year, area)
+        if refused:
+            results.append(Result(name, url, "error", error=f"not asked: {refused}"))
+            continue
         if i and pause:
             time.sleep(pause)
-        name, url = archive_name(year, area), archive_url(year, area)
         try:
             data = fetch_one(session, url, check=looks_like_zip)
         except FetchError as exc:
             results.append(Result(name, url, "error", error=str(exc)))
+            if exc.status in REFUSED:
+                refused = f"{name} was refused (HTTP {exc.status}) earlier in this run"
             continue
         if data is None:
             results.append(Result(name, url, "missing"))
