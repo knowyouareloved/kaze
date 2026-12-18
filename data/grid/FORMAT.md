@@ -68,6 +68,13 @@ warning; the operator replaces provisional months with final ones later.
 ## known quirks (kept as published)
 
 - `solar_mw` is −2 MW on 3 night-time slots in 2026-11 (provisional).
+- **solar at night in Kyushu since 2026-11-01** (found on day 12, on the first
+  version of the web page). between 20:00 and 04:00 `solar_mw` was never
+  anything but 0 from 2024-03 to 2026-10-31. from 2026-11-01 to 2026-12-17 it
+  isn't 0 on 495 of 744 such slots, up to 74 MW, 1,595 MWh in total (0.14% of
+  Kyushu's solar in the period). both months are provisional. cause unknown, kept as published.
+  no other area changed on that date. Hokkaido, Hokuriku and Chugoku also have
+  occasional night values, but of 10 MW at most.
 - the newest day of the current month is partial (the operator publishes
   through the day); the validator accepts a partial newest day only on a
   provisional file.
