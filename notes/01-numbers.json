@@ -1,0 +1,224 @@
+{
+ "note": "notes/01-when-japan-throws-away-sunshine.md",
+ "cutoff": "2026-12-01",
+ "numbers": {
+  "kyushu_0517_delivered_gwh": {
+   "shown": "35.9",
+   "what": "Kyushu solar delivered on 2026-05-17, GWh",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "kyushu_0517_curtailed_gwh": {
+   "shown": "44.6",
+   "what": "Kyushu solar curtailed on 2026-05-17, GWh",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "kyushu_0517_1030_demand_mw": {
+   "shown": "7,956",
+   "what": "Kyushu demand, slot 10:30-11:00 on 2026-05-17, MW",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "kyushu_0517_1030_solar_mw": {
+   "shown": "3,273",
+   "what": "Kyushu solar delivered in that slot, MW",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "kyushu_0517_1030_curtailed_mw": {
+   "shown": "5,818",
+   "what": "Kyushu solar curtailed in that slot, MW",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "kyushu_0517_1030_nuclear_mw": {
+   "shown": "4,150",
+   "what": "Kyushu nuclear in that slot, MW",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "kyushu_0517_1030_pumping_mw": {
+   "shown": "858",
+   "what": "Kyushu pumped hydro storing in that slot (minus the negative value), MW",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "kyushu_0517_1030_export_mw": {
+   "shown": "1,216",
+   "what": "Kyushu interconnector in that slot, MW (positive = export)",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "days_curtailed_more_than_delivered": {
+   "shown": "6",
+   "what": "days on which an area's solar curtailed > solar delivered, all areas, MWh per day",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "days_curtailed_more_than_delivered_kyushu": {
+   "shown": "5",
+   "what": "those days in Kyushu",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "kyushu_fy2024_solar_rate": {
+   "shown": "4.87%",
+   "what": "Kyushu solar curtailment rate, FY2024",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "fy2024_areas_full_year": {
+   "shown": "8",
+   "what": "areas with every slot of FY2024: 01, 02, 03, 05, 06, 07, 08, 09",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "fy2024_solar_curtailed_gwh": {
+   "shown": "1,498",
+   "what": "solar curtailed in FY2024, those areas, GWh",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "fy2024_solar_rate": {
+   "shown": "1.91%",
+   "what": "solar curtailment rate in FY2024, those areas together",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "fy2024_kyushu_share": {
+   "shown": "48.6%",
+   "what": "Kyushu's share of the solar curtailed in FY2024, those areas",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "kyushu_fy2025_solar_rate": {
+   "shown": "5.94%",
+   "what": "Kyushu solar curtailment rate, FY2025",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "fy2025_areas_full_year": {
+   "shown": "8",
+   "what": "areas with every slot of FY2025: 01, 02, 03, 05, 06, 07, 08, 09",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "fy2025_solar_curtailed_gwh": {
+   "shown": "1,850",
+   "what": "solar curtailed in FY2025, those areas, GWh",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "fy2025_solar_rate": {
+   "shown": "2.24%",
+   "what": "solar curtailment rate in FY2025, those areas together",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "fy2025_kyushu_share": {
+   "shown": "51.2%",
+   "what": "Kyushu's share of the solar curtailed in FY2025, those areas",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "kyushu_2026_apr_nov_solar_rate": {
+   "shown": "9.52%",
+   "what": "Kyushu solar curtailment rate, 2026-04-01 to 2026-11-30",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "kyushu_2026_05_solar_rate": {
+   "shown": "30.1%",
+   "what": "Kyushu solar curtailment rate, may 2026",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "kyushu_share_10_14": {
+   "shown": "71%",
+   "what": "share of Kyushu's curtailed solar energy in slots starting 10:00-13:30, march 2024 to november 2026",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "tokyo_material_days": {
+   "shown": "23",
+   "what": "Tokyo days with >= 20 MWh of solar curtailed, to november 2026",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "biggest_slot_any_area_mw": {
+   "shown": "6,243",
+   "what": "largest solar curtailed in one slot, any area, MW",
+   "source": "data/grid/raw/ via kaze.data.load(), slots before 2026-12-01"
+  },
+  "kyushu_spring_working_days": {
+   "shown": "63%",
+   "what": "Kyushu: share of spring working days with >= 20 MWh solar curtailed",
+   "source": "data/CALENDAR.md (quoted)"
+  },
+  "kyushu_spring_days_off": {
+   "shown": "76%",
+   "what": "Kyushu: share of spring days off with >= 20 MWh solar curtailed",
+   "source": "data/CALENDAR.md (quoted)"
+  },
+  "kyushu_fy2024_vre_rate_ours": {
+   "shown": "4.76%",
+   "what": "Kyushu FY2024 solar + wind rate, ours",
+   "source": "data/grid/CURTAILMENT.md (quoted)"
+  },
+  "kyushu_fy2024_vre_rate_published": {
+   "shown": "4.8%",
+   "what": "Kyushu FY2024 rate in the government's table",
+   "source": "data/grid/CURTAILMENT.md (quoted)"
+  },
+  "occto_days": {
+   "shown": "128",
+   "what": "OCCTO's Kyushu curtailment days, FY2024",
+   "source": "data/grid/CURTAILMENT.md (quoted)"
+  },
+  "any_curtailment_days": {
+   "shown": "148",
+   "what": "Kyushu FY2024 days with any curtailed slot, ours",
+   "source": "data/grid/CURTAILMENT.md (quoted)"
+  },
+  "material_day_mwh": {
+   "shown": "20",
+   "what": "day 07's threshold for a curtailment day, MWh",
+   "source": "data/grid/curtailment.json (material_day_mwh)"
+  },
+  "contract_rules": {
+   "shown": "24",
+   "what": "rules in the data contract",
+   "source": "kaze/data/contract.py (RULES)"
+  },
+  "store_months": {
+   "shown": "270",
+   "what": "monthly partitions in the store when measured",
+   "source": "data/STORE.md (quoted)"
+  },
+  "store_rows": {
+   "shown": "387,022",
+   "what": "rows in the store when measured",
+   "source": "data/STORE.md (quoted)"
+  },
+  "night_slots_nonzero": {
+   "shown": "495",
+   "what": "Kyushu night slots with solar != 0, 2026-11-01 to 2026-12-17",
+   "source": "data/grid/FORMAT.md (quoted)"
+  },
+  "night_slots_total": {
+   "shown": "744",
+   "what": "Kyushu night slots in that period",
+   "source": "data/grid/FORMAT.md (quoted)"
+  },
+  "night_max_mw": {
+   "shown": "74",
+   "what": "largest night solar value in that period",
+   "source": "data/grid/FORMAT.md (quoted)"
+  }
+ },
+ "claims": {
+  "kyushu_0517_1030_is_its_biggest_slot_of_the_day": true,
+  "the_other_one_is_hokuriku_2026_05_02": true,
+  "2026_05_17_is_one_of_them": true,
+  "fy2024_01_matches_ledger": true,
+  "fy2024_02_matches_ledger": true,
+  "fy2024_03_matches_ledger": true,
+  "fy2024_05_matches_ledger": true,
+  "fy2024_06_matches_ledger": true,
+  "fy2024_07_matches_ledger": true,
+  "fy2024_08_matches_ledger": true,
+  "fy2024_09_matches_ledger": true,
+  "fy2025_01_matches_ledger": true,
+  "fy2025_02_matches_ledger": true,
+  "fy2025_03_matches_ledger": true,
+  "fy2025_05_matches_ledger": true,
+  "fy2025_06_matches_ledger": true,
+  "fy2025_07_matches_ledger": true,
+  "fy2025_08_matches_ledger": true,
+  "fy2025_09_matches_ledger": true,
+  "kyushu_no_august_curtailment": true,
+  "kyushu_three_augusts": true,
+  "tokyo_first_material_day_2026_03_01": true,
+  "tokyo_nothing_curtailed_before": true,
+  "tokyo_every_material_day_is_a_day_off": true,
+  "tokyo_has_never_curtailed_on_a_working_day": true,
+  "biggest_slot_is_tokyo_2026_05_05_1030": true
+ }
+}
