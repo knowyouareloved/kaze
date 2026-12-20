@@ -2,7 +2,7 @@
 
 **japan's shift to renewables, in data.**
 
-> 🚧 **status: day 13 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
+> 🚧 **status: day 14 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
 
 ## the idea
 
@@ -76,6 +76,12 @@ data.query("SELECT area, hour(start) AS h, sum(solar_curtailed_mw) * 0.5 AS mwh 
 `load()` is the one entry point: the day 06 summary and the day 07 ledger read through it now (same output, byte for byte). Day 07's ledger is also one DuckDB query, [`kaze/data/sql.py`](kaze/data/sql.py), and agrees with `data/grid/curtailment.json` on every area × fiscal year. Rows, sizes and timings: [`data/STORE.md`](data/STORE.md).
 
 Since day 09 every `load()` checks its rows against a **data contract** before handing them out ([`kaze/data/contract.py`](kaze/data/contract.py)): schema and types, one row per slot, 48 slots a day, no missing days, values in range (curtailment never negative, no kW/MW slip, solar peaks around noon JST), and the totals balance. A broken rule raises `ContractError` naming the rule, the row and its source file; real quirks of the published files are warnings, and the one value that breaks a rule but is what the operator published is listed as a known exception. The fetch workflow runs `python -m kaze.data --check` after every refresh and turns red if an area fails. Rules and today's results: [`data/CONTRACT.md`](data/CONTRACT.md).
+
+History (day 14): Chubu's older months come out of its yearly zips (`eria_jukyu_YYYY.zip`, one fiscal year of monthly csvs each), so every area now starts in February to April 2024. Before that the operators published hourly files in other layouts; [`kaze/grid/legacy.py`](kaze/grid/legacy.py) reads Tokyo's (`area-2016.csv` … `area-2023.csv`, fetched once by the workflow) into a second, hourly table in the same store, and `data.load_hourly()` gives one hourly series over both. What each area has, per year, and what isn't read yet (and why): [`data/grid/BACKFILL.md`](data/grid/BACKFILL.md).
+
+```python
+tokyo = data.load_hourly("03")   # hourly from FY2016 once the old files land, MW averages
+```
 
 ## kaze.calendar
 

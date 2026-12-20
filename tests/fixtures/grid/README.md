@@ -14,3 +14,10 @@ four mistakes planted on purpose: a negative solar curtailment (-40 MW,
 2099-01-01 12:00), one row in kW instead of MW (2099-01-01 20:00), a 合計 500 MW
 too high (2099-01-02 15:00) and a missing row (2099-01-02 05:00). It parses
 fine, so only the data contract (`kaze/data/contract.py`) can catch it.
+
+`SYNTHETIC_area-2099.csv` (day 14) is an older **hourly** file in the layout
+TEPCO's past-data page describes for `area-YYYY.csv` (unit banner `単位[MWh]`
+with a SYNTHETIC label, header DATE, TIME, 東京エリア需要 … 合計, TIME = start of
+the hour, 連系線 import-positive), two days of fiscal 2099. Written by
+`make_legacy_csv()` in `tests/test_grid_legacy.py`. The real files' unit and
+exact first rows haven't been seen yet.

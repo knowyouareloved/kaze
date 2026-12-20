@@ -171,18 +171,24 @@ def test_a_file_that_stops_parsing_removes_its_partition_and_is_reported(raw):
 
 
 def test_files_that_are_not_monthly_csvs_are_listed_not_read(raw):
-    (raw / "09" / "eria_jukyu_2099.zip").write_bytes(b"PK")
+    # day 14: yearly zips are read now (tests/test_grid_legacy.py); a file no
+    # reader knows is still listed, not dropped silently
+    (raw / "09" / "eria_jukyu_2099.pdf").write_bytes(b"%PDF")
     (raw / "09" / "README.md").write_text("x")
     res = ds.build(raw)
-    assert res.not_read == ["09/eria_jukyu_2099.zip"] and len(res.written) == 2
+    assert res.not_read == ["09/eria_jukyu_2099.pdf"] and len(res.written) == 2
     assert "not read" in res.summary()
 
 
 def test_area_folder_without_monthly_files_is_skipped(raw):
     (raw / "04").mkdir()
-    (raw / "04" / "eria_jukyu_2099.zip").write_bytes(b"PK")
+    (raw / "04" / "notes.txt").write_bytes(b"x")
     ds.build(raw)
     assert ds.areas(raw) == {"04": "no monthly csv files", "09": None}
+    # a broken yearly zip is not "nothing to read" but an error
+    (raw / "04" / "eria_jukyu_2099.zip").write_bytes(b"PK")
+    ds.build(raw)
+    assert ds.areas(raw)["04"].startswith("parse error: eria_jukyu_2099.zip: can't read the zip")
 
 
 # ---------------------------------------------------------------- load / query
