@@ -318,12 +318,55 @@ def parse_file(path: str | Path, area: str | None = None) -> pd.DataFrame:
     return parse_bytes(path.read_bytes(), area=area, source_file=path.name, month=month)
 
 
+_MONTHLY_NAME = re.compile(r"^eria_jukyu_(\d{4})(\d{2})_(\d{2})\.csv$")
+_YEARLY_ZIP = re.compile(r"^eria_jukyu_\d{4}\.zip$")
+
+
+def zip_members(folder: str | Path) -> list[tuple[Path, str]]:
+    """(zip, member) for every monthly csv inside the folder's yearly zips
+    (`eria_jukyu_YYYY.zip`, Chubu; day 14) whose month isn't also on disk as
+    its own csv: the csv on disk is the newer download and wins. When two zips
+    hold the same month, the later zip (by name) wins."""
+    import zipfile
+
+    folder = Path(folder)
+    on_disk = {p.name for p in folder.glob("eria_jukyu_*.csv")}
+    chosen: dict[str, Path] = {}
+    for z in sorted(p for p in folder.glob("eria_jukyu_*.zip") if _YEARLY_ZIP.match(p.name)):
+        try:
+            with zipfile.ZipFile(z) as zf:
+                names = zf.namelist()
+        except zipfile.BadZipFile as e:
+            raise ParseError(f"{z.name}: can't read the zip: {e}") from None
+        for n in names:
+            m = _MONTHLY_NAME.match(n)
+            if m and m.group(3) == folder.name and n not in on_disk:
+                chosen[n] = z
+    return [(z, n) for n, z in sorted(chosen.items())]
+
+
+def parse_member(zip_path: str | Path, member: str) -> pd.DataFrame:
+    """Parse one monthly csv inside a yearly zip, exactly as if it were on disk."""
+    import zipfile
+
+    m = _MONTHLY_NAME.match(member)
+    if not m:
+        raise ParseError(f"{member}: not a monthly eria_jukyu file name")
+    with zipfile.ZipFile(zip_path) as zf:
+        data = zf.read(member)
+    return parse_bytes(data, area=m.group(3), source_file=member, month=(int(m.group(1)), int(m.group(2))))
+
+
 def parse_dir(folder: str | Path, pattern: str = "eria_jukyu_*.csv") -> pd.DataFrame:
-    """Parse every monthly file in a folder into one table, oldest first."""
+    """Parse every monthly file in a folder into one table, oldest first.
+    With the default pattern, the monthly csvs inside the folder's yearly zips
+    are read too (`zip_members`)."""
     files = sorted(Path(folder).glob(pattern))
-    if not files:
+    members = zip_members(folder) if pattern == "eria_jukyu_*.csv" else []
+    if not files and not members:
         raise ParseError(f"no files matching {pattern} in {folder}")
-    df = pd.concat([parse_file(f) for f in files], ignore_index=True)
+    frames = [parse_file(f) for f in files] + [parse_member(z, n) for z, n in members]
+    df = pd.concat(frames, ignore_index=True)
     return df.sort_values(["area", "start"]).reset_index(drop=True)
 
 

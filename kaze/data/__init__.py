@@ -13,8 +13,14 @@ store. Details: `kaze/data/store.py`; sizes and timings: `data/STORE.md`.
 Since day 09 every `load()` checks its rows against the data contract
 (`kaze/data/contract.py`, results in `data/CONTRACT.md`) and raises
 `ContractError` instead of returning a table that breaks it.
+
+Since day 14 (history backfill) `load_hourly()` gives one hourly table over
+the whole history: the older hourly files (`kaze.grid.legacy`) and the
+30-minute data averaged into hours. What history is in the store, per area
+and year, and what isn't read yet: `data/grid/BACKFILL.md`.
 """
 from kaze.data.contract import ContractError, check
-from kaze.data.store import StoreError, areas, build, connect, load, query
+from kaze.data.store import StoreError, areas, build, build_hourly, connect, load, load_hourly, query
 
-__all__ = ["ContractError", "StoreError", "areas", "build", "check", "connect", "load", "query"]
+__all__ = ["ContractError", "StoreError", "areas", "build", "build_hourly", "check", "connect", "load",
+           "load_hourly", "query"]
