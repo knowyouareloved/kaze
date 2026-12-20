@@ -31,6 +31,13 @@ alone, so git only sees (and the workflow only commits) real changes.
 time on purpose: a timestamp would change every run and create a commit a day
 even when the data didn't move.
 
+Older history (day 14): before the 30-minute monthly files, some operators
+published the same data hourly in other files (`kaze.grid.legacy.SOURCES`,
+e.g. Tokyo's `area-2016.csv` … `area-2023.csv`). Those are past fiscal years,
+so they are downloaded **once** (when the file isn't on disk yet) instead of
+every day; `--refresh-history` downloads them again. They are skipped when the
+area's server refused the monthly files in the same run.
+
 Run it (the workflow does this; the build machine's shell can't reach the operators):
 
     python -m kaze.grid.fetch --area 09 --start 2024-03 --dest data/grid/raw/09
@@ -328,6 +335,50 @@ def fetch_archives(session, dest: Path, area: str, end_year: int, pause: float =
     return results
 
 
+def fetch_legacy(session, dest: Path, area: str, refresh: bool = False, pause: float = 1.0,
+                 skip_reason: str | None = None) -> list[Result]:
+    """Fetch an area's older hourly files (kaze.grid.legacy.SOURCES) into `dest`.
+    A file already on disk is kept without asking the server ("kept"), unless
+    `refresh`. With `skip_reason` (the server refused us earlier in this run)
+    nothing is asked and each file is an error saying why."""
+    from kaze.grid import legacy
+    src = legacy.SOURCES.get(area)
+    if src is None:
+        return []
+    results = []
+    refused = skip_reason
+    asked = 0
+    for fy in range(src.first_fy, src.last_fy + 1):
+        name, url = src.name(fy), src.file_url(fy)
+        if (Path(dest) / name).exists() and not refresh:
+            results.append(Result(name, url, "kept"))
+            continue
+        if refused:
+            results.append(Result(name, url, "error", error=f"not asked: {refused}"))
+            continue
+        if asked and pause:
+            time.sleep(pause)
+        asked += 1
+        try:
+            data = fetch_one(session, url)
+        except FetchError as exc:
+            results.append(Result(name, url, "error", error=str(exc)))
+            if exc.status in REFUSED:
+                refused = f"{name} was refused (HTTP {exc.status}) earlier in this run"
+            continue
+        if data is None:
+            results.append(Result(name, url, "missing"))
+            continue
+        status = write_if_changed(Path(dest) / name, data)
+        results.append(Result(name, url, status, len(data), sha256(data)))
+    return results
+
+
+def legacy_exit_code(results: list[Result]) -> int:
+    """1 if an older file errored or is missing: they are all past years, published."""
+    return 1 if any(r.status in ("error", "missing") for r in results) else 0
+
+
 def archives_exit_code(results: list[Result]) -> int:
     """1 if a zip errored, or one other than the newest year is missing
     (the new year's zip may not exist yet in early January)."""
@@ -420,16 +471,22 @@ def _run_area(session, area: str, args, end: tuple[int, int]) -> int:
     dest = Path(args.dest) if args.dest else Path("data/grid/raw") / area
     results = fetch_area(session, dest, area, start, end, args.pause)
     archives = fetch_archives(session, dest, area, end[0], args.pause)
-    for r in results + archives:
+    refused = next((r.error for r in results + archives
+                    if r.error and (r.error.startswith("not asked") or any(f"HTTP {c}" in r.error for c in REFUSED))),
+                   None)
+    history = fetch_legacy(session, dest, area, getattr(args, "refresh_history", False), args.pause,
+                           skip_reason=f"the monthly files were refused ({refused})" if refused else None)
+    everything = results + archives + history
+    for r in everything:
         extra = f" ({r.error})" if r.error else ""
         print(f"  {r.status:9} {r.name}{extra}")
     manifest_path = dest / "manifest.json"
-    if any(r.sha256 for r in results + archives) or manifest_path.exists():
-        manifest_status = update_manifest(manifest_path, results + archives, area)
+    if any(r.sha256 for r in everything) or manifest_path.exists():
+        manifest_status = update_manifest(manifest_path, everything, area)
     else:
         manifest_status = "skipped (nothing downloaded)"
-    code = exit_code(results, end, area) or archives_exit_code(archives)
-    print(f"area {area} {a.name}:", json.dumps(summarize(results + archives)), "| manifest:", manifest_status,
+    code = exit_code(results, end, area) or archives_exit_code(archives) or legacy_exit_code(history)
+    print(f"area {area} {a.name}:", json.dumps(summarize(everything)), "| manifest:", manifest_status,
           "| OK" if code == 0 else "| FAILED")
     return code
 
@@ -442,6 +499,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--end", help="last month, YYYY-MM (default: this month in JST)")
     ap.add_argument("--dest", help="folder for raw files (default: data/grid/raw/<area>; one area only)")
     ap.add_argument("--pause", type=float, default=1.0, help="seconds between requests")
+    ap.add_argument("--refresh-history", action="store_true",
+                    help="download the older hourly files again even if they are on disk (day 14)")
     ap.add_argument("--probe", action="store_true",
                     help="only check the newest months exist; download nothing to disk")
     args = ap.parse_args(argv)
