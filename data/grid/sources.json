@@ -17,7 +17,13 @@
       "credit": "Source: 北海道電力ネットワーク株式会社, エリア需給実績",
       "evidence": "2026-12-10: the operator's page links eria_jukyu_YYYYMM_01.csv for every month 2024-04 → 2026-12 at this url. it says the format changed with the 2024-04 data; older data is in quarterly sup_dem_results_*.csv files (different format, not fetched).",
       "notes": "values are 送電端 (after in-plant use); solar self-consumption shows up as lower demand.",
-      "fetched_by": ".github/workflows/fetch-grid.yml"
+      "fetched_by": ".github/workflows/fetch-grid.yml",
+      "history": {
+        "status": "unknown",
+        "what": "older data in quarterly sup_dem_results_*.csv files (hourly format), per the operator's page on 2026-12-10",
+        "file_url": null,
+        "todo": "read the page and record the file urls and the first quarter"
+      }
     },
     "02": {
       "name": "Tohoku",
@@ -29,7 +35,13 @@
       "credit": "Source: 東北電力ネットワーク株式会社, エリア需給実績",
       "evidence": "2026-12-10: the download page links eria_jukyu_YYYYMM_02.csv for 2024-02 → 2026-10 at this url. 2026-11 and 2026-12 are not monthly files yet: the current and previous month are only on https://setsuden.nw.tohoku-epco.co.jp/realtime_jukyu.html as daily realtime_jukyu_YYYYMMDD_02.csv files and zip archives (different format, not fetched).",
       "notes": "monthly file lands around the 25th of the following month, so the fetch allows two extra missing trailing months (lag=2). the realtime page says values are 30-minute averages of kW readings; check the units banner when the files land.",
-      "fetched_by": ".github/workflows/fetch-grid.yml"
+      "fetched_by": ".github/workflows/fetch-grid.yml",
+      "history": {
+        "status": "unknown",
+        "what": "not looked for yet: the download page lists the 30-minute monthly files from 2024-02 only",
+        "file_url": null,
+        "todo": "find whether Tohoku still publishes anything before 2024-02"
+      }
     },
     "03": {
       "name": "Tokyo",
@@ -41,7 +53,17 @@
       "credit": "Source: 東京電力パワーグリッド株式会社, エリア需給実績",
       "evidence": "2026-12-10: the page links eria_jukyu_YYYYMM_03.csv for 2024-02 → 2026-12 at this url. FY2016–2023 are on area_jukyu_p-j.html as yearly area-YYYY.csv files (different format, not fetched).",
       "notes": "updated every 30 minutes; includes estimated values; revised without notice. the page names the demand column 東京エリア需要 (kyushu's is just エリア需要).",
-      "fetched_by": ".github/workflows/fetch-grid.yml"
+      "fetched_by": ".github/workflows/fetch-grid.yml",
+      "history": {
+        "status": "verified",
+        "what": "one hourly file per fiscal year, area-2016.csv … area-2023.csv, listed on area_jukyu_p-j.html (checked 2026-12-20). the page says TIME is the start of the hour, values are the hour's energy (1時間値), 揚水 is + for generation and − for pumping; it doesn't name the unit. from 2024-02 Tokyo publishes the 30-minute monthly files instead.",
+        "page": "https://www.tepco.co.jp/forecast/html/area_jukyu_p-j.html",
+        "file_url": "https://www.tepco.co.jp/forecast/html/images/area-YYYY.csv",
+        "first_fy": 2016,
+        "last_fy": 2023,
+        "read_by": "kaze/grid/legacy.py",
+        "fetched_by": ".github/workflows/fetch-grid.yml (once per file, kaze.grid.fetch.fetch_legacy)"
+      }
     },
     "04": {
       "name": "Chubu",
@@ -55,7 +77,13 @@
       "fetched_by": ".github/workflows/fetch-grid.yml",
       "archive_url": "https://powergrid.chuden.co.jp/denki_yoho_content_data/eria_jukyu_YYYY.zip",
       "archive_first_year": 2023,
-      "notes": "fetch keeps only the newest two monthly csvs (window=2) plus the yearly zips, all as downloaded."
+      "notes": "fetch keeps only the newest two monthly csvs (window=2) plus the yearly zips, all as downloaded. checked 2026-12-20 (day 14): each zip is one fiscal year of monthly eria_jukyu_YYYYMM_04.csv files in the same format (eria_jukyu_2023.zip holds only 2024-03; eria_jukyu_2026.zip holds 2026-04 → 2026-11). the store reads them; a monthly csv on disk wins over the zip copy of the same month.",
+      "history": {
+        "status": "unknown",
+        "what": "the yearly zips eria_jukyu_2023.zip … eria_jukyu_2026.zip hold the 30-minute monthly files from 2024-03 and are read into the store since day 14. FY2022 and earlier are YYYY_areabalance_current_term.csv files (a different format), per the operator's page on 2026-12-10; their urls weren't recorded",
+        "file_url": null,
+        "todo": "record the areabalance file urls and check their format"
+      }
     },
     "05": {
       "name": "Hokuriku",
@@ -67,7 +95,13 @@
       "credit": "Source: 北陸電力送配電株式会社, エリア需給実績",
       "evidence": "2026-12-10: confirmed by the probe run https://github.com/knowyouareloved/kaze/actions/runs/48631784061, which found the 2026-12 file at this url. earlier: 2026-12-10: the page links the current month, csv/eria_jukyu_202612_05.csv, at this url. past months sit behind a 過去実績ダウンロード button (javascript), so whether they use the same url is UNVERIFIED. data up to 2024-03 is on a separate archive page. first_month 2024-04 is an assumption (the nationwide format change), not checked.",
       "notes": "the page says values are 30-minute averages of kW readings.",
-      "fetched_by": ".github/workflows/fetch-grid.yml"
+      "fetched_by": ".github/workflows/fetch-grid.yml",
+      "history": {
+        "status": "unknown",
+        "what": "data up to 2024-03 is on a separate archive page, per the operator's page on 2026-12-10",
+        "file_url": null,
+        "todo": "find the archive page's file urls"
+      }
     },
     "06": {
       "name": "Kansai",
@@ -78,7 +112,13 @@
       "first_month": "2024-04",
       "credit": "Source: 関西電力送配電株式会社, エリア需給実績",
       "evidence": "2026-12-10: confirmed by the probe run https://github.com/knowyouareloved/kaze/actions/runs/48631784061, which found the 2026-12 file at this url. earlier: 2026-12-10: the operator's page has a CSV download for エリア需給実績 but the link isn't visible without javascript. the url pattern here is from a third-party page (everylastjoule.com/region/japan-kansai), so it is UNVERIFIED. FY2016–2023 are yearly area_jyukyu_jisseki_YYYY.csv files on past.html (different format, not fetched). first_month 2024-04 is an assumption.",
-      "fetched_by": ".github/workflows/fetch-grid.yml"
+      "fetched_by": ".github/workflows/fetch-grid.yml",
+      "history": {
+        "status": "unverified",
+        "what": "FY2016–2023 as yearly area_jyukyu_jisseki_YYYY.csv files on past.html, noted on 2026-12-10 but the file urls weren't seen on the page itself",
+        "file_url": null,
+        "todo": "open past.html, record the exact urls, then add a Source in kaze/grid/legacy.py"
+      }
     },
     "07": {
       "name": "Chugoku",
@@ -90,7 +130,13 @@
       "credit": "Source: 中国電力ネットワーク株式会社, エリア需給実績",
       "evidence": "2026-12-10: confirmed by the probe run https://github.com/knowyouareloved/kaze/actions/runs/48631784061, which found the 2026-12 file at this url. earlier: 2026-12-10: the operator's page has a year/month/day selector, no plain links. the url pattern here is from a third-party page (everylastjoule.com/region/japan-chugoku), so it is UNVERIFIED. FY2023 and earlier are on a separate page. first_month 2024-04 is an assumption.",
       "notes": "the page says values are 30-minute averages of kW readings and exclude self-consumed solar.",
-      "fetched_by": ".github/workflows/fetch-grid.yml"
+      "fetched_by": ".github/workflows/fetch-grid.yml",
+      "history": {
+        "status": "unknown",
+        "what": "FY2023 and earlier are on a separate page, per the operator's page on 2026-12-10",
+        "file_url": null,
+        "todo": "find that page and its file urls"
+      }
     },
     "08": {
       "name": "Shikoku",
@@ -102,7 +148,13 @@
       "credit": "Source: 四国電力送配電株式会社, エリア需給実績",
       "evidence": "2026-12-10: the download page links eria_jukyu_YYYYMM_08.csv for 2024-03 → 2026-11 at this url, and https://www.yonden.co.jp/nw/supply_demand/index.html links the current month (202612) in the same folder.",
       "notes": "the page says values are 30-minute averages of kW readings. terms: https://www.yonden.co.jp/nw/supply_demand/site_info.html",
-      "fetched_by": ".github/workflows/fetch-grid.yml"
+      "fetched_by": ".github/workflows/fetch-grid.yml",
+      "history": {
+        "status": "unknown",
+        "what": "not looked for yet: the download page lists the 30-minute monthly files from 2024-03",
+        "file_url": null,
+        "todo": "find whether Shikoku still publishes anything before 2024-03"
+      }
     },
     "09": {
       "name": "Kyushu",
@@ -113,7 +165,13 @@
       "first_month": "2024-03",
       "credit": "Source: 九州電力送配電株式会社, エリア需給実績",
       "evidence": "day 03 (2026-12-08): the operator's page links the monthly files from 2024-03; 34 real files fetched by fetch-grid.yml and validated on day 04.",
-      "fetched_by": ".github/workflows/fetch-grid.yml"
+      "fetched_by": ".github/workflows/fetch-grid.yml",
+      "history": {
+        "status": "unknown",
+        "what": "not looked for yet: the page lists the 30-minute monthly files from 2024-03",
+        "file_url": null,
+        "todo": "find whether Kyushu still publishes anything before 2024-03"
+      }
     },
     "10": {
       "name": "Okinawa",
@@ -124,7 +182,18 @@
       "first_month": "2024-04",
       "credit": "Source: 沖縄電力株式会社, エリア需給実績",
       "evidence": "2026-12-10: the probe run https://github.com/knowyouareloved/kaze/actions/runs/48631784061 got HTTP 403 for 2026-12, 2026-11 and 2026-10 at this url, so it stays unverified (wrong path, or the site refuses automated downloads). earlier: 2026-12-10: the operator's page didn't load from here. the url pattern is from a third-party page (everylastjoule.com/region/japan-okinawa), so it is UNVERIFIED. first_month 2024-04 is an assumption. okinawa's grid is not connected to the mainland, so it has no interconnector.",
-      "fetched_by": null
+      "fetched_by": null,
+      "history": {
+        "status": "unknown",
+        "what": "no files fetched at all yet (the monthly url gets HTTP 403)",
+        "file_url": null,
+        "todo": "first get the current files"
+      }
     }
+  },
+  "history_meaning": {
+    "verified": "the operator's own page lists the older files at file_url; fetched once and read into the store's hourly table (day 14)",
+    "unverified": "file names noted but the urls not seen on the operator's page; not fetched",
+    "unknown": "no file urls recorded yet; not fetched, listed in data/grid/BACKFILL.md"
   }
 }

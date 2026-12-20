@@ -157,6 +157,43 @@ every committed file on 2026-12-11:
 Chubu's monthly folder keeps only the newest two months as
 `eria_jukyu_YYYYMM_04.csv`; everything older is in yearly zips in the same
 folder (`eria_jukyu_2023.zip` … `eria_jukyu_2026.zip`). The fetch keeps both,
-bytes untouched. Not checked yet: what the zips contain (monthly csvs in the
-standard format?), and whether "2025" means calendar 2025 or fiscal 2025
-(April 2025 → March 2026). The parser doesn't read zips yet.
+bytes untouched.
+
+Checked on 2026-12-20 (day 14): each zip is **one fiscal year** of monthly
+`eria_jukyu_YYYYMM_04.csv` files in the standard format, nothing else in them.
+`eria_jukyu_2023.zip` holds only 2024-03 (the first month in this format),
+`eria_jukyu_2024.zip` and `eria_jukyu_2025.zip` twelve months each (April →
+March), and `eria_jukyu_2026.zip` 2026-04 → 2026-11 as it was on 2026-12-02.
+Like most areas, Chubu never marks a month 確報 (final). `parse_dir()` and the
+store read the monthly csvs inside the zips as if they were on disk; a monthly
+csv on disk wins over the zip copy of the same month (right now that's
+2026-11, which is in both). So Chubu goes back to 2024-03 like Kyushu, and
+its FY2024 curtailment (solar + wind, 51.0 GWh, 0.32%) agrees with the
+government's table (5,099万kWh, 0.3%).
+
+## older hourly files, before the 30-minute format (day 14)
+
+Before about 2024-04 the operators published the same エリア需給実績 hourly, in
+files that differ by operator. What's known per area is in
+`data/grid/sources.json` ("history") and [`BACKFILL.md`](BACKFILL.md).
+Only Tokyo's is fetched and read so far, by `kaze/grid/legacy.py`:
+
+- `area-YYYY.csv`, one per fiscal year, FY2016 → FY2023, listed on
+  <https://www.tepco.co.jp/forecast/html/area_jukyu_p-j.html>.
+- what that page says (read 2026-12-20): one row per hour; `TIME` is the
+  **start** of the hour; values are the hour's energy (1時間値), so MWh per
+  hour is the hour's average MW; columns DATE, TIME, 東京エリア需要, 原子力,
+  火力 (one column, not split by fuel), 水力, 地熱, バイオマス, 太陽光発電実績,
+  太陽光出力制御量, 風力発電実績, 風力出力制御量, 揚水 (+ generation, − pumping),
+  連系線, 合計. from 2024-02 Tokyo publishes the 30-minute files instead.
+- what the page doesn't say, so the reader checks it in each file instead of
+  assuming: the unit (a `単位[...]` cell is required; MWh/MW, 万kWh/万kW or
+  kWh/kW), the exact header layout (one or two header rows), and the sign of
+  連系線 (worked out from the balance, like day 06).
+- these hours go to their own table in the store (`store/hourly/`), never
+  split into fake half hours. `kaze.data.load_hourly()` joins them with the
+  30-minute data averaged into hours; where both exist (Tokyo: 2024-02 and
+  2024-03), the 30-minute data wins and the two are compared in BACKFILL.md.
+- not seen yet: a real file. The build machine can't download it; the fetch
+  workflow does, once per file, and the first run shows whether the reader
+  agrees with it (run summary, "parse + validate").
