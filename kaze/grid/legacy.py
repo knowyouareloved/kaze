@@ -29,9 +29,10 @@ The page doesn't name the unit or show the file's first lines, and the build
 machine can't download it, so this reader is strict instead of assuming:
 
 - the header row is the row whose first two cells are DATE, TIME. Header
-  cells may also sit one or two rows above it (a two-row header like
-  `需要 / 供給力` over the column names): the first known name at each
-  position wins. An unknown column is an error.
+  cells may also sit one or two rows above it, or in one column-name row
+  right below it: the real files (first seen 2026-12-21) put
+  `DATE,TIME,東京エリア需要,供給力` over `,,,原子力,火力,…,合計`. The most
+  specific known name at each position wins. An unknown column is an error.
 - the unit must be stated in a `単位[...]` cell above the header: MWh or MW
   (×1), 万kWh or 万kW (×10), kWh or kW (×0.001). No unit, no table.
 - the time convention is read from the file (a 0:00 only exists as a start, a
@@ -163,23 +164,43 @@ def hour_from_time(text: str, label: str) -> int:
     raise ParseError(f"TIME {text!r} is not an hour {label} (start 0:00–23:00, end 1:00–24:00)")
 
 
+def _subheader(row: list[str], area: str) -> bool:
+    """True for a column-name row *below* DATE,TIME: its first two cells are
+    blank and at least one cell is a known column name (TEPCO's real
+    `area-YYYY.csv`: DATE,TIME,東京エリア需要,供給力 over ,,,原子力,火力,…)."""
+    if any(gp._norm(c) for c in row[:2]):
+        return False
+    return any(column_name(gp._norm(c), area) for c in row[2:] if gp._norm(c))
+
+
 def _header(rows: list[list[str]], area: str, name: str) -> tuple[int, list[str]]:
-    """Index of the DATE,TIME row and the tidy name of every value column."""
+    """Index of the last header row and the tidy name of every value column.
+
+    The header is the DATE,TIME row, plus up to two rows above it and one
+    column-name row right below it (`_subheader`). At each position the most
+    specific known name wins: the row below, then DATE,TIME, then the rows above."""
     at = next((i for i, r in enumerate(rows) if [gp._norm(c) for c in r[:2]] == ["DATE", "TIME"]), None)
     if at is None:
         raise ParseError(f"{name}: no header row starting DATE,TIME")
-    width = len(rows[at])
+    below = at + 1 if at + 1 < len(rows) and _subheader(rows[at + 1], area) else None
+    order = [*( [rows[below]] if below is not None else []), rows[at],
+             *(rows[k] for k in range(at - 1, max(at - 3, -1), -1))]
+    last = below if below is not None else at
+    # a row's trailing blank cells don't count: the real 2019+ DATE row has 4
+    # cells and the names live in the 15-cell row below it
+    width = max(len(r) - next((i for i, c in enumerate(reversed(r)) if c.strip()), len(r))
+                for r in order)
     names = []
     for j in range(2, width):
         found = None
-        for r in (rows[at], *(rows[k] for k in range(at - 1, max(at - 3, -1), -1))):
+        for r in order:
             cell = gp._norm(r[j]) if j < len(r) else ""
             n = column_name(cell, area) if cell else None
             if n:
                 found = n
                 break
         if found is None:
-            shown = [gp._norm(rows[k][j]) for k in range(max(at - 2, 0), at + 1) if j < len(rows[k])]
+            shown = [gp._norm(rows[k][j]) for k in range(max(at - 2, 0), last + 1) if j < len(rows[k])]
             raise ParseError(f"{name}: unknown column {j + 1} {shown!r} for area {area!r}")
         names.append(found)
     if len(set(names)) != len(names):
@@ -187,7 +208,7 @@ def _header(rows: list[list[str]], area: str, name: str) -> tuple[int, list[str]
     missing = [c for c in REQUIRED if c not in names]
     if missing:
         raise ParseError(f"{name}: missing required column(s) {missing}")
-    return at, names
+    return last, names
 
 
 def column_name(header: str, area: str = "") -> str | None:

@@ -108,6 +108,46 @@ def test_two_row_header_is_read():
     pd.testing.assert_frame_equal(a, b)
 
 
+def real_layout(data: bytes, short_date_row: bool = False) -> bytes:
+    """Rewrite a SYNTHETIC file into the layout TEPCO's real area-YYYY.csv
+    turned out to have (seen 2026-12-21): DATE,TIME,東京エリア需要,供給力 on the
+    DATE row, the fuel names in a row *below* it with two blank cells first.
+    FY2016–2018 pad the DATE row with blanks to full width, FY2019+ don't."""
+    lines = data.decode("cp932").split("\r\n")
+    dt_row = ["DATE", "TIME", NAMES[0], "供給力"]
+    if not short_date_row:
+        dt_row += [""] * (len(NAMES) - 2)
+    names_row = ["", "", ""] + NAMES[1:]
+    return "\r\n".join([lines[0], ",".join(dt_row), ",".join(names_row), *lines[2:]]).encode("cp932")
+
+
+@pytest.mark.parametrize("short_date_row", [False, True])
+def test_real_layout_names_below_the_date_time_row(short_date_row):
+    """day 15: the first real Tokyo files failed with 'unknown column 4 供給力',
+    because the column names sit in the row under DATE,TIME."""
+    got = parse(real_layout(make_legacy_csv(), short_date_row))
+    pd.testing.assert_frame_equal(got, parse(make_legacy_csv()))
+
+
+def test_subheader_needs_blank_first_cells_and_a_known_name():
+    assert legacy._subheader(["", "", "", "原子力", "火力"], "03")
+    assert not legacy._subheader(["2099/4/1", "0:00", "1", "2"], "03")
+    assert not legacy._subheader(["", "", "", "", ""], "03")
+
+
+@pytest.mark.parametrize("fy", range(2016, 2024))
+def test_real_tokyo_hourly_files_parse(fy):
+    """The real files the fetch committed on 2026-12-21 (no network)."""
+    path = REAL / "03" / f"area-{fy}.csv"
+    if not path.exists():
+        pytest.skip(f"{path.name} not committed")
+    df = legacy.parse_file(path, area="03")
+    assert df.attrs["unit"] == "万kWh" and df.attrs["time_label"] == "start"
+    assert df["start"].iloc[0] == pd.Timestamp(f"{fy}-04-01 00:00", tz=gp.JST)
+    rep = legacy.validate(df)
+    assert rep.ok, rep.text()
+
+
 def test_column_names_one_row_above_the_date_time_row():
     """A header split the other way: names above, DATE,TIME row below with blanks."""
     lines = make_legacy_csv().decode("cp932").split("\r\n")

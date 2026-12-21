@@ -2,7 +2,7 @@
 
 **japan's shift to renewables, in data.**
 
-> 🚧 **status: day 14 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
+> 🚧 **status: day 15 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
 
 ## the idea
 
@@ -82,6 +82,19 @@ History (day 14): Chubu's older months come out of its yearly zips (`eria_jukyu_
 ```python
 tokyo = data.load_hourly("03")   # hourly from FY2016 once the old files land, MW averages
 ```
+
+## kaze.weather
+
+Day 15: observed hourly weather for a documented point grid, one point per prefecture (the prefectural office), assigned to the grid area that serves it: 46 points for the nine areas kaze has grid data for. The weather is ERA5 reanalysis from [Open-Meteo](https://open-meteo.com/)'s archive (one model for every year, so a jump in the series is weather and not a model switch): global, direct-normal and diffuse radiation, 2 m temperature and cloud cover, in JST, one raw JSON file per point per month under `data/weather/raw/observed/`, exactly as downloaded. `fetch-weather.yml` fetches the newest missing months first within a budget per run, so the 2024 → months that overlap the 30-minute grid data arrive first and the history back to 2016-04 fills in behind them. Every file is checked (units, JST, every hour once, no nulls, physically possible values, no sun at 1–3 am) and [`data/weather/WEATHER.md`](data/weather/WEATHER.md) shows coverage, the grid cell each point got and the checks. The points, their rule and their limits, the licence and the credit: [`data/weather/sources.json`](data/weather/sources.json).
+
+```python
+from kaze import weather as kw
+
+df = kw.load_observed(area="03", start="2025-05-01", end="2025-06-01")   # one row per point per hour
+# radiation (ghi_wm2, dni_wm2, dhi_wm2) is the mean over the hour that *ends* at `time`
+```
+
+Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0), generated using Copernicus Climate Change Service information.
 
 ## kaze.calendar
 
