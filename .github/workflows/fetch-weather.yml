@@ -1,0 +1,96 @@
+name: Fetch weather (observed)
+
+# Day 15. Downloads observed hourly weather (ERA5 reanalysis from Open-Meteo's
+# archive) for the 46 points in data/weather/sources.json, one JSON file per
+# point per closed month, into data/weather/raw/observed/<area>/<point>/,
+# exactly as downloaded (kaze/weather/fetch.py has the rules).
+#
+# - each run asks for at most `budget` point-months, newest first, so the
+#   backfill to 2016-04 (about 5,900 point-months) takes about 15 daily runs
+#   and stays well inside the free API's limits (open-meteo.com/en/terms).
+# - a response that fails the checks is not written; a 403 or 429 stops the
+#   run. Anything fetched before that is still committed.
+# - data/weather/WEATHER.md is rebuilt after every run: coverage, the grid
+#   cell each point got, and every file's checks.
+# - probe=true asks for one month of one point and prints it, nothing written.
+
+on:
+  schedule:
+    - cron: "37 3 * * *"   # daily 03:37 UTC = 12:37 JST, away from the grid fetch
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: "most point-months this run (each is one request)"
+        required: false
+        default: "400"
+      probe:
+        description: "only fetch one month of one point and print it (nothing written)"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-weather
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      BUDGET: ${{ github.event.inputs.budget || '400' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -e .
+
+      - name: Probe one point
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.probe }}
+        run: |
+          set -o pipefail
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python -m kaze.weather --probe --point tokyo 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Download due point-months
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        run: |
+          set -o pipefail
+          echo "## fetch" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python -m kaze.weather --fetch --budget "$BUDGET" 2>&1 | tail -n 60 | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Rebuild WEATHER.md
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        run: |
+          set -o pipefail
+          echo "## coverage" >> "$GITHUB_STEP_SUMMARY"
+          python -m kaze.weather --report data/weather/WEATHER.md --budget "$BUDGET" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit changed files
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/weather/raw data/weather/WEATHER.md
+          if git diff --cached --quiet; then
+            echo "No weather changes."
+            exit 0
+          fi
+          n=$(git diff --cached --name-only -- 'data/weather/raw/*/*/*/*.json' | wc -l)
+          git commit -m "data: observed weather, ${n} point-month file(s) ($(date -u +%Y-%m-%d))"
+          # the grid fetch and the page also push to main: retry on a race
+          for i in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            sleep $((i * 15))
+          done
+          exit 1
