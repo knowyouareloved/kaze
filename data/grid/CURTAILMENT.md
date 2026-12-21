@@ -18,25 +18,28 @@ Definitions are in `data/grid/curtailment.json` (`definitions`). Rates are energ
 | 03 Tokyo | 2023 | no | 4,082.3 | 0.0 | 0.00% | 0.00% | 0.00% | 0 | 0 | 0 |
 | 03 Tokyo | 2024 | yes | 25,484.0 | 0.0 | 0.00% | 0.00% | 0.00% | 0 | 0 | 0 |
 | 03 Tokyo | 2025 | yes | 25,956.4 | 25.0 | 0.10% | 0.03% | 0.09% | 5 | 5 | 34 |
-| 03 Tokyo | 2026 | no | 17,423.6 | 221.9 | 1.26% | 0.81% | 1.24% | 18 | 18 | 142 |
-| 04 Chubu | 2026 | no | 1,350.7 | 1.4 | 0.10% | 0.05% | 0.10% | 1 | 1 | 6.5 |
+| 03 Tokyo | 2026 | no | 17,428.5 | 221.9 | 1.26% | 0.81% | 1.23% | 18 | 18 | 142 |
+| 04 Chubu | 2023 | no | 1,336.6 | 2.6 | 0.19% | 0.04% | 0.18% | 2 | 2 | 6.5 |
+| 04 Chubu | 2024 | yes | 15,408.8 | 50.4 | 0.33% | 0.08% | 0.31% | 23 | 23 | 134.5 |
+| 04 Chubu | 2025 | yes | 16,131.1 | 46.7 | 0.29% | 0.21% | 0.29% | 28 | 20 | 143 |
+| 04 Chubu | 2026 | no | 11,556.4 | 45.9 | 0.40% | 0.19% | 0.39% | 37 | 14 | 145 |
 | 05 Hokuriku | 2024 | yes | 1,621.3 | 21.5 | 1.31% | 0.29% | 1.22% | 22 | 22 | 176 |
 | 05 Hokuriku | 2025 | yes | 1,751.8 | 1.2 | 0.07% | 0.05% | 0.07% | 5 | 5 | 40 |
-| 05 Hokuriku | 2026 | no | 1,276.0 | 25.9 | 1.99% | 1.07% | 1.88% | 26 | 25 | 213.5 |
+| 05 Hokuriku | 2026 | no | 1,277.1 | 25.9 | 1.99% | 1.06% | 1.88% | 26 | 25 | 213.5 |
 | 06 Kansai | 2024 | yes | 9,110.7 | 211.3 | 2.27% | 1.04% | 2.22% | 80 | 65 | 456.5 |
 | 06 Kansai | 2025 | yes | 9,736.8 | 119.1 | 1.21% | 0.49% | 1.19% | 82 | 72 | 482.5 |
-| 06 Kansai | 2026 | no | 6,968.9 | 157.2 | 2.21% | 1.66% | 2.19% | 59 | 52 | 353.5 |
+| 06 Kansai | 2026 | no | 6,975.3 | 157.2 | 2.20% | 1.64% | 2.19% | 59 | 52 | 353.5 |
 | 07 Chugoku | 2024 | yes | 8,730.9 | 207.6 | 2.32% | 1.15% | 2.27% | 67 | 67 | 339.5 |
 | 07 Chugoku | 2025 | yes | 9,662.2 | 134.5 | 1.37% | 1.10% | 1.36% | 59 | 59 | 257 |
-| 07 Chugoku | 2026 | no | 7,025.5 | 139.0 | 1.94% | 0.89% | 1.91% | 42 | 42 | 208.5 |
+| 07 Chugoku | 2026 | no | 7,030.1 | 139.0 | 1.94% | 0.88% | 1.91% | 42 | 42 | 208.5 |
 | 08 Shikoku | 2023 | no | 389.1 | 13.0 | 3.23% | 0.19% | 2.84% | 5 | 5 | 32.5 |
 | 08 Shikoku | 2024 | yes | 4,105.8 | 143.0 | 3.37% | 0.74% | 3.07% | 81 | 77 | 460 |
 | 08 Shikoku | 2025 | yes | 4,157.3 | 144.1 | 3.35% | 0.83% | 3.03% | 74 | 72 | 449.5 |
-| 08 Shikoku | 2026 | no | 2,915.3 | 103.8 | 3.44% | 0.74% | 3.11% | 63 | 61 | 322.5 |
+| 08 Shikoku | 2026 | no | 2,917.7 | 103.8 | 3.44% | 0.74% | 3.11% | 63 | 61 | 322.5 |
 | 09 Kyushu | 2023 | no | 1,138.0 | 182.2 | 13.80% | 4.92% | 13.24% | 23 | 22 | 160 |
 | 09 Kyushu | 2024 | yes | 14,221.1 | 727.6 | 4.87% | 2.88% | 4.76% | 148 | 128 | 938 |
 | 09 Kyushu | 2025 | yes | 15,013.5 | 947.3 | 5.94% | 3.17% | 5.77% | 157 | 129 | 1068 |
-| 09 Kyushu | 2026 | no | 9,958.7 | 1,015.8 | 9.26% | 3.51% | 8.80% | 103 | 96 | 736 |
+| 09 Kyushu | 2026 | no | 9,965.2 | 1,015.8 | 9.25% | 3.49% | 8.79% | 103 | 96 | 736 |
 
 ## check: fiscal-year totals vs published
 
@@ -45,7 +48,7 @@ Definitions are in `data/grid/curtailment.json` (`definitions`). Rates are energ
 | 01 | 2024 | 2.7 | 269万kWh | 0.04% | 0.04% | **agrees** |  |
 | 02 | 2024 | 207.6 | 2.1億kWh | 1.32% | 1.3% | **agrees** |  |
 | 03 | 2024 | 0.0 | 0kWh | 0.00% | – | **agrees** | Tokyo has no 2024 figure in the table; ※6 says it had not curtailed as of June 2025 |
-| 04 | 2024 | – | 5,099万kWh | – | 0.3% | **no data** | no files for 04 |
+| 04 | 2024 | 51.0 | 5,099万kWh | 0.32% | 0.3% | **agrees** |  |
 | 05 | 2024 | 21.9 | 1,652万kWh | 1.22% | 0.9% | **differs** | not explained yet. ours is 21.9 GWh, published 16.5 GWh; 19.3 GWh of ours is in april and may 2024. candidates, none checked: the published figure may count only supply-demand-balance curtailment, or Hokuriku's monthly files (never marked final) still hold provisional values. |
 | 06 | 2024 | 215.0 | 2.0億kWh | 2.22% | 2.1% | **differs** | ※5: southern Awaji is counted in Shikoku here, but it is in Kansai's area file; Kansai is 15 GWh above the published figure and Shikoku 13 GWh below; the two together agree (next rows). consistent with ※5 (southern Awaji's curtailment is in Kansai's area file but in Shikoku's published figure); not proven, the area files don't split Awaji out. |
 | 07 | 2024 | 212.6 | 2.1億kWh | 2.27% | 2.3% | **agrees** |  |

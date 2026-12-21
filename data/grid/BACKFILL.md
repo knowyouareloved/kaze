@@ -12,16 +12,16 @@ half-hour rows (48 a day) / hourly rows (24 a day). blank = nothing in the store
 |---|---:|---:|---:|
 | 01 Hokkaido | 13,200 | 17,520 | 16,656 |
 | 02 Tohoku | 16,080 | 17,520 | 14,592 |
-| 03 Tokyo | 16,080 | 17,520 | 16,964 |
-| 04 Chubu | 14,688 | 17,520 | 16,963 |
-| 05 Hokuriku | 13,200 | 17,520 | 16,963 |
-| 06 Kansai | 13,200 | 17,520 | 16,963 |
-| 07 Chugoku | 13,200 | 17,520 | 16,964 |
-| 08 Shikoku | 14,688 | 17,520 | 16,964 |
-| 09 Kyushu | 14,688 | 17,520 | 16,964 |
+| 03 Tokyo | 16,080 | 17,520 | 17,012 |
+| 04 Chubu | 14,688 | 17,520 | 17,011 |
+| 05 Hokuriku | 13,200 | 17,520 | 17,012 |
+| 06 Kansai | 13,200 | 17,520 | 17,012 |
+| 07 Chugoku | 13,200 | 17,520 | 17,012 |
+| 08 Shikoku | 14,688 | 17,520 | 17,012 |
+| 09 Kyushu | 14,688 | 17,520 | 17,012 |
 | 10 Okinawa |  |  |  |
 
-`h` marks hourly rows. totals: 436,697 half-hour rows, 0 hourly rows.
+`h` marks hourly rows. totals: 437,035 half-hour rows, 0 hourly rows.
 
 ## where each area's history starts, and what isn't read
 
@@ -47,4 +47,11 @@ zip copies not used because a newer monthly csv of the same month is on disk: `0
 
 ## errors and files not read
 
-- no file failed to parse or validate.
+- error `area=03/hourly=area-2016.csv`: area-2016.csv: area-2016.csv: unknown column 4 ['', '供給力'] for area '03'
+- error `area=03/hourly=area-2017.csv`: area-2017.csv: area-2017.csv: unknown column 4 ['', '供給力'] for area '03'
+- error `area=03/hourly=area-2018.csv`: area-2018.csv: area-2018.csv: unknown column 4 ['', '供給力'] for area '03'
+- error `area=03/hourly=area-2019.csv`: area-2019.csv: area-2019.csv: unknown column 4 ['供給力'] for area '03'
+- error `area=03/hourly=area-2020.csv`: area-2020.csv: area-2020.csv: unknown column 4 ['供給力'] for area '03'
+- error `area=03/hourly=area-2021.csv`: area-2021.csv: area-2021.csv: unknown column 4 ['供給力'] for area '03'
+- error `area=03/hourly=area-2022.csv`: area-2022.csv: area-2022.csv: unknown column 4 ['供給力'] for area '03'
+- error `area=03/hourly=area-2023.csv`: area-2023.csv: area-2023.csv: unknown column 4 ['供給力'] for area '03'
