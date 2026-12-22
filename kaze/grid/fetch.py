@@ -456,6 +456,24 @@ def probe_area(session, area: str, end: tuple[int, int], months: int = 3) -> lis
     return results
 
 
+GRID_SOURCES = Path(__file__).resolve().parents[2] / "data" / "grid" / "sources.json"
+
+
+def known_outage(area: str, sources: Path = GRID_SOURCES) -> str | None:
+    """One line about an ongoing outage the operator has announced for this
+    area (`outage` in data/grid/sources.json), or None. It only labels a
+    failed run; the urls are still asked for every run and the run still
+    fails, so the day the server answers again is the day the gap closes."""
+    try:
+        o = json.loads(Path(sources).read_text(encoding="utf-8"))["areas"][area].get("outage")
+    except (OSError, KeyError, ValueError):
+        return None
+    if not o or o.get("status") != "ongoing":
+        return None
+    return (f"known outage since {o['since']} ({o['kind']}): {', '.join(o.get('notices', []))}; "
+            f"same urls asked again every run, log in {o.get('log', 'data/grid/sources.json')}")
+
+
 def _run_area(session, area: str, args, end: tuple[int, int]) -> int:
     a = AREAS[area]
     if args.probe:
@@ -488,6 +506,9 @@ def _run_area(session, area: str, args, end: tuple[int, int]) -> int:
     code = exit_code(results, end, area) or archives_exit_code(archives) or legacy_exit_code(history)
     print(f"area {area} {a.name}:", json.dumps(summarize(everything)), "| manifest:", manifest_status,
           "| OK" if code == 0 else "| FAILED")
+    outage = known_outage(area) if code else None
+    if outage:
+        print(f"  area {area} {a.name}: {outage}")
     return code
 
 
