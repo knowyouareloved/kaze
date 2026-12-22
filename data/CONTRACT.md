@@ -43,14 +43,14 @@ Every table `kaze.data.load()` returns is checked against these rules first; an 
 
 | area | rows | errors | warnings |
 |---|---:|---:|---|
-| 01 | 47,376 | 0 | none |
+| 01 | 47,712 | 0 | none |
 | 02 | 48,192 | 0 | `provisional_demand` 1,123 |
-| 03 | 50,612 | 0 | `partial_newest_day` 20; `provisional_demand` 446 |
-| 04 | 49,219 | 0 | `partial_newest_day` 19 |
-| 05 | 47,732 | 0 | `partial_newest_day` 20; `balance_rounding` 52 |
-| 06 | 47,732 | 0 | `partial_newest_day` 20; `known_exception` wind_curtailed_mw 1 |
-| 07 | 47,732 | 0 | `partial_newest_day` 20; `provisional_demand` 219 |
-| 08 | 49,220 | 0 | `partial_newest_day` 20; `blank_allowed` geothermal_mw 49,220; `blank_allowed` battery_mw 23,472; `blank_allowed` other_mw 49,220; `generation_negative` wind_mw 76 |
-| 09 | 49,220 | 0 | `partial_newest_day` 20; `generation_negative` solar_mw 4; `provisional_demand` 1,521 |
+| 03 | 50,664 | 0 | `partial_newest_day` 24; `provisional_demand` 446 |
+| 04 | 49,271 | 0 | `partial_newest_day` 23 |
+| 05 | 47,784 | 0 | `partial_newest_day` 24; `balance_rounding` 52 |
+| 06 | 47,784 | 0 | `partial_newest_day` 24; `known_exception` wind_curtailed_mw 1 |
+| 07 | 47,784 | 0 | `partial_newest_day` 24; `provisional_demand` 220 |
+| 08 | 49,272 | 0 | `partial_newest_day` 24; `blank_allowed` geothermal_mw 49,272; `blank_allowed` battery_mw 23,472; `blank_allowed` other_mw 49,272; `generation_negative` wind_mw 76 |
+| 09 | 49,272 | 0 | `partial_newest_day` 24; `generation_negative` solar_mw 4; `provisional_demand` 1,555 |
 
 Every loadable area passes.
