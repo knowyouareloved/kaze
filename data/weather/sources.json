@@ -33,6 +33,44 @@
   "licence_page": "https://open-meteo.com/en/licence",
   "read_on": "2026-12-21"
  },
+ "forecast": {
+  "what": "archived weather FORECASTS for the same points: for each hour, the value a model predicted 1 day and 2 days before that hour (fixed leads), one JSON response per point per month, exactly as downloaded. kept apart from 'observed' on purpose (data/weather/raw/forecast/), because a model that predicts tomorrow may only see what was forecast before it predicts.",
+  "publisher": "Open-Meteo (open-meteo.com), Previous Model Runs API",
+  "endpoint": "https://previous-runs-api.open-meteo.com/v1/forecast",
+  "docs": "https://open-meteo.com/en/docs/previous-runs-api",
+  "why_not_historical_forecast": "the roadmap row says 'historical forecast data', but Open-Meteo's Historical Forecast API (https://open-meteo.com/en/docs/historical-forecast-api) is not what the forecast said the day before: 'Each run's first few hours are stitched into a continuous hourly timeseries', so it is close to an analysis of what happened. for a day-ahead model that would leak. the Previous Model Runs API gives 'each variable at a fixed lead-time offset' instead.",
+  "leads": [1, 2],
+  "lead_definition": "the docs: 'Requesting temperature_2m_previous_day1 returns the value predicted 24 hours before valid time', '_previous_day2 returns 48 hours before'. Open-Meteo's post on the API (https://openmeteo.substack.com/p/weather-forecasts-from-previous-model-runs) says each run's first 24 (48) hours are skipped and the rest stitched together, so the run behind a day-1 value started at least 24 hours before the hour it describes. previous_day0 (the newest run, close to an analysis) is not asked for.",
+  "model": "jma_msm",
+  "model_note": "JMA MSM, the Japan Meteorological Agency's regional model for Japan. one model for every month, like ERA5 for 'observed'. the docs list JMA GSM and MSM in this archive 'from 2018' and also say 'For local models with shorter forecast horizons (2–5 days), only offsets within that horizon are populated', so lead 2 may have gaps: the checks count them and the first real files will show. a model upgrade at JMA can still change the series (the docs warn about 'model version changes over time' for archived forecasts).",
+  "hourly": [
+   "shortwave_radiation",
+   "direct_normal_irradiance",
+   "diffuse_radiation",
+   "temperature_2m",
+   "cloud_cover"
+  ],
+  "units": {
+   "shortwave_radiation": "W/m²",
+   "direct_normal_irradiance": "W/m²",
+   "diffuse_radiation": "W/m²",
+   "temperature_2m": "°C",
+   "cloud_cover": "%"
+  },
+  "time": "timezone=Asia/Tokyo (JST). the time is the hour the value is FOR (valid time), not when it was issued. radiation is the mean over the hour ending at that time ('Solar radiation is averaged over the past hour'), as for 'observed'.",
+  "issue_hour_jst": 18,
+  "issue_note": "kaze's day-ahead forecast for day D is issued on the evening of D-1, at 18:00 JST by default. this is a choice for the backtests (day 25 on); day 40's predict.yml stamps the real issue time and passes it to as_of().",
+  "publish_lag_hours": 6,
+  "publish_lag_note": "an ASSUMPTION, not measured: how long after a run starts its values can be downloaded. a value for hour T at lead N counts as known from T - 24·N hours + this lag. it is generous on purpose (a later 'known from' only makes kaze use older forecasts, never future ones) and gets checked against the live forecast on day 39.",
+  "first_month": "2018-01",
+  "delay_days": 1,
+  "recheck_after_days": null,
+  "recheck_note": "a forecast doesn't change after it was issued, so a month is asked for once.",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "credit": "Weather data by Open-Meteo.com (https://open-meteo.com/), CC BY 4.0, processed by kaze. Forecast model: JMA MSM (Japan Meteorological Agency).",
+  "terms": "same API terms as 'observed' (https://open-meteo.com/en/terms): non-commercial, fewer than 10,000 calls a day. kaze asks for at most a set number of point-months per run, one request at a time, and stops at the first HTTP 403 or 429.",
+  "read_on": "2026-12-22"
+ },
  "points": {
   "rule": "one point per prefecture: the prefectural office (都道府県庁), assigned to the grid area whose operator serves that city. 46 points for areas 01-09; Okinawa (10) has no point because kaze has no Okinawa grid data yet (its url is unverified and got HTTP 403 from GitHub's runners, see data/grid/sources.json).",
   "coordinates": "approximate (rounded to 0.01°, about 1 km), written down for day 15 and NOT yet checked against a survey source (the GSI pages read on 2026-12-21 don't list prefectural offices). at ERA5's 0.25° grid an error of a few km almost never changes the cell; the cell used is in each raw file. to check: open https://maps.gsi.go.jp/#12/<lat>/<lon>/ and see that it lands on the city.",

@@ -14,9 +14,18 @@ documented point grid, one point per prefecture, assigned to grid areas.
     python -m kaze.weather --fetch --budget 400
     python -m kaze.weather --report data/weather/WEATHER.md
 
-Archived *forecasts* (what the forecast said the day before) are day 16 and
-are kept apart from this on purpose: a model may only see weather that was
-known at the time it predicts.
+Day 16: archived *forecasts* (Open-Meteo's Previous Model Runs API, JMA MSM:
+what was forecast 1 and 2 days before each hour), kept apart from the observed
+weather on purpose: a model may only see weather that was known at the time it
+predicts.
+
+- `forecast`: parse and check the forecast files, `load_forecast()`, and the
+  cut-off: `as_of(df, issue_time)` and `for_day(day, issue_time)`.
+- `forecast_report`: `data/weather/FORECASTS.md`.
+
+    python -m kaze.weather --kind forecast --plan
+    python -m kaze.weather --kind forecast --fetch --budget 300
 """
+from kaze.weather.forecast import as_of, for_day, load_forecast  # noqa: F401
 from kaze.weather.parse import load_observed  # noqa: F401
 from kaze.weather.points import Point, load_points  # noqa: F401
