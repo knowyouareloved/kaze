@@ -1,4 +1,4 @@
-"""python -m kaze.weather --plan | --fetch | --probe | --report PATH"""
+"""python -m kaze.weather [--kind observed|forecast] --plan | --fetch | --probe | --report PATH"""
 from __future__ import annotations
 
 import argparse
@@ -7,6 +7,8 @@ from pathlib import Path
 
 from kaze.grid.fetch import parse_month
 from kaze.weather import fetch as wf
+from kaze.weather import forecast as fc
+from kaze.weather import forecast_report as fr
 from kaze.weather import parse as wpp
 from kaze.weather import points as wp
 from kaze.weather import report as wr
@@ -16,6 +18,8 @@ DEFAULT_BUDGET = 400
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m kaze.weather", description=__doc__)
+    ap.add_argument("--kind", choices=["observed", "forecast"], default="observed",
+                    help="observed weather (ERA5, day 15) or archived forecasts (day 16)")
     ap.add_argument("--plan", action="store_true", help="show what the next run would fetch")
     ap.add_argument("--fetch", action="store_true", help="fetch the due point-months")
     ap.add_argument("--probe", action="store_true",
@@ -26,10 +30,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--point", help="only this point id (e.g. tokyo)")
     ap.add_argument("--start", help="first month, YYYY-MM (default: sources.json first_month)")
     ap.add_argument("--pause", type=float, default=0.5, help="seconds between requests")
-    ap.add_argument("--raw", type=Path, default=wpp.RAW)
+    ap.add_argument("--raw", type=Path, default=None)
     args = ap.parse_args(argv)
 
-    cfg = wp.load_config()
+    forecast = args.kind == "forecast"
+    cfg = fc.load_config() if forecast else wp.load_config()
+    if args.raw is None:
+        args.raw = fc.RAW if forecast else wpp.RAW
+    check_month = fc.check_month if forecast else wpp.check_month
+    month_path = fc.month_path if forecast else wpp.month_path
     pts = [p for p in wp.load_points(area=args.area) if not args.point or p.id == args.point]
     if not pts:
         print("no such point", file=sys.stderr)
@@ -39,7 +48,7 @@ def main(argv: list[str] | None = None) -> int:
     code = 0
 
     if args.plan or args.fetch:
-        tasks = wf.plan(pts, cfg, today, args.raw, start=start)
+        tasks = wf.plan(pts, cfg, today, args.raw, start=start, month_path=month_path)
         print(f"{len(tasks)} point-month(s) due as of {today} (JST): "
               f"{sum(t.reason == 'new' for t in tasks)} new, {sum(t.reason == 'failed' for t in tasks)} failed "
               f"before, {sum(t.reason == 'recheck' for t in tasks)} re-checks; budget {args.budget}")
@@ -49,7 +58,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.fetch and tasks:
             import requests  # only needed for real runs
             with requests.Session() as session:
-                results = wf.run(session, tasks, cfg, args.budget, args.raw, args.pause)
+                results = wf.run(session, tasks, cfg, args.budget, args.raw, args.pause,
+                                 check_month=check_month, month_path=month_path)
             print(f"fetched: {wf.summarize(results)}")
             for r in results:
                 if r.status in ("error", "not asked"):
@@ -68,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
             except wf.FetchError as exc:
                 print(f"  failed: {exc}")
                 return 1
-        rep = wpp.check_month(data, y, m, p.area, p.id, config=cfg)
+        rep = check_month(data, y, m, p.area, p.id, config=cfg)
         raw = wpp.load_json(data)
         print(f"  cell: {raw.get('latitude')}, {raw.get('longitude')}, elevation {raw.get('elevation')} m; "
               f"timezone {raw.get('timezone')} ({raw.get('utc_offset_seconds')} s)")
@@ -77,8 +87,9 @@ def main(argv: list[str] | None = None) -> int:
         code = max(code, 0 if rep.ok else 1)
 
     if args.report:
-        text = wr.write(args.report, today, raw=args.raw, cfg=cfg, budget=args.budget)
-        print(text.split("## points")[0].strip())
+        writer = fr.write if forecast else wr.write
+        text = writer(args.report, today, raw=args.raw, cfg=cfg, budget=args.budget)
+        print(text.split("## points")[0].split("## checks")[0].strip())
 
     if not (args.plan or args.fetch or args.probe or args.report):
         ap.print_help()

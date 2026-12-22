@@ -2,7 +2,7 @@
 
 **japan's shift to renewables, in data.**
 
-> 🚧 **status: day 15 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
+> 🚧 **status: day 16 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
 
 ## the idea
 
@@ -94,7 +94,14 @@ df = kw.load_observed(area="03", start="2025-05-01", end="2025-06-01")   # one r
 # radiation (ghi_wm2, dni_wm2, dhi_wm2) is the mean over the hour that *ends* at `time`
 ```
 
-Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0), generated using Copernicus Climate Change Service information.
+Day 16: archived **forecasts** for the same points, kept apart under `data/weather/raw/forecast/`: what JMA's MSM model forecast 1 and 2 days before each hour, from Open-Meteo's [Previous Model Runs API](https://open-meteo.com/en/docs/previous-runs-api) (not the Historical Forecast API, which stitches the first hours of each run together and is close to what happened). Each value carries `available_by` = valid time − 24 h × lead + an assumed publishing lag, and `as_of(df, issue_time)` keeps only what was known at the issue time (the freshest lead that was), so a model can't see a forecast issued after it predicts. With the default issue time (18:00 JST the evening before) and lag (6 h), tomorrow's hours up to noon get the forecast from 1 day before and the afternoon the one from 2 days before. A test overwrites every row known after the cut-off and checks that what a model sees doesn't change. Coverage and the rule: [`data/weather/FORECASTS.md`](data/weather/FORECASTS.md).
+
+```python
+seen = kw.for_day("2025-05-04")              # what a day-ahead model may see about 4 May, issued 3 May 18:00 JST
+seen = kw.for_day("2025-05-04", issue="2025-05-03 09:00")   # an earlier issue time sees less
+```
+
+Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0), generated using Copernicus Climate Change Service information (observed) and from JMA MSM (forecasts).
 
 ## kaze.calendar
 

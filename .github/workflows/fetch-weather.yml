@@ -1,4 +1,4 @@
-name: Fetch weather (observed)
+name: Fetch weather (observed + archived forecasts)
 
 # Day 15. Downloads observed hourly weather (ERA5 reanalysis from Open-Meteo's
 # archive) for the 46 points in data/weather/sources.json, one JSON file per
@@ -13,6 +13,13 @@ name: Fetch weather (observed)
 # - data/weather/WEATHER.md is rebuilt after every run: coverage, the grid
 #   cell each point got, and every file's checks.
 # - probe=true asks for one month of one point and prints it, nothing written.
+#
+# Day 16 adds archived forecasts (Open-Meteo's Previous Model Runs API, JMA
+# MSM, what was forecast 1 and 2 days before each hour) for the same points,
+# into data/weather/raw/forecast/<area>/<point>/, with their own budget and
+# their own report (data/weather/FORECASTS.md). Same rules: newest first, a
+# failing response isn't written, a 403 or 429 stops that kind's run.
+# kind=forecast with probe=true prints one forecast month instead.
 
 on:
   schedule:
@@ -23,11 +30,20 @@ on:
         description: "most point-months this run (each is one request)"
         required: false
         default: "400"
+      forecast_budget:
+        description: "most archived-forecast point-months this run"
+        required: false
+        default: "300"
       probe:
         description: "only fetch one month of one point and print it (nothing written)"
         type: boolean
         required: false
         default: false
+      kind:
+        description: "what probe asks for: observed or forecast"
+        type: choice
+        options: [observed, forecast]
+        default: observed
 
 permissions:
   contents: write
@@ -39,9 +55,10 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     env:
       BUDGET: ${{ github.event.inputs.budget || '400' }}
+      FC_BUDGET: ${{ github.event.inputs.forecast_budget || '300' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -57,7 +74,7 @@ jobs:
         run: |
           set -o pipefail
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          python -m kaze.weather --probe --point tokyo 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m kaze.weather --kind "${{ inputs.kind }}" --probe --point tokyo 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Download due point-months
@@ -69,25 +86,36 @@ jobs:
           python -m kaze.weather --fetch --budget "$BUDGET" 2>&1 | tail -n 60 | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Download due archived forecasts
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        run: |
+          set -o pipefail
+          echo "## archived forecasts" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python -m kaze.weather --kind forecast --fetch --budget "$FC_BUDGET" 2>&1 | tail -n 60 | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
       - name: Rebuild WEATHER.md
         if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
         run: |
           set -o pipefail
           echo "## coverage" >> "$GITHUB_STEP_SUMMARY"
           python -m kaze.weather --report data/weather/WEATHER.md --budget "$BUDGET" | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m kaze.weather --kind forecast --report data/weather/FORECASTS.md --budget "$FC_BUDGET" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Commit changed files
         if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/weather/raw data/weather/WEATHER.md
+          git add data/weather/raw data/weather/WEATHER.md data/weather/FORECASTS.md
           if git diff --cached --quiet; then
             echo "No weather changes."
             exit 0
           fi
-          n=$(git diff --cached --name-only -- 'data/weather/raw/*/*/*/*.json' | wc -l)
-          git commit -m "data: observed weather, ${n} point-month file(s) ($(date -u +%Y-%m-%d))"
+          n=$(git diff --cached --name-only -- 'data/weather/raw/observed/*/*/*.json' | wc -l)
+          f=$(git diff --cached --name-only -- 'data/weather/raw/forecast/*/*/*.json' | wc -l)
+          git commit -m "data: weather, ${n} observed + ${f} forecast point-month file(s) ($(date -u +%Y-%m-%d))"
           # the grid fetch and the page also push to main: retry on a race
           for i in 1 2 3; do
             git pull --rebase --autostash && git push && exit 0

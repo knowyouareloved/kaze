@@ -407,3 +407,30 @@ def test_fetch_archives_stops_asking_once_refused(tmp_path):
     res = gf.fetch_archives(session, tmp_path, "04", end_year=first + 2, pause=0)
     assert [r.status for r in res] == ["error"] * 3
     assert len(session.calls) == 1
+
+
+# ---------------------------------------------------------------- outages (HQ motion 31)
+
+def test_tohoku_outage_is_recorded_with_the_operator_notices():
+    o = _sources()["areas"]["02"]["outage"]
+    assert o["status"] == "ongoing" and o["since"] == "2026-12-18"
+    assert o["kind"] == "source outage, operator notice"
+    assert all(u.startswith("https://nw.tohoku-epco.co.jp/information/") for u in o["notices"])
+    assert (gf.Path(__file__).resolve().parents[1] / o["log"]).exists()
+
+
+def test_known_outage_labels_only_ongoing_outages(tmp_path):
+    line = gf.known_outage("02")
+    assert line.startswith("known outage since 2026-12-18 (source outage, operator notice)")
+    assert "1249426_2390" in line and "same urls asked again every run" in line
+    assert gf.known_outage("09") is None
+    p = tmp_path / "sources.json"
+    p.write_text(json.dumps({"areas": {"02": {"outage": {"status": "over", "since": "x", "kind": "y"}}}}))
+    assert gf.known_outage("02", p) is None
+    assert gf.known_outage("02", tmp_path / "nope.json") is None
+
+
+def test_an_outage_does_not_stop_the_retry():
+    # the area stays in the daily fetch: still verified, still at the same url
+    assert gf.AREAS["02"].status == "verified"
+    assert gf.AREAS["02"].base_url.startswith("https://setsuden.nw.tohoku-epco.co.jp/")

@@ -35,6 +35,20 @@
       "credit": "Source: 東北電力ネットワーク株式会社, エリア需給実績",
       "evidence": "2026-12-10: the download page links eria_jukyu_YYYYMM_02.csv for 2024-02 → 2026-10 at this url. 2026-11 and 2026-12 are not monthly files yet: the current and previous month are only on https://setsuden.nw.tohoku-epco.co.jp/realtime_jukyu.html as daily realtime_jukyu_YYYYMMDD_02.csv files and zip archives (different format, not fetched).",
       "notes": "monthly file lands around the 25th of the following month, so the fetch allows two extra missing trailing months (lag=2). the realtime page says values are 30-minute averages of kW readings; check the units banner when the files land.",
+      "outage": {
+        "status": "ongoing",
+        "since": "2026-12-18",
+        "kind": "source outage, operator notice",
+        "what": "the operator paused part of its website 'for security' (セキュリティ確保のため) on 2026-12-18, with no date to resume, and on 2026-12-19 wrote 「現在、「でんき予報」を停止しております。」. kaze's files come from setsuden.nw.tohoku-epco.co.jp, whose name has not resolved from GitHub's runners since then (NameResolutionError). last good fetch 2026-12-18 01:37 UTC, first failed fetch 2026-12-19 01:26 UTC.",
+        "notices": [
+          "https://nw.tohoku-epco.co.jp/information/1249426_2390.html",
+          "https://nw.tohoku-epco.co.jp/information/1249430_2390.html"
+        ],
+        "earlier": "the same kind of pause ran from 2026-11-20 (https://nw.tohoku-epco.co.jp/information/1249366_2390.html) to 2026-11-27 (https://nw.tohoku-epco.co.jp/information/1249396_2390.html), before kaze fetched Tohoku (from 2026-12-10).",
+        "retry": "nothing changes: fetch-grid.yml asks for the same urls every run, so every month comes back on the first run after the server answers.",
+        "read_on": "2026-12-22",
+        "log": "data/grid/OUTAGES.md"
+      },
       "fetched_by": ".github/workflows/fetch-grid.yml",
       "history": {
         "status": "unknown",

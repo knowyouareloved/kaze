@@ -24,6 +24,11 @@ The rules (the numbers live in `data/weather/sources.json`, key "observed"):
 
 `manifest.json` (next to the area folders) records for each file when it was
 fetched, the hash of its weather, the grid cell and whether it passed.
+
+Day 16 uses the same machinery for archived forecasts (`kaze.weather.forecast`):
+`plan`, `fetch_one` and `run` take the folder, the path rule and the checks as
+arguments, and a config without `recheck_after_days` never re-asks a month
+(a forecast that was issued doesn't change afterwards).
 """
 from __future__ import annotations
 
@@ -90,15 +95,24 @@ def today_jst(now: dt.datetime | None = None) -> dt.date:
 
 # ---------------------------------------------------------------- urls
 
+def hourly_params(cfg: dict) -> list[str]:
+    """The hourly variables to ask for. A config with `leads` (archived
+    forecasts) asks for each variable at each lead: `<var>_previous_day<N>`."""
+    leads = cfg.get("leads")
+    if not leads:
+        return list(cfg["hourly"])
+    return [f"{v}_previous_day{int(n)}" for v in cfg["hourly"] for n in leads]
+
+
 def url(point: wp.Point, year: int, month: int, cfg: dict) -> str:
-    """The archive request for one point and one month."""
+    """The request for one point and one month."""
     last = month_end(year, month) - dt.timedelta(days=1)
     params = {
         "latitude": f"{point.lat:.2f}",
         "longitude": f"{point.lon:.2f}",
         "start_date": f"{year:04d}-{month:02d}-01",
         "end_date": last.isoformat(),
-        "hourly": ",".join(cfg["hourly"]),
+        "hourly": ",".join(hourly_params(cfg)),
         "models": cfg["model"],
         "timezone": "Asia/Tokyo",
     }
@@ -131,24 +145,26 @@ def write_manifest(manifest: dict, raw: Path = wpp.RAW) -> None:
 # ---------------------------------------------------------------- planning
 
 def plan(points: list[wp.Point], cfg: dict, today: dt.date, raw: Path = wpp.RAW,
-         manifest: dict | None = None, start: tuple[int, int] | None = None) -> list[Task]:
+         manifest: dict | None = None, start: tuple[int, int] | None = None,
+         month_path=wpp.month_path) -> list[Task]:
     """Every point-month that is due, in the order it will be fetched:
     missing or failed months newest first, then the re-checks."""
     manifest = read_manifest(raw) if manifest is None else manifest
     first = start or parse_month(cfg["first_month"])
     last = last_closed_month(today, int(cfg["delay_days"]))
-    recheck = dt.timedelta(days=int(cfg["recheck_after_days"]))
+    days = cfg.get("recheck_after_days")
+    recheck = dt.timedelta(days=int(days)) if days is not None else None
     due, again = [], []
     for y, m in reversed(month_range(first, last)):
         for p in points:
-            t_path = wpp.month_path(p.area, p.id, y, m, raw)
+            t_path = month_path(p.area, p.id, y, m, raw)
             key = f"{p.area}/{p.id}/{wpp.month_name(y, m)}"
             entry = manifest.get(key)
             if not t_path.exists():
                 due.append(Task(p, y, m, "new"))
             elif entry is not None and not entry.get("ok", True):
                 due.append(Task(p, y, m, "failed"))
-            elif entry is not None:
+            elif entry is not None and recheck is not None:
                 fetched = dt.date.fromisoformat(entry["fetched_at"][:10])
                 final = month_end(y, m) + recheck
                 if fetched < final <= today:
@@ -180,18 +196,18 @@ def get(session, address: str, timeout: float = 60) -> bytes:
 
 
 def fetch_one(session, task: Task, cfg: dict, raw: Path, manifest: dict,
-              now: dt.datetime) -> Result:
+              now: dt.datetime, check_month=wpp.check_month, month_path=wpp.month_path) -> Result:
     address = url(task.point, task.year, task.month, cfg)
     try:
         data = get(session, address)
     except FetchError as exc:
         return Result(task.key, address, "error", task.reason, str(exc))
-    rep = wpp.check_month(data, task.year, task.month, task.point.area, task.point.id, task.key, cfg)
+    rep = check_month(data, task.year, task.month, task.point.area, task.point.id, task.key, cfg)
     if not rep.ok:
         manifest.setdefault(task.key, {}).update(ok=False, checked_at=now.isoformat(timespec="seconds"))
         return Result(task.key, address, "error", task.reason, "; ".join(rep.errors))
     new_hash = weather_hash(wpp.load_json(data))
-    path = wpp.month_path(task.point.area, task.point.id, task.year, task.month, raw)
+    path = month_path(task.point.area, task.point.id, task.year, task.month, raw)
     if path.exists():
         try:
             old_hash = weather_hash(wpp.load_json(path.read_bytes()))
@@ -215,7 +231,8 @@ def fetch_one(session, task: Task, cfg: dict, raw: Path, manifest: dict,
 
 
 def run(session, tasks: list[Task], cfg: dict, budget: int, raw: Path = wpp.RAW,
-        pause: float = 0.5, now: dt.datetime | None = None) -> list[Result]:
+        pause: float = 0.5, now: dt.datetime | None = None,
+        check_month=wpp.check_month, month_path=wpp.month_path) -> list[Result]:
     """Fetch the first `budget` tasks. Stops asking at the first 403/429."""
     now = now or dt.datetime.now(tz=JST)
     manifest = read_manifest(raw)
@@ -227,7 +244,7 @@ def run(session, tasks: list[Task], cfg: dict, budget: int, raw: Path = wpp.RAW,
             continue
         if i and pause:
             time.sleep(pause)
-        r = fetch_one(session, task, cfg, raw, manifest, now)
+        r = fetch_one(session, task, cfg, raw, manifest, now, check_month, month_path)
         results.append(r)
         if r.status == "error" and r.error and any(r.error.startswith(f"HTTP {s}") for s in REFUSED):
             refused = f"the server refused {task.key} ({r.error}) earlier in this run"
