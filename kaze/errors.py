@@ -6,7 +6,7 @@ through. The classes live next to the code that raises them; this module only
 holds the root, so nothing has to import anything heavy to catch one.
 
     KazeError
-    ├── kaze.net.FetchError            a download failed (`.status`, `.kind`)
+    ├── kaze.net.FetchError            a download failed (`.status` = the HTTP answer)
     ├── kaze.grid.parse.ParseError     a grid file isn't in a known format
     ├── kaze.weather.parse.ParseError  a weather response isn't what was asked for
     ├── kaze.weather.forecast.LeakageError   a model was about to see the future
