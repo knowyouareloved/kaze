@@ -348,8 +348,9 @@ HOURLY_FILE_COLUMNS = ["start", "date", "hour", "resolution_min", "source_file"]
 
 
 def hourly_parser_version() -> str:
-    from kaze.grid import legacy
+    from kaze.grid import legacy, legacy_formats
     h = hashlib.sha256(Path(legacy.__file__).read_bytes())
+    h.update(Path(legacy_formats.__file__).read_bytes())
     h.update(Path(gp.__file__).read_bytes())  # legacy reuses the date/time/decoding helpers
     h.update(f"schema={SCHEMA_VERSION}".encode())
     return h.hexdigest()[:16]

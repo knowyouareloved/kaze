@@ -220,7 +220,7 @@ def write_if_changed(path: Path, data: bytes) -> str:
 class Result:
     name: str
     url: str
-    status: str  # new | changed | unchanged | missing | error
+    status: str  # new | changed | unchanged | missing | error (older files also: kept | queued)
     size: int | None = None
     sha256: str | None = None
     error: str | None = None
@@ -335,12 +335,17 @@ def fetch_archives(session, dest: Path, area: str, end_year: int, pause: float =
     return results
 
 
+LEGACY_BUDGET = 8  # new older files per area and run; Hokkaido and Kyushu have about 32 each, so they take 4 runs
+
+
 def fetch_legacy(session, dest: Path, area: str, refresh: bool = False, pause: float = 1.0,
-                 skip_reason: str | None = None) -> list[Result]:
+                 skip_reason: str | None = None, budget: int = LEGACY_BUDGET) -> list[Result]:
     """Fetch an area's older hourly files (kaze.grid.legacy.SOURCES) into `dest`.
     A file already on disk is kept without asking the server ("kept"), unless
     `refresh`. With `skip_reason` (the server refused us earlier in this run)
-    nothing is asked and each file is an error saying why."""
+    nothing is asked and each file is an error saying why. At most `budget`
+    files are asked for in one run; the rest are "queued", which isn't an error:
+    the next run asks for them."""
     from kaze.grid import legacy
     src = legacy.SOURCES.get(area)
     if src is None:
@@ -348,13 +353,15 @@ def fetch_legacy(session, dest: Path, area: str, refresh: bool = False, pause: f
     results = []
     refused = skip_reason
     asked = 0
-    for fy in range(src.first_fy, src.last_fy + 1):
-        name, url = src.name(fy), src.file_url(fy)
+    for name, url in src.files():
         if (Path(dest) / name).exists() and not refresh:
             results.append(Result(name, url, "kept"))
             continue
         if refused:
             results.append(Result(name, url, "error", error=f"not asked: {refused}"))
+            continue
+        if asked >= budget:
+            results.append(Result(name, url, "queued"))
             continue
         if asked and pause:
             time.sleep(pause)
