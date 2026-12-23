@@ -26,6 +26,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
+from ..errors import KazeError
 from .municipality import PREF_CODE, PREFECTURES, Matcher
 from .read import Facility
 
@@ -51,7 +52,7 @@ FIELDS_A = ["as_of", "area", "area_name", "kind", "status", "facilities", "outpu
             "output_kw_in_split_prefectures"]
 
 
-class AreaError(ValueError):
+class AreaError(KazeError, ValueError):
     """The prefecture -> area rule doesn't make sense."""
 
 

@@ -23,6 +23,7 @@ import urllib.parse
 from dataclasses import dataclass
 from pathlib import Path
 
+from ..errors import KazeError
 from .municipality import PREF_CODE, PREFECTURES
 
 PAGE = "https://www.fit-portal.go.jp/PublicInfo"
@@ -36,7 +37,7 @@ _LINK = re.compile(r'href="(/servlet/servlet\.FileDownload\?[^"]+)"[^>]*>\s*([^<
 _FILENAME = re.compile(r"^(\d{2})\.(.+)_(\d{6})\.xlsx$")
 
 
-class PortalError(RuntimeError):
+class PortalError(KazeError, RuntimeError):
     """The page or a download isn't what kaze expects (or the server refused)."""
 
     def __init__(self, message: str, status: int | None = None):

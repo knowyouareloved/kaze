@@ -19,6 +19,8 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from ..errors import KazeError
+
 # row 3 of the sheet (index 2), columns A..S
 HEADER = (
     None, "設備ID", "発電事業者名", "代表者名", "事業者の住所", "事業者の電話番号",
@@ -52,7 +54,7 @@ _REPORTED = re.compile(r"^(\d{4})年(\d{1,2})月$")
 NOT_REPORTED = "-"
 
 
-class FormatError(ValueError):
+class FormatError(KazeError, ValueError):
     """A portal file isn't laid out the way kaze knows, or a value can't be read."""
 
 

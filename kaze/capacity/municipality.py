@@ -18,6 +18,8 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from ..errors import KazeError
+
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ROOT / "data" / "capacity" / "sources.json"
 RAW = ROOT / "data" / "capacity" / "raw" / "municipalities.xlsx"
@@ -40,7 +42,7 @@ CODE_SHEET_PREFIX = "R"  # e.g. 'R6.1.1現在の団体'
 CODE_HEADER = ("団体コード", "都道府県名\n（漢字）", "市区町村名\n（漢字）")
 
 
-class MunicipalityError(ValueError):
+class MunicipalityError(KazeError, ValueError):
     """The code list or the aliases don't make sense."""
 
 
