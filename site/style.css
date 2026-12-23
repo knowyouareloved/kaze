@@ -108,12 +108,13 @@ select option { background: var(--bg); }
 .stack { cursor: crosshair; }
 .stack path[data-layer] { stroke: var(--bg); stroke-width: 1; }
 .stack path.demand { fill: none; stroke: var(--text); stroke-width: 2.5; }
+.stack path.casing { fill: none; stroke: var(--bg); stroke-width: 5; stroke-opacity: .7; }  /* keeps the line readable on the light bands */
 .stack path.surplus { fill: var(--text); opacity: 0; }
 .stack .grid { stroke: var(--text); opacity: .13; }
 .stack text.tick { fill: var(--text); opacity: .75; }
-.stack text.name { fill: var(--text); font-size: 15px; }
+.stack text.name { fill: var(--text); font-size: 15px; font-weight: 600; }
 .stack text.inside { fill: #0b0e1f; font-size: 17px; font-weight: 600; pointer-events: none; }
-.stack text.other { fill: var(--text); opacity: .8; font-size: 13px; pointer-events: none; }
+.stack text.other { fill: var(--text); font-size: 13px; pointer-events: none; }
 .stack .cursor rect { fill: var(--text); fill-opacity: .16; stroke: none; }
 .stack .cursor text { fill: var(--text); stroke: none; font-size: 15px; font-weight: 600; text-anchor: middle; }
 .stack.lit path[data-layer] { opacity: .25; }

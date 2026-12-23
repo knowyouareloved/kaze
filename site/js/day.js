@@ -11,14 +11,14 @@ import { el, int, pct, slotTime, daysBetween } from "./util.js";
 // from the bottom up. the first ones are the plants the rules turn down last, so
 // solar and the part that was switched off end up next to each other on top
 const LAYERS = [
-  { key: "nuclear", name: "nuclear", colour: "#2c3252" },
-  { key: "hydro", name: "hydro and geothermal", colour: "#373e61" },
-  { key: "biomass", name: "biomass", colour: "#434b71" },
-  { key: "thermal", name: "gas, coal and oil", colour: "#505983" },
-  { key: "wind", name: "wind", colour: "#606a96" },
-  { key: "otherUp", name: "other", colour: "#707aa7" },
-  { key: "released", name: "from storage", colour: "#818bb7" },
-  { key: "imported", name: "from other areas", colour: "#939cc5" },
+  { key: "nuclear", name: "nuclear", colour: "#2a3050" },
+  { key: "hydro", name: "hydro and geothermal", colour: "#333a5c" },
+  { key: "biomass", name: "biomass", colour: "#3d4568" },
+  { key: "thermal", name: "gas, coal and oil", colour: "#475075" },
+  { key: "wind", name: "wind", colour: "#525b82" },
+  { key: "otherUp", name: "other", colour: "#5c668e" },
+  { key: "released", name: "from storage", colour: "#67719b" },
+  { key: "imported", name: "from other areas", colour: "#737da8" },
   { key: "solar", name: "solar delivered", colour: "#338ced" },
   { key: "solar_off", name: "solar switched off", colour: "#e76624" },
 ];
@@ -91,7 +91,7 @@ export function drawDay(box, slots, { onSlot }) {
     const high = slots.map((s, i) => low[i] + s[layer.key]);
     svg.append(el("path", { d: band(low, high), fill: layer.colour, "data-layer": layer.key }));
     if (layer.key.startsWith("solar")) labels.push([layer, low, high]);
-    if (layer.key === "nuclear" || layer.key === "thermal") others.push([layer.name, y(low.at(-1)), y(high.at(-1))]);
+    else others.push([layer, low, high]);
     low = high;
   }
 
@@ -104,10 +104,11 @@ export function drawDay(box, slots, { onSlot }) {
 
   const demand = slots.map((s) => s.demand), made = slots.map((s) => Math.max(s.made, s.demand));
   svg.append(el("path", { d: band(demand, made), class: "surplus", "data-layer": "surplus" }),
-    el("path", { d: line(demand), class: "demand", "data-layer": "demand" }));
+    el("path", { d: line(demand), class: "casing" }), el("path", { d: line(demand), class: "demand", "data-layer": "demand" }));
 
-  const first = Math.min(2, slots.length - 1);
-  svg.append(el("text", { class: "name", x: x(first) + (small ? 34 : 44), y: y(demand[first]) + 20 }, "demand"));
+  // under the line, and under its lowest point along the word
+  const first = Math.min(2, slots.length - 1), under = Math.max(...demand.slice(first, first + Math.ceil(80 / cw)).map(y));
+  svg.append(el("text", { class: "name", x: x(first) + (small ? 34 : 44), y: under + 20 }, "demand"));
 
   for (let h = 0; h < 24; h += small ? 6 : 3) svg.append(el("text", { x: x(h * 2), y: height - 7 }, slotTime(h * 2)));
 
@@ -120,9 +121,11 @@ export function drawDay(box, slots, { onSlot }) {
     const at = roomFor(name.length * 9.4, lo.map(y), hi.map(y), demand.map(y), cw);
     if (at) svg.append(el("text", { class: "inside", x: at[0], y: at[1], "text-anchor": "middle" }, name));
   }
-  // the two largest others by name; the table under the chart names them all
-  for (const [name, y0, y1] of others) {
-    if (y0 - y1 > 24) svg.append(el("text", { class: "other", x: x(slots.length) - 8, y: (y0 + y1) / 2 + 5, "text-anchor": "end" }, name));
+  // the others by name, towards the right edge where they fit. the table under the
+  // chart names them all
+  for (const [layer, lo, hi] of others) {
+    const at = roomFor(layer.name.length * 7 + 8, lo.map(y), hi.map(y), demand.map(y), cw, slots.length);
+    if (at) svg.append(el("text", { class: "other", x: at[0], y: at[1], "text-anchor": "middle" }, layer.name));
   }
   box.replaceChildren(svg);
 
@@ -132,13 +135,13 @@ export function drawDay(box, slots, { onSlot }) {
   svg.addEventListener("pointerdown", (e) => onSlot(slotAt(e)));
 }
 
-/* a place for a word of `width` px inside a band, as near the band's middle as
-   possible and clear of the demand line. null if there is none. low and high are
+/* a place for a word of `width` px inside a band, as near its middle (or `near`)
+   as possible and clear of the demand line. null if there is none. low and high are
    the band's edges in px (y grows downwards, so high is the smaller number). */
-function roomFor(width, low, high, demand, cw) {
+function roomFor(width, low, high, demand, cw, near) {
   const n = low.length, half = Math.ceil(width / 2 / cw);
   const mass = low.reduce((t, v, i) => t + v - high[i], 0);
-  const centre = low.reduce((t, v, i) => t + (v - high[i]) * i, 0) / (mass || 1);
+  const centre = near ?? low.reduce((t, v, i) => t + (v - high[i]) * i, 0) / (mass || 1);
   const slots = Array.from({ length: n }, (_, i) => i).sort((a, b) => Math.abs(a - centre) - Math.abs(b - centre));
   for (const i of slots) {
     if (i - half < 0 || i + half > n) continue;
