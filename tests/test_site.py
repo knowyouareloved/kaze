@@ -222,3 +222,11 @@ def test_links_into_the_repo_lead_to_files_that_exist():
     assert "notes/r1-anatomy-of-curtailment.md" in paths and "ROADMAP.md" in paths
     for path in paths:
         assert (ROOT / path).is_file(), path
+
+
+def test_the_sticky_row_never_covers_what_has_the_focus():
+    """Going backwards with shift+tab, the browser scrolls a control only just into
+    view, which is behind the sticky row unless the page says how tall that is."""
+    css = (SITE / "style.css").read_text(encoding="utf-8")
+    assert re.search(r"^html \{[^}]*scroll-padding-top: \d+px", css, re.M)
+    assert "scroll-margin-top" not in css       # the two add up

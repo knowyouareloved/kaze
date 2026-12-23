@@ -16,7 +16,7 @@
   --off: #e76624;           /* solar that was switched off. nothing else is orange */
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }  /* nothing that gets the focus ends up behind the sticky row */
 body {
   margin: 0 auto;
   max-width: 1152px;        /* the charts use all of it, the text stops at 65 characters */
@@ -35,7 +35,7 @@ p { margin: 0 0 16px; max-width: 65ch; }
 a { color: inherit; text-decoration-color: var(--text-2); text-underline-offset: 3px; }
 a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
-section { margin-top: 96px; scroll-margin-top: 72px; }
+section { margin-top: 96px; }
 #day { margin-top: 32px; }
 footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; }
 ul { margin: 0; padding-left: 20px; }
