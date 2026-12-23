@@ -273,7 +273,7 @@ async function start() {
     japanLegend($("#japan-legend"));
     $("#japan-note").textContent = "the areas are the operators' supply areas, not prefectures: eastern shizuoka is Tokyo's, western fukui is Kansai's, " +
       "shodoshima is Chugoku's. borders follow whole municipalities, so a few small places that are split are drawn on one side. " +
-      "southern awaji is coloured with Kansai, where the operator's file counts it, but the government counts it with Shikoku. small and remote islands aren't drawn.";
+      "southern awaji is coloured with Kansai, because the numbers suggest the operator's file counts it there. the government counts it with Shikoku. small and remote islands aren't drawn.";
     const link = el("a", { href: map.source.licence_url }, map.source.licence);
     $("#map-credit").append(`map: `, el("span", { lang: "ja" }, map.source.credit), ", ", link);
   } else $("#japan").parentElement.hidden = true;
@@ -282,7 +282,7 @@ async function start() {
     trustWords($("#trust-words"), trust, names);
     drawOfficial($("#official"), trust, { ...names, 10: "Okinawa" });
     const src = trust.official.source;
-    $("#official-source").append(`solar and wind together, fiscal ${trust.official.rows[0].fiscal_year}. kansai and shikoku have a row together because southern awaji sits in a different one in each source. source: `,
+    $("#official-source").append(`solar and wind together, fiscal ${trust.official.rows[0].fiscal_year}. the government counts southern awaji with shikoku, and the operators' files most likely with kansai, so the two also have a row together. source: `,
       el("a", { href: src.url, lang: "ja" }, `${src.publisher}, ${src.title}, ${src.date}`), ".");
   } else $("#trust").hidden = true;
   // kyushu first: the area that switches off the most
