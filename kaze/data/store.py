@@ -434,7 +434,12 @@ def _build(raw: Path, store: Path, force: bool, verify: bool) -> BuildResult:
                 and on_disk.get(f.key) == prev["bytes"])
 
     work = [f for f in files if not up_to_date(f)]
-    res.unchanged = [f.key for f in files if up_to_date(f)]
+    for f in files:
+        if up_to_date(f):
+            res.unchanged.append(f.key)
+            # the same bytes can move, from Chubu's yearly zip to a csv or back:
+            # nothing to rewrite, but say where they are now
+            parts[f.key]["source_file"] = f.origin
     # a file that --verify refused keeps the partition it had
     keep = {f.key for f in files} | (set(errors) & set(parts))
     if work or set(on_disk) - keep:
