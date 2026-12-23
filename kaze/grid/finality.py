@@ -402,7 +402,8 @@ def report_md(rep: dict) -> str:
           "first: *best guess*, the age from which the estimate stays under the limit. second: *with 95% confidence*, the "
           "age from which even the upper end of the interval does. the second needs about 300 watched days without a "
           "change, so for a while it will mostly say how little has been watched. only ages with at least "
-          f"{MIN_DAYS} watched days count.", "",
+          f"{MIN_DAYS} watched days count. both take every day as separate evidence. operators also correct a whole month in "
+          "one go (below), and that has hardly been watched yet, so read even the second number as a first sign.", "",
           "| area | days with a look | " + " | ".join(f"`{c}`" for c in gr.TARGETS) + " |",
           "|---|---:|" + "---|" * len(gr.TARGETS)]
 
