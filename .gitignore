@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+.hypothesis/
 .venv/
 *.egg-info/
 build/
@@ -8,3 +9,5 @@ dist/
 cache/
 .DS_Store
 data/grid/store/
+*.part
+*.tmp
