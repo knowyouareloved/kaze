@@ -74,7 +74,7 @@
       <label class="time"><span class="sr">time of day</span><input type="range" id="slot" min="0" max="47" step="1"></label>
       <div class="under">
         <p id="day-status" class="muted"></p>
-        <p class="jump">open <button type="button" id="biggest">the biggest day</button> <button type="button" id="newest">the newest day</button> <button type="button" id="copy">copy a link to this view</button></p>
+        <p class="jump">open <button type="button" id="biggest">the biggest half hour</button> <button type="button" id="newest">the newest day</button> <button type="button" id="copy">copy a link to this view</button></p>
       </div>
 
       <h3 id="h-how">how it works, in this half hour</h3>
@@ -156,8 +156,8 @@
       <li><b>delivered</b> is solar ÷ demand in the same hours, after curtailment. <b>switched off</b> is the curtailed solar ÷ demand. the two add up to what solar could have covered.</li>
       <li>the <b>rate</b> is switched off ÷ (delivered + switched off), solar only. the government's own figure also counts wind.</li>
       <li>a <b>day</b> counts when 20 MWh or more of solar and wind was switched off. that cut-off was picked to match the official count for kyushu in fiscal 2024. checked on hokuriku, it matches the official count in every month of fiscal 2024 and 2025. for kyushu in fiscal 2025 the year's total matches, but two months are off by a day.</li>
-      <li>recent months are provisional, and the operators can still change them.</li>
-      <li>kyushu's own files report a few MW of solar at night since november 2026. i kept it as published and don't know why yet. so far it's only in months the operator hasn't marked final.</li>
+      <li>recent months are provisional, and the operators can still change them, even weeks after the month is over.</li>
+      <li>kyushu's and chubu's own files report a little solar after dark since 1 november 2026. i kept it as published and don't know why yet. in the months kyushu has marked final, solar is always exactly 0 outside a fixed set of hours. so either that cut is still missing, or what counts as solar changed on that date. <a href="https://github.com/knowyouareloved/kaze/blob/main/notes/r1-anatomy-of-curtailment.md">what was tested</a></li>
       <li>for fiscal 2024, six areas agree with the government's table, and kansai and shikoku agree when added together. hokuriku doesn't, and i can't explain it yet. <a href="https://github.com/knowyouareloved/kaze/blob/main/data/grid/CURTAILMENT.md">the full check</a></li>
       <li>every area starts in february to april 2024, when the operators switched to 30-minute files. chubu's older months come out of its yearly zips. older hourly files are being added area by area (<a href="https://github.com/knowyouareloved/kaze/blob/main/data/grid/BACKFILL.md">what's in so far</a>). okinawa is missing: its server refuses the download.</li>
     </ul>
