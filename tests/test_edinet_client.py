@@ -17,13 +17,12 @@ def test_key_required(monkeypatch):
         ed.Edinet()
 
 
-def test_key_redacted_in_errors(monkeypatch, tmp_path):
+def test_key_redacted_in_errors(tmp_path):
     class Resp:
         status_code = 500
     class Sess:
         def get(self, url, params=None, timeout=None):
             return Resp()
-    monkeypatch.setattr(ed.time, "sleep", lambda s: None)
     c = ed.Edinet(key="TOPSECRET123", cache_dir=tmp_path, session=Sess(), retries=2, min_interval=0)
     with pytest.raises(ed.EdinetError) as e:
         c.documents(dt.date(2026, 6, 18))
@@ -169,3 +168,36 @@ def test_public_api_is_importable():
     import kaze.edinet as ke
     for name in ke.__all__:
         assert hasattr(ke, name), name
+
+
+def test_key_never_reaches_a_retry_log_or_a_network_error(tmp_path, caplog):
+    """requests puts the whole url, key included, into its error text."""
+    class Sess:
+        def get(self, url, params=None, timeout=None):
+            raise ConnectionError(f"no route to {url}?date=x&Subscription-Key={params['Subscription-Key']}")
+    c = ed.Edinet(key="TOPSECRET123", cache_dir=tmp_path, session=Sess(), retries=3)
+    with pytest.raises(ed.EdinetError, match="Subscription-Key=\\*\\*\\*") as e:
+        c.documents(dt.date(2026, 6, 18))
+    assert len(caplog.records) == 2 and "trying again" in caplog.text
+    assert "TOPSECRET123" not in caplog.text + str(e.value)
+
+
+def test_a_throttled_list_is_asked_again_and_a_wrong_key_is_not(tmp_path):
+    class Sess:
+        def __init__(self, *codes):
+            self.codes, self.n = list(codes), 0
+        def get(self, url, params=None, timeout=None):
+            code = self.codes[min(self.n, len(self.codes) - 1)]
+            self.n += 1
+            class Resp:
+                status_code = code
+                def json(self):
+                    return {"metadata": {"status": "200"}, "results": []}
+            return Resp()
+    busy = Sess(429, 500, 200)
+    c = ed.Edinet(key="k", cache_dir=tmp_path, session=busy, today=dt.date(2026, 6, 18))
+    assert c.documents(dt.date(2026, 6, 18)) == [] and busy.n == 3
+    wrong = Sess(401)
+    with pytest.raises(ed.EdinetError, match="HTTP 401"):
+        ed.Edinet(key="k", cache_dir=tmp_path, session=wrong).documents(dt.date(2026, 6, 18))
+    assert wrong.n == 1
