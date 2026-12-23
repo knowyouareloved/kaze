@@ -190,12 +190,13 @@ def compare_fiscal_year(ledgers: dict, published: dict) -> list[dict]:
         entry = {"areas": p["areas"], "fiscal_year": p["fiscal_year"], "source": p["source"],
                  "published_rate_pct": p.get("rate_pct"), "published_curtailed": p["curtailed"],
                  "note": p.get("note", ""), "why_ours_differs": p.get("why_ours_differs", "")}
-        rows = [fy_rows.get((a, p["fiscal_year"])) for a in p["areas"]]
-        if any(r is None for r in rows):
+        found = [fy_rows.get((a, p["fiscal_year"])) for a in p["areas"]]
+        if any(r is None for r in found):
             entry["status"] = "no data"
-            entry["why"] = "no files for " + ", ".join(a for a, r in zip(p["areas"], rows) if r is None)
+            entry["why"] = "no files for " + ", ".join(a for a, r in zip(p["areas"], found) if r is None)
             out.append(entry)
             continue
+        rows = [r for r in found if r is not None]
         complete = all(r["complete"] for r in rows)
         cur_mwh = sum(r["solar_curtailed_mwh"] + r["wind_curtailed_mwh"] for r in rows)
         gen_mwh = sum(r["solar_mwh"] + r["wind_mwh"] for r in rows)
@@ -260,7 +261,7 @@ def build(raw: Path = RAW, published_path: Path = PUBLISHED,
     """Since day 08 the data comes through `kaze.data.load()` (the Parquet
     store, refreshed from `raw` first); an area with a file that doesn't parse
     is still skipped whole, as before."""
-    out = {"definitions": DEFINITIONS, "material_day_mwh": min_day_mwh, "areas": {}, "skipped": {}}
+    out: dict = {"definitions": DEFINITIONS, "material_day_mwh": min_day_mwh, "areas": {}, "skipped": {}}
     data.build(raw, store)
     for area, why in data.areas(raw, store).items():
         if why:

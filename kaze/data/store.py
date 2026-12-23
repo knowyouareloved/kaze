@@ -45,6 +45,22 @@ in Japan. `area`, `year` and `month` live in the path (hive partitioning), not
 in the file. Missing values are NULL. `kaze.data.load()` turns it back into
 exactly the table `kaze.grid.parse.parse_dir()` returns.
 
+A build can be killed at any moment (v2). The next one ends in the same bytes
+as a build that was never interrupted, because of four small rules:
+
+- a partition is written whole or not at all (`kaze.files`);
+- **say it before you do it.** The names of the partitions about to change are
+  written to `_state.json` ("pending") first and taken out when all of them are
+  done. A pending partition is never trusted, whatever its checksum says. This
+  is a write-ahead log, the idea databases recover with, cut down to a list of
+  names: the raw files are the real log, so there is nothing else to save;
+- after a build, the partitions on disk are exactly the ones in `_state.json`:
+  anything else is a leftover and is deleted;
+- one build at a time per store (a lock file; readers never wait).
+
+`tests/test_store_model.py` checks it: random edits, random kills, and after
+each the store must equal one built from scratch, byte for byte.
+
 Build or refresh it:
 
     python -m kaze.data             # incremental
@@ -55,23 +71,32 @@ Build or refresh it:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import json
-import os
+import logging
 import re
 import shutil
 import sys
 import time
 import zipfile
+import zlib
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 import duckdb
+import numpy as np
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from kaze import files as kf
+from kaze.errors import KazeError
 from kaze.grid import parse as gp
+
+log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data" / "grid" / "raw"
@@ -79,6 +104,7 @@ RAW = ROOT / "data" / "grid" / "raw"
 SCHEMA_VERSION = 1
 PART = "part-0.parquet"
 STATE = "_state.json"
+LOCK = ".lock"
 MONTHLY = re.compile(r"^eria_jukyu_(\d{4})(\d{2})_(\d{2})\.csv$")
 YEARLY_ZIP = re.compile(r"^eria_jukyu_(\d{4})\.zip$")
 
@@ -92,7 +118,7 @@ SCHEMA = pa.schema(
 HIVE_TYPES = "{'area': 'VARCHAR', 'year': 'INTEGER', 'month': 'INTEGER'}"
 
 
-class StoreError(RuntimeError):
+class StoreError(KazeError, RuntimeError):
     """The store can't answer the question (empty, or built with errors)."""
 
 
@@ -113,7 +139,33 @@ def partition_key(area: str, year: int, month: int) -> str:
 
 
 def _sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return kf.sha256(path.read_bytes())
+
+
+# what reading a damaged zip can raise: not a zip, unreadable, broken
+# compression, an unknown method, a password
+BAD_ZIP = (zipfile.BadZipFile, OSError, zlib.error, NotImplementedError, RuntimeError, EOFError)
+
+
+def _area_folders(raw: Path) -> list[Path]:
+    return sorted(p for p in Path(raw).iterdir() if p.is_dir())
+
+
+def _checksums(folder: Path) -> dict[str, str]:
+    """File name -> sha256, as the fetch wrote them down in `manifest.json`."""
+    path = folder / "manifest.json"
+    if not path.exists():
+        return {}
+    listed = json.loads(path.read_text(encoding="utf-8")).get("files", {})
+    return {name: entry["sha256"] for name, entry in listed.items() if entry.get("sha256")}
+
+
+def _year_month(name: str) -> tuple[int, int]:
+    """(year, month) in a monthly file's name."""
+    m = MONTHLY.match(name)
+    if m is None:
+        raise ValueError(f"{name}: not a monthly eria_jukyu file name")
+    return int(m.group(1)), int(m.group(2))
 
 
 @dataclass
@@ -145,7 +197,8 @@ def _zip_members(path: Path, area: str) -> tuple[list[tuple[str, str]], list[str
     """(member name, sha256 of its bytes) for every monthly csv of `area` in a
     yearly zip, plus the members that aren't (listed as not read). Raises
     zipfile.BadZipFile / OSError when the zip can't be read."""
-    found, other = [], []
+    found: list[tuple[str, str]] = []
+    other: list[str] = []
     with zipfile.ZipFile(path) as z:
         for info in sorted(z.infolist(), key=lambda i: i.filename):
             if info.is_dir():
@@ -154,7 +207,7 @@ def _zip_members(path: Path, area: str) -> tuple[list[tuple[str, str]], list[str
             if not m or m.group(3) != area:
                 other.append(info.filename)
                 continue
-            found.append((info.filename, hashlib.sha256(z.read(info)).hexdigest()))
+            found.append((info.filename, kf.sha256(z.read(info))))
     return found, other
 
 
@@ -166,12 +219,12 @@ def scan_raw(raw: Path = RAW, verify: bool = False) -> tuple[list[RawFile], list
     (`kaze.grid.legacy`) are not monthly files: `scan_legacy` finds them."""
     from kaze.grid import legacy
 
-    files, not_read, errors = [], [], {}
-    for folder in sorted(p for p in Path(raw).iterdir() if p.is_dir()):
-        manifest = {}
-        mpath = folder / "manifest.json"
-        if mpath.exists():
-            manifest = json.loads(mpath.read_text(encoding="utf-8")).get("files", {})
+    files: list[RawFile] = []
+    not_read: list[str] = []
+    errors: dict[str, str] = {}
+    for folder in _area_folders(raw):
+        listed_sha = _checksums(folder)
+        current = gp.current_csvs(folder)
         direct: dict[str, RawFile] = {}
         zipped: dict[str, RawFile] = {}
         for path in sorted(folder.iterdir()):
@@ -180,13 +233,12 @@ def scan_raw(raw: Path = RAW, verify: bool = False) -> tuple[list[RawFile], list
             if YEARLY_ZIP.match(path.name):
                 try:
                     members, other = _zip_members(path, folder.name)
-                except (zipfile.BadZipFile, OSError) as e:
+                except BAD_ZIP as e:
                     errors[f"area={folder.name}/archive={path.name}"] = f"{path.name}: can't read the zip: {e}"
                     continue
                 not_read += [f"{folder.name}/{path.name}:{o}" for o in other]
                 for member, sha in members:
-                    m = MONTHLY.match(member)
-                    key = partition_key(folder.name, int(m.group(1)), int(m.group(2)))
+                    key = partition_key(folder.name, *_year_month(member))
                     # two zips with the same month: the later zip (by name) wins
                     zipped[key] = RawFile(key, folder.name, path, sha, member)
                 continue
@@ -197,34 +249,39 @@ def scan_raw(raw: Path = RAW, verify: bool = False) -> tuple[list[RawFile], list
                 not_read.append(f"{folder.name}/{path.name}")
                 continue
             key = partition_key(folder.name, int(m.group(1)), int(m.group(2)))
-            listed = manifest.get(path.name, {}).get("sha256")
+            listed = listed_sha.get(path.name)
             sha = listed or _sha256(path)
             if verify and listed and _sha256(path) != listed:
                 errors[key] = f"{path.name}: bytes don't match manifest.json"
                 continue
             direct[key] = RawFile(key, folder.name, path, sha)
-        for key, f in sorted({**zipped, **direct}.items()):  # a monthly csv on disk wins over a zip's copy
-            files.append(f)
+        chosen = {**zipped, **direct}  # a monthly csv on disk wins over a zip's copy
+        # ... unless its month has left the operator's window: then the zip is the newer one
+        chosen.update({k: z for k, z in zipped.items() if k in direct and direct[k].name not in current})
+        files += [f for _, f in sorted(chosen.items())]
     return files, not_read, errors
 
 
 def superseded(raw: Path = RAW) -> list[str]:
     """Zip members that a monthly csv on disk replaces (same area and month)."""
     out = []
-    for folder in sorted(p for p in Path(raw).iterdir() if p.is_dir()):
-        on_disk = {p.name for p in folder.iterdir() if MONTHLY.match(p.name)}
+    for folder in _area_folders(raw):
+        on_disk = gp.current_csvs(folder)
         for path in sorted(folder.glob("eria_jukyu_*.zip")):
             if not YEARLY_ZIP.match(path.name):
                 continue
             try:
                 members, _ = _zip_members(path, folder.name)
-            except (zipfile.BadZipFile, OSError):
+            except BAD_ZIP:
                 continue
             out += [f"{folder.name}/{path.name}:{m}" for m, _ in members if m in on_disk]
     return out
 
 
-def _member_size(f: RawFile) -> int:
+def _raw_size(f: RawFile) -> int:
+    """The csv's own size, also when it sits compressed in a zip."""
+    if f.member is None:
+        return f.path.stat().st_size
     with zipfile.ZipFile(f.path) as z:
         return z.getinfo(f.member).file_size
 
@@ -237,25 +294,62 @@ def _table(df: pd.DataFrame) -> pa.Table:
     return pa.Table.from_pandas(frame, schema=SCHEMA, preserve_index=False).replace_schema_metadata(None)
 
 
-def _write_atomic(table: pa.Table, out: Path) -> None:
-    out.parent.mkdir(parents=True, exist_ok=True)
-    tmp = out.with_name(out.name + ".tmp")
-    pq.write_table(table, tmp, compression="zstd")
-    os.replace(tmp, out)  # readers never see half a file
+def _write_partition(table: pa.Table, out: Path) -> None:
+    # no fsync per file: after a power cut a partition can be too short, and
+    # `_partitions_on_disk` notices that by its size. The state file is synced.
+    with kf.replacing(out, sync=False) as tmp:  # readers never see half a file
+        pq.write_table(table, tmp, compression="zstd")
 
 
-def load_state(store: Path) -> dict:
-    p = Path(store) / STATE
-    if p.exists():
-        return json.loads(p.read_text(encoding="utf-8"))
+def _empty_state() -> dict[str, Any]:
     return {"schema": SCHEMA_VERSION, "partitions": {}, "errors": {}, "not_read": []}
 
 
-def _save_state(store: Path, state: dict) -> None:
-    Path(store).mkdir(parents=True, exist_ok=True)
-    tmp = Path(store) / (STATE + ".tmp")
-    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    os.replace(tmp, Path(store) / STATE)
+def load_state(store: Path) -> dict[str, Any]:
+    """`_state.json`: what each partition was built from. A missing or
+    unreadable one is an empty one: the next build then writes everything."""
+    p = Path(store) / STATE
+    if not p.exists():
+        return _empty_state()
+    try:
+        state = json.loads(p.read_text(encoding="utf-8"))
+    except ValueError:  # JSONDecodeError and UnicodeDecodeError are ValueErrors
+        state = None
+    if isinstance(state, dict) and isinstance(state.get("partitions"), dict):
+        return state
+    log.warning("%s isn't a readable state file; the store will be rebuilt", p)
+    return _empty_state()
+
+
+def _save_state(store: Path, state: dict[str, Any]) -> None:
+    text = json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    kf.write_if_changed(Path(store) / STATE, text.encode("utf-8"))
+
+
+@contextlib.contextmanager
+def _building(store: Path) -> Iterator[None]:
+    """Only one build of a store at a time. The lock belongs to the open file,
+    so the system drops it when a process dies: a killed build can't leave the
+    store locked. Without fcntl (Windows) there is no lock."""
+    store.mkdir(parents=True, exist_ok=True)
+    try:
+        import fcntl
+    except ImportError:  # pragma: no cover
+        yield
+        return
+    with open(store / LOCK, "w", encoding="utf-8") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
+def _partitions_on_disk(base: Path) -> dict[str, int]:
+    """Partition key -> size in bytes, for every partition folder under `base`
+    (size -1 when the folder has no partition file)."""
+    out = {}
+    for folder in base.glob("area=*/year=*/month=*"):
+        part = folder / PART
+        out[folder.relative_to(base).as_posix()] = part.stat().st_size if part.exists() else -1
+    return out
 
 
 def _remove_partition(store: Path, key: str) -> None:
@@ -266,6 +360,31 @@ def _remove_partition(store: Path, key: str) -> None:
     for parent in (folder.parent, folder.parent.parent):
         if parent.exists() and parent != Path(store) and not any(parent.iterdir()):
             parent.rmdir()
+
+
+def _sweep(base: Path, there: set[str], keep: set[str]) -> list[str]:
+    """Delete the partitions in `there` that aren't in `keep`."""
+    gone = sorted(there - keep)
+    for key in gone:
+        _remove_partition(base, key)
+    return gone
+
+
+def _open_state(store: Path) -> dict[str, Any]:
+    """The state a build starts from, with a killed build's mess cleared up."""
+    state = load_state(store)
+    if state.get("schema") != SCHEMA_VERSION:
+        state = _empty_state()
+    started = [*state.get("pending", []), *state.get("hourly_pending", [])]
+    if started:
+        log.warning("the last build of %s was interrupted; redoing the %d partition(s) or file(s) it had started",
+                    store, len(started))
+    if started or not state["partitions"]:
+        kf.remove_leftovers(store)  # unfinished files can be in any folder
+    else:
+        for part in store.glob(f".*{kf.PART}"):  # killed while writing the state file itself
+            part.unlink(missing_ok=True)
+    return state
 
 
 @dataclass
@@ -293,51 +412,65 @@ def build(raw: Path = RAW, store: Path | None = None, force: bool = False,
     t0 = time.perf_counter()
     raw = Path(raw)
     store = Path(store) if store is not None else store_for(raw)
+    with _building(store):
+        res = _build(raw, store, force, verify)
+    res.seconds = time.perf_counter() - t0
+    return res
+
+
+def _build(raw: Path, store: Path, force: bool, verify: bool) -> BuildResult:
     files, not_read, errors = scan_raw(raw, verify)
-    state = load_state(store)
-    if state.get("schema") != SCHEMA_VERSION:
-        state = {"schema": SCHEMA_VERSION, "partitions": {}, "errors": {}, "not_read": []}
-    parts: dict = state["partitions"]
+    state = _open_state(store)
+    parts: dict[str, dict[str, Any]] = state["partitions"]
     pv = parser_version()
     res = BuildResult(not_read=not_read, errors=dict(errors))
-    seen = set()
-    for f in files:
-        seen.add(f.key)
-        out = store / f.key / PART
+    on_disk = _partitions_on_disk(store)
+    unfinished = set(state.get("pending", []))
+
+    def up_to_date(f: RawFile) -> bool:
         prev = parts.get(f.key)
-        if (not force and prev and prev["sha256"] == f.sha256 and prev["parser"] == pv
-                and out.exists()):
+        return (prev is not None and not force and f.key not in unfinished
+                and prev["sha256"] == f.sha256 and prev["parser"] == pv
+                and on_disk.get(f.key) == prev["bytes"])
+
+    work = [f for f in files if not up_to_date(f)]
+    for f in files:
+        if up_to_date(f):
             res.unchanged.append(f.key)
-            continue
+            # the same bytes can move, from Chubu's yearly zip to a csv or back:
+            # nothing to rewrite, but say where they are now
+            parts[f.key]["source_file"] = f.origin
+    # a file that --verify refused keeps the partition it had
+    keep = {f.key for f in files} | (set(errors) & set(parts))
+    if work or set(on_disk) - keep:
+        state["pending"] = sorted({f.key for f in work} | unfinished)
+        _save_state(store, state)
+
+    for f in work:
         try:
-            m = MONTHLY.match(f.name)
-            df = gp.parse_bytes(f.read_bytes(), area=f.area, source_file=f.name,
-                                month=(int(m.group(1)), int(m.group(2))))
+            df = gp.parse_bytes(f.read_bytes(), area=f.area, source_file=f.name, month=_year_month(f.name))
         except gp.ParseError as e:
             res.errors[f.key] = str(e)
-            if f.key in parts or (store / f.key).exists():
-                _remove_partition(store, f.key)
-                parts.pop(f.key, None)
-                res.removed.append(f.key)
+            parts.pop(f.key, None)
+            keep.discard(f.key)
             continue
-        _write_atomic(_table(df), out)
+        out = store / f.key / PART
+        _write_partition(_table(df), out)
         parts[f.key] = {
             "source_file": f.origin, "sha256": f.sha256, "parser": pv, "rows": len(df),
             "bytes": out.stat().st_size,
-            "raw_bytes": f.path.stat().st_size if f.member is None else _member_size(f),
+            "raw_bytes": _raw_size(f),
             "final": bool(df["final"].all()) if len(df) else False,
         }
         res.written.append(f.key)
-    for key in sorted(set(parts) - seen):
-        if key in res.errors:
-            continue
-        _remove_partition(store, key)
+
+    for key in set(parts) - keep:
         parts.pop(key)
-        res.removed.append(key)
+    res.removed = _sweep(store, set(on_disk), keep)
     state["errors"] = res.errors
     state["not_read"] = res.not_read
+    state.pop("pending", None)
     _save_state(store, state)
-    res.seconds = time.perf_counter() - t0
     return res
 
 
@@ -355,7 +488,7 @@ def hourly_parser_version() -> str:
     return h.hexdigest()[:16]
 
 
-def _hourly_schema():
+def _hourly_schema() -> pa.Schema:
     from kaze.grid import legacy
     return pa.schema(
         [("start", pa.timestamp("us")), ("date", pa.date32()), ("hour", pa.int8()),
@@ -375,14 +508,11 @@ def scan_legacy(raw: Path = RAW) -> list[LegacyFile]:
     """Every older hourly file (`kaze.grid.legacy.SOURCES`) under raw/NN/."""
     from kaze.grid import legacy
     out = []
-    for folder in sorted(p for p in Path(raw).iterdir() if p.is_dir()):
-        manifest = {}
-        mpath = folder / "manifest.json"
-        if mpath.exists():
-            manifest = json.loads(mpath.read_text(encoding="utf-8")).get("files", {})
+    for folder in _area_folders(raw):
+        listed_sha = _checksums(folder)
         for path in sorted(folder.iterdir()):
             if legacy.match(path.name, folder.name):
-                sha = manifest.get(path.name, {}).get("sha256") or _sha256(path)
+                sha = listed_sha.get(path.name) or _sha256(path)
                 out.append(LegacyFile(folder.name, path, sha))
     return out
 
@@ -393,66 +523,69 @@ def build_hourly(raw: Path = RAW, store: Path | None = None, force: bool = False
     only when its sha256 or the reader changed, or one of its partitions is
     missing. A file that fails to parse or validate (`kaze.grid.legacy.validate`)
     loses its partitions and the error is kept, like the half-hour store."""
-    from kaze.grid import legacy
     t0 = time.perf_counter()
     raw = Path(raw)
     store = Path(store) if store is not None else store_for(raw)
+    with _building(store):
+        res = _build_hourly(raw, store, force)
+    res.seconds = time.perf_counter() - t0
+    return res
+
+
+def _build_hourly(raw: Path, store: Path, force: bool) -> BuildResult:
+    from kaze.grid import legacy
     base = store / HOURLY
-    state = load_state(store)
-    if state.get("schema") != SCHEMA_VERSION:
-        state = {"schema": SCHEMA_VERSION, "partitions": {}, "errors": {}, "not_read": []}
-    files: dict = state.setdefault("hourly", {})
-    errors: dict = {}
+    state = _open_state(store)
+    done: dict[str, dict[str, Any]] = state.setdefault("hourly", {})
     pv = hourly_parser_version()
     res = BuildResult()
-    seen = set()
     schema = _hourly_schema()
-    for f in scan_legacy(raw):
-        fkey = f"{f.area}/{f.path.name}"
-        seen.add(fkey)
-        prev = files.get(fkey)
-        if (not force and prev and prev["sha256"] == f.sha256 and prev["parser"] == pv
-                and all((base / k / PART).exists() for k in prev["partitions"])):
-            res.unchanged += prev["partitions"]
-            continue
-        old_parts = prev["partitions"] if prev else []
+    on_disk = _partitions_on_disk(base)
+    unfinished = set(state.get("hourly_pending", []))
+    raw_files = {f"{f.area}/{f.path.name}": f for f in scan_legacy(raw)}
+
+    def up_to_date(fkey: str, f: LegacyFile) -> bool:
+        prev = done.get(fkey)
+        return (prev is not None and not force and fkey not in unfinished
+                and prev["sha256"] == f.sha256 and prev["parser"] == pv
+                and all(on_disk.get(k, -1) > 0 for k in prev["partitions"]))
+
+    work = {fkey: f for fkey, f in raw_files.items() if not up_to_date(fkey, f)}
+    res.unchanged = [k for fkey in raw_files if fkey not in work for k in done[fkey]["partitions"]]
+    if work:
+        state["hourly_pending"] = sorted(set(work) | unfinished)
+        _save_state(store, state)
+
+    for fkey, f in work.items():
         try:
             df = legacy.parse_file(f.path, f.area)
             rep = legacy.validate(df)
             rep.raise_if_failed()
         except gp.ParseError as e:
-            errors[f"area={f.area}/hourly={f.path.name}"] = f"{f.path.name}: {e}"
-            for k in old_parts:
-                _remove_partition(base, k)
-            res.removed += old_parts
-            files.pop(fkey, None)
+            res.errors[f"area={f.area}/hourly={f.path.name}"] = f"{f.path.name}: {e}"
+            done.pop(fkey, None)
             continue
         parts = []
         for (y, m), chunk in df.groupby([df["start"].dt.year, df["start"].dt.month]):
             key = partition_key(f.area, int(y), int(m))
             frame = chunk[HOURLY_FILE_COLUMNS + legacy.VALUE_COLUMNS].copy()
             frame["start"] = frame["start"].dt.tz_localize(None)
-            _write_atomic(pa.Table.from_pandas(frame, schema=schema, preserve_index=False)
-                          .replace_schema_metadata(None), base / key / PART)
+            _write_partition(pa.Table.from_pandas(frame, schema=schema, preserve_index=False)
+                             .replace_schema_metadata(None), base / key / PART)
             parts.append(key)
             res.written.append(key)
-        for k in set(old_parts) - set(parts):
-            _remove_partition(base, k)
-            res.removed.append(k)
-        files[fkey] = {"sha256": f.sha256, "parser": pv, "rows": len(df), "partitions": parts,
-                       "raw_bytes": f.path.stat().st_size, "unit": df.attrs.get("unit"),
-                       "time_label": df.attrs.get("time_label"),
-                       "interconnector_sign": df.attrs.get("interconnector_sign"),
-                       "warnings": rep.warnings}
-    for fkey in sorted(set(files) - seen):
-        for k in files[fkey]["partitions"]:
-            _remove_partition(base, k)
-            res.removed.append(k)
-        files.pop(fkey)
-    state["hourly_errors"] = errors
-    res.errors = errors
+        done[fkey] = {"sha256": f.sha256, "parser": pv, "rows": len(df), "partitions": parts,
+                      "raw_bytes": f.path.stat().st_size, "unit": df.attrs.get("unit"),
+                      "time_label": df.attrs.get("time_label"),
+                      "interconnector_sign": df.attrs.get("interconnector_sign"),
+                      "warnings": rep.warnings}
+    for fkey in set(done) - set(raw_files):
+        done.pop(fkey)
+    res.removed = _sweep(base, set(on_disk) | set(res.written),
+                         {k for entry in done.values() for k in entry["partitions"]})
+    state["hourly_errors"] = res.errors
+    state.pop("hourly_pending", None)
     _save_state(store, state)
-    res.seconds = time.perf_counter() - t0
     return res
 
 
@@ -475,7 +608,7 @@ def load_hourly(area: str | list[str] | None = None, start=None, end=None, *,
         errs = {k: v for k, v in load_state(store).get("hourly_errors", {}).items()
                 if areas_ is None or k.split("/")[0].removeprefix("area=") in areas_}
         if errs:
-            k, v = sorted(errs.items())[0]
+            k, v = min(errs.items())
             raise StoreError(f"{len(errs)} older hourly file(s) failed, first {k}: {v}")
     frames = []
     base = store / HOURLY
@@ -588,7 +721,10 @@ def query(sql: str, params: list | dict | None = None, store: Path | None = None
 
 def _to_tidy(df: pd.DataFrame) -> pd.DataFrame:
     """DuckDB result -> the exact table `kaze.grid.parse.parse_dir()` returns."""
-    date = pd.to_datetime(df["date"]).dt.date.astype(object)
+    # a python date per row, made once per distinct day and then handed out
+    codes, distinct = pd.factorize(pd.to_datetime(df["date"]))
+    date = pd.Series(np.array([t.date() for t in distinct], dtype=object)[codes] if len(df) else [],
+                     index=df.index, dtype=object)
     slot = df["slot"].astype(int)
     # rebuilt from date + slot exactly the way the parser builds it, so the
     # dtype (and its time unit, which differs between pandas versions) matches
@@ -611,6 +747,45 @@ def _ts(value) -> pd.Timestamp:
     return t.tz_convert(gp.JST).tz_localize(None) if t.tzinfo else t
 
 
+def _read_partitions(store: Path, areas: list[str] | None, lo: pd.Timestamp | None,
+                     hi: pd.Timestamp | None) -> pd.DataFrame:
+    """The stored rows of `areas` with lo <= start < hi, by area and time. Only
+    the months that can hold such rows are opened: one file per month means a
+    name says what's inside, and opening a file costs more than reading it."""
+    found = sorted(store.glob(f"area=*/year=*/month=*/{PART}"))
+    if not found:
+        raise StoreError(f"the store at {store} is empty; run: python -m kaze.data")
+    wanted = []
+    for path in found:
+        area, year, month = (part.split("=")[1] for part in path.parts[-4:-1])
+        first = pd.Timestamp(int(year), int(month), 1)
+        if ((areas is None or area in areas) and (hi is None or first < hi)
+                and (lo is None or first + pd.offsets.MonthBegin(1) > lo)):
+            wanted.append(str(path))
+    where, params = [], [wanted or [str(found[0])]]
+    if not wanted:
+        where.append("false")  # nothing can match: an empty table with the right columns
+    if lo is not None:
+        where.append("start >= ?")
+        params.append(lo.to_pydatetime())
+    if hi is not None:
+        where.append("start < ?")
+        params.append(hi.to_pydatetime())
+    con = duckdb.connect()
+    try:
+        df = con.execute(f"SELECT * EXCLUDE (year, month) FROM read_parquet(?, hive_partitioning = true, "
+                         f"hive_types = {HIVE_TYPES})" + (" WHERE " + " AND ".join(where) if where else ""),
+                         params).df()
+    finally:
+        con.close()
+    # the files come in order and each is sorted, so sorting again would only
+    # cost time. Time may only step back where the next area begins.
+    back = np.flatnonzero(df["start"].to_numpy()[1:] < df["start"].to_numpy()[:-1])
+    if any(df["area"].iloc[i] >= df["area"].iloc[i + 1] for i in back):
+        df = df.sort_values(["area", "start"], kind="stable", ignore_index=True)
+    return df
+
+
 def load(area: str | list[str] | None = None, start=None, end=None, *,
          raw: Path = RAW, store: Path | None = None, refresh: bool = True,
          strict: bool = True, check: bool = True) -> pd.DataFrame:
@@ -631,27 +806,16 @@ def load(area: str | list[str] | None = None, start=None, end=None, *,
     if refresh:
         build(raw, store)
     areas = [area] if isinstance(area, str) else (list(area) if area is not None else None)
+    state = load_state(store)
     if strict:
-        errs = {k: v for k, v in load_state(store).get("errors", {}).items()
+        errs = {k: v for k, v in state.get("errors", {}).items()
                 if areas is None or k.split("/")[0].removeprefix("area=") in areas}
         if errs:
-            k, v = sorted(errs.items())[0]
+            k, v = min(errs.items())
             raise StoreError(f"{len(errs)} raw file(s) failed to parse, first {k}: {v}")
-    where, params = [], []
-    if areas is not None:
-        where.append(f"area IN ({', '.join('?' for _ in areas)})")
-        params += areas
-    if start is not None:
-        t = _ts(start)
-        where += ["year >= ?", "start >= ?"]
-        params += [t.year, t.to_pydatetime()]
-    if end is not None:
-        t = _ts(end)
-        where += ["year <= ?", "start < ?"]
-        params += [t.year, t.to_pydatetime()]
-    sql = ("SELECT * EXCLUDE (year, month) FROM grid"
-           + (" WHERE " + " AND ".join(where) if where else "") + " ORDER BY area, start")
-    out = _to_tidy(query(sql, params, store=store))
+    lo = _ts(start) if start is not None else None
+    hi = _ts(end) if end is not None else None
+    out = _to_tidy(_read_partitions(store, areas, lo, hi))
     if check:
         from kaze.data import contract
         what = f"load(area={area!r}, start={start!r}, end={end!r})"
@@ -665,7 +829,7 @@ def areas(raw: Path = RAW, store: Path | None = None) -> dict[str, str | None]:
     raw = Path(raw)
     store = Path(store) if store is not None else store_for(raw)
     errors = load_state(store).get("errors", {})
-    out = {}
+    out: dict[str, str | None] = {}
     for folder in sorted(p for p in raw.iterdir() if p.is_dir()):
         if not any(MONTHLY.match(p.name) or YEARLY_ZIP.match(p.name) for p in folder.iterdir()):
             out[folder.name] = "no monthly csv files"

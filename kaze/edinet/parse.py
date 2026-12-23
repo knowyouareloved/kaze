@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import io
+import math
 import re
 import zipfile
 from dataclasses import dataclass, field
@@ -61,20 +62,28 @@ class Fact:
             val = float(text)
         except ValueError:
             return None
+        if "_" in text or not math.isfinite(val):  # float() reads "1_000", "nan" and "inf"; a filing doesn't say that
+            return None
         val *= UNIT_SCALE.get(self.unit.strip(), 1)
         return -val if neg else val
 
 
-def read_csv_bytes(data: bytes) -> list[Fact]:
-    """Decode one EDINET CSV (UTF-16 with BOM, tab-separated)."""
-    for enc in ("utf-16", "utf-16-le", "utf-8-sig"):
+def _decode(data: bytes) -> str:
+    """UTF-16 when the file starts with its byte-order mark, as EDINET's do.
+    Without one, UTF-8 first: UTF-8 text of an even length also "decodes" as
+    UTF-16, into nonsense, while real UTF-16 Japanese is never valid UTF-8."""
+    marked = data[:2] in (b"\xff\xfe", b"\xfe\xff")
+    for enc in ("utf-16",) if marked else ("utf-8-sig", "utf-16-le"):
         try:
-            text = data.decode(enc)
-            break
+            return data.decode(enc)
         except UnicodeDecodeError:
             continue
-    else:  # pragma: no cover
-        raise ValueError("could not decode EDINET CSV")
+    raise ValueError("could not decode EDINET CSV")
+
+
+def read_csv_bytes(data: bytes) -> list[Fact]:
+    """Decode one EDINET CSV (UTF-16 with BOM, tab-separated)."""
+    text = _decode(data)
     reader = csv.reader(io.StringIO(text), delimiter="\t")
     rows = list(reader)
     if not rows:
@@ -89,6 +98,7 @@ def read_csv_bytes(data: bytes) -> list[Fact]:
         raise ValueError(f"column {want} missing in EDINET CSV header: {header}")
 
     ie, ic, iu, iv = col("element"), col("context"), col("unit"), col("value")
+    il: int | None
     try:
         il = col("label")
     except ValueError:
@@ -148,7 +158,7 @@ class FactIndex:
                         return f.number()
         return None
 
-    def find(self, candidate: str, contexts: list[str]) -> tuple[float | None, str | None]:
+    def find(self, candidate: str, contexts: list[str]) -> tuple[float, str] | tuple[None, None]:
         """Value and the element it came from. `candidate` is either an exact
         element ID or "re:<regex>" matched against the element's local name
         in any namespace (standard taxonomies first, then company extensions)."""
@@ -207,7 +217,7 @@ def parse_facts(facts: list[Fact], cfg: dict | None = None) -> Parsed:
         fin[metric] = None
         for cand in spec["candidates"]:
             v, el = idx.find(cand, ctx[spec["period"]])
-            if v is not None:
+            if v is not None and el is not None:
                 fin[metric] = v
                 prov[metric] = el
                 if "SummaryOfBusinessResults" in el:
@@ -229,14 +239,16 @@ def parse_facts(facts: list[Fact], cfg: dict | None = None) -> Parsed:
             prov["total_equity"] = f"{je['net_assets']} - {je['non_controlling']} - {je['subscription_rights']}"
 
     # Debt: sum of components, first alias per component
-    total, parts, comps = 0.0, [], []
+    total = 0.0
+    parts: list[str] = []
+    comps: list[str] = []
     combined = False
     for comp, aliases in cfg["debt_components"].items():
         if comp.startswith("lease") and combined:
             continue  # already inside a combined borrowings+leases line
         for cand in aliases:
             v, el = idx.find(cand, ctx["instant"])
-            if v is not None:
+            if v is not None and el is not None:
                 total += v
                 parts.append(el)
                 comps.append(comp)
@@ -319,7 +331,7 @@ DUMP_KEYWORDS = re.compile(
     r"revenue|sales|売上|営業収益|operating|営業利益|depreciation|amorti[sz]ation|減価償却|"
     r"borrow|借入|bond|社債|lease|リース|commercial ?paper|コマーシャル|interest-?bearing|有利子|"
     r"cash|現金|shares|株式数|自己株式|treasury|non-?controlling|非支配|equity|資本|debt|"
-    r"financing|資金調達|interestbearing|liabilit|負債", re.I)
+    r"financing|資金調達|interestbearing|liabilit|負債", re.IGNORECASE)
 
 
 def dump_elements(facts: list[Fact], cfg: dict | None = None) -> str:

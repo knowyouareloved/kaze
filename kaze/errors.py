@@ -1,0 +1,24 @@
+"""What can go wrong in kaze, as one small family of exceptions.
+
+Every error kaze raises on purpose is a `KazeError`, so a caller (a workflow
+step, a notebook) can write `except KazeError` and still let real bugs
+through. The classes live next to the code that raises them; this module only
+holds the root, so nothing has to import anything heavy to catch one.
+
+    KazeError
+    ├── kaze.net.FetchError            a download failed (`.status` = the HTTP answer)
+    ├── kaze.grid.parse.ParseError     a grid file isn't in a known format
+    ├── kaze.weather.parse.ParseError  a weather response isn't what was asked for
+    ├── kaze.weather.forecast.LeakageError   a model was about to see the future
+    ├── kaze.weather.points.PointError the point list makes no sense
+    ├── kaze.calendar.CalendarError    the holiday list isn't what it should be
+    ├── kaze.data.store.StoreError     the Parquet store can't answer
+    └── kaze.edinet.client.EdinetError an EDINET request failed
+
+Each class also keeps the built-in base it had before (`ValueError` or
+`RuntimeError`), so older `except` clauses still work.
+"""
+
+
+class KazeError(Exception):
+    """Anything kaze refuses to do, with a message that says why."""
