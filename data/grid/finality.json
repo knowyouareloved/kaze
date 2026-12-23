@@ -1,0 +1,3310 @@
+{
+ "horizon_days": 7,
+ "final_below": 0.01,
+ "material_share": 0.01,
+ "material_mw": 2.0,
+ "settle_days": 2,
+ "last_look": "2026-12-22T03:29:57+00:00",
+ "pooled": {
+  "solar_mw": {
+   "any": {
+    "D+0": {"p": 0.204, "low": 0.1089, "high": 0.3002, "days": 54, "days_changed": 16},
+    "D+1": {"p": 0.026, "low": 0.0, "high": 0.0584, "days": 71, "days_changed": 3},
+    "D+2": {"p": 0.0059, "low": 0.0, "high": 0.0178, "days": 72, "days_changed": 1},
+    "D+3 to 4": {"p": 0.0098, "low": 0.0, "high": 0.0235, "days": 90, "days_changed": 3},
+    "D+5 to 7": {"p": 0.0129, "low": 0.0016, "high": 0.026, "days": 102, "days_changed": 4},
+    "D+8 to 14": {"p": 0.0174, "low": 0.0053, "high": 0.0311, "days": 138, "days_changed": 7},
+    "D+15 to 30": {"p": 0.0228, "low": 0.0117, "high": 0.0336, "days": 212, "days_changed": 16}
+   },
+   "material": {
+    "D+0": {"p": 0.0046, "low": 0.0, "high": 0.0101, "days": 54, "days_changed": 3},
+    "D+1": {"p": 0.0, "low": 0.0, "high": 0.0413, "days": 71, "days_changed": 0},
+    "D+2": {"p": 0.0, "low": 0.0, "high": 0.0408, "days": 72, "days_changed": 0},
+    "D+3 to 4": {"p": 0.0004, "low": 0.0, "high": 0.0014, "days": 90, "days_changed": 1},
+    "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.0289, "days": 102, "days_changed": 0},
+    "D+8 to 14": {"p": 0.0063, "low": 0.0, "high": 0.0142, "days": 138, "days_changed": 3},
+    "D+15 to 30": {"p": 0.0084, "low": 0.0021, "high": 0.0148, "days": 212, "days_changed": 6}
+   },
+   "final_from": {"best_guess": 0, "with_95_confidence": null}
+  },
+  "solar_curtailed_mw": {
+   "any": {
+    "D+0": {"p": 0.1176, "low": 0.0, "high": 0.4444, "days": 3, "days_changed": 1},
+    "D+1": {"p": 0.0, "low": 0.0, "high": 0.6316, "days": 3, "days_changed": 0},
+    "D+2": {"p": 0.0, "low": 0.0, "high": 0.6316, "days": 3, "days_changed": 0},
+    "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.4507, "days": 5, "days_changed": 0},
+    "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.3123, "days": 8, "days_changed": 0},
+    "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+    "D+15 to 30": {"p": 0.0629, "low": 0.0, "high": 0.1849, "days": 25, "days_changed": 1}
+   },
+   "material": {
+    "D+0": {"p": 0.1176, "low": 0.0, "high": 0.4444, "days": 3, "days_changed": 1},
+    "D+1": {"p": 0.0, "low": 0.0, "high": 0.6316, "days": 3, "days_changed": 0},
+    "D+2": {"p": 0.0, "low": 0.0, "high": 0.6316, "days": 3, "days_changed": 0},
+    "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.4507, "days": 5, "days_changed": 0},
+    "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.3123, "days": 8, "days_changed": 0},
+    "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+    "D+15 to 30": {"p": 0.058, "low": 0.0, "high": 0.1786, "days": 25, "days_changed": 1}
+   },
+   "final_from": {"best_guess": null, "with_95_confidence": null}
+  },
+  "wind_mw": {
+   "any": {
+    "D+0": {"p": 0.1798, "low": 0.0864, "high": 0.2876, "days": 70, "days_changed": 17},
+    "D+1": {"p": 0.1323, "low": 0.0694, "high": 0.2073, "days": 71, "days_changed": 12},
+    "D+2": {"p": 0.0839, "low": 0.0271, "high": 0.1523, "days": 72, "days_changed": 8},
+    "D+3 to 4": {"p": 0.0581, "low": 0.0193, "high": 0.1095, "days": 90, "days_changed": 7},
+    "D+5 to 7": {"p": 0.0178, "low": 0.0, "high": 0.0438, "days": 102, "days_changed": 3},
+    "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.0215, "days": 138, "days_changed": 0},
+    "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.014, "days": 212, "days_changed": 0}
+   },
+   "material": {
+    "D+0": {"p": 0.109, "low": 0.0292, "high": 0.207, "days": 70, "days_changed": 8},
+    "D+1": {"p": 0.0948, "low": 0.0382, "high": 0.1644, "days": 71, "days_changed": 8},
+    "D+2": {"p": 0.0622, "low": 0.013, "high": 0.1217, "days": 72, "days_changed": 5},
+    "D+3 to 4": {"p": 0.0458, "low": 0.011, "high": 0.0868, "days": 90, "days_changed": 5},
+    "D+5 to 7": {"p": 0.0105, "low": 0.0, "high": 0.0263, "days": 102, "days_changed": 2},
+    "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.0215, "days": 138, "days_changed": 0},
+    "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.014, "days": 212, "days_changed": 0}
+   },
+   "final_from": {"best_guess": 8, "with_95_confidence": null}
+  },
+  "demand_mw": {
+   "any": {
+    "D+0": {"p": 0.505, "low": 0.3852, "high": 0.6303, "days": 70, "days_changed": 40},
+    "D+1": {"p": 0.183, "low": 0.1064, "high": 0.2736, "days": 71, "days_changed": 15},
+    "D+2": {"p": 0.1025, "low": 0.033, "high": 0.1752, "days": 72, "days_changed": 9},
+    "D+3 to 4": {"p": 0.0992, "low": 0.0433, "high": 0.1617, "days": 90, "days_changed": 10},
+    "D+5 to 7": {"p": 0.0846, "low": 0.0356, "high": 0.143, "days": 102, "days_changed": 9},
+    "D+8 to 14": {"p": 0.0468, "low": 0.015, "high": 0.0858, "days": 138, "days_changed": 7},
+    "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.014, "days": 212, "days_changed": 0}
+   },
+   "material": {
+    "D+0": {"p": 0.0036, "low": 0.0, "high": 0.0129, "days": 70, "days_changed": 1},
+    "D+1": {"p": 0.0, "low": 0.0, "high": 0.0413, "days": 71, "days_changed": 0},
+    "D+2": {"p": 0.0, "low": 0.0, "high": 0.0408, "days": 72, "days_changed": 0},
+    "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.0327, "days": 90, "days_changed": 0},
+    "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.0289, "days": 102, "days_changed": 0},
+    "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.0215, "days": 138, "days_changed": 0},
+    "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.014, "days": 212, "days_changed": 0}
+   },
+   "final_from": {"best_guess": 0, "with_95_confidence": null}
+  }
+ },
+ "areas": {
+  "01": {
+   "name": "Hokkaido",
+   "look_days": 3,
+   "columns": {
+    "demand_mw": {
+     "mean_size_mw": 3468.4,
+     "material_over_mw": 34.7,
+     "changes": 2,
+     "material_changes": 0,
+     "size_mw": {"p50": 22.0, "p90": 22.0, "p99": 22.0, "max": 22.0},
+     "lag_days": {"p50": 13.0, "p90": 13.0, "p99": 13.0, "max": 13.0},
+     "any": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0042, "low": 0.0, "high": 0.0125, "days": 10, "days_changed": 1},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "material": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 5, "with_95_confidence": null}
+    },
+    "thermal_lng_mw": {
+     "mean_size_mw": 349.5,
+     "material_over_mw": 3.5,
+     "changes": 0,
+     "any": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "material": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 5, "with_95_confidence": null}
+    },
+    "thermal_coal_mw": {
+     "mean_size_mw": 1476.4,
+     "material_over_mw": 14.8,
+     "changes": 2,
+     "material_changes": 2,
+     "size_mw": {"p50": 22.0, "p90": 22.0, "p99": 22.0, "max": 22.0},
+     "lag_days": {"p50": 13.0, "p90": 13.0, "p99": 13.0, "max": 13.0},
+     "any": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0042, "low": 0.0, "high": 0.0125, "days": 10, "days_changed": 1},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "material": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0042, "low": 0.0, "high": 0.0125, "days": 10, "days_changed": 1},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 5, "with_95_confidence": null}
+    },
+    "thermal_oil_mw": {
+     "mean_size_mw": 186.6,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "material": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 5, "with_95_confidence": null}
+    },
+    "thermal_other_mw": {
+     "mean_size_mw": 186.2,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "material": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 5, "with_95_confidence": null}
+    },
+    "thermal_curtailed_mw": {
+     "mean_size_mw": 47.7,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {},
+     "material": {},
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "hydro_mw": {
+     "mean_size_mw": 372.2,
+     "material_over_mw": 3.7,
+     "changes": 0,
+     "any": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "material": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 5, "with_95_confidence": null}
+    },
+    "geothermal_mw": {
+     "mean_size_mw": 15.3,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "material": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 5, "with_95_confidence": null}
+    },
+    "biomass_mw": {
+     "mean_size_mw": 267.5,
+     "material_over_mw": 2.7,
+     "changes": 0,
+     "any": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "material": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 5, "with_95_confidence": null}
+    },
+    "biomass_curtailed_mw": {
+     "mean_size_mw": 46.6,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {},
+     "material": {},
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "solar_mw": {
+     "mean_size_mw": 685.1,
+     "material_over_mw": 6.9,
+     "changes": 0,
+     "any": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "material": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 5, "with_95_confidence": null}
+    },
+    "solar_curtailed_mw": {
+     "mean_size_mw": 10.0,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.3482, "days": 7, "days_changed": 0}
+     },
+     "material": {
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.3482, "days": 7, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 15, "with_95_confidence": null}
+    },
+    "wind_mw": {
+     "mean_size_mw": 419.9,
+     "material_over_mw": 4.2,
+     "changes": 0,
+     "any": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "material": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 5, "with_95_confidence": null}
+    },
+    "wind_curtailed_mw": {
+     "mean_size_mw": 42.5,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {},
+     "material": {},
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "pumped_hydro_mw": {
+     "mean_size_mw": 129.3,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "material": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 5, "with_95_confidence": null}
+    },
+    "battery_mw": {
+     "mean_size_mw": 19.0,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "material": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 5, "with_95_confidence": null}
+    },
+    "interconnector_mw": {
+     "mean_size_mw": 148.4,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "material": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 5, "with_95_confidence": null}
+    },
+    "supply_total_mw": {
+     "mean_size_mw": 3468.4,
+     "material_over_mw": 34.7,
+     "changes": 2,
+     "material_changes": 0,
+     "size_mw": {"p50": 22.0, "p90": 22.0, "p99": 22.0, "max": 22.0},
+     "lag_days": {"p50": 13.0, "p90": 13.0, "p99": 13.0, "max": 13.0},
+     "any": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0042, "low": 0.0, "high": 0.0125, "days": 10, "days_changed": 1},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "material": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 5, "with_95_confidence": null}
+    }
+   }
+  },
+  "02": {
+   "name": "Tohoku",
+   "look_days": 1,
+   "columns": {}
+  },
+  "03": {
+   "name": "Tokyo",
+   "look_days": 10,
+   "columns": {
+    "demand_mw": {
+     "mean_size_mw": 29208.3,
+     "material_over_mw": 292.1,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "nuclear_mw": {
+     "mean_size_mw": 1307.9,
+     "material_over_mw": 13.1,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_lng_mw": {
+     "mean_size_mw": 13087.2,
+     "material_over_mw": 130.9,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_coal_mw": {
+     "mean_size_mw": 4785.5,
+     "material_over_mw": 47.9,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_oil_mw": {
+     "mean_size_mw": 271.0,
+     "material_over_mw": 2.7,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_other_mw": {
+     "mean_size_mw": 1190.1,
+     "material_over_mw": 11.9,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "hydro_mw": {
+     "mean_size_mw": 1308.4,
+     "material_over_mw": 13.1,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "biomass_mw": {
+     "mean_size_mw": 483.5,
+     "material_over_mw": 4.8,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "solar_mw": {
+     "mean_size_mw": 5038.4,
+     "material_over_mw": 50.4,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "solar_curtailed_mw": {
+     "mean_size_mw": 185.4,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {},
+     "material": {},
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "wind_mw": {
+     "mean_size_mw": 167.4,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "wind_curtailed_mw": {
+     "mean_size_mw": 10.9,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {},
+     "material": {},
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "pumped_hydro_mw": {
+     "mean_size_mw": 1498.2,
+     "material_over_mw": 15.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "battery_mw": {
+     "mean_size_mw": 20.4,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "interconnector_mw": {
+     "mean_size_mw": 4209.2,
+     "material_over_mw": 42.1,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "other_mw": {
+     "mean_size_mw": 245.5,
+     "material_over_mw": 2.5,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "supply_total_mw": {
+     "mean_size_mw": 29208.3,
+     "material_over_mw": 292.1,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    }
+   }
+  },
+  "04": {
+   "name": "Chubu",
+   "look_days": 11,
+   "columns": {
+    "demand_mw": {
+     "mean_size_mw": 14104.9,
+     "material_over_mw": 141.0,
+     "changes": 347,
+     "material_changes": 3,
+     "size_mw": {"p50": 44.0, "p90": 70.0, "p99": 131.1, "max": 190.0},
+     "lag_days": {"p50": 1.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+1": {"p": 0.2, "low": 0.0, "high": 0.4, "days": 10, "days_changed": 2},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_lng_mw": {
+     "mean_size_mw": 6121.0,
+     "material_over_mw": 61.2,
+     "changes": 6,
+     "material_changes": 0,
+     "size_mw": {"p50": 3.5, "p90": 5.5, "p99": 6.0, "max": 6.0},
+     "lag_days": {"p50": 1.0, "p90": 1.5, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+0": {"p": 0.0263, "low": 0.0089, "high": 0.0588, "days": 10, "days_changed": 5},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_coal_mw": {
+     "mean_size_mw": 2496.9,
+     "material_over_mw": 25.0,
+     "changes": 6,
+     "material_changes": 0,
+     "size_mw": {"p50": 2.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "lag_days": {"p50": 1.0, "p90": 1.0, "p99": 1.0, "max": 1.0},
+     "any": {
+      "D+0": {"p": 0.0316, "low": 0.0105, "high": 0.0663, "days": 10, "days_changed": 6},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_other_mw": {
+     "mean_size_mw": 247.2,
+     "material_over_mw": 2.5,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_curtailed_mw": {
+     "mean_size_mw": 11.0,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0}
+     },
+     "material": {
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0}
+     },
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "hydro_mw": {
+     "mean_size_mw": 1227.7,
+     "material_over_mw": 12.3,
+     "changes": 380,
+     "material_changes": 265,
+     "size_mw": {"p50": 22.0, "p90": 74.2, "p99": 84.4, "max": 88.0},
+     "lag_days": {"p50": 1.0, "p90": 1.0, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+0": {"p": 0.9684, "low": 0.9462, "high": 0.9874, "days": 10, "days_changed": 10},
+      "D+1": {"p": 0.2896, "low": 0.0896, "high": 0.5687, "days": 10, "days_changed": 3},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.6033, "low": 0.5234, "high": 0.7509, "days": 10, "days_changed": 10},
+      "D+1": {"p": 0.225, "low": 0.0, "high": 0.452, "days": 10, "days_changed": 3},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 2, "with_95_confidence": null}
+    },
+    "geothermal_mw": {
+     "mean_size_mw": 2.0,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "biomass_mw": {
+     "mean_size_mw": 473.5,
+     "material_over_mw": 4.7,
+     "changes": 13,
+     "material_changes": 0,
+     "size_mw": {"p50": 2.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "lag_days": {"p50": 1.0, "p90": 1.0, "p99": 1.9, "max": 2.0},
+     "any": {
+      "D+0": {"p": 0.0263, "low": 0.0084, "high": 0.0576, "days": 10, "days_changed": 5},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "biomass_curtailed_mw": {
+     "mean_size_mw": 9.0,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0}
+     },
+     "material": {
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0}
+     },
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "solar_mw": {
+     "mean_size_mw": 1804.5,
+     "material_over_mw": 18.0,
+     "changes": 375,
+     "material_changes": 75,
+     "size_mw": {"p50": 6.0, "p90": 24.0, "p99": 30.0, "max": 30.0},
+     "lag_days": {"p50": 19.0, "p90": 36.0, "p99": 40.0, "max": 40.0},
+     "any": {
+      "D+0": {"p": 0.4957, "low": 0.4, "high": 0.6153, "days": 8, "days_changed": 8},
+      "D+1": {"p": 0.08, "low": 0.0, "high": 0.194, "days": 10, "days_changed": 2},
+      "D+2": {"p": 0.0317, "low": 0.0, "high": 0.1, "days": 11, "days_changed": 1},
+      "D+3 to 4": {"p": 0.0456, "low": 0.0, "high": 0.107, "days": 14, "days_changed": 2},
+      "D+5 to 7": {"p": 0.0572, "low": 0.0, "high": 0.1228, "days": 16, "days_changed": 3},
+      "D+8 to 14": {"p": 0.0812, "low": 0.0358, "high": 0.1317, "days": 24, "days_changed": 7},
+      "D+15 to 30": {"p": 0.1169, "low": 0.0732, "high": 0.1596, "days": 35, "days_changed": 16}
+     },
+     "material": {
+      "D+0": {"p": 0.0085, "low": 0.0, "high": 0.0304, "days": 8, "days_changed": 1},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0295, "low": 0.0, "high": 0.0637, "days": 24, "days_changed": 3},
+      "D+15 to 30": {"p": 0.0427, "low": 0.0113, "high": 0.0765, "days": 35, "days_changed": 6}
+     },
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "solar_curtailed_mw": {
+     "mean_size_mw": 211.0,
+     "material_over_mw": 2.1,
+     "changes": 13,
+     "material_changes": 12,
+     "size_mw": {"p50": 18.0, "p90": 33.8, "p99": 40.2, "max": 41.0},
+     "lag_days": {"p50": 33.0, "p90": 33.0, "p99": 33.0, "max": 33.0},
+     "any": {
+      "D+15 to 30": {"p": 0.8, "low": 0.8, "high": 0.8, "days": 1, "days_changed": 1}
+     },
+     "material": {
+      "D+15 to 30": {"p": 0.7385, "low": 0.7385, "high": 0.7385, "days": 1, "days_changed": 1}
+     },
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "wind_mw": {
+     "mean_size_mw": 81.4,
+     "material_over_mw": 2.0,
+     "changes": 96,
+     "material_changes": 5,
+     "size_mw": {"p50": 2.0, "p90": 2.0, "p99": 6.0, "max": 6.0},
+     "lag_days": {"p50": 1.0, "p90": 1.0, "p99": 1.0, "max": 1.0},
+     "any": {
+      "D+0": {"p": 0.2684, "low": 0.1358, "high": 0.3995, "days": 10, "days_changed": 7},
+      "D+1": {"p": 0.0771, "low": 0.0, "high": 0.1937, "days": 10, "days_changed": 2},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0263, "low": 0.0, "high": 0.0828, "days": 10, "days_changed": 1},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 1, "with_95_confidence": null}
+    },
+    "wind_curtailed_mw": {
+     "mean_size_mw": 8.2,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0}
+     },
+     "material": {
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0}
+     },
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "pumped_hydro_mw": {
+     "mean_size_mw": 495.0,
+     "material_over_mw": 5.0,
+     "changes": 1,
+     "material_changes": 0,
+     "size_mw": {"p50": 1.0, "p90": 1.0, "p99": 1.0, "max": 1.0},
+     "lag_days": {"p50": 1.0, "p90": 1.0, "p99": 1.0, "max": 1.0},
+     "any": {
+      "D+0": {"p": 0.0053, "low": 0.0, "high": 0.0181, "days": 10, "days_changed": 1},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "battery_mw": {
+     "mean_size_mw": 19.7,
+     "material_over_mw": 2.0,
+     "changes": 20,
+     "material_changes": 1,
+     "size_mw": {"p50": 2.0, "p90": 2.0, "p99": 3.6, "max": 4.0},
+     "lag_days": {"p50": 1.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+0": {"p": 0.0549, "low": 0.0, "high": 0.1266, "days": 10, "days_changed": 2},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0055, "low": 0.0, "high": 0.0196, "days": 10, "days_changed": 1},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "interconnector_mw": {
+     "mean_size_mw": 2152.0,
+     "material_over_mw": 21.5,
+     "changes": 334,
+     "material_changes": 71,
+     "size_mw": {"p50": 12.0, "p90": 28.0, "p99": 123.4, "max": 172.0},
+     "lag_days": {"p50": 1.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+0": {"p": 0.9789, "low": 0.9544, "high": 0.9909, "days": 10, "days_changed": 10},
+      "D+1": {"p": 0.1937, "low": 0.0, "high": 0.4833, "days": 10, "days_changed": 2},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.1842, "low": 0.1153, "high": 0.2416, "days": 10, "days_changed": 7},
+      "D+1": {"p": 0.05, "low": 0.0, "high": 0.125, "days": 10, "days_changed": 2},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 2, "with_95_confidence": null}
+    },
+    "other_mw": {
+     "mean_size_mw": 160.9,
+     "material_over_mw": 2.0,
+     "changes": 661,
+     "material_changes": 659,
+     "size_mw": {"p50": 54.0, "p90": 82.0, "p99": 88.8, "max": 94.0},
+     "lag_days": {"p50": 1.0, "p90": 32.0, "p99": 40.0, "max": 40.0},
+     "any": {
+      "D+1": {"p": 0.3, "low": 0.1, "high": 0.6, "days": 10, "days_changed": 3},
+      "D+2": {"p": 0.0198, "low": 0.0, "high": 0.0576, "days": 11, "days_changed": 1},
+      "D+3 to 4": {"p": 0.0284, "low": 0.0, "high": 0.0659, "days": 14, "days_changed": 2},
+      "D+5 to 7": {"p": 0.0357, "low": 0.0, "high": 0.0699, "days": 16, "days_changed": 3},
+      "D+8 to 14": {"p": 0.0506, "low": 0.0214, "high": 0.0817, "days": 24, "days_changed": 7},
+      "D+15 to 30": {"p": 0.0729, "low": 0.0477, "high": 0.0976, "days": 35, "days_changed": 16}
+     },
+     "material": {
+      "D+1": {"p": 0.3, "low": 0.0, "high": 0.6, "days": 10, "days_changed": 3},
+      "D+2": {"p": 0.0198, "low": 0.0, "high": 0.0627, "days": 11, "days_changed": 1},
+      "D+3 to 4": {"p": 0.0284, "low": 0.0, "high": 0.0667, "days": 14, "days_changed": 2},
+      "D+5 to 7": {"p": 0.0357, "low": 0.0104, "high": 0.0727, "days": 16, "days_changed": 3},
+      "D+8 to 14": {"p": 0.0506, "low": 0.0201, "high": 0.0851, "days": 24, "days_changed": 7},
+      "D+15 to 30": {"p": 0.0729, "low": 0.0466, "high": 0.0992, "days": 35, "days_changed": 16}
+     },
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "supply_total_mw": {
+     "mean_size_mw": 14104.9,
+     "material_over_mw": 141.0,
+     "changes": 347,
+     "material_changes": 3,
+     "size_mw": {"p50": 44.0, "p90": 70.0, "p99": 131.1, "max": 190.0},
+     "lag_days": {"p50": 1.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+1": {"p": 0.2, "low": 0.0, "high": 0.4, "days": 10, "days_changed": 2},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.1707, "days": 16, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1173, "days": 24, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.082, "days": 35, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    }
+   }
+  },
+  "05": {
+   "name": "Hokuriku",
+   "look_days": 11,
+   "columns": {
+    "demand_mw": {
+     "mean_size_mw": 2912.3,
+     "material_over_mw": 29.1,
+     "changes": 819,
+     "material_changes": 5,
+     "size_mw": {"p50": 3.0, "p90": 6.0, "p99": 18.6, "max": 128.0},
+     "lag_days": {"p50": 5.0, "p90": 12.0, "p99": 13.0, "max": 13.0},
+     "any": {
+      "D+0": {"p": 0.9536, "low": 0.8589, "high": 0.9634, "days": 10, "days_changed": 10},
+      "D+1": {"p": 0.2604, "low": 0.0792, "high": 0.5525, "days": 10, "days_changed": 3},
+      "D+2": {"p": 0.1429, "low": 0.0, "high": 0.4286, "days": 10, "days_changed": 1},
+      "D+3 to 4": {"p": 0.3182, "low": 0.0, "high": 0.6281, "days": 12, "days_changed": 3},
+      "D+5 to 7": {"p": 0.5558, "low": 0.2771, "high": 0.8438, "days": 13, "days_changed": 6},
+      "D+8 to 14": {"p": 0.3896, "low": 0.1606, "high": 0.6386, "days": 17, "days_changed": 6},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0258, "low": 0.0, "high": 0.0676, "days": 10, "days_changed": 1},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 1, "with_95_confidence": null}
+    },
+    "thermal_lng_mw": {
+     "mean_size_mw": 302.4,
+     "material_over_mw": 3.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_coal_mw": {
+     "mean_size_mw": 1843.6,
+     "material_over_mw": 18.4,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_oil_mw": {
+     "mean_size_mw": 159.8,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {},
+     "material": {},
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "thermal_other_mw": {
+     "mean_size_mw": 38.1,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "hydro_mw": {
+     "mean_size_mw": 919.9,
+     "material_over_mw": 9.2,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "biomass_mw": {
+     "mean_size_mw": 70.2,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "biomass_curtailed_mw": {
+     "mean_size_mw": 2.6,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0}
+     },
+     "material": {
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0}
+     },
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "solar_mw": {
+     "mean_size_mw": 227.9,
+     "material_over_mw": 2.3,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.3482, "days": 7, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.3482, "days": 7, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "solar_curtailed_mw": {
+     "mean_size_mw": 36.3,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0}
+     },
+     "material": {
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0}
+     },
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "wind_mw": {
+     "mean_size_mw": 46.8,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "wind_curtailed_mw": {
+     "mean_size_mw": 7.0,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {},
+     "material": {},
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "pumped_hydro_mw": {
+     "mean_size_mw": 65.2,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.3482, "days": 7, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.3482, "days": 7, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2384, "days": 11, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "battery_mw": {
+     "mean_size_mw": 3.5,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.3123, "days": 8, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.3123, "days": 8, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "interconnector_mw": {
+     "mean_size_mw": 498.0,
+     "material_over_mw": 5.0,
+     "changes": 96,
+     "material_changes": 96,
+     "size_mw": {"p50": 8.0, "p90": 16.0, "p99": 82.4, "max": 128.0},
+     "lag_days": {"p50": 1.0, "p90": 1.0, "p99": 1.0, "max": 2.0},
+     "any": {
+      "D+0": {"p": 0.2938, "low": 0.1968, "high": 0.4418, "days": 10, "days_changed": 9},
+      "D+1": {"p": 0.0458, "low": 0.0125, "high": 0.0958, "days": 10, "days_changed": 3},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.2938, "low": 0.1928, "high": 0.4325, "days": 10, "days_changed": 9},
+      "D+1": {"p": 0.0458, "low": 0.0053, "high": 0.0929, "days": 10, "days_changed": 3},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 2, "with_95_confidence": null}
+    },
+    "other_mw": {
+     "mean_size_mw": 37.4,
+     "material_over_mw": 2.0,
+     "changes": 799,
+     "material_changes": 380,
+     "size_mw": {"p50": 2.0, "p90": 4.0, "p99": 10.0, "max": 15.0},
+     "lag_days": {"p50": 5.0, "p90": 12.0, "p99": 13.0, "max": 13.0},
+     "any": {
+      "D+0": {"p": 0.9742, "low": 0.9091, "high": 0.9959, "days": 10, "days_changed": 10},
+      "D+1": {"p": 0.2688, "low": 0.0708, "high": 0.5104, "days": 10, "days_changed": 3},
+      "D+2": {"p": 0.1429, "low": 0.0, "high": 0.4444, "days": 10, "days_changed": 1},
+      "D+3 to 4": {"p": 0.3182, "low": 0.0, "high": 0.627, "days": 12, "days_changed": 3},
+      "D+5 to 7": {"p": 0.558, "low": 0.2756, "high": 0.8497, "days": 13, "days_changed": 6},
+      "D+8 to 14": {"p": 0.3893, "low": 0.176, "high": 0.6316, "days": 17, "days_changed": 6},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.4857, "low": 0.3677, "high": 0.6038, "days": 10, "days_changed": 8},
+      "D+1": {"p": 0.1229, "low": 0.0, "high": 0.2792, "days": 10, "days_changed": 3},
+      "D+2": {"p": 0.0685, "low": 0.0, "high": 0.2054, "days": 10, "days_changed": 1},
+      "D+3 to 4": {"p": 0.1137, "low": 0.0265, "high": 0.2249, "days": 12, "days_changed": 3},
+      "D+5 to 7": {"p": 0.2454, "low": 0.1092, "high": 0.3782, "days": 13, "days_changed": 6},
+      "D+8 to 14": {"p": 0.2003, "low": 0.0741, "high": 0.3329, "days": 17, "days_changed": 6},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 15, "with_95_confidence": null}
+    },
+    "supply_total_mw": {
+     "mean_size_mw": 2912.3,
+     "material_over_mw": 29.1,
+     "changes": 819,
+     "material_changes": 5,
+     "size_mw": {"p50": 3.0, "p90": 6.0, "p99": 18.6, "max": 128.0},
+     "lag_days": {"p50": 5.0, "p90": 12.0, "p99": 13.0, "max": 13.0},
+     "any": {
+      "D+0": {"p": 0.9536, "low": 0.8673, "high": 0.9647, "days": 10, "days_changed": 10},
+      "D+1": {"p": 0.2604, "low": 0.0, "high": 0.5382, "days": 10, "days_changed": 3},
+      "D+2": {"p": 0.1429, "low": 0.0, "high": 0.4286, "days": 10, "days_changed": 1},
+      "D+3 to 4": {"p": 0.3182, "low": 0.0, "high": 0.6633, "days": 12, "days_changed": 3},
+      "D+5 to 7": {"p": 0.5558, "low": 0.2854, "high": 0.8787, "days": 13, "days_changed": 6},
+      "D+8 to 14": {"p": 0.3896, "low": 0.1255, "high": 0.6425, "days": 17, "days_changed": 6},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0258, "low": 0.0, "high": 0.0675, "days": 10, "days_changed": 1},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 1, "with_95_confidence": null}
+    }
+   }
+  },
+  "06": {
+   "name": "Kansai",
+   "look_days": 10,
+   "columns": {
+    "demand_mw": {
+     "mean_size_mw": 14520.4,
+     "material_over_mw": 145.2,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "nuclear_mw": {
+     "mean_size_mw": 4357.5,
+     "material_over_mw": 43.6,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_lng_mw": {
+     "mean_size_mw": 3156.0,
+     "material_over_mw": 31.6,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_coal_mw": {
+     "mean_size_mw": 2344.7,
+     "material_over_mw": 23.4,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_oil_mw": {
+     "mean_size_mw": 30.4,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.6316, "days": 3, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.4507, "days": 5, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.3482, "days": 7, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.6316, "days": 3, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.4507, "days": 5, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.3482, "days": 7, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 2, "with_95_confidence": null}
+    },
+    "thermal_other_mw": {
+     "mean_size_mw": 585.2,
+     "material_over_mw": 5.9,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "hydro_mw": {
+     "mean_size_mw": 1229.6,
+     "material_over_mw": 12.3,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "biomass_mw": {
+     "mean_size_mw": 289.0,
+     "material_over_mw": 2.9,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "solar_mw": {
+     "mean_size_mw": 1811.0,
+     "material_over_mw": 18.1,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.393, "days": 6, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "solar_curtailed_mw": {
+     "mean_size_mw": 134.2,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {},
+     "material": {},
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "wind_mw": {
+     "mean_size_mw": 45.5,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "wind_curtailed_mw": {
+     "mean_size_mw": 3.9,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {},
+     "material": {},
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "pumped_hydro_mw": {
+     "mean_size_mw": 431.3,
+     "material_over_mw": 4.3,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "battery_mw": {
+     "mean_size_mw": 36.8,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.3123, "days": 8, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.3123, "days": 8, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "interconnector_mw": {
+     "mean_size_mw": 1640.4,
+     "material_over_mw": 16.4,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "other_mw": {
+     "mean_size_mw": 99.5,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "supply_total_mw": {
+     "mean_size_mw": 14520.4,
+     "material_over_mw": 145.2,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    }
+   }
+  },
+  "07": {
+   "name": "Chugoku",
+   "look_days": 11,
+   "columns": {
+    "demand_mw": {
+     "mean_size_mw": 6121.6,
+     "material_over_mw": 61.2,
+     "changes": 820,
+     "material_changes": 1,
+     "size_mw": {"p50": 9.0, "p90": 15.0, "p99": 27.0, "max": 89.0},
+     "lag_days": {"p50": 2.0, "p90": 5.0, "p99": 7.0, "max": 38.0},
+     "any": {
+      "D+1": {"p": 0.7788, "low": 0.609, "high": 0.9347, "days": 10, "days_changed": 10},
+      "D+2": {"p": 0.5567, "low": 0.3192, "high": 0.8073, "days": 10, "days_changed": 8},
+      "D+3 to 4": {"p": 0.4214, "low": 0.1734, "high": 0.6624, "days": 12, "days_changed": 7},
+      "D+5 to 7": {"p": 0.1385, "low": 0.0, "high": 0.2737, "days": 13, "days_changed": 3},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "nuclear_mw": {
+     "mean_size_mw": 807.7,
+     "material_over_mw": 8.1,
+     "changes": 25,
+     "material_changes": 0,
+     "size_mw": {"p50": 1.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "lag_days": {"p50": 1.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+0": {"p": 0.0633, "low": 0.0234, "high": 0.1, "days": 10, "days_changed": 5},
+      "D+1": {"p": 0.0146, "low": 0.0, "high": 0.0378, "days": 10, "days_changed": 2},
+      "D+2": {"p": 0.0104, "low": 0.0, "high": 0.0312, "days": 10, "days_changed": 1},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_lng_mw": {
+     "mean_size_mw": 700.5,
+     "material_over_mw": 7.0,
+     "changes": 2,
+     "material_changes": 2,
+     "size_mw": {"p50": 59.0, "p90": 75.8, "p99": 79.6, "max": 80.0},
+     "lag_days": {"p50": 2.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_coal_mw": {
+     "mean_size_mw": 3277.2,
+     "material_over_mw": 32.8,
+     "changes": 332,
+     "material_changes": 0,
+     "size_mw": {"p50": 6.0, "p90": 13.9, "p99": 20.7, "max": 24.0},
+     "lag_days": {"p50": 1.0, "p90": 1.0, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+0": {"p": 0.975, "low": 0.9407, "high": 0.9953, "days": 10, "days_changed": 10},
+      "D+1": {"p": 0.0958, "low": 0.0, "high": 0.2875, "days": 10, "days_changed": 1},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_oil_mw": {
+     "mean_size_mw": 107.0,
+     "material_over_mw": 2.0,
+     "changes": 250,
+     "material_changes": 0,
+     "size_mw": {"p50": 1.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "lag_days": {"p50": 1.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+0": {"p": 0.7434, "low": 0.6947, "high": 0.7808, "days": 10, "days_changed": 10},
+      "D+1": {"p": 0.0646, "low": 0.0, "high": 0.1937, "days": 10, "days_changed": 1},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_other_mw": {
+     "mean_size_mw": 559.2,
+     "material_over_mw": 5.6,
+     "changes": 276,
+     "material_changes": 1,
+     "size_mw": {"p50": 2.0, "p90": 3.0, "p99": 5.0, "max": 6.0},
+     "lag_days": {"p50": 1.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+0": {"p": 0.8209, "low": 0.7416, "high": 0.8899, "days": 10, "days_changed": 9},
+      "D+1": {"p": 0.075, "low": 0.0, "high": 0.225, "days": 10, "days_changed": 1},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.005, "low": 0.0, "high": 0.0158, "days": 10, "days_changed": 1},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_curtailed_mw": {
+     "mean_size_mw": 214.0,
+     "material_over_mw": 2.1,
+     "changes": 2,
+     "material_changes": 2,
+     "size_mw": {"p50": 44.0, "p90": 60.0, "p99": 63.6, "max": 64.0},
+     "lag_days": {"p50": 1.0, "p90": 1.0, "p99": 1.0, "max": 1.0},
+     "any": {
+      "D+0": {"p": 0.1333, "low": 0.1333, "high": 0.1333, "days": 1, "days_changed": 1},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.4507, "days": 5, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.3123, "days": 8, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.1333, "low": 0.1333, "high": 0.1333, "days": 1, "days_changed": 1},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.4507, "days": 5, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.3123, "days": 8, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 8, "with_95_confidence": null}
+    },
+    "hydro_mw": {
+     "mean_size_mw": 293.3,
+     "material_over_mw": 2.9,
+     "changes": 345,
+     "material_changes": 345,
+     "size_mw": {"p50": 9.0, "p90": 12.0, "p99": 12.0, "max": 13.0},
+     "lag_days": {"p50": 1.0, "p90": 1.0, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+1": {"p": 0.1, "low": 0.0, "high": 0.3, "days": 10, "days_changed": 1},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+1": {"p": 0.1, "low": 0.0, "high": 0.3, "days": 10, "days_changed": 1},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 2, "with_95_confidence": null}
+    },
+    "biomass_mw": {
+     "mean_size_mw": 251.0,
+     "material_over_mw": 2.5,
+     "changes": 345,
+     "material_changes": 267,
+     "size_mw": {"p50": 3.0, "p90": 3.0, "p99": 3.6, "max": 4.0},
+     "lag_days": {"p50": 1.0, "p90": 1.0, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+1": {"p": 0.1, "low": 0.0, "high": 0.3, "days": 10, "days_changed": 1},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.7858, "low": 0.6989, "high": 0.8784, "days": 10, "days_changed": 10},
+      "D+1": {"p": 0.0729, "low": 0.0, "high": 0.2187, "days": 10, "days_changed": 1},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 2, "with_95_confidence": null}
+    },
+    "biomass_curtailed_mw": {
+     "mean_size_mw": 41.0,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.4507, "days": 5, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.4507, "days": 5, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.4507, "days": 5, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.4507, "days": 5, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 8, "with_95_confidence": null}
+    },
+    "solar_mw": {
+     "mean_size_mw": 1750.2,
+     "material_over_mw": 17.5,
+     "changes": 174,
+     "material_changes": 4,
+     "size_mw": {"p50": 3.0, "p90": 8.7, "p99": 21.0, "max": 22.0},
+     "lag_days": {"p50": 1.0, "p90": 2.0, "p99": 5.0, "max": 38.0},
+     "any": {
+      "D+0": {"p": 0.9157, "low": 0.8597, "high": 0.9587, "days": 8, "days_changed": 8},
+      "D+1": {"p": 0.0977, "low": 0.0, "high": 0.2903, "days": 10, "days_changed": 1},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0075, "low": 0.0, "high": 0.0235, "days": 12, "days_changed": 1},
+      "D+5 to 7": {"p": 0.014, "low": 0.0, "high": 0.0433, "days": 13, "days_changed": 1},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0241, "low": 0.0, "high": 0.0364, "days": 8, "days_changed": 2},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0038, "low": 0.0, "high": 0.0119, "days": 12, "days_changed": 1},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 1, "with_95_confidence": null}
+    },
+    "solar_curtailed_mw": {
+     "mean_size_mw": 565.9,
+     "material_over_mw": 5.7,
+     "changes": 2,
+     "material_changes": 2,
+     "size_mw": {"p50": 20.5, "p90": 20.9, "p99": 21.0, "max": 21.0},
+     "lag_days": {"p50": 1.0, "p90": 1.0, "p99": 1.0, "max": 1.0},
+     "any": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0}
+     },
+     "material": {
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0}
+     },
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "wind_mw": {
+     "mean_size_mw": 43.2,
+     "material_over_mw": 2.0,
+     "changes": 645,
+     "material_changes": 410,
+     "size_mw": {"p50": 6.0, "p90": 11.0, "p99": 11.0, "max": 11.0},
+     "lag_days": {"p50": 3.0, "p90": 5.0, "p99": 7.0, "max": 7.0},
+     "any": {
+      "D+0": {"p": 0.9254, "low": 0.821, "high": 0.9929, "days": 10, "days_changed": 10},
+      "D+1": {"p": 0.8113, "low": 0.6425, "high": 0.9437, "days": 10, "days_changed": 10},
+      "D+2": {"p": 0.5584, "low": 0.3042, "high": 0.7913, "days": 10, "days_changed": 8},
+      "D+3 to 4": {"p": 0.4229, "low": 0.1994, "high": 0.6776, "days": 12, "days_changed": 7},
+      "D+5 to 7": {"p": 0.1385, "low": 0.0, "high": 0.2929, "days": 13, "days_changed": 3},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.6802, "low": 0.3834, "high": 0.9086, "days": 10, "days_changed": 7},
+      "D+1": {"p": 0.6372, "low": 0.3915, "high": 0.8314, "days": 10, "days_changed": 8},
+      "D+2": {"p": 0.4223, "low": 0.1818, "high": 0.6794, "days": 10, "days_changed": 5},
+      "D+3 to 4": {"p": 0.3388, "low": 0.1295, "high": 0.6098, "days": 12, "days_changed": 5},
+      "D+5 to 7": {"p": 0.082, "low": 0.0, "high": 0.2119, "days": 13, "days_changed": 2},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 8, "with_95_confidence": null}
+    },
+    "wind_curtailed_mw": {
+     "mean_size_mw": 11.7,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {},
+     "material": {},
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "pumped_hydro_mw": {
+     "mean_size_mw": 440.4,
+     "material_over_mw": 4.4,
+     "changes": 157,
+     "material_changes": 20,
+     "size_mw": {"p50": 2.0, "p90": 5.0, "p99": 8.0, "max": 8.0},
+     "lag_days": {"p50": 1.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+0": {"p": 0.5237, "low": 0.3763, "high": 0.6349, "days": 10, "days_changed": 9},
+      "D+1": {"p": 0.0602, "low": 0.0, "high": 0.1893, "days": 10, "days_changed": 1},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0749, "low": 0.0353, "high": 0.1101, "days": 10, "days_changed": 6},
+      "D+1": {"p": 0.01, "low": 0.0, "high": 0.0299, "days": 10, "days_changed": 1},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 2, "with_95_confidence": null}
+    },
+    "battery_mw": {
+     "mean_size_mw": 26.6,
+     "material_over_mw": 2.0,
+     "changes": 345,
+     "material_changes": 324,
+     "size_mw": {"p50": 12.0, "p90": 12.0, "p99": 12.0, "max": 12.0},
+     "lag_days": {"p50": 1.0, "p90": 1.0, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+1": {"p": 0.126, "low": 0.0, "high": 0.3746, "days": 10, "days_changed": 1},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.9453, "low": 0.9116, "high": 0.9742, "days": 10, "days_changed": 10},
+      "D+1": {"p": 0.1207, "low": 0.0, "high": 0.3581, "days": 10, "days_changed": 1},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 2, "with_95_confidence": null}
+    },
+    "interconnector_mw": {
+     "mean_size_mw": 689.4,
+     "material_over_mw": 6.9,
+     "changes": 2,
+     "material_changes": 0,
+     "size_mw": {"p50": 2.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "lag_days": {"p50": 1.0, "p90": 1.0, "p99": 1.0, "max": 1.0},
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "supply_total_mw": {
+     "mean_size_mw": 6121.4,
+     "material_over_mw": 61.2,
+     "changes": 820,
+     "material_changes": 1,
+     "size_mw": {"p50": 9.0, "p90": 15.0, "p99": 26.8, "max": 90.0},
+     "lag_days": {"p50": 2.0, "p90": 5.0, "p99": 7.0, "max": 38.0},
+     "any": {
+      "D+1": {"p": 0.7829, "low": 0.6333, "high": 0.924, "days": 10, "days_changed": 10},
+      "D+2": {"p": 0.5583, "low": 0.3098, "high": 0.8073, "days": 10, "days_changed": 8},
+      "D+3 to 4": {"p": 0.4229, "low": 0.1904, "high": 0.6549, "days": 12, "days_changed": 7},
+      "D+5 to 7": {"p": 0.1385, "low": 0.0, "high": 0.2928, "days": 13, "days_changed": 3},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    }
+   }
+  },
+  "08": {
+   "name": "Shikoku",
+   "look_days": 11,
+   "columns": {
+    "demand_mw": {
+     "mean_size_mw": 2619.1,
+     "material_over_mw": 26.2,
+     "changes": 183,
+     "material_changes": 4,
+     "size_mw": {"p50": 4.0, "p90": 6.0, "p99": 46.2, "max": 60.0},
+     "lag_days": {"p50": 1.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+0": {"p": 0.6149, "low": 0.5646, "high": 0.7048, "days": 10, "days_changed": 10},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "nuclear_mw": {
+     "mean_size_mw": 872.8,
+     "material_over_mw": 8.7,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_lng_mw": {
+     "mean_size_mw": 270.1,
+     "material_over_mw": 2.7,
+     "changes": 3,
+     "material_changes": 0,
+     "size_mw": {"p50": 1.0, "p90": 1.0, "p99": 1.0, "max": 1.0},
+     "lag_days": {"p50": 0.0, "p90": 0.0, "p99": 0.0, "max": 0.0},
+     "any": {
+      "D+0": {"p": 0.0152, "low": 0.0, "high": 0.0578, "days": 10, "days_changed": 1},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_coal_mw": {
+     "mean_size_mw": 1768.0,
+     "material_over_mw": 17.7,
+     "changes": 11,
+     "material_changes": 0,
+     "size_mw": {"p50": 1.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "lag_days": {"p50": 0.0, "p90": 1.0, "p99": 1.9, "max": 2.0},
+     "any": {
+      "D+0": {"p": 0.0406, "low": 0.0, "high": 0.157, "days": 10, "days_changed": 1},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_other_mw": {
+     "mean_size_mw": 207.1,
+     "material_over_mw": 2.1,
+     "changes": 45,
+     "material_changes": 22,
+     "size_mw": {"p50": 2.0, "p90": 11.2, "p99": 60.0, "max": 60.0},
+     "lag_days": {"p50": 1.0, "p90": 1.6, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+0": {"p": 0.1726, "low": 0.1046, "high": 0.2688, "days": 10, "days_changed": 9},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0812, "low": 0.0371, "high": 0.133, "days": 10, "days_changed": 6},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 1, "with_95_confidence": null}
+    },
+    "thermal_curtailed_mw": {
+     "mean_size_mw": 56.6,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {},
+     "material": {},
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "hydro_mw": {
+     "mean_size_mw": 281.1,
+     "material_over_mw": 2.8,
+     "changes": 50,
+     "material_changes": 0,
+     "size_mw": {"p50": 2.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "lag_days": {"p50": 1.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+0": {"p": 0.203, "low": 0.1453, "high": 0.2881, "days": 10, "days_changed": 10},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "biomass_mw": {
+     "mean_size_mw": 275.9,
+     "material_over_mw": 2.8,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "biomass_curtailed_mw": {
+     "mean_size_mw": 39.8,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {},
+     "material": {},
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "solar_mw": {
+     "mean_size_mw": 772.6,
+     "material_over_mw": 7.7,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.3482, "days": 7, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.3482, "days": 7, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "solar_curtailed_mw": {
+     "mean_size_mw": 189.6,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.6316, "days": 3, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.6316, "days": 3, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.6316, "days": 3, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.6316, "days": 3, "days_changed": 0}
+     },
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "wind_mw": {
+     "mean_size_mw": 83.6,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "wind_curtailed_mw": {
+     "mean_size_mw": 19.9,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {},
+     "material": {},
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "pumped_hydro_mw": {
+     "mean_size_mw": 28.0,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.3123, "days": 8, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.3123, "days": 8, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "battery_mw": {
+     "mean_size_mw": 8.3,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "interconnector_mw": {
+     "mean_size_mw": 1486.1,
+     "material_over_mw": 14.9,
+     "changes": 155,
+     "material_changes": 0,
+     "size_mw": {"p50": 4.0, "p90": 4.0, "p99": 4.9, "max": 8.0},
+     "lag_days": {"p50": 1.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+0": {"p": 0.5187, "low": 0.4397, "high": 0.6175, "days": 10, "days_changed": 9},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "supply_total_mw": {
+     "mean_size_mw": 2619.1,
+     "material_over_mw": 26.2,
+     "changes": 183,
+     "material_changes": 4,
+     "size_mw": {"p50": 4.0, "p90": 6.0, "p99": 46.2, "max": 60.0},
+     "lag_days": {"p50": 1.0, "p90": 2.0, "p99": 2.0, "max": 2.0},
+     "any": {
+      "D+0": {"p": 0.6149, "low": 0.5645, "high": 0.6944, "days": 10, "days_changed": 10},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2589, "days": 10, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1616, "days": 17, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1088, "days": 26, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    }
+   }
+  },
+  "09": {
+   "name": "Kyushu",
+   "look_days": 13,
+   "columns": {
+    "demand_mw": {
+     "mean_size_mw": 8910.7,
+     "material_over_mw": 89.1,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "nuclear_mw": {
+     "mean_size_mw": 3148.4,
+     "material_over_mw": 31.5,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_lng_mw": {
+     "mean_size_mw": 1265.7,
+     "material_over_mw": 12.7,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_coal_mw": {
+     "mean_size_mw": 2565.2,
+     "material_over_mw": 25.7,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_oil_mw": {
+     "mean_size_mw": 90.0,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_other_mw": {
+     "mean_size_mw": 302.6,
+     "material_over_mw": 3.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "thermal_curtailed_mw": {
+     "mean_size_mw": 30.8,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {},
+     "material": {},
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "hydro_mw": {
+     "mean_size_mw": 326.1,
+     "material_over_mw": 3.3,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "geothermal_mw": {
+     "mean_size_mw": 127.0,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "biomass_mw": {
+     "mean_size_mw": 681.3,
+     "material_over_mw": 6.8,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "biomass_curtailed_mw": {
+     "mean_size_mw": 97.8,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {},
+     "material": {},
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "solar_mw": {
+     "mean_size_mw": 1704.0,
+     "material_over_mw": 17.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "solar_curtailed_mw": {
+     "mean_size_mw": 657.5,
+     "material_over_mw": 6.6,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.6316, "days": 3, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.4507, "days": 5, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.6316, "days": 3, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.4507, "days": 5, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.2058, "days": 13, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 5, "with_95_confidence": null}
+    },
+    "wind_mw": {
+     "mean_size_mw": 171.9,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "wind_curtailed_mw": {
+     "mean_size_mw": 59.6,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.95, "days": 1, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.7764, "days": 2, "days_changed": 0}
+     },
+     "final_from": {"best_guess": null, "with_95_confidence": null}
+    },
+    "pumped_hydro_mw": {
+     "mean_size_mw": 624.1,
+     "material_over_mw": 6.2,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2831, "days": 9, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "battery_mw": {
+     "mean_size_mw": 9.4,
+     "material_over_mw": 2.0,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "interconnector_mw": {
+     "mean_size_mw": 1141.5,
+     "material_over_mw": 11.4,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "other_mw": {
+     "mean_size_mw": 248.3,
+     "material_over_mw": 2.5,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    },
+    "supply_total_mw": {
+     "mean_size_mw": 8912.3,
+     "material_over_mw": 89.1,
+     "changes": 0,
+     "any": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "material": {
+      "D+0": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+1": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+2": {"p": 0.0, "low": 0.0, "high": 0.2209, "days": 12, "days_changed": 0},
+      "D+3 to 4": {"p": 0.0, "low": 0.0, "high": 0.1926, "days": 14, "days_changed": 0},
+      "D+5 to 7": {"p": 0.0, "low": 0.0, "high": 0.181, "days": 15, "days_changed": 0},
+      "D+8 to 14": {"p": 0.0, "low": 0.0, "high": 0.1459, "days": 19, "days_changed": 0},
+      "D+15 to 30": {"p": 0.0, "low": 0.0, "high": 0.1015, "days": 28, "days_changed": 0}
+     },
+     "final_from": {"best_guess": 0, "with_95_confidence": null}
+    }
+   }
+  }
+ },
+ "older_files": {
+  "files": 214,
+  "file_days": 2416,
+  "files_changed": 0,
+  "zip_only_files": 32,
+  "changed": [],
+  "rate_upper_per_file_year": 0.453
+ }
+}
