@@ -176,6 +176,14 @@ class StoreMachine(RuleBasedStateMachine):
         self.write_month(month, 2, True, then=n)
         self.write_month(month, 1, True, then=-1)
 
+    @rule(month=st.sampled_from(MONTHS), after=st.sampled_from([0, None]))
+    def good_month_then_a_bad_or_no_file(self, month, after):
+        self.write_month(month, 1, True, then=-1)
+        if after is None:
+            self.delete_month(month, then=-1)
+        else:
+            self.write_month(month, after, True, then=-1)
+
     @rule(n=st.integers(2, 6))
     def hourly_correction_taken_back(self, n):
         self.write_hourly(2091, 1, then=-1)
