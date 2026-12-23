@@ -86,3 +86,15 @@ def test_the_file_is_always_one_of_the_two_versions(tmp_path_factory, old, new):
     files.write_atomic(p, old)
     assert files.write_if_changed(p, new) == ("unchanged" if old == new else "changed")
     assert p.read_bytes() == new
+
+
+def test_the_new_file_takes_the_name_and_never_overwrites_the_old_one(tmp_path):
+    """Writing into the existing file instead of replacing it would pass every
+    test above, and could still be caught half way by a kill or a reader. A
+    second name for the old file (a hard link) shows the difference: it keeps
+    the old bytes only if nobody wrote into them."""
+    path, old = tmp_path / "a.csv", tmp_path / "old"
+    path.write_bytes(b"old")
+    os.link(path, old)
+    files.write_atomic(path, b"new")
+    assert (path.read_bytes(), old.read_bytes()) == (b"new", b"old")

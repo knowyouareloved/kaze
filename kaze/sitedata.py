@@ -48,6 +48,7 @@ from kaze import calendar as kc
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "data" / "grid" / "curtailment.json"
 REVISIONS = ROOT / "data" / "grid" / "revisions.json"
+FINALITY = ROOT / "data" / "grid" / "finality.json"
 OUT = ROOT / "site" / "data"
 
 SLOTS_A_DAY = 48
@@ -223,27 +224,40 @@ def holidays(first: dt.date, last: dt.date) -> dict[str, str]:
 
 # --- how far to trust it -----------------------------------------------------
 
-def trust(ledger: dict, revisions: dict) -> dict:
-    """The official comparison (day 07) and the revision record (day 10), cut
-    down to what the page says about them."""
+def corrected_months(finality: dict) -> list[dict]:
+    """Months whose switched-off energy an operator changed after they were over.
+    That's the correction a reader of this page can trip over: single values look
+    settled after two days, and then a whole month is published again."""
+    return [{"area": m["area"], "month": f"{m['file'][11:15]}-{m['file'][15:17]}", "days_after": m["days_after_month_end"],
+             "mwh_before": round(m["curtailed_mwh_before"]), "mwh_after": round(m["curtailed_mwh_after"])}
+            for m in finality["closed_months"] if m["curtailed_mwh_before"] != m["curtailed_mwh_after"]]
+
+
+def jst_date(moment: str) -> str:
+    return pd.Timestamp(moment).tz_convert("Asia/Tokyo").strftime("%Y-%m-%d")
+
+
+def trust(ledger: dict, revisions: dict, finality: dict) -> dict:
+    """The official comparison (day 07), the revision record (day 10) and the
+    months corrected late (v2), cut down to what the page says about them."""
     checks = []
     for c in ledger["checks"]["fiscal_year"]:
         # the row for Kansai + Shikoku together has energy but no published rate
         checks.append({k: c.get(k) for k in ("areas", "fiscal_year", "ours_rate_pct", "published_rate_pct",
                                              "ours_curtailed_mwh", "published_curtailed_mwh", "status")})
-    settled = revisions["settled_check"]["solar_curtailed_mw"]
     return {
         "official": {
             "source": {k: ledger["checks"]["sources"]["anre_2026_03_16"][k] for k in ("publisher", "title", "date", "url")},
             "rows": checks,
         },
         "revisions": {
-            "settle_days": revisions["settle_days"],
             "fetches": len(revisions["fetches"]),
-            "first_fetch": revisions["fetches"][0][:10],
-            "last_fetch": revisions["fetches"][-1][:10],
-            "looks": settled["nonzero"],
-            "changed": settled["changed"],
+            "first_fetch": jst_date(revisions["fetches"][0]),
+            "last_fetch": jst_date(revisions["fetches"][-1]),
+            "corrected_months": corrected_months(finality),
+            # months that had been over for a while when kaze first saw them
+            "older_files": finality["older_files"]["files"],
+            "older_files_changed": finality["older_files"]["files_changed"],
         },
         "median_delay_hours": {code: a["delay"]["median_hours"] for code, a in revisions["areas"].items()},
     }
@@ -333,7 +347,8 @@ def _write(path: Path, text: str) -> bool:
     return True
 
 
-def build(tables: dict[str, pd.DataFrame], names: dict[str, str], ledger: dict, revisions: dict) -> dict[str, str]:
+def build(tables: dict[str, pd.DataFrame], names: dict[str, str], ledger: dict, revisions: dict,
+          finality: dict) -> dict[str, str]:
     """{path under site/data: text} for every file, from {area: tidy table}."""
     if not tables:
         raise ValueError("no areas to publish")
@@ -353,7 +368,7 @@ def build(tables: dict[str, pd.DataFrame], names: dict[str, str], ledger: dict, 
     files["days/index.json"] = _nested(
         {"default_area": default, "settle_days": revisions["settle_days"],
          "holidays": holidays(first, last), "areas": entries}, "areas")
-    files["trust.json"] = _rows(trust(ledger, revisions))
+    files["trust.json"] = _rows(trust(ledger, revisions, finality))
     day = entries[default]["record"]["day"]
     t = series_table(tables[default].sort_values("start"))
     files["days/record.svg"] = record_svg(names[default], day, t[t["start"].dt.strftime("%Y-%m-%d") == day])
@@ -367,9 +382,14 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="the store -> site/data/days/ and site/data/trust.json")
     ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args(argv)
-    tables = {area: data.load(area) for area in data.areas()}
-    files = build(tables, AREA_NAMES_EN, json.loads(LEDGER.read_text(encoding="utf-8")),
-                  json.loads(REVISIONS.read_text(encoding="utf-8")))
+    data.build()
+    tables = {}
+    for area, why in data.areas().items():
+        if why:                           # like the ledger: one unreadable area doesn't stop the others
+            print(f"area {area} left out: {why}")
+            continue
+        tables[area] = data.load(area, refresh=False)
+    files = build(tables, AREA_NAMES_EN, *(json.loads(p.read_text(encoding="utf-8")) for p in (LEDGER, REVISIONS, FINALITY)))
     changed = sum(_write(args.out / path, text) for path, text in files.items())
     size = sum(len(t.encode()) for t in files.values())
     print(f"wrote {args.out}: {len(files)} files, {size / 1e6:.1f} MB, {changed} changed")

@@ -51,6 +51,7 @@ from pathlib import Path
 import pandas as pd
 
 from kaze.data.store import MONTHLY, YEARLY_ZIP
+from kaze.errors import KazeError
 from kaze.grid import parse as gp
 from kaze.grid.fetch import AREAS
 
@@ -82,7 +83,7 @@ RULES = [
 ]
 
 
-class RevisionError(RuntimeError):
+class RevisionError(KazeError, RuntimeError):
     """The version history can't answer the question."""
 
 
@@ -264,6 +265,27 @@ def read_version(v: Version, raw: Path = RAW) -> pd.DataFrame:
     return gp.parse_bytes(version_bytes(v, raw), area=v.area, source_file=v.name, month=month_of(v.name))
 
 
+def readable_history(raw: Path = RAW, seen_at=None) -> dict[tuple[str, str], list[Version]]:
+    """`history()` without older copies that don't parse. A bad download that was
+    committed once stays in git for ever, and would otherwise end every later
+    report with it. The newest copy isn't checked here: if that one is broken,
+    the report should stop and keep its last good version."""
+    out = {}
+    for key, vs in history(raw, seen_at).items():
+        kept: list[Version] = []
+        for v in vs[:-1]:
+            try:
+                read_version(v, raw)
+            except gp.ParseError as e:
+                warnings.warn(f"{v.area}/{v.origin} as recorded {v.seen_at:%Y-%m-%d %H:%M} UTC doesn't parse ({e}); "
+                              "that copy is left out of the history", stacklevel=2)
+                continue
+            if not kept or kept[-1].blob != v.blob:
+                kept.append(v)
+        out[key] = kept if kept and kept[-1].blob == vs[-1].blob else [*kept, vs[-1]]
+    return out
+
+
 def as_of(area: str, when, raw: Path = RAW, hist=None) -> pd.DataFrame:
     """The area's tidy table as it stood at `when` (timezone-aware): for each
     month the newest version recorded by then, months not recorded yet left out.
@@ -355,7 +377,7 @@ class _Tally:
 
 def build(raw: Path = RAW, seen_at=None) -> dict:
     """The whole revision report as one dict (see module doc)."""
-    hist = history(raw, seen_at)
+    hist = readable_history(raw, seen_at)
     fetches = sorted({v.seen_at for vs in hist.values() for v in vs})
 
     first_vs_newest: dict[tuple[str, str], _Tally] = defaultdict(_Tally)

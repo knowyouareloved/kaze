@@ -166,7 +166,7 @@ def chubu_november(commit: str = CHUBU_COMMIT, raw: Path = RAW) -> dict:
     name = "eria_jukyu_202611_04.csv"
     with zipfile.ZipFile(io.BytesIO(stored("eria_jukyu_2026.zip"))) as z:
         old = z.read(next(n for n in z.namelist() if n.endswith(name)))
-    return chubu(gp.parse_bytes(old, name), gp.parse_bytes(stored(name), name))
+    return chubu(gp.parse_bytes(old, "04", name), gp.parse_bytes(stored(name), "04", name))
 
 
 def verdict(df: pd.DataFrame, since: str = "2026-11") -> dict[str, str]:

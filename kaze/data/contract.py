@@ -46,6 +46,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from kaze.errors import KazeError
 from kaze.grid import parse as gp
 
 SLOTS = gp.SLOTS_PER_DAY
@@ -165,7 +166,7 @@ class ContractReport:
             raise ContractError(self, what)
 
 
-class ContractError(ValueError):
+class ContractError(KazeError, ValueError):
     """A table broke the data contract. The message names every broken rule,
     how many rows break it, and the first offending row with its source file."""
 

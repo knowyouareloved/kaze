@@ -175,8 +175,19 @@ def test_first_visit_stays_light():
 def test_fetch_workflow_rebuilds_the_day_files_before_the_commit():
     steps = yaml.safe_load((WORKFLOWS / "fetch-grid.yml").read_text(encoding="utf-8"))["jobs"]["fetch"]["steps"]
     runs = [s.get("run", "") for s in steps]
-    order = [next(i for i, r in enumerate(runs) if cmd in r) for cmd in ("kaze.grid.curtailment", "kaze.sitedata", "git add")]
-    assert order == sorted(order)
+    order = [next(i for i, r in enumerate(runs) if cmd in r) for cmd in
+             ("kaze.grid.curtailment", "kaze.grid.revisions", "kaze.grid.finality", "kaze.sitedata", "git add")]
+    assert order == sorted(order)          # it reads what the three before it write
+
+
+def test_a_store_built_from_doubtful_files_is_not_kept():
+    """The store trusts the manifests' checksums, so a file that doesn't match its own
+    would be served from the cache for ever."""
+    steps = yaml.safe_load((WORKFLOWS / "fetch-grid.yml").read_text(encoding="utf-8"))["jobs"]["fetch"]["steps"]
+    gate = next(i for i, s in enumerate(steps) if "kaze.data.provenance --verify" in s.get("run", ""))
+    save = next(i for i, s in enumerate(steps) if "cache/save" in s.get("uses", ""))
+    assert gate < save
+    assert f"steps.{steps[gate]['id']}.outcome == 'success'" in steps[save]["if"]
 
 
 def test_share_image_is_there_at_the_size_the_page_says():

@@ -371,6 +371,25 @@ _MONTHLY_NAME = re.compile(r"^eria_jukyu_(\d{4})(\d{2})_(\d{2})\.csv$")
 _YEARLY_ZIP = re.compile(r"^eria_jukyu_\d{4}\.zip$")
 
 
+def _packed_on(folder: Path) -> dict[str, dt.date]:
+    """Monthly csv name -> the newest day (the operator's clock) on which one of
+    the folder's yearly zips was packed with it."""
+    import zipfile
+
+    out: dict[str, dt.date] = {}
+    for z in folder.glob("eria_jukyu_*.zip"):
+        if not _YEARLY_ZIP.match(z.name):
+            continue
+        try:
+            with zipfile.ZipFile(z) as zf:
+                for info in zf.infolist():
+                    day = dt.date(*info.date_time[:3])
+                    out[info.filename] = max(day, out.get(info.filename, day))
+        except (zipfile.BadZipFile, OSError, ValueError):
+            continue  # whoever reads the zip itself reports it
+    return out
+
+
 def current_csvs(folder: str | Path) -> set[str]:
     """The names of the monthly csvs in an area's folder that are its newest
     copy of their month.
@@ -379,13 +398,31 @@ def current_csvs(folder: str | Path) -> set[str]:
     day. Chubu's server only keeps the newest two months as csvs
     (`kaze.grid.fetch.AREAS`, `window`), so an older csv on disk was last
     refreshed before its month left that window, while the yearly zip with the
-    same month goes on being corrected. There only the newest `window` csvs count."""
+    same month goes on being corrected.
+
+    Leaving the window isn't enough, though: the zip is only packed about once a
+    month. On 2 january 2027 november's csv stops being refreshed, but until the
+    next packing the zip still holds the november of 2 december, from before
+    Chubu's correction. So the zip's copy counts as newer only if it was packed
+    after the csv's last possible refresh:
+
+        month 2026-11, window 2 -> refreshed until 2026-12-31 -> a zip packed from 2027-01-01 on wins
+    """
     from kaze.grid.fetch import AREAS
 
     folder = Path(folder)
     names = sorted(p.name for p in folder.glob("eria_jukyu_*.csv") if _MONTHLY_NAME.match(p.name))
     window = AREAS[folder.name].window if folder.name in AREAS else None
-    return set(names if window is None else names[-window:])
+    if window is None or len(names) <= window:
+        return set(names)
+    packed = _packed_on(folder)
+
+    def replaced(name: str) -> bool:
+        year, month = int(name[11:15]), int(name[15:17])
+        left = year * 12 + month - 1 + window  # the month in which it wasn't refreshed any more
+        return name in packed and packed[name] >= dt.date(left // 12, left % 12 + 1, 1)
+
+    return {n for i, n in enumerate(names) if i >= len(names) - window or not replaced(n)}
 
 
 def zip_members(folder: str | Path) -> list[tuple[Path, str]]:

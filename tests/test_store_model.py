@@ -150,7 +150,7 @@ class StoreMachine(RuleBasedStateMachine):
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
             for (y, m), v in zip(MONTHS, variants, strict=True):
-                z.writestr(zipfile.ZipInfo(f"eria_jukyu_{y}{m:02d}_04.csv"), month_bytes(y, m, v, "start"))
+                z.writestr(zipfile.ZipInfo(f"eria_jukyu_{y}{m:02d}_04.csv", (2099, 2, 2, 9, 44, 0)), month_bytes(y, m, v, "start"))
         data = bytearray(buf.getvalue())
         if damaged:
             data[60:90] = b"\xff" * 30
@@ -305,11 +305,29 @@ def test_found_an_old_chubu_csv_no_longer_hides_the_newer_zip(tmp_path):
         write_raw(raw, "04", *m, month_bytes(*m, 1, "start"))
     with zipfile.ZipFile(raw / "04" / "eria_jukyu_2099.zip", "w") as z:
         for y, m in MONTHS:
-            z.writestr(f"eria_jukyu_{y}{m:02d}_04.csv", month_bytes(y, m, 2, "start"))
+            z.writestr(zipfile.ZipInfo(f"eria_jukyu_{y}{m:02d}_04.csv", (2099, 2, 2, 9, 44, 0)), month_bytes(y, m, 2, "start"))
     df = ds.load("04", raw=raw, store=store, check=False)
     assert df.groupby("date")["nuclear_mw"].first().tolist() == [3002, 3001, 3001]
     assert ds.superseded(raw) == [f"04/eria_jukyu_2099.zip:eria_jukyu_{y}{m:02d}_04.csv" for y, m in MONTHS[1:]]
     pd.testing.assert_frame_equal(df, ds.gp.parse_dir(raw / "04"))   # the reader without a store agrees
+
+
+def test_found_a_zip_packed_too_early_does_not_bring_old_numbers_back(tmp_path):
+    """The other side of the test above, as it would have gone in january 2027:
+    a third month arrives, but the zip was last packed while the oldest csv was
+    still being refreshed. The csv holds the later correction and has to stay."""
+    raw, store = tmp_path / "raw", tmp_path / "store"
+    for m in MONTHS:
+        write_raw(raw, "04", *m, month_bytes(*m, 1, "start"))
+    name = "eria_jukyu_209812_04.csv"
+
+    def pack(day: tuple[int, int, int]) -> int:
+        with zipfile.ZipFile(raw / "04" / "eria_jukyu_2098.zip", "w") as z:
+            z.writestr(zipfile.ZipInfo(name, (*day, 9, 44, 0)), month_bytes(2098, 12, 2, "start"))
+        return int(ds.load("04", raw=raw, store=store, check=False)["nuclear_mw"].iloc[0])
+
+    assert pack((2099, 1, 31)) == 3001      # december was still refreshed in january
+    assert pack((2099, 2, 1)) == 3002       # from february on only the zip is
 
 
 def test_found_the_state_file_names_where_the_bytes_are_now(tmp_path):

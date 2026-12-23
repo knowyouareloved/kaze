@@ -65,19 +65,32 @@ export function drawOfficial(table, trust, names) {
   }));
 }
 
-export function trustWords(box, trust) {
+export function trustWords(box, trust, names) {
   const rows = trust.official.rows, single = rows.filter((r) => r.areas.length === 1 && r.status !== "no data");
   const agree = single.filter((r) => r.status === "agrees").length, v = trust.revisions;
   const late = Object.values(trust.median_delay_hours);
   box.replaceChildren(
     el("p", {}, `against the government: for fiscal ${rows[0].fiscal_year}, ${agree} of ${single.length} areas give the same curtailment rate for solar and wind together. the ones that don't are in the table.`),
-    el("p", {}, `against later corrections: kaze downloads the files every day and keeps every version. in ${v.fetches} downloads from ${dayName(v.first_fetch)} to ${dayName(v.last_fetch)}, ` +
-      `it looked again at a half hour with switched-off solar, at least ${v.settle_days} days later, ${int(v.looks)} times. ` +
-      `${v.changed === 0 ? "none had changed." : `${int(v.changed)} had changed.`} that's a short time, so it's a first sign and not a guarantee.`),
+    el("p", {}, `against later corrections: kaze downloads the files every day and keeps every version. from ${dayName(v.first_fetch)} to ${dayName(v.last_fetch)}, ` +
+      correctionWords(v, names)),
     el("p", {}, `how fresh: half of the areas publish within ${Math.max(1, Math.round(median(late)))} ${Math.round(median(late)) <= 1 ? "hour" : "hours"}. the slowest takes about ${int(Math.max(...late) / 24)} days.`));
 }
 
 function median(v) {
   const s = [...v].sort((a, b) => a - b), m = s.length >> 1;
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+
+/* what the operators changed in a month that was already over. */
+export function correctionWords(v, names) {
+  const older = v.older_files_changed === 0
+    ? `none of the ${int(v.older_files)} older monthly files changed. ` : `${int(v.older_files_changed)} of ${int(v.older_files)} older monthly files changed. `;
+  if (!v.corrected_months.length) return `no month's total has changed after it was over, and ${older}that's a short time, so it's a first sign and not a guarantee.`;
+  const said = v.corrected_months.map((m) => {
+    const [from, to] = m.days_after, when = to - from > 1 ? `${from} to ${to} days` : `${to} days`;
+    return `${names[m.area] ?? m.area}'s ${monthName(m.month)} went from ${int(m.mwh_before)} to ${int(m.mwh_after)} MWh switched off, ${when} after the month ended`;
+  });
+  const most = Math.max(...v.corrected_months.map((m) => Math.abs(m.mwh_after - m.mwh_before) / m.mwh_before));
+  return `operators have gone back over a finished month: ${said.join(". ")}. so the newest full month can still move, so far by up to ${pct(most, 0)}. ${older}` +
+    "it's a short time to judge by.";
 }

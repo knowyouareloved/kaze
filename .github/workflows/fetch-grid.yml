@@ -169,16 +169,6 @@ jobs:
         continue-on-error: true
         run: python -m kaze.publish | tee -a "$GITHUB_STEP_SUMMARY"
 
-      # v2: the page's day explorer, one small file per area and month, and how the
-      # numbers compare with the official ones. finished months don't change, so on a
-      # normal day this rewrites the current month of each area and a few index files.
-      # the revision counts in it are from the run before (the report comes next),
-      # and the page says which fetches they cover
-      - name: Rebuild the page's day files
-        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
-        continue-on-error: true
-        run: python -m kaze.sitedata | tee -a "$GITHUB_STEP_SUMMARY"
-
       # day 10: every older version of the raw files vs today's: which columns
       # move, by how much, for how many days (data/grid/REVISIONS.md)
       - name: Rebuild revision report
@@ -191,21 +181,38 @@ jobs:
       - name: Rebuild finality report
         if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
         continue-on-error: true
-        run: python -m kaze.grid.finality --seen-at "$SEEN_AT" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail
+          python -m kaze.grid.finality --seen-at "$SEEN_AT" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # v2: the page's day explorer, one small file per area and month, and how far
+      # the numbers can be trusted. finished months don't change, so on a normal day
+      # this rewrites the current month of each area and a few index files. it reads
+      # the two reports above, so it has to come after them
+      - name: Rebuild the page's day files
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python -m kaze.sitedata | tee -a "$GITHUB_STEP_SUMMARY"
 
       # v2: values the contract allows and that still look wrong (data/QUALITY.md).
       # reports only: it changes no data and never turns the run red
       - name: Rebuild data-quality report
         if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
         continue-on-error: true
-        run: python -m kaze.data.anomaly | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail
+          python -m kaze.data.anomaly | tee -a "$GITHUB_STEP_SUMMARY"
 
       # v2: is Kyushu's solar at night gone now that november is final? prints
       # pending, confirmed or refuted (kaze/analysis/nights.py)
       - name: Check the night-solar prediction
         if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
         continue-on-error: true
-        run: python -m kaze.analysis.nights | tail -n 3 | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail
+          python -m kaze.analysis.nights | grep '^prediction' | tee -a "$GITHUB_STEP_SUMMARY"
 
       # v2: a gate. every raw file on disk must be the one its manifest.json records,
       # so a file that was cut off or edited can't pass unnoticed: the run goes red
@@ -241,8 +248,11 @@ jobs:
             git push
           fi
 
+      # v2: not after a failed manifest check. the store trusts the checksums in the
+      # manifests, so one built from a file that doesn't match its checksum would be
+      # taken for good in every later run
       - name: Save Parquet store
-        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) && steps.provenance.outcome == 'success' }}
         uses: actions/cache/save@v4
         with:
           path: data/grid/store
