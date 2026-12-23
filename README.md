@@ -2,7 +2,7 @@
 
 **japan's shift to renewables, in data.**
 
-> 🚧 **status: day 16 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
+> 🚧 **status: day 17 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
 
 ## the idea
 
@@ -19,14 +19,15 @@ On sunny days, parts of Japan already make more solar power than the grid can us
 | [Open-Meteo](https://open-meteo.com/) | hourly radiation, temperature, cloud cover; archived past forecasts |
 | [JEPX](https://www.jepx.jp/en/electricpower/market-data/spot/) | day-ahead power prices, 30-min, by area |
 | [Cabinet Office](https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html) (CC BY) | the official list of national holidays, 1955 to 2027 |
-| [METI FIT/FIP portal](https://www.fit-portal.go.jp/PublicInfo) | certified solar and wind facilities, by municipality |
+| [METI FIT/FIP portal](https://www.fit-portal.go.jp/PublicInfo) | certified solar and wind facilities (20 kW and up), capacity by municipality, prefecture and grid area |
+| [MIC municipality codes](https://www.soumu.go.jp/denshijiti/code.html) | the official list of municipalities, to place each facility's address |
 
-The full source table with terms and credits is in [`ROADMAP.md`](ROADMAP.md#sources). Fetching runs in GitHub Actions and the raw data is committed under `data/`, so every chart can be traced back to a file.
+The full source table with terms and credits is in [`ROADMAP.md`](ROADMAP.md#sources). Fetching runs in GitHub Actions and the raw data is committed under `data/`, so every chart can be traced back to a file. The one exception is the FIT/FIP portal's Excel files (about 84 MB a month, with operators' names and phone numbers): only the capacity tables and each file's SHA-256 are committed.
 
 ## layout
 
 ```
-kaze/            python package (grid, data = the Parquet store, then weather, models; plus the edinet reader)
+kaze/            python package (grid, data = the Parquet store, weather, capacity, then models; plus the edinet reader)
 data/            committed data: universe.json, then raw + tidy data per source
 notes/           week notes, each with a script that recomputes its numbers
 site/            the web page (GitHub Pages), static files, no build step
@@ -102,6 +103,19 @@ seen = kw.for_day("2025-05-04", issue="2025-05-03 09:00")   # an earlier issue t
 ```
 
 Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0), generated using Copernicus Climate Change Service information (observed) and from JMA MSM (forecasts).
+
+## kaze.capacity: where the panels are
+
+Day 17. Weather only matters where the panels are, so kaze reads METI/ANRE's monthly list of certified FIT/FIP facilities: one Excel file per prefecture on the [FIT/FIP portal](https://www.fit-portal.go.jp/PublicInfo), one row per facility. `fetch-capacity.yml` reads the page twice a month; when its release date (「…時点」) is new, `python -m kaze.capacity --fetch` downloads the 47 files, refuses any file whose layout, name or date isn't the known one, matches each facility's address to a municipality with MIC's official code list (longest name the address starts with, a county skipped, a few documented old names), and writes capacity per municipality, prefecture and grid area to [`data/capacity/`](data/capacity/): `municipality.csv`, `prefecture.csv`, `area.csv` (facility count, certified output kW and panel kW, operating or not yet reported) and [`CAPACITY.md`](data/capacity/CAPACITY.md). Only sums are committed, never a facility's operator, phone or street address, and not the Excel files themselves (their sizes and SHA-256 are in `manifest.json`; the run keeps them 90 days as an artifact).
+
+```python
+import pandas as pd
+
+cap = pd.read_csv("data/capacity/prefecture.csv", dtype={"pref_code": str, "area": str})
+solar = cap.query("kind == 'solar' and status == 'operating'")   # day 18 weights the weather points with this
+```
+
+Before using it: solar under 20 kW (rooftops on houses) is not in the list at all, a prefecture goes to the grid area that serves its prefectural office (as for the weather points), and five prefectures (Shizuoka, Gifu, Mie, Fukui, Hyogo) are served by more than one operator, so `area.csv` says how much sits in them. Sources, terms and the rules: [`data/capacity/sources.json`](data/capacity/sources.json). Source: 再生可能エネルギー電子申請サイト（https://www.fit-portal.go.jp/）の事業計画認定情報を加工して作成.
 
 ## kaze.calendar
 
