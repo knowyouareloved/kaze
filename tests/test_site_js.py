@@ -81,6 +81,18 @@ def test_the_page_opens_on_the_recorded_half_hour(tmp_path):
     assert f"{sum(day['solar']) / 2000:.1f} GWh" in got[1] and f"{sum(day['solar_off']) / 2000:.1f} GWh" in got[1]
 
 
+def test_corrections_are_told_with_their_size(tmp_path):
+    base = {"older_files": 214, "older_files_changed": 0}
+    month = {"area": "04", "month": "2026-11", "days_after": [2, 11], "mwh_before": 1520, "mwh_after": 1424}
+    none, some = node(tmp_path, """
+        const { correctionWords } = await import("./js/tables.js");
+        out = data.map((v) => correctionWords(v, { "04": "Chubu" }));""",
+                      [{**base, "corrected_months": []}, {**base, "corrected_months": [month]}])
+    assert none.startswith("no month's total has changed after it was over") and "guarantee" in none
+    assert "Chubu's nov 2026 went from 1,520 to 1,424 MWh switched off, 2 to 11 days after the month ended" in some
+    assert "so far by up to 6%" in some and "none of the 214 older monthly files changed" in some
+
+
 def test_dates_do_not_depend_on_the_readers_time_zone(tmp_path):
     out = node(tmp_path, """
         process.env.TZ = "America/Los_Angeles";

@@ -110,8 +110,31 @@ def test_holidays_are_the_weekday_ones():
 
 # --- everything together ---
 
-def inputs() -> tuple[dict, dict]:
-    return (json.loads(sd.LEDGER.read_text(encoding="utf-8")), json.loads(sd.REVISIONS.read_text(encoding="utf-8")))
+def inputs() -> list[dict]:
+    return [json.loads(p.read_text(encoding="utf-8")) for p in (sd.LEDGER, sd.REVISIONS, sd.FINALITY)]
+
+
+def test_trust_lists_only_the_months_whose_total_moved():
+    ledger, revisions, finality = inputs()
+    month = {"area": "04", "file": "eria_jukyu_209811_04.csv", "days_after_month_end": [2, 11],
+             "curtailed_mwh_before": 1520.5, "curtailed_mwh_after": 1424.5}
+    other = {**month, "area": "07", "curtailed_mwh_after": 1520.5}      # corrected, but nothing about curtailment
+    got = sd.trust(ledger, revisions, {**finality, "closed_months": [month, other]})["revisions"]
+    assert got["corrected_months"] == [
+        {"area": "04", "month": "2098-11", "days_after": [2, 11], "mwh_before": 1520, "mwh_after": 1424}]
+    assert sd.jst_date("2026-12-08T19:47:00+00:00") == "2026-12-09"     # a fetch in the evening is the next day in japan
+
+
+def test_an_unreadable_area_is_left_out_instead_of_stopping_the_page(tmp_path, monkeypatch, capsys):
+    from kaze import data
+    asked = []
+    monkeypatch.setattr(data, "build", lambda: None)
+    monkeypatch.setattr(data, "areas", lambda: {"01": "a file didn't parse", "09": None})
+    monkeypatch.setattr(data, "load", lambda area, refresh: asked.append(area) or table())
+    monkeypatch.setattr(sd, "holidays", lambda first, last: {})
+    assert sd.main(["--out", str(tmp_path)]) == 0
+    assert asked == ["09"] and "area 01 left out: a file didn't parse" in capsys.readouterr().out
+    assert list(json.loads((tmp_path / "days" / "index.json").read_text(encoding="utf-8"))["areas"]) == ["09"]
 
 
 def test_build_is_repeatable_and_writes_only_changes(tmp_path, monkeypatch):
@@ -143,7 +166,7 @@ def committed(path: str) -> dict:
 def test_committed_calendar_matches_the_ledger():
     """The day files and the day 07 ledger come from the same half hours, so a
     fiscal year that is over has to have the same energy in both."""
-    ledger, _ = inputs()
+    ledger = inputs()[0]
     for code, entry in committed("index.json")["areas"].items():
         index = committed(f"{code}/index.json")
         first = dt.date.fromisoformat(index["first"])

@@ -30,7 +30,8 @@ const slug = (a) => a.name.toLowerCase();
 // ---- the address
 
 function readUrl() {
-  const hash = decodeURIComponent(location.hash.slice(1));
+  let hash = "";
+  try { hash = decodeURIComponent(location.hash.slice(1)); } catch { /* a cut-off link like #area=%E4: open the default view */ }
   const q = new URLSearchParams(hash.includes("=") ? hash : `area=${hash}`);    // #kyushu, the old form, still works
   const out = {};
   const a = page.areas.find((x) => slug(x) === q.get("area") && days.areas[x.code]);
@@ -70,6 +71,7 @@ function drawSlot() {
   const s = slots[state.slot], range = $("#slot"), box = $("#day-chart");
   const span = `${slotTime(state.slot)} to ${slotTime(state.slot + 1)}`;
   range.value = state.slot;
+  $("#biggest").disabled = state.day === entry().record.day && state.slot === entry().record.slot;
   range.setAttribute("aria-valuetext", `${span}: ${int(s.solar_off)} MW of solar switched off, ${int(s.solar)} MW delivered, demand ${int(s.demand)} MW`);
   dayChart.moveCursor(box, state.slot);
   dayChart.drawSteps($("#steps"), slots, state.slot, { focus: state.focus, onFocus: setFocus });
@@ -119,12 +121,11 @@ function drawWords() {
 }
 
 function drawBar() {
-  const e = entry(), date = $("#date"), last = lastDay(index);
+  const date = $("#date"), last = lastDay(index);
   $("#area").value = state.area;
   Object.assign(date, { min: index.first, max: last, value: state.day });
   $("#prev").disabled = state.day <= index.first;
   $("#next").disabled = state.day >= last;
-  $("#biggest").disabled = state.day === e.record.day;
   $("#newest").disabled = state.day === last;
   $("#copy").textContent = "copy a link to this view";
 }
@@ -278,7 +279,7 @@ async function start() {
   } else $("#japan").parentElement.hidden = true;
   if (trust) {
     const names = Object.fromEntries(page.areas.map((a) => [a.code, a.name]));
-    trustWords($("#trust-words"), trust);
+    trustWords($("#trust-words"), trust, names);
     drawOfficial($("#official"), trust, { ...names, 10: "Okinawa" });
     const src = trust.official.source;
     $("#official-source").append(`solar and wind together, fiscal ${trust.official.rows[0].fiscal_year}. kansai and shikoku have a row together because southern awaji sits in a different one in each source. source: `,
