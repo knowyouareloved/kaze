@@ -70,11 +70,10 @@ def write_atomic(path: Path, data: bytes, sync: bool = True) -> None:
 
 
 def write_if_changed(path: Path, data: bytes, same: Callable[[bytes, bytes], bool] | None = None) -> str:
-    """Write `data` to `path` only if it differs from what's there. Returns
-    'new', 'changed' or 'unchanged'.
+    """Write `data` to `path` only if the bytes differ from what's there.
+    Returns 'new', 'changed' or 'unchanged'.
 
-    `same(old, new)` decides what "differs" means; the default compares the
-    bytes. (Open-Meteo stamps every answer with the time it took to compute,
+    `same(old, new)` can call two different byte strings the same content. (Open-Meteo stamps every answer with the time it took to compute,
     so the weather fetch compares the weather in it instead.)"""
     path = Path(path)
     if not path.exists():

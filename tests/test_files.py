@@ -34,7 +34,7 @@ def test_write_if_changed_says_what_it_did(tmp_path):
 def test_write_if_changed_with_its_own_idea_of_same(tmp_path):
     p = tmp_path / "f"
     p.write_bytes(b"a1")
-    first_letter = lambda old, new: old[:1] == new[:1]  # noqa: E731
+    first_letter = lambda old, new: old[:1] == new[:1]
     assert files.write_if_changed(p, b"a2", first_letter) == "unchanged" and p.read_bytes() == b"a1"
     assert files.write_if_changed(p, b"b1", first_letter) == "changed" and p.read_bytes() == b"b1"
 
