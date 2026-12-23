@@ -32,6 +32,7 @@ from pathlib import Path
 import pandas as pd
 
 from kaze.data import store as ds
+from kaze.errors import KazeError
 from kaze.grid import parse as gp
 from kaze.grid import revisions as gr
 
@@ -42,7 +43,7 @@ SUMS = {"solar_mwh": "solar_mw", "solar_curtailed_mwh": "solar_curtailed_mw",
         "wind_mwh": "wind_mw", "wind_curtailed_mwh": "wind_curtailed_mw"}
 
 
-class ProvenanceError(RuntimeError):
+class ProvenanceError(KazeError, RuntimeError):
     """A link of the chain doesn't hold."""
 
 

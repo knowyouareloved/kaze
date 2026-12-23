@@ -51,6 +51,7 @@ from pathlib import Path
 import pandas as pd
 
 from kaze.data.store import MONTHLY, YEARLY_ZIP
+from kaze.errors import KazeError
 from kaze.grid import parse as gp
 from kaze.grid.fetch import AREAS
 
@@ -82,7 +83,7 @@ RULES = [
 ]
 
 
-class RevisionError(RuntimeError):
+class RevisionError(KazeError, RuntimeError):
     """The version history can't answer the question."""
 
 

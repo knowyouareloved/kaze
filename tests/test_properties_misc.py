@@ -117,3 +117,17 @@ def test_found_utf8_of_even_length_was_read_as_utf16():
     data = "要素ID\t項目名\tコンテキストID\t単位\t値\r\na\tb\tc\t円\t12\r\n".encode()
     data += b"" if len(data) % 2 == 0 else b"\n"
     assert [f.number() for f in ep.read_csv_bytes(data)] == [12.0]
+
+
+def test_every_error_class_in_kaze_belongs_to_the_family():
+    """So that `except KazeError` keeps the promise in kaze/errors.py."""
+    import importlib
+    import pkgutil
+
+    import kaze
+    from kaze.errors import KazeError
+    found = {v for m in pkgutil.walk_packages(kaze.__path__, "kaze.") if not m.name.endswith("__main__")
+             for v in vars(importlib.import_module(m.name)).values()
+             if isinstance(v, type) and issubclass(v, Exception) and v.__module__.startswith("kaze")}
+    assert len(found) > 8
+    assert not [v.__qualname__ for v in found if not issubclass(v, KazeError)]
