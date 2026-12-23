@@ -170,7 +170,7 @@ python notes/01-numbers.py --check                                  # has the da
 python -m kaze.notes notes/01-when-japan-throws-away-sunshine.md     # is every number in the note traced?
 ```
 
-Research notes go deeper into one question. [`notes/r1-anatomy-of-curtailment.md`](notes/r1-anatomy-of-curtailment.md) (v2, drafted by Claude and marked as such) asks when an area curtails, whether it's really rising, how few days hold most of the energy, and what's behind two numbers the ledger couldn't explain. The code is in [`kaze/analysis/`](kaze/analysis/), and the note is checked the same way:
+Research notes go deeper into one question. [`notes/r1-anatomy-of-curtailment.md`](notes/r1-anatomy-of-curtailment.md) (v2) asks when an area curtails, whether it's really rising, how few days hold most of the energy, and what's behind two numbers the ledger couldn't explain. The code is in [`kaze/analysis/`](kaze/analysis/), and the note is checked the same way:
 
 ```bash
 python notes/r1-numbers.py --check
