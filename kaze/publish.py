@@ -41,7 +41,7 @@ YEARS_SHOWN = 3  # the page's table: the newest fiscal years, the last one still
 
 def _curtailed_share(potential: list, solar: list) -> list:
     """Cell by cell, potential minus delivered; None (no data) stays None."""
-    out = []
+    out: list[float | None] = []
     for p, s in zip(potential, solar, strict=True):
         if p is None or s is None:
             out.append(None)
@@ -110,19 +110,21 @@ def build(summary: dict, ledger: dict) -> dict:
 def dumps(page: dict) -> str:
     """JSON with one line per month or fiscal year, so a daily update is a
     small diff and the file stays small."""
-    compact = {"ensure_ascii": False, "separators": (",", ":")}
+    def compact(obj: object) -> str:
+        return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+
     out = ["{"]
-    out.append(f' "definitions": {json.dumps(page["definitions"], **compact)},')
-    out.append(f' "fiscal_years": {json.dumps(page["fiscal_years"], **compact)},')
+    out.append(f' "definitions": {compact(page["definitions"])},')
+    out.append(f' "fiscal_years": {compact(page["fiscal_years"])},')
     out.append(' "areas": [')
     for i, a in enumerate(page["areas"]):
         fields = []
         for k, v in a.items():
             if isinstance(v, list):
-                rows = ",\n".join("    " + json.dumps(r, **compact) for r in v)
+                rows = ",\n".join("    " + compact(r) for r in v)
                 fields.append(f'   {json.dumps(k)}: [\n{rows}\n   ]')
             else:
-                fields.append(f"   {json.dumps(k)}: {json.dumps(v, **compact)}")
+                fields.append(f"   {json.dumps(k)}: {compact(v)}")
         out.append("  {\n" + ",\n".join(fields) + "\n  }" + ("," if i < len(page["areas"]) - 1 else ""))
     out += [" ]", "}"]
     return "\n".join(out) + "\n"
