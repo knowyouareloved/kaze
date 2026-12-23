@@ -8,3 +8,5 @@ dist/
 cache/
 .DS_Store
 data/grid/store/
+*.part
+*.tmp
