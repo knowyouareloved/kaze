@@ -76,6 +76,8 @@ def midday(s: pd.DataFrame, day_off: bool = True) -> pd.DataFrame:
     out["n"] = whole.size()
     out["curtailed_mwh"] = whole["curtailed"].sum() * 0.5
     out["potential_mwh"] = whole["potential"].sum() * 0.5
+    out["solar_mwh"] = whole["solar"].sum() * 0.5
+    out["solar_curtailed_mwh"] = whole["solar_curtailed"].sum() * 0.5
     # a day the fetch caught half way through would look like a quiet day
     out = out[(out["n_midday"] == MIDDAY_SLOTS) & (out["n"] == 48)].drop(columns=["n_midday", "n"]).reset_index()
     out["residual"] = out["demand"] - out["potential"]
