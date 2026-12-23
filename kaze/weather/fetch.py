@@ -33,19 +33,18 @@ arguments, and a config without `recheck_after_days` never re-asks a month
 from __future__ import annotations
 
 import datetime as dt
-import hashlib
 import json
-import time
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlencode
 
-from kaze.grid.fetch import USER_AGENT, month_range, parse_month
+from kaze import files, net
+from kaze.grid.fetch import month_range, parse_month
+from kaze.net import REFUSED, FetchError
 from kaze.weather import parse as wpp
 from kaze.weather import points as wp
 
 JST = dt.timezone(dt.timedelta(hours=9))
-REFUSED = (403, 429)
 MANIFEST = "manifest.json"
 
 
@@ -68,6 +67,7 @@ class Result:
     status: str  # new | changed | unchanged | error | not asked
     reason: str = ""
     error: str | None = None
+    refused: bool = False  # the server answered 403 or 429
 
 
 # ---------------------------------------------------------------- months
@@ -124,7 +124,7 @@ def url(point: wp.Point, year: int, month: int, cfg: dict) -> str:
 def weather_hash(raw: dict) -> str:
     """Hash of the response without the parts that change on every call."""
     keep = {k: v for k, v in raw.items() if k != "generationtime_ms"}
-    return hashlib.sha256(json.dumps(keep, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    return files.sha256(json.dumps(keep, sort_keys=True, ensure_ascii=False).encode())
 
 
 def read_manifest(raw: Path = wpp.RAW) -> dict:
@@ -136,10 +136,9 @@ def read_manifest(raw: Path = wpp.RAW) -> dict:
 
 def write_manifest(manifest: dict, raw: Path = wpp.RAW) -> None:
     p = Path(raw) / MANIFEST
-    p.parent.mkdir(parents=True, exist_ok=True)
     # one line per file, so a run's diff shows exactly which months it touched
     lines = [f"{json.dumps(k)}: {json.dumps(v, sort_keys=True)}" for k, v in sorted(manifest.items())]
-    p.write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
+    files.write_atomic(p, ("{\n" + ",\n".join(lines) + "\n}\n").encode("utf-8"))
 
 
 # ---------------------------------------------------------------- planning
@@ -174,17 +173,8 @@ def plan(points: list[wp.Point], cfg: dict, today: dt.date, raw: Path = wpp.RAW,
 
 # ---------------------------------------------------------------- fetching
 
-class FetchError(RuntimeError):
-    def __init__(self, message: str, status: int | None = None):
-        super().__init__(message)
-        self.status = status
-
-
 def get(session, address: str, timeout: float = 60) -> bytes:
-    try:
-        resp = session.get(address, timeout=timeout, headers={"User-Agent": USER_AGENT})
-    except Exception as exc:  # network errors from requests or a fake session
-        raise FetchError(f"{type(exc).__name__}: {exc}") from exc
+    resp = net.client(session, pause=0).get(address, timeout=timeout)
     if resp.status_code != 200:
         reason = ""
         try:  # Open-Meteo explains a 400 in JSON: {"error": true, "reason": ...}
@@ -195,62 +185,75 @@ def get(session, address: str, timeout: float = 60) -> bytes:
     return resp.content
 
 
+def _same_weather(old: bytes, new: bytes) -> bool:
+    """Do two responses hold the same weather (see `weather_hash`)? A file on
+    disk that can't be read any more never counts as the same."""
+    try:
+        return weather_hash(wpp.load_json(old)) == weather_hash(wpp.load_json(new))
+    except wpp.ParseError:
+        return False
+
+
 def fetch_one(session, task: Task, cfg: dict, raw: Path, manifest: dict,
               now: dt.datetime, check_month=wpp.check_month, month_path=wpp.month_path) -> Result:
     address = url(task.point, task.year, task.month, cfg)
     try:
         data = get(session, address)
     except FetchError as exc:
-        return Result(task.key, address, "error", task.reason, str(exc))
+        return Result(task.key, address, "error", task.reason, str(exc), refused=exc.status in REFUSED)
     rep = check_month(data, task.year, task.month, task.point.area, task.point.id, task.key, cfg)
     if not rep.ok:
         manifest.setdefault(task.key, {}).update(ok=False, checked_at=now.isoformat(timespec="seconds"))
         return Result(task.key, address, "error", task.reason, "; ".join(rep.errors))
-    new_hash = weather_hash(wpp.load_json(data))
     path = month_path(task.point.area, task.point.id, task.year, task.month, raw)
-    if path.exists():
-        try:
-            old_hash = weather_hash(wpp.load_json(path.read_bytes()))
-        except wpp.ParseError:
-            old_hash = None
-        status = "unchanged" if old_hash == new_hash else "changed"
-    else:
-        status = "new"
-    if status != "unchanged":
-        path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_suffix(".json.part")
-        tmp.write_bytes(data)
-        tmp.replace(path)
+    status = files.write_if_changed(path, data, same=_same_weather)
     manifest[task.key] = {
         "fetched_at": now.isoformat(timespec="seconds"),
-        "weather_sha256": new_hash,
+        "weather_sha256": weather_hash(wpp.load_json(data)),
         "grid": list(rep.grid) if rep.grid else None,
         "ok": True,
     }
     return Result(task.key, address, status, task.reason)
 
 
+CHECKPOINT = 25  # write the manifest after this many answers, not only at the end
+
+
 def run(session, tasks: list[Task], cfg: dict, budget: int, raw: Path = wpp.RAW,
         pause: float = 0.5, now: dt.datetime | None = None,
         check_month=wpp.check_month, month_path=wpp.month_path) -> list[Result]:
-    """Fetch the first `budget` tasks. Stops asking at the first 403/429."""
+    """Fetch the first `budget` tasks. Stops asking at the first 403/429.
+
+    The manifest is saved every CHECKPOINT answers and once more on the way
+    out, also when the run is interrupted. A file without a manifest entry is
+    never re-checked (`plan` has no date to count from), so a cancelled run
+    must not leave hundreds of them behind."""
     now = now or dt.datetime.now(tz=JST)
     manifest = read_manifest(raw)
-    results: list[Result] = []
-    refused = None
-    for i, task in enumerate(tasks[:budget]):
-        if refused:
-            results.append(Result(task.key, "", "not asked", task.reason, refused))
-            continue
-        if i and pause:
-            time.sleep(pause)
-        r = fetch_one(session, task, cfg, raw, manifest, now, check_month, month_path)
-        results.append(r)
-        if r.status == "error" and r.error and any(r.error.startswith(f"HTTP {s}") for s in REFUSED):
-            refused = f"the server refused {task.key} ({r.error}) earlier in this run"
-    if any(r.status in ("new", "changed", "unchanged") or r.key in manifest for r in results):
-        write_manifest(manifest, raw)
-    return results
+    client = net.client(session, pause)
+    unsaved = 0
+
+    def ask(task: Task) -> Result:
+        nonlocal unsaved
+        r = fetch_one(client, task, cfg, raw, manifest, now, check_month, month_path)
+        if r.status != "error" or task.key in manifest:
+            unsaved += 1
+        if unsaved >= CHECKPOINT:
+            write_manifest(manifest, raw)
+            unsaved = 0
+        return r
+
+    def why_stopped(r: Result) -> str | None:
+        return f"the server refused {r.key} ({r.error}) earlier in this run" if r.refused else None
+
+    try:
+        return net.ask_until_refused(
+            tasks[:budget], ask,
+            not_asked=lambda task, why: Result(task.key, "", "not asked", task.reason, why),
+            refusal=why_stopped)
+    finally:
+        if unsaved:
+            write_manifest(manifest, raw)
 
 
 def summarize(results: list[Result]) -> dict[str, int]:
