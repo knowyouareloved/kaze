@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" width="680" height="440" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="Eight years of Kyushu: the rate jumps around, so three years can&#x27;t settle a trend">
+<title>Eight years of Kyushu: the rate jumps around, so three years can&#x27;t settle a trend</title>
+<rect width="680" height="440" fill="#ffffff"/>
+<text x="16.0" y="24.0" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">Eight years of Kyushu: the rate jumps around, so three years can&#x27;t settle a trend</text>
+<text x="16.0" y="44.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">solar + wind curtailment rate</text>
+<polyline points="64.0,388.0 656.0,388.0" fill="none" stroke="#e3e7eb" stroke-width="1"/>
+<text x="56.0" y="392.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">0%</text>
+<polyline points="64.0,327.2 656.0,327.2" fill="none" stroke="#e3e7eb" stroke-width="1"/>
+<text x="56.0" y="331.2" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">2%</text>
+<polyline points="64.0,266.4 656.0,266.4" fill="none" stroke="#e3e7eb" stroke-width="1"/>
+<text x="56.0" y="270.4" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">4%</text>
+<polyline points="64.0,205.6 656.0,205.6" fill="none" stroke="#e3e7eb" stroke-width="1"/>
+<text x="56.0" y="209.6" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">6%</text>
+<polyline points="64.0,144.8 656.0,144.8" fill="none" stroke="#e3e7eb" stroke-width="1"/>
+<text x="56.0" y="148.8" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">8%</text>
+<polyline points="64.0,84.0 656.0,84.0" fill="none" stroke="#e3e7eb" stroke-width="1"/>
+<text x="56.0" y="88.0" font-size="12" fill="#59636e" text-anchor="end" font-weight="400">10%</text>
+<text x="16.0" y="76.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400"></text>
+<text x="89.5" y="406.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">FY18</text>
+<text x="153.1" y="406.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">FY19</text>
+<text x="216.8" y="406.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">FY20</text>
+<text x="280.4" y="406.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">FY21</text>
+<text x="344.1" y="406.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">FY22</text>
+<text x="407.7" y="406.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">FY23</text>
+<text x="471.4" y="406.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">FY24</text>
+<text x="535.1" y="406.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">FY25</text>
+<text x="598.7" y="406.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">FY26</text>
+<polyline points="64.0,388.0 656.0,388.0" fill="none" stroke="#9aa5b1" stroke-width="1"/>
+<text x="360.0" y="428.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">fiscal year (april to march)</text>
+<polyline points="89.5,360.6 153.1,266.4 216.8,299.8 280.4,269.4 344.1,296.8 407.7,135.7 471.4,242.1 535.1,212.6" fill="none" stroke="#1757ac" stroke-width="2.4"/>
+<circle cx="89.5" cy="360.6" r="4.5" fill="#1757ac" opacity="1"/>
+<circle cx="153.1" cy="266.4" r="4.5" fill="#1757ac" opacity="1"/>
+<circle cx="216.8" cy="299.8" r="4.5" fill="#1757ac" opacity="1"/>
+<circle cx="280.4" cy="269.4" r="4.5" fill="#1757ac" opacity="1"/>
+<circle cx="344.1" cy="296.8" r="4.5" fill="#1757ac" opacity="1"/>
+<circle cx="407.7" cy="135.7" r="4.5" fill="#1757ac" opacity="1"/>
+<circle cx="471.4" cy="242.1" r="4.5" fill="#1757ac" opacity="1"/>
+<circle cx="535.1" cy="212.6" r="4.5" fill="#1757ac" opacity="1"/>
+<polyline points="471.4,271.7 535.1,219.7 598.7,111.6" fill="none" stroke="#b4430f" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="471.4" cy="271.7" r="4.5" fill="#ffffff" stroke="#b4430f" stroke-width="1.2" opacity="1"/>
+<circle cx="535.1" cy="219.7" r="4.5" fill="#ffffff" stroke="#b4430f" stroke-width="1.2" opacity="1"/>
+<circle cx="598.7" cy="111.6" r="4.5" fill="#ffffff" stroke="#b4430f" stroke-width="1.2" opacity="1"/>
+<text x="401.4" y="122.0" font-size="12" fill="#1757ac" text-anchor="end" font-weight="400">8.3%</text>
+<text x="95.8" y="229.9" font-size="12" fill="#1757ac" text-anchor="start" font-weight="600">whole years (FY25: kaze&#x27;s own figure)</text>
+<text x="592.3" y="100.7" font-size="12" fill="#b4430f" text-anchor="end" font-weight="600">april to november only</text>
+</svg>
