@@ -51,8 +51,9 @@ import datetime as dt
 import json
 import sys
 import time
+import zipfile
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from kaze import net
@@ -83,6 +84,8 @@ AREAS: dict[str, Area] = {
     # Chubu keeps only the newest two months as monthly csvs; everything
     # older is in yearly zips (eria_jukyu_YYYY.zip) in the same folder.
     # The zips are kept as downloaded; what's inside is for the parser.
+    # "Two" isn't a promise: november 2026 was gone from the folder on
+    # 20 december, with the month still running (see `mark_archived`).
     "04": Area("Chubu", "https://powergrid.chuden.co.jp/denki_yoho_content_data/", (2024, 4), "verified",
                window=2, archive_first_year=2023),
     "05": Area("Hokuriku", "https://www.rikuden.co.jp/nw/denki-yoho/csv/", (2024, 4), "verified"),
@@ -191,6 +194,7 @@ class Result:
     name: str
     url: str
     status: str  # new | changed | unchanged | missing | error (older files also: kept | queued)
+    #              archived = gone from the monthly folder, but in a yearly zip we have
     size: int | None = None
     sha256: str | None = None
     error: str | None = None
@@ -288,6 +292,25 @@ def fetch_archives(session, dest: Path, area: str, end_year: int, pause: float =
         return []
     wanted = [(archive_name(year, area), archive_url(year, area)) for year in range(first, end_year + 1)]
     return fetch_files(session, wanted, dest, check=looks_like_zip, pause=pause)
+
+
+def mark_archived(results: list[Result], dest: Path) -> list[Result]:
+    """A monthly file the server doesn't have (404) isn't a gap if a yearly zip in
+    `dest` holds that month: its status becomes "archived". Found out from the zip's
+    list of files, not assumed from the date, so a month that is in neither place
+    still fails the run.
+
+        202611 missing, 202612 changed, eria_jukyu_2026.zip holds 202611
+        -> 202611 archived, 202612 changed: nothing is missing
+    """
+    held: set[str] = set()
+    for path in sorted(Path(dest).glob("eria_jukyu_*.zip")):
+        try:
+            with zipfile.ZipFile(path) as z:
+                held.update(z.namelist())
+        except zipfile.BadZipFile:
+            continue            # can't prove anything with it, so the month stays missing
+    return [replace(r, status="archived") if r.status == "missing" and r.name in held else r for r in results]
 
 
 LEGACY_BUDGET = 8  # new older files per area and run; Hokkaido and Kyushu have about 32 each, so they take 4 runs
@@ -451,6 +474,8 @@ def _run_area(session, area: str, args, end: tuple[int, int]) -> int:
     dest = Path(args.dest) if args.dest else Path("data/grid/raw") / area
     results = fetch_area(session, dest, area, start, end, args.pause)
     archives = fetch_archives(session, dest, area, end[0], args.pause)
+    if a.archive_first_year is not None:
+        results = mark_archived(results, dest)
     refused = next((r.error for r in results + archives
                     if r.error and (r.error.startswith("not asked") or any(f"HTTP {c}" in r.error for c in REFUSED))),
                    None)
