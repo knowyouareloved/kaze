@@ -254,6 +254,20 @@ def test_build_without_published_file(tmp_path):
     assert led["checks"] == {"sources": {}, "fiscal_year": [], "days": []}
 
 
+def test_compare_part_year_by_hand():
+    # SYNTHETIC: 100 MWh in each of april and may, so 200 MWh = 20万kWh
+    led = {"01": gc.ledger(tidy([("2099-04-01", 25, 0), ("2099-05-01", 25, 0)]))}
+    span = {"area": "01", "from": "2099-04", "to": "2099-05", "source": "s"}
+    pub = {"part_year": [{**span, "curtailed": "20万kWh"}, {**span, "curtailed": "30万kWh"},
+                         {**span, "to": "2099-06", "curtailed": "20万kWh"}, {**span, "area": "02", "curtailed": "1万kWh"}]}
+    rows = gc.compare_part_year(led, pub)
+    assert [r["status"] for r in rows] == ["agrees", "differs", "no data", "no data"]
+    assert rows[1]["ours_curtailed_mwh"] == 200 and rows[1]["diff_mwh"] == -100
+    md = gc.report_md({"areas": {}, "material_day_mwh": 20, "checks": {"part_year": rows}})
+    assert "| 01 | 2099-04 → 2099-05 | 0.20 | 30万kWh | -0.10 | **differs** |" in md
+    assert "| 02 | 2099-04 → 2099-05 | – | 1万kWh | – | **no data** |" in md
+
+
 # ---------------------------------------------------------------- committed files
 
 LEDGER = ROOT / "data" / "grid" / "curtailment.json"
@@ -270,6 +284,9 @@ def test_published_figures_are_well_formed():
         assert s["url"].startswith("https://") and s["read_on"]
     for d in p["days"]:
         assert d["source"] in p["sources"] and len(d["by_month"]) == 12
+    for e in p["part_year"]:
+        assert e["source"] in p["sources"] and e["from"] < e["to"]
+        gc.parse_kwh(e["curtailed"])
 
 
 @pytest.mark.skipif(not LEDGER.exists(), reason="curtailment.json not built yet")
