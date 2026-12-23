@@ -26,9 +26,9 @@ The full source table with terms and credits is in [`ROADMAP.md`](ROADMAP.md#sou
 ## layout
 
 ```
-kaze/            python package (grid, data = the Parquet store, then weather, models; plus the edinet reader)
+kaze/            python package (grid, data = the Parquet store and its checks, weather, analysis, the page's data; plus the edinet reader)
 data/            committed data: universe.json, then raw + tidy data per source
-notes/           week notes, each with a script that recomputes its numbers
+notes/           week notes and research notes, each with a script that recomputes its numbers
 site/            the web page (GitHub Pages), static files, no build step
 tests/           pytest, with synthetic fixtures only and no network
 .github/workflows/  CI + one fetch workflow per source
@@ -36,7 +36,7 @@ tests/           pytest, with synthetic fixtures only and no network
 
 ## kaze.grid
 
-Each grid area's half-hourly files (エリア需給実績), fetched by GitHub Actions (`kaze.grid.fetch`, days 03 and 05) and parsed into one tidy table (`kaze.grid.parse`, day 04). Nine areas have confirmed urls and are fetched every day; Okinawa's url is refused (HTTP 403) and stays flagged (see `data/grid/sources.json`). Since day 06 every area with files parses and balances (Chubu: only its two monthly csvs so far, the yearly zips aren't read yet). The areas differ in ways written down in [`data/grid/FORMAT.md`](data/grid/FORMAT.md); the tidy table hides them (slot start in JST, interconnector positive = export everywhere):
+Each grid area's half-hourly files (エリア需給実績), fetched by GitHub Actions (`kaze.grid.fetch`, days 03 and 05) and parsed into one tidy table (`kaze.grid.parse`, day 04). Nine areas have confirmed urls and are fetched every day; Okinawa's url is refused (HTTP 403) and stays flagged (see `data/grid/sources.json`). Since day 06 every area with files parses and balances (Chubu's older months come out of its yearly zips since day 14). The areas differ in ways written down in [`data/grid/FORMAT.md`](data/grid/FORMAT.md); the tidy table hides them (slot start in JST, interconnector positive = export everywhere):
 
 ```python
 from kaze.grid import parse as gp
@@ -60,6 +60,8 @@ from kaze.grid import revisions as gr
 gr.as_of("07", "2026-12-12T18:00+09:00")   # Chugoku exactly as recorded by then, nothing later
 ```
 
+When is a number final? [`data/grid/FINALITY.md`](data/grid/FINALITY.md) (v2) turns the same history into a chance that a value of a given age still changes, with an interval. Two weeks of watching say little about curtailment so far, but one thing is clear: operators go back over a month that's already over. Kansai published its whole november 2026 again 23 days after it ended (switched-off energy 11,272 → 11,399 MWh), and Chubu corrected its own (1,520 → 1,424 MWh). So treat the newest full month as provisional.
+
 ## kaze.data: one store, one way in
 
 Since day 08 every area's tidy table also lives in a Parquet store, `data/grid/store/area=NN/year=YYYY/month=MM/part-0.parquet`: one file per raw monthly csv, rebuilt **incrementally** (a month is rewritten only when its raw bytes change, by the fetch manifest's sha256, or when the parser changes) and queried with DuckDB. The store is a cache of `data/grid/raw/`, so it isn't in git; `python -m kaze.data` builds it (about 9 s from scratch, about 0.01 s when nothing changed), and the fetch workflow keeps it between runs with `actions/cache`.
@@ -77,7 +79,18 @@ data.query("SELECT area, hour(start) AS h, sum(solar_curtailed_mw) * 0.5 AS mwh 
 
 Since day 09 every `load()` checks its rows against a **data contract** before handing them out ([`kaze/data/contract.py`](kaze/data/contract.py)): schema and types, one row per slot, 48 slots a day, no missing days, values in range (curtailment never negative, no kW/MW slip, solar peaks around noon JST), and the totals balance. A broken rule raises `ContractError` naming the rule, the row and its source file; real quirks of the published files are warnings, and the one value that breaks a rule but is what the operator published is listed as a known exception. The fetch workflow runs `python -m kaze.data --check` after every refresh and turns red if an area fails. Rules and today's results: [`data/CONTRACT.md`](data/CONTRACT.md).
 
-History (day 14): Chubu's older months come out of its yearly zips (`eria_jukyu_YYYY.zip`, one fiscal year of monthly csvs each), so every area now starts in February to April 2024. Before that the operators published hourly files in other layouts; [`kaze/grid/legacy.py`](kaze/grid/legacy.py) reads Tokyo's (`area-2016.csv` … `area-2023.csv`, fetched once by the workflow) into a second, hourly table in the same store, and `data.load_hourly()` gives one hourly series over both. What each area has, per year, and what isn't read yet (and why): [`data/grid/BACKFILL.md`](data/grid/BACKFILL.md).
+A build can be killed at any moment and the next one ends in the same bytes as a build from scratch (v2). [`tests/test_store_model.py`](tests/test_store_model.py) checks that with random edits, damaged files and kills.
+
+**Allowed, but still odd** (v2). The contract can't see a gigawatt booked in the wrong half hour if the totals add up. [`kaze/data/anomaly.py`](kaze/data/anomaly.py) looks for that kind of thing and only reports: [`data/QUALITY.md`](data/QUALITY.md). It was graded by hiding 972 known faults in copies of the real files, and found 82% of them ([`data/QUALITY_EVAL.md`](data/QUALITY_EVAL.md), also with what it misses).
+
+**From a number back to its source** (v2). The line in the operator's csv, the file's sha256, the url and the commit that brought it in, each link checked on the way:
+
+```bash
+python -m kaze.data.provenance 09 "2026-05-17 12:00"    # one half hour
+python -m kaze.data.provenance 09 --fy 2025             # a total in the ledger, added up again
+```
+
+History (day 14): Chubu's older months come out of its yearly zips (`eria_jukyu_YYYY.zip`, one fiscal year of monthly csvs each), so every area now starts in February to April 2024. Before that the operators published hourly files in other layouts; [`kaze/grid/legacy.py`](kaze/grid/legacy.py) reads Tokyo's (`area-2016.csv` … `area-2023.csv`, fetched once by the workflow), and since v2 Hokkaido's, Kansai's and Kyushu's (a few files per daily run until all are in), into a second, hourly table in the same store, and `data.load_hourly()` gives one hourly series over both. What each area has, per year, and what isn't read yet (and why): [`data/grid/BACKFILL.md`](data/grid/BACKFILL.md).
 
 ```python
 tokyo = data.load_hourly("03")   # hourly from FY2016 once the old files land, MW averages
@@ -118,7 +131,15 @@ Holidays are read from the Cabinet Office's own list ([`data/calendar/raw/`](dat
 
 ## the page
 
-[`site/`](site/) is what hiroyukisen.com/kaze serves: one html file, one stylesheet, one script, no libraries and no build step. It shows how much solar was switched off and delivered, by month and hour, for nine areas, and the curtailment rate per fiscal year. Its numbers come from [`site/data/areas.json`](site/data/areas.json), which `python -m kaze.publish` cuts out of the day 06 summary and the day 07 ledger after every fetch; `pages.yml` then publishes the folder as it is. To see it locally:
+[`site/`](site/) is what hiroyukisen.com/kaze serves: one html file, one stylesheet, a few small scripts, no libraries and no build step. It opens on the half hour with the most solar switched off and shows that day in 48 steps: what was made, what was used, and the solar that was turned away. Below it: every day so far as a calendar, a map and a table of the nine areas, the month × hour heatmap, and how far to trust the numbers. Pick an area or a day anywhere and everything follows; the address keeps the view, so a link opens the same one.
+
+| file | written by | when |
+|---|---|---|
+| `site/data/areas.json` | `python -m kaze.publish`, from the day 06 summary and the day 07 ledger | every fetch |
+| `site/data/days/`, `site/data/trust.json` | `python -m kaze.sitedata` (v2): every half hour, one small file per area and month, loaded when needed | every fetch |
+| `site/data/map.json` | `python -m kaze.areamap` (v2), from municipal boundaries (国土数値情報, CC BY 4.0) | once |
+
+`pages.yml` publishes the folder as it is. To see it locally:
 
 ```bash
 python -m http.server -d site 8000   # then open http://localhost:8000
@@ -133,6 +154,12 @@ Week notes in plain words, starting with [`notes/01-when-japan-throws-away-sunsh
 ```bash
 python notes/01-numbers.py --check                                  # has the data moved since the note was written?
 python -m kaze.notes notes/01-when-japan-throws-away-sunshine.md     # is every number in the note traced?
+```
+
+Research notes go deeper into one question. [`notes/r1-anatomy-of-curtailment.md`](notes/r1-anatomy-of-curtailment.md) (v2, drafted by Claude and marked as such) asks when an area curtails, whether it's really rising, how few days hold most of the energy, and what's behind two numbers the ledger couldn't explain. The code is in [`kaze/analysis/`](kaze/analysis/), and the note is checked the same way:
+
+```bash
+python notes/r1-numbers.py --check
 ```
 
 ## kaze.edinet
@@ -159,7 +186,7 @@ for code, filing in state["filings"].items():
 
 ```bash
 pip install -e ".[dev]"
-pytest
+pytest          # about 3 minutes, no network
 ```
 
 ## the company universe (from the first plan)
