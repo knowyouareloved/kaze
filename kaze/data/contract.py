@@ -442,7 +442,7 @@ def write_report(raw: Path | None = None, store: Path | None = None,
     from kaze.data import store as ds
     raw = Path(raw) if raw is not None else ds.RAW
     t0 = time.perf_counter()
-    results = []
+    results: list[tuple[str, ContractReport | None, str | None]] = []
     for area, why in ds.areas(raw, store).items():
         if why is not None:
             results.append((area, None, why))

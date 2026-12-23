@@ -15,8 +15,10 @@ import platform
 import statistics
 import tempfile
 import time
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import TypeVar
 
 import duckdb
 import pandas as pd
@@ -31,8 +33,11 @@ from kaze.grid import parse as gp
 LEDGER = ds.ROOT / "data" / "grid" / "curtailment.json"
 
 
-def _median(fn, n: int = 3) -> tuple[float, object]:
-    times, out = [], None
+T = TypeVar("T")
+
+
+def _median(fn: Callable[[], T], n: int = 3) -> tuple[float, T]:
+    times = []
     for _ in range(n):
         t = time.perf_counter()
         out = fn()

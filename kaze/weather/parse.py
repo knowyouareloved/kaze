@@ -29,6 +29,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from kaze.errors import KazeError
 from kaze.weather import points as wp
 
 JST = "Asia/Tokyo"
@@ -63,7 +64,7 @@ NIGHT_TOL_WM2 = 1.0
 DIFFUSE_TOL_WM2 = 2.0
 
 
-class ParseError(ValueError):
+class ParseError(KazeError, ValueError):
     """A response that isn't the weather kaze asked for."""
 
 
@@ -113,10 +114,15 @@ def _norm_unit(text: str) -> str:
     return unicodedata.normalize("NFKC", str(text)).replace(" ", "")
 
 
+def _not_json(constant: str) -> float:
+    """Python's json also reads NaN and Infinity, which JSON doesn't have."""
+    raise ValueError(f"{constant} isn't a JSON value")
+
+
 def load_json(data: bytes, name: str = "response") -> dict:
     try:
-        raw = json.loads(data.decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError) as e:
+        raw = json.loads(data.decode("utf-8"), parse_constant=_not_json)
+    except ValueError as e:  # UnicodeDecodeError and JSONDecodeError are ValueErrors
         raise ParseError(f"{name}: not JSON ({e})") from None
     if not isinstance(raw, dict):
         raise ParseError(f"{name}: JSON is not an object")
@@ -125,16 +131,63 @@ def load_json(data: bytes, name: str = "response") -> dict:
     return raw
 
 
-def _series(raw: dict, var: str, model: str | None, name: str) -> list:
-    hourly = raw.get("hourly") or {}
+def block(raw: dict, key: str, name: str) -> dict:
+    """`raw[key]` ("hourly" or "hourly_units"), which has to be an object. A
+    missing one is empty: the caller then says which variable it lacks."""
+    value = raw.get(key) or {}
+    if not isinstance(value, dict):
+        raise ParseError(f"{name}: {key} is {type(value).__name__}, expected an object")
+    return value
+
+
+def floats(values: object, hours: int, var: str, name: str) -> list[float]:
+    """One hourly variable -> numbers, null as NaN. Anything else in the list,
+    or a list of another length, is a ParseError: a bad response has to end up
+    in the report of its month, not stop the run that fetched it."""
+    if not isinstance(values, list):
+        raise ParseError(f"{name}: {var} is {type(values).__name__}, expected a list")
+    if len(values) != hours:
+        raise ParseError(f"{name}: {var} has {len(values)} values for {hours} times")
+    out = []
+    for v in values:
+        if v is None:
+            out.append(float("nan"))
+        elif isinstance(v, (int, float)) and not isinstance(v, bool) and abs(v) < 1e300:
+            out.append(float(v))
+        else:
+            raise ParseError(f"{name}: {var} has a value that isn't a number: {str(v)[:40]!r}")
+    return out
+
+
+def hour_labels(hourly: dict, name: str) -> pd.Series:
+    """The response's `time` list as tz-aware JST timestamps."""
+    if "time" not in hourly:
+        raise ParseError(f"{name}: no hourly time")
+    times = hourly["time"]
+    if not isinstance(times, list) or not all(isinstance(t, str) for t in times):
+        raise ParseError(f"{name}: time isn't a list of texts")
+    try:
+        return pd.to_datetime(pd.Series(times, dtype=object), format="%Y-%m-%dT%H:%M").dt.tz_localize(JST)
+    except (ValueError, TypeError) as e:
+        raise ParseError(f"{name}: time isn't ISO 8601 local time ({e})") from None
+
+
+def cell(raw: dict) -> tuple[float, float, float] | None:
+    """The grid cell the server answered for: latitude, longitude, elevation."""
+    lat, lon, elevation = raw.get("latitude"), raw.get("longitude"), raw.get("elevation")
+    if isinstance(lat, (int, float)) and isinstance(lon, (int, float)) and isinstance(elevation, (int, float)):
+        return float(lat), float(lon), float(elevation)
+    return None
+
+
+def _series(hourly: dict, var: str, model: str | None, name: str) -> list:
     for key in (var, f"{var}_{model}" if model else None):
         if key and key in hourly:
             return hourly[key]
     raise ParseError(f"{name}: no hourly {var!r} in the response")
 
 
-def _unit(raw: dict, var: str, model: str | None) -> str | None:
-    units = raw.get("hourly_units") or {}
+def _unit(units: dict, var: str, model: str | None) -> str | None:
     for key in (var, f"{var}_{model}" if model else None):
         if key and key in units:
             return units[key]
@@ -149,32 +202,23 @@ def parse_bytes(data: bytes, area: str, point: str, source_file: str = "",
     name = source_file or "response"
     raw = load_json(data, name)
     model = cfg.get("model")
-    hourly = raw.get("hourly") or {}
-    if "time" not in hourly:
-        raise ParseError(f"{name}: no hourly time")
-    times = hourly["time"]
-    out = {"time": times}
+    hourly, units = block(raw, "hourly", name), block(raw, "hourly_units", name)
+    times = hour_labels(hourly, name)
+    out: dict[str, object] = {"time": times}
     for var, col in COLUMNS.items():
         want = cfg.get("units", {}).get(var)
-        got = _unit(raw, var, model)
+        got = _unit(units, var, model)
         if want is not None and (got is None or _norm_unit(got) != _norm_unit(want)):
             raise ParseError(f"{name}: {var} is in {got!r}, expected {want!r}")
-        vals = _series(raw, var, model, name)
-        if len(vals) != len(times):
-            raise ParseError(f"{name}: {var} has {len(vals)} values for {len(times)} times")
-        out[col] = [float("nan") if v is None else float(v) for v in vals]
+        out[col] = floats(_series(hourly, var, model, name), len(times), var, name)
     off = raw.get("utc_offset_seconds")
     if off != JST_OFFSET_S:
         raise ParseError(f"{name}: utc_offset_seconds is {off!r}, expected {JST_OFFSET_S} (JST)")
     df = pd.DataFrame(out)
-    try:
-        df["time"] = pd.to_datetime(df["time"], format="%Y-%m-%dT%H:%M").dt.tz_localize(JST)
-    except (ValueError, TypeError) as e:
-        raise ParseError(f"{name}: time isn't ISO 8601 local time ({e})") from None
     df["area"] = area
     df["point"] = point
     df["source_file"] = source_file
-    df.attrs["grid"] = (raw.get("latitude"), raw.get("longitude"), raw.get("elevation"))
+    df.attrs["grid"] = cell(raw)
     return df[OBS_COLUMNS]
 
 
@@ -190,16 +234,21 @@ def parse_file(path: str | Path, config: dict | None = None) -> pd.DataFrame:
 def check_month(data: bytes, year: int, month: int, area: str = "", point: str = "",
                 name: str = "", config: dict | None = None) -> Report:
     """Everything a raw month has to be before kaze uses it."""
+    return read_month(data, year, month, area, point, name, config)[0]
+
+
+def read_month(data: bytes, year: int, month: int, area: str = "", point: str = "",
+               name: str = "", config: dict | None = None) -> tuple[Report, pd.DataFrame | None]:
+    """`check_month`'s report together with the table it judged (None when it
+    couldn't be parsed), so loading a month doesn't parse it twice."""
     rep = Report(name or f"{area}/{point}/{month_name(year, month)}")
     try:
         df = parse_bytes(data, area, point, rep.name, config)
     except ParseError as e:
         rep.errors.append(str(e))
-        return rep
+        return rep, None
     rep.rows = len(df)
-    g = df.attrs.get("grid")
-    if g and all(isinstance(x, (int, float)) for x in g):
-        rep.grid = tuple(float(x) for x in g)
+    rep.grid = df.attrs["grid"]
     days = calendar.monthrange(year, month)[1]
     first = pd.Timestamp(year=year, month=month, day=1, tz=JST)
     want = pd.date_range(first, periods=days * 24, freq="h")
@@ -226,14 +275,19 @@ def check_month(data: bytes, year: int, month: int, area: str = "", point: str =
     over = df[df["dhi_wm2"] > df["ghi_wm2"] + DIFFUSE_TOL_WM2]
     if len(over):
         rep.warnings.append(f"{len(over)} hour(s) where diffuse > global, e.g. at {over['time'].iloc[0]}")
-    return rep
+    return rep, df
 
 
 def check_file(path: str | Path, config: dict | None = None) -> Report:
+    return read_file(path, config)[0]
+
+
+def read_file(path: str | Path, config: dict | None = None) -> tuple[Report, pd.DataFrame | None]:
+    """`read_month` for a file under RAW: area, point and month come from its path."""
     path = Path(path)
     y, m = month_of(path)
-    return check_month(path.read_bytes(), y, m, path.parent.parent.name, path.parent.name,
-                       f"{path.parent.parent.name}/{path.parent.name}/{path.name}", config)
+    return read_month(path.read_bytes(), y, m, path.parent.parent.name, path.parent.name,
+                      f"{path.parent.parent.name}/{path.parent.name}/{path.name}", config)
 
 
 # ---------------------------------------------------------------- loading
@@ -259,12 +313,12 @@ def load_observed(area: str | list[str] | None = None, point: str | None = None,
     cfg = config or wp.load_config()
     frames = []
     for p in files(raw, area, point):
-        rep = check_file(p, cfg)
-        if not rep.ok:
+        rep, month = read_file(p, cfg)
+        if month is None or not rep.ok:
             if strict:
                 raise ParseError(rep.text())
             continue
-        frames.append(parse_file(p, cfg))
+        frames.append(month)
     if not frames:
         return pd.DataFrame({c: pd.Series(dtype="float64" if c in VALUE_COLUMNS else "object")
                              for c in OBS_COLUMNS})

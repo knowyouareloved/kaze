@@ -48,12 +48,17 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
-import hashlib
 import json
 import sys
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+
+from kaze import net
+from kaze.files import sha256, write_if_changed
+from kaze.net import REFUSED, USER_AGENT, FetchError  # noqa: F401  (kept importable from here)
+
 
 @dataclass(frozen=True)
 class Area:
@@ -116,22 +121,8 @@ def resolve_areas(arg: str) -> list[str]:
             raise ValueError(f"area {c} ({AREAS[c].name}) has no known file url yet")
     return codes
 
+
 JST = dt.timezone(dt.timedelta(hours=9))
-USER_AGENT = "kaze/0.1 (+https://github.com/knowyouareloved/kaze; open-data research)"
-
-
-class FetchError(RuntimeError):
-    """A download that failed for a reason other than 'not published yet'.
-    `status` is the HTTP status when the server answered, else None."""
-
-    def __init__(self, message: str, status: int | None = None):
-        super().__init__(message)
-        self.status = status
-
-
-# a server that answers these is refusing us, not failing: asking it for every
-# other month of the area in the same run only adds load and can make a block last
-REFUSED = (403, 429)
 
 
 # ---------------------------------------------------------------- months & urls
@@ -181,10 +172,6 @@ def file_url(year: int, month: int, area: str = "09") -> str:
 
 # ---------------------------------------------------------------- change detection
 
-def sha256(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
 def looks_like_csv(data: bytes) -> bool:
     """Guard against an HTML error page served with status 200: a real area
     file is non-empty text with commas and doesn't start with '<'."""
@@ -195,23 +182,6 @@ def looks_like_csv(data: bytes) -> bool:
     if b"<html" in low or b"<!doctype" in low:
         return False
     return b"," in head
-
-
-def write_if_changed(path: Path, data: bytes) -> str:
-    """Write `data` to `path` only if the bytes differ from what's there.
-    Returns 'new', 'changed' or 'unchanged'."""
-    path = Path(path)
-    if path.exists():
-        if path.read_bytes() == data:
-            return "unchanged"
-        status = "changed"
-    else:
-        status = "new"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".part")
-    tmp.write_bytes(data)
-    tmp.replace(path)
-    return status
 
 
 # ---------------------------------------------------------------- fetching
@@ -246,9 +216,9 @@ def fetch_one(session, url: str, timeout: float = 60, check=None) -> bytes | Non
     """GET one file. Returns the bytes, None for 404 (not published yet),
     raises FetchError for anything else."""
     try:
-        resp = session.get(url, timeout=timeout, headers={"User-Agent": USER_AGENT})
-    except Exception as exc:  # network errors from requests or a fake session
-        raise FetchError(f"{url}: {type(exc).__name__}: {exc}") from exc
+        resp = net.client(session, pause=0).get(url, timeout=timeout)
+    except FetchError as exc:
+        raise FetchError(f"{url}: {exc}") from exc
     if resp.status_code == 404:
         return None
     if resp.status_code != 200:
@@ -261,40 +231,45 @@ def fetch_one(session, url: str, timeout: float = 60, check=None) -> bytes | Non
     return data
 
 
+def fetch_files(session, wanted: list[tuple[str, str]], dest: Path,
+                check: Callable[[bytes], bool] | None = None, pause: float = 1.0) -> list[Result]:
+    """Fetch each (name, url) into `dest`, bytes untouched, rewriting only files
+    whose bytes changed. An error doesn't stop the rest; a refusal (403, 429)
+    does: the files after it are errors that say they weren't asked for."""
+    client = net.client(session, pause)
+    refusals: dict[str, str] = {}
+
+    def ask(item: tuple[str, str]) -> Result:
+        name, url = item
+        try:
+            data = fetch_one(client, url, check=check)
+        except FetchError as exc:
+            if exc.status in REFUSED:
+                refusals[name] = f"{name} was refused (HTTP {exc.status}) earlier in this run"
+            return Result(name, url, "error", error=str(exc))
+        if data is None:
+            return Result(name, url, "missing")
+        return Result(name, url, write_if_changed(Path(dest) / name, data), len(data), sha256(data))
+
+    return net.ask_until_refused(
+        wanted, ask,
+        not_asked=lambda item, why: Result(*item, "error", error=f"not asked: {why}"),
+        refusal=lambda r: refusals.get(r.name))
+
+
 def fetch_area(session, dest: Path, area: str = "09",
                start: tuple[int, int] | None = None,
                end: tuple[int, int] | None = None,
                pause: float = 1.0) -> list[Result]:
     """Fetch every monthly file for `area` from start to end into `dest`,
     rewriting only files whose bytes changed. One bad month doesn't stop the rest."""
-    dest = Path(dest)
     start = start or FIRST_MONTH[area]
+    end = end or current_month()
     window = AREAS[area].window if area in AREAS else None
     if window:
         start = max(start, months_before(end, window - 1))
-    end = end or current_month()
-    results = []
-    refused = None
-    for i, (y, m) in enumerate(month_range(start, end)):
-        name, url = file_name(y, m, area), file_url(y, m, area)
-        if refused:
-            results.append(Result(name, url, "error", error=f"not asked: {refused}"))
-            continue
-        if i and pause:
-            time.sleep(pause)
-        try:
-            data = fetch_one(session, url)
-        except FetchError as exc:
-            results.append(Result(name, url, "error", error=str(exc)))
-            if exc.status in REFUSED:
-                refused = f"{name} was refused (HTTP {exc.status}) earlier in this run"
-            continue
-        if data is None:
-            results.append(Result(name, url, "missing"))
-            continue
-        status = write_if_changed(dest / name, data)
-        results.append(Result(name, url, status, len(data), sha256(data)))
-    return results
+    wanted = [(file_name(y, m, area), file_url(y, m, area)) for y, m in month_range(start, end)]
+    return fetch_files(session, wanted, dest, pause=pause)
 
 
 def months_before(month: tuple[int, int], n: int) -> tuple[int, int]:
@@ -311,28 +286,8 @@ def fetch_archives(session, dest: Path, area: str, end_year: int, pause: float =
     first = AREAS[area].archive_first_year
     if first is None:
         return []
-    results = []
-    refused = None
-    for i, year in enumerate(range(first, end_year + 1)):
-        name, url = archive_name(year, area), archive_url(year, area)
-        if refused:
-            results.append(Result(name, url, "error", error=f"not asked: {refused}"))
-            continue
-        if i and pause:
-            time.sleep(pause)
-        try:
-            data = fetch_one(session, url, check=looks_like_zip)
-        except FetchError as exc:
-            results.append(Result(name, url, "error", error=str(exc)))
-            if exc.status in REFUSED:
-                refused = f"{name} was refused (HTTP {exc.status}) earlier in this run"
-            continue
-        if data is None:
-            results.append(Result(name, url, "missing"))
-            continue
-        status = write_if_changed(Path(dest) / name, data)
-        results.append(Result(name, url, status, len(data), sha256(data)))
-    return results
+    wanted = [(archive_name(year, area), archive_url(year, area)) for year in range(first, end_year + 1)]
+    return fetch_files(session, wanted, dest, check=looks_like_zip, pause=pause)
 
 
 def fetch_legacy(session, dest: Path, area: str, refresh: bool = False, pause: float = 1.0,
@@ -537,8 +492,9 @@ def main(argv: list[str] | None = None) -> int:
     end = parse_month(args.end) if args.end else current_month()
     failed = []
     with requests.Session() as session:
+        client = net.Client(session, pause=args.pause)
         for area in areas:
-            if _run_area(session, area, args, end):
+            if _run_area(client, area, args, end):
                 failed.append(area)
     if failed:
         print("failed areas:", ", ".join(f"{c} {AREAS[c].name}" for c in failed))

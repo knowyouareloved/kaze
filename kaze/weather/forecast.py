@@ -34,6 +34,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from kaze.errors import KazeError
 from kaze.weather import parse as wpp
 from kaze.weather import points as wp
 
@@ -47,7 +48,7 @@ Report = wpp.Report
 month_name = wpp.month_name
 
 
-class LeakageError(ValueError):
+class LeakageError(KazeError, ValueError):
     """A forecast row that wasn't known at the issue time was about to be used."""
 
 
@@ -98,21 +99,14 @@ def parse_bytes(data: bytes, area: str, point: str, source_file: str = "",
     name = source_file or "response"
     raw = wpp.load_json(data, name)
     model = cfg.get("model")
-    hourly = raw.get("hourly") or {}
-    units = raw.get("hourly_units") or {}
-    if "time" not in hourly:
-        raise ParseError(f"{name}: no hourly time")
+    hourly, units = wpp.block(raw, "hourly", name), wpp.block(raw, "hourly_units", name)
+    t = wpp.hour_labels(hourly, name)
     off = raw.get("utc_offset_seconds")
     if off != wpp.JST_OFFSET_S:
         raise ParseError(f"{name}: utc_offset_seconds is {off!r}, expected {wpp.JST_OFFSET_S} (JST)")
-    times = hourly["time"]
-    try:
-        t = pd.to_datetime(pd.Series(times), format="%Y-%m-%dT%H:%M").dt.tz_localize(JST)
-    except (ValueError, TypeError) as e:
-        raise ParseError(f"{name}: time isn't ISO 8601 local time ({e})") from None
     frames = []
     for lead in (int(n) for n in cfg["leads"]):
-        out = {"time": t}
+        out: dict[str, object] = {"time": t}
         for var, col in wpp.COLUMNS.items():
             k = _key(hourly, var, lead, model)
             if k is None:
@@ -121,10 +115,7 @@ def parse_bytes(data: bytes, area: str, point: str, source_file: str = "",
             got = units.get(k)
             if want is not None and (got is None or wpp._norm_unit(got) != wpp._norm_unit(want)):
                 raise ParseError(f"{name}: {k} is in {got!r}, expected {want!r}")
-            vals = hourly[k]
-            if len(vals) != len(times):
-                raise ParseError(f"{name}: {k} has {len(vals)} values for {len(times)} times")
-            out[col] = [float("nan") if v is None else float(v) for v in vals]
+            out[col] = wpp.floats(hourly[k], len(t), k, name)
         f = pd.DataFrame(out)
         f["lead_days"] = lead
         f["available_by"] = available_by(f["time"], lead, cfg)
@@ -134,7 +125,7 @@ def parse_bytes(data: bytes, area: str, point: str, source_file: str = "",
     df["point"] = point
     df["model"] = model or ""
     df["source_file"] = source_file
-    df.attrs["grid"] = (raw.get("latitude"), raw.get("longitude"), raw.get("elevation"))
+    df.attrs["grid"] = wpp.cell(raw)
     return df[FC_COLUMNS]
 
 
@@ -154,17 +145,22 @@ def check_month(data: bytes, year: int, month: int, area: str = "", point: str =
     nulls are a warning, because a regional model's runs don't all reach
     2 days ahead, and a missing value stays missing (never filled from
     another lead or from the observed weather)."""
+    return read_month(data, year, month, area, point, name, config)[0]
+
+
+def read_month(data: bytes, year: int, month: int, area: str = "", point: str = "",
+               name: str = "", config: dict | None = None) -> tuple[Report, pd.DataFrame | None]:
+    """`check_month`'s report together with the table it judged (None when it
+    couldn't be parsed), so loading a month doesn't parse it twice."""
     cfg = config or load_config()
     rep = Report(name or f"{area}/{point}/{month_name(year, month)}")
     try:
         df = parse_bytes(data, area, point, rep.name, cfg)
     except ParseError as e:
         rep.errors.append(str(e))
-        return rep
+        return rep, None
     rep.rows = len(df)
-    g = df.attrs.get("grid")
-    if g and all(isinstance(x, (int, float)) for x in g):
-        rep.grid = tuple(float(x) for x in g)
+    rep.grid = df.attrs["grid"]
     days = calendar.monthrange(year, month)[1]
     want = pd.date_range(pd.Timestamp(year=year, month=month, day=1, tz=JST), periods=days * 24, freq="h")
     for lead in (int(n) for n in cfg["leads"]):  # every lead asked for, even one with no rows
@@ -193,13 +189,18 @@ def check_month(data: bytes, year: int, month: int, area: str = "", point: str =
         night = part[part["time"].dt.hour.isin(wpp.NIGHT_LABELS) & (part["ghi_wm2"] > wpp.NIGHT_TOL_WM2)]
         if len(night):
             rep.warnings.append(f"lead {lead}: {len(night)} hour(s) with sunshine between 0:00 and 3:00 JST")
-    return rep
+    return rep, df
 
 
 def check_file(path: str | Path, config: dict | None = None) -> Report:
+    return read_file(path, config)[0]
+
+
+def read_file(path: str | Path, config: dict | None = None) -> tuple[Report, pd.DataFrame | None]:
+    """`read_month` for a file under RAW: area, point and month come from its path."""
     path = Path(path)
     y, m = wpp.month_of(path)
-    return check_month(path.read_bytes(), y, m, path.parent.parent.name, path.parent.name,
+    return read_month(path.read_bytes(), y, m, path.parent.parent.name, path.parent.name,
                        f"{path.parent.parent.name}/{path.parent.name}/{path.name}", config)
 
 
@@ -225,12 +226,12 @@ def load_forecast(area: str | list[str] | None = None, point: str | None = None,
     cfg = config or load_config()
     frames = []
     for p in files(raw, area, point):
-        rep = check_file(p, cfg)
-        if not rep.ok:
+        rep, month = read_file(p, cfg)
+        if month is None or not rep.ok:
             if strict:
                 raise ParseError(rep.text())
             continue
-        frames.append(parse_file(p, cfg))
+        frames.append(month)
     if not frames:
         return empty()
     df = pd.concat(frames, ignore_index=True)
@@ -243,12 +244,20 @@ def load_forecast(area: str | list[str] | None = None, point: str | None = None,
 
 # ---------------------------------------------------------------- the cut-off
 
+def jst_day(day) -> dt.date:
+    """The date `day` stands for, in Japan: a date is itself, a time without a
+    zone is JST, and any other time is first moved to JST (2026-12-20 15:00
+    UTC is already the 21st)."""
+    if isinstance(day, dt.date) and not isinstance(day, dt.datetime):
+        return day
+    return wpp._ts(day).date()
+
+
 def issue_time(day, cfg: dict | None = None) -> pd.Timestamp:
     """kaze's default issue time for a forecast of `day`: the evening before
     (`issue_hour_jst`, JST)."""
     cfg = cfg or load_config()
-    d = pd.Timestamp(day).date() if not isinstance(day, dt.date) else day
-    return pd.Timestamp(dt.datetime.combine(d - dt.timedelta(days=1), dt.time(int(cfg["issue_hour_jst"]))),
+    return pd.Timestamp(dt.datetime.combine(jst_day(day) - dt.timedelta(days=1), dt.time(int(cfg["issue_hour_jst"]))),
                         tz=JST)
 
 
@@ -269,7 +278,8 @@ def assert_known(df: pd.DataFrame, issue) -> None:
     """Raise LeakageError if any row was not known at `issue`. Every model
     input built from forecasts goes through this (day 22's features too)."""
     t = wpp._ts(issue)
-    late = df[df["available_by"] > t]
+    # "not known to be in time", so that a row without a time is late too
+    late = df[~(df["available_by"] <= t)]
     if len(late):
         r = late.iloc[0]
         raise LeakageError(f"{len(late)} forecast row(s) not known at {t}: e.g. {r['point']} {r['time']} "
@@ -278,8 +288,7 @@ def assert_known(df: pd.DataFrame, issue) -> None:
 
 def day_hours(day) -> tuple[pd.Timestamp, pd.Timestamp]:
     """(start, end] of the hour labels that lie inside `day`: D 01:00 … D+1 00:00."""
-    d = pd.Timestamp(day).normalize()
-    d = d.tz_localize(JST) if d.tzinfo is None else d.tz_convert(JST)
+    d = pd.Timestamp(jst_day(day), tz=JST)
     return d, d + pd.Timedelta(days=1)
 
 

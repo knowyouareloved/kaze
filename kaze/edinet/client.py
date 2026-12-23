@@ -10,19 +10,23 @@ import datetime as dt
 import json
 import os
 import re
-import time
 from pathlib import Path
+from typing import cast
 
 import requests
+
+from kaze import files, net
+from kaze.errors import KazeError
 
 BASE = "https://api.edinet-fsa.go.jp/api/v2"
 ANNUAL_REPORT = "120"       # 有価証券報告書
 ANNUAL_REPORT_AMENDED = "130"  # 訂正有価証券報告書
 
-_KEY_RE = re.compile(r"(Subscription-Key=)[^&\s'\"]+", re.I)
+_ANY_FAILURE = frozenset(range(300, 600))
+_KEY_RE = re.compile(r"(Subscription-Key=)[^&\s'\"]+", re.IGNORECASE)
 
 
-class EdinetError(RuntimeError):
+class EdinetError(KazeError, RuntimeError):
     """Any EDINET failure. Messages never contain the API key."""
 
 
@@ -58,30 +62,23 @@ class Edinet:
         self.s = session or requests.Session()
         self.min_interval = min_interval
         self.retries = retries
-        self._last = 0.0
+        # the statuses EDINET may recover from: everything but a wrong request or key
+        retry = net.Retry(attempts=retries, statuses=_ANY_FAILURE - {400, 401, 403, 404})
+        self._client = net.Client(self.s, pause=min_interval, retry=retry, headers={},
+                                  redact=lambda text: redact(text, self.key))
         self.today = today or dt.date.today()
 
     # -- HTTP ---------------------------------------------------------------
     def _get(self, url: str, params: dict) -> requests.Response:
         params = {**params, "Subscription-Key": self.key}
-        err = None
-        for attempt in range(self.retries):
-            wait = self.min_interval - (time.monotonic() - self._last)
-            if wait > 0:
-                time.sleep(wait)
-            try:
-                r = self.s.get(url, params=params, timeout=60)
-                self._last = time.monotonic()
-                if r.status_code == 200:
-                    return r
-                err = f"HTTP {r.status_code}"
-                if r.status_code in (400, 401, 403, 404):
-                    break
-            except requests.RequestException as e:  # network hiccup
-                self._last = time.monotonic()
-                err = repr(e)
-            time.sleep(min(2 ** attempt * 2, 30))
-        raise EdinetError(redact(f"EDINET request failed ({err}): {url}", self.key))
+        try:
+            r = self._client.get(url, timeout=60, params=params)
+        except net.FetchError as e:
+            # `from None`: the original error's text can hold the url with the key in it
+            raise EdinetError(redact(f"EDINET request failed ({e}): {url}", self.key)) from None
+        if r.status_code != 200:
+            raise EdinetError(redact(f"EDINET request failed (HTTP {r.status_code}): {url}", self.key))
+        return cast(requests.Response, r)
 
     def documents(self, date: dt.date) -> list[dict]:
         """All filings submitted on `date`. Days older than 2 days are cached."""
@@ -96,8 +93,7 @@ class Edinet:
             raise EdinetError(redact(f"EDINET list error for {date}: {meta.get('message') or body}", self.key))
         results = body.get("results") or []
         if (self.today - date).days > 2:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(results, ensure_ascii=False), encoding="utf-8")
+            files.write_atomic(path, json.dumps(results, ensure_ascii=False).encode("utf-8"))
         return results
 
     def csv_zip(self, doc_id: str) -> bytes:
@@ -108,8 +104,7 @@ class Edinet:
         r = self._get(f"{BASE}/documents/{doc_id}", {"type": 5})
         if "zip" not in r.headers.get("Content-Type", "zip") and r.content[:2] != b"PK":
             raise EdinetError(redact(f"EDINET returned no zip for {doc_id}: {r.text[:200]}", self.key))
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(r.content)
+        files.write_atomic(path, r.content)
         return r.content
 
 

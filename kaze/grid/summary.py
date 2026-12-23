@@ -127,7 +127,7 @@ def build(raw: Path = RAW, sources: Path = SOURCES, store: Path | None = None) -
     if sources.exists():
         meta = json.loads(sources.read_text(encoding="utf-8"))
         credits = {a: v.get("credit", "") for a, v in meta.get("areas", {}).items()}
-    out = {"definitions": DEFINITIONS, "areas": {}, "skipped": {}}
+    out: dict = {"definitions": DEFINITIONS, "areas": {}, "skipped": {}}
     data.build(raw, store)
     for area, why in data.areas(raw, store).items():
         if why:
@@ -135,7 +135,7 @@ def build(raw: Path = RAW, sources: Path = SOURCES, store: Path | None = None) -
             continue
         df = data.load(area, raw=raw, store=store, refresh=False)
         rep = gp.validate(df)
-        block = {
+        block: dict = {
             "name": AREA_NAMES_EN.get(area, area),
             "credit": credits.get(area, ""),
             "files": int(df["source_file"].nunique()),
