@@ -8,37 +8,36 @@ Every area's tidy half-hour table as Parquet (zstd), one file per raw monthly CS
 
 | area | months | first | last | rows | parquet MB | raw csv MB |
 |---|---:|---|---|---:|---:|---:|
-| 01 | 33 | 2024-04 | 2026-12 | 47,040 | 1.49 | 3.98 |
+| 01 | 33 | 2024-04 | 2026-12 | 47,712 | 1.50 | 4.01 |
 | 02 | 33 | 2024-02 | 2026-10 | 48,192 | 1.78 | 4.19 |
-| 03 | 35 | 2024-02 | 2026-12 | 50,201 | 2.06 | 4.39 |
-| 04 | 2 | 2026-11 | 2026-12 | 2,008 | 0.07 | 0.18 |
-| 05 | 33 | 2024-04 | 2026-12 | 47,321 | 1.31 | 3.57 |
-| 06 | 33 | 2024-04 | 2026-12 | 47,321 | 1.82 | 4.05 |
-| 07 | 33 | 2024-04 | 2026-12 | 47,321 | 1.63 | 3.96 |
-| 08 | 34 | 2024-03 | 2026-12 | 48,809 | 1.34 | 3.68 |
-| 09 | 34 | 2024-03 | 2026-12 | 48,809 | 1.71 | 4.38 |
-| **all** | **270** | | | **387,022** | **13.21** | **32.36** |
+| 03 | 35 | 2024-02 | 2026-12 | 50,711 | 2.07 | 4.43 |
+| 04 | 34 | 2024-03 | 2026-12 | 49,318 | 1.68 | 4.18 |
+| 05 | 33 | 2024-04 | 2026-12 | 47,830 | 1.32 | 3.59 |
+| 06 | 33 | 2024-04 | 2026-12 | 47,830 | 1.83 | 4.09 |
+| 07 | 33 | 2024-04 | 2026-12 | 47,831 | 1.64 | 4.00 |
+| 08 | 34 | 2024-03 | 2026-12 | 49,318 | 1.35 | 3.72 |
+| 09 | 34 | 2024-03 | 2026-12 | 49,318 | 1.72 | 4.45 |
+| **all** | **302** | | | **438,060** | **14.88** | **36.65** |
 
 Parquet is 41% of the raw CSV size.
 
-Not read (not a monthly CSV; history backfill is day 14): `04/eria_jukyu_2023.zip`, `04/eria_jukyu_2024.zip`, `04/eria_jukyu_2025.zip`, `04/eria_jukyu_2026.zip`.
-
 ## how long things take
 
-Measured 2026-12-13 17:54 UTC on Linux x86_64, 2 cpus, python 3.13.18, pandas 3.0.5, duckdb 2.0.1, pyarrow 26.0.1. Median of three runs; timings move between runs and machines, sizes don't.
+Measured 2026-12-23 05:41 UTC on Linux x86_64, 2 cpus, python 3.13.18, pandas 3.1.2, duckdb 2.0.1, pyarrow 27.0.0. Median of three runs; timings move between runs and machines, sizes don't.
 
 | what | seconds | result |
 |---|---:|---|
-| cold build: parse every raw csv, write every partition | 7.724 | 270 written |
-| refresh, nothing changed (read manifests, compare checksums) | 0.008 | 0 written, 270 unchanged |
-| refresh, one month changed (one partition deleted, then refreshed) | 0.034 | 1 written: area=09/year=2026/month=12 |
-| day 06/07 way: parse every raw csv with pandas, no store | 5.541 | 9 areas |
-| `load()` all areas from the store | 0.735 | 387,022 rows |
-| `load("09")` one area | 0.140 | 48,809 rows |
-| `load("09", "2026-05-01", "2026-06-01")` one month | 0.049 | 1,488 rows |
-| ledger by area × fiscal year, one DuckDB query | 0.210 | 29 rows |
-| ledger by area × fiscal year, pandas on the loaded table | 3.489 | day 07's code; also builds by-month, by-hour and peak times, so not like for like |
+| cold build: parse every raw csv, write every partition | 4.053 | 302 written |
+| refresh, nothing changed (read manifests, compare checksums) | 0.022 | 0 written, 302 unchanged |
+| refresh, one month changed (one partition deleted, then refreshed) | 0.038 | 1 written: area=09/year=2026/month=12 |
+| day 06/07 way: parse every raw csv with pandas, no store | 3.055 | 9 areas |
+| `load()` all areas from the store (contract off) | 0.433 | 438,060 rows |
+| `load("09")` one area (contract off) | 0.074 | 49,318 rows |
+| `load("09", "2026-05-01", "2026-06-01")` one month (contract off) | 0.026 | 1,488 rows |
+| data contract on every loaded row (day 09; `load()` runs it by default) | 0.460 | 0 rules broken, 15 warnings |
+| ledger by area × fiscal year, one DuckDB query | 0.160 | 32 rows |
+| ledger by area × fiscal year, pandas on the loaded table | 1.105 | day 07's code; also builds by-month, by-hour and peak times, so not like for like |
 
 ## check: the SQL ledger vs day 07's ledger
 
-`kaze.data.sql.LEDGER_SQL` (one query, all areas) against `data/grid/curtailment.json` (pandas, area by area): 29 of 29 area × fiscal-year rows compared, largest energy difference 0 MWh after rounding, largest rate difference 4.9e-06 (the JSON rounds rates to 5 places), 0 mismatched day or hour counts.
+`kaze.data.sql.LEDGER_SQL` (one query, all areas) against `data/grid/curtailment.json` (pandas, area by area): 32 of 32 area × fiscal-year rows compared, largest energy difference 0 MWh after rounding, largest rate difference 4.9e-06 (the JSON rounds rates to 5 places), 0 mismatched day or hour counts.
