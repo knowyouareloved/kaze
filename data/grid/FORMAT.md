@@ -75,6 +75,12 @@ warning; the operator replaces provisional months with final ones later.
   Kyushu's solar in the period). both months are provisional. cause unknown, kept as published.
   no other area changed on that date. Hokkaido, Hokuriku and Chugoku also have
   occasional night values, but of 10 MW at most.
+  **correction (v2, 2026-12-23):** Chubu did change on that date. since 2026-11-01 it has 2 to
+  30 MW of solar every night around 04:00–06:00 and 17:30–19:00, with the sun more than 6° below
+  the horizon. it arrived in a correction: the zip packed on 2026-12-02 has 0 there, the csv
+  downloaded on 2026-12-11 (JST) has the same energy moved from `その他` to solar. cause
+  unknown there too. Hokkaido's largest night value is 16 MW, not 10. `python -m kaze.data.anomaly`
+  lists every such run ([`QUALITY.md`](../QUALITY.md)).
 - the newest day of the current month is partial (the operator publishes
   through the day); the validator accepts a partial newest day only on a
   provisional file.
@@ -194,6 +200,11 @@ Only Tokyo's is fetched and read so far, by `kaze/grid/legacy.py`:
   split into fake half hours. `kaze.data.load_hourly()` joins them with the
   30-minute data averaged into hours; where both exist (Tokyo: 2024-02 and
   2024-03), the 30-minute data wins and the two are compared in BACKFILL.md.
+- (v2) three more areas' older files are read too, since their real first rows were seen on
+  the operators' sites on 2026-12-23: Hokkaido (quarterly `sup_dem_results_YYYY_Nq.csv`), Kansai
+  (yearly `area_jyukyu_jisseki_YYYY.csv`) and Kyushu (quarterly `area_jyukyu_jisseki_YYYY_NQ.csv`).
+  the two layouts, with example rows, are at the top of `kaze/grid/legacy_formats.py`. Kansai's and
+  Kyushu's have no 合計 column, so `supply_total_mw` is computed there from the parts.
 - not seen yet: a real file. The build machine can't download it; the fetch
   workflow does, once per file, and the first run shows whether the reader
   agrees with it (run summary, "parse + validate").
