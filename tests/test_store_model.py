@@ -312,6 +312,22 @@ def test_found_an_old_chubu_csv_no_longer_hides_the_newer_zip(tmp_path):
     pd.testing.assert_frame_equal(df, ds.gp.parse_dir(raw / "04"))   # the reader without a store agrees
 
 
+def test_found_the_state_file_names_where_the_bytes_are_now(tmp_path):
+    """The csv of a month arrives with the same bytes as the zip's copy: the
+    partition is right, but the state file went on naming the zip as its source."""
+    raw, store = tmp_path / "raw", tmp_path / "store"
+    (raw / "04").mkdir(parents=True)
+    body = month_bytes(2098, 12, 1, "start")
+    with zipfile.ZipFile(raw / "04" / "eria_jukyu_2098.zip", "w") as z:
+        z.writestr("eria_jukyu_209812_04.csv", body)
+    source = lambda: ds.load_state(store)["partitions"]["area=04/year=2098/month=12"]["source_file"]
+    ds.build(raw, store)
+    assert source() == "eria_jukyu_2098.zip:eria_jukyu_209812_04.csv"
+    write_raw(raw, "04", 2098, 12, body)
+    assert ds.build(raw, store).written == []
+    assert source() == "eria_jukyu_209812_04.csv"
+
+
 # ---------------------------------------------------------------- real processes
 
 def command(raw: Path, store: Path) -> list[str]:
