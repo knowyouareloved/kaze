@@ -162,6 +162,29 @@
       <li>every area starts in february to april 2024, when the operators switched to 30-minute files. chubu's older months come out of its yearly zips. older hourly files are being added area by area (<a href="https://github.com/knowyouareloved/kaze/blob/main/data/grid/BACKFILL.md">what's in so far</a>). okinawa is missing: its server refuses the download.</li>
     </ul>
   </section>
+
+  <!-- the numbers here come from notes/r1-numbers.json, and tests/test_site.py checks that they still match -->
+  <section aria-labelledby="h-continued" id="continued">
+    <h2 id="h-continued">to be continued</h2>
+    <p class="headline">the research goes on. three questions are still open, and the forecast comes next.</p>
+    <ul class="open">
+      <li>
+        <h3>what is the solar after dark?</h3>
+        <p>kyushu and chubu have reported a little since 1 november 2026. there's a test coming for kyushu: if a clean-up step is only late, its november nights go back to exactly 0 once the month is marked final. if they stay, that points to a change in what counts as solar.</p>
+      </li>
+      <li>
+        <h3>why don't hokuriku's numbers match?</h3>
+        <p>its half-hourly file adds up to 21.9 GWh switched off in fiscal 2024. the government says 16.5. the whole gap sits in april to july; from august on, the two are almost the same. an adding-up mistake in kaze, other days being counted and one constant factor are ruled out.</p>
+      </li>
+      <li>
+        <h3>is kyushu's rise a trend?</h3>
+        <p>from april to november it switched off 3.8% of its sun and wind in 2024, 5.5% in 2025 and 9.1% in 2026. but may alone makes up 89% of the last jump, and three years are too few to tell a trend from one bad spring.</p>
+      </li>
+    </ul>
+    <h3>next: tomorrow's sun</h3>
+    <p>so far this page only looks back. the plan for january 2027 is to look one day ahead: every evening, how much solar each area will make tomorrow and how likely it is that some gets switched off, with the uncertainty shown. each forecast stays up unedited and gets scored against what really happened. if the models can't beat a simple guess, that gets written up too.</p>
+    <p class="links"><a href="https://github.com/knowyouareloved/kaze/blob/main/notes/r1-anatomy-of-curtailment.md">the research note</a> <a href="https://github.com/knowyouareloved/kaze/blob/main/ROADMAP.md">the roadmap</a> <a href="https://github.com/knowyouareloved/kaze">the code</a></p>
+  </section>
 </main>
 
 <footer>
