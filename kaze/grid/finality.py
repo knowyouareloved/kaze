@@ -26,8 +26,10 @@ Definitions
   A month that exists only in a zip has been looked at once, so it says nothing
   about finality and isn't counted as "unchanged".
 - **age k**: JST days between the slot's date and the look, D+k.
-- **age group, next H days**: the values we looked at when they were, say, 3 or 4
-  days old, from the first look at that age. The event is the first later look with another
+- **age group, next H days**: the values we looked at when they were, say, 15 to 30
+  days old. Each age in the group is its own start ("it's day 15, what happens in the next
+  week?", "it's day 16, ..."), and the group pools them. Starting only once per group would miss a
+  correction of day 33 for a value first seen on day 20. The event is the first later look with another
   number. All we know is that it happened between two looks (**interval
   censoring**), so it's spread evenly over that gap: of a change somewhere in a
   9-day gap, 7/9 counts as "within 7 days". Dating it at the later look instead
@@ -71,10 +73,9 @@ MATERIAL_SHARE = 0.01
 MATERIAL_MW = 2.0
 HORIZON = 7              # days ahead the report asks about
 STEPS_PER_DAY = 4        # time after the start look is counted in steps of 6 hours
-# age groups, first and last day. a day enters a group with its first look in it, so every
-# watched day after D+2 counts somewhere, whatever its age was when the operator's zip was packed
+# age groups, first and last day
 STARTS = {"D+0": (0, 0), "D+1": (1, 1), "D+2": (2, 2), "D+3 to 4": (3, 4), "D+5 to 7": (5, 7),
-          "D+8 to 14": (8, 14), "D+15 to 30": (15, 30)}
+          "D+8 to 14": (8, 14), "D+15 to 30": (15, 30), "D+31 to 60": (31, 60)}
 FINAL_BELOW = 0.01       # "final": less than a 1% chance of a material change in the next HORIZON days
 MIN_DAYS = 5             # fewer days than this behind an estimate: printed in brackets, never used for a rule
 BOOTSTRAP = 500
@@ -118,13 +119,16 @@ def paths(versions: list[gr.Version], looks: list[tuple[pd.Timestamp, int]],
 
 # ---------------------------------------------------------------- estimating
 
-def tally(ages: np.ndarray, values: np.ndarray, start: tuple[int, int], tol: float = 0.0) -> list[tuple[int, int, int, int]]:
-    """Follow the values of one day and column from the first look at an age in `start`:
+Tally = list[tuple[int, int, int, int]]
+
+
+def tally(ages: np.ndarray, values: np.ndarray, start: int, tol: float = 0.0) -> Tally:
+    """Follow the values of one day and column from the first look at age `start`:
     a list of (from step, to step, still at risk, changed in between), one per later
     look, in steps of 1/STEPS_PER_DAY days after the start look.
     `values` is slots × looks; `ages` is each look's age in days, with a fraction.
     [] without a look at that age."""
-    at = np.flatnonzero((np.floor(ages) >= start[0]) & (np.floor(ages) <= start[1]))
+    at = np.flatnonzero(np.floor(ages) == start)
     if not len(at):
         return []
     i = int(at[0])
@@ -144,20 +148,27 @@ def tally(ages: np.ndarray, values: np.ndarray, start: tuple[int, int], tol: flo
     return out
 
 
-def _steps(tallies: list[list[tuple[int, int, int, int]]], horizon: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def follow(ages: np.ndarray, values: np.ndarray, group: tuple[int, int], tol: float = 0.0) -> list[Tally]:
+    """One day's tallies, one for every age in `group` it was looked at."""
+    starts = sorted({int(a) for a in np.floor(ages) if group[0] <= a <= group[1]})
+    return [t for k in starts if (t := tally(ages, values, k, tol))]
+
+
+def _steps(days: list[list[Tally]], horizon: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Per day (row) and time step (column): values at risk and changes, plus whether
     the day was watched to the end of the horizon."""
     end = horizon * STEPS_PER_DAY
-    at_risk, hits = np.zeros((len(tallies), end)), np.zeros((len(tallies), end))
-    reached = np.zeros(len(tallies), dtype=bool)
-    for i, t in enumerate(tallies):
-        for lo, hi, n, d in t:
-            for b in range(lo, min(hi, end)):
-                at_risk[i, b] += n - d * (b - lo) / (hi - lo)  # those that changed earlier in the gap are gone
-                hits[i, b] += d / (hi - lo)
-            if hi >= end:
-                reached[i] = True
-                break
+    at_risk, hits = np.zeros((len(days), end)), np.zeros((len(days), end))
+    reached = np.zeros(len(days), dtype=bool)
+    for i, starts in enumerate(days):
+        for t in starts:
+            for lo, hi, n, d in t:
+                for b in range(lo, min(hi, end)):
+                    at_risk[i, b] += n - d * (b - lo) / (hi - lo)  # those that changed earlier in the gap are gone
+                    hits[i, b] += d / (hi - lo)
+                if hi >= end:
+                    reached[i] = True
+                    break
     return at_risk, hits, reached
 
 
@@ -167,21 +178,21 @@ def _km(at_risk: np.ndarray, hits: np.ndarray) -> np.ndarray:
     return np.prod(1 - share, axis=-1)
 
 
-def survival(tallies: list[list[tuple[int, int, int, int]]], horizon: int) -> float | None:
+def survival(days: list[list[Tally]], horizon: int) -> float | None:
     """P(no change within `horizon` days of the start look), pooling days (each a
-    `tally`). None if nothing was watched that long."""
-    at_risk, hits, reached = _steps(tallies, horizon)
+    `follow`). None if nothing was watched that long."""
+    at_risk, hits, reached = _steps(days, horizon)
     return float(_km(at_risk.sum(axis=0), hits.sum(axis=0))) if reached.any() else None
 
 
-def estimate(tallies: list[list], horizon: int, rng: np.random.Generator) -> dict | None:
+def estimate(watched: list[list[Tally]], horizon: int, rng: np.random.Generator) -> dict | None:
     """The chance of a change in the next `horizon` days, with a 95% interval over days."""
-    used = [t for t in tallies if t]
+    used = [starts for starts in watched if starts]
     s = survival(used, horizon)
     if s is None:
         return None
     days = len(used)
-    changed = sum(any(d and lo < horizon * STEPS_PER_DAY for lo, _, _, d in t) for t in used)
+    changed = sum(any(d and lo < horizon * STEPS_PER_DAY for t in starts for lo, _, _, d in t) for starts in used)
     if changed == 0:
         lo, hi = 0.0, 1 - 0.05 ** (1 / days)
     else:
@@ -215,6 +226,36 @@ def poisson_upper(events: int, exposure: float) -> float:
     return hi / exposure
 
 
+def closed_month_corrections(hist: dict, raw: Path = gr.RAW) -> list[dict]:
+    """Every change to a month after it was over, with what it did to the month's switched-off energy.
+
+    The age curves speak about single values. This is the same news month by month, because
+    operators seem to go back over a whole month at once some weeks after its end."""
+    out = []
+    for (area, name), vs in sorted(hist.items()):
+        month_end = pd.Period("{}-{:02d}".format(*gr.month_of(name)), "M").end_time.date()
+        for a, b in zip(vs, vs[1:]):
+            told, before = b.packed_at or b.seen_at, a.packed_at or a.seen_at
+            if gr._jst_day(before) <= month_end:
+                continue  # the older copy was still filling in
+            # the old numbers were still there at the area's last look before the new ones
+            before = max([before, *(t for t in looks_of(area, hist) if t < told)])
+            old, new = gr.read_version(a, raw), gr.read_version(b, raw)
+            diff = gr.compare(old, new)
+            diff = diff[diff["kind"] == "changed"]
+            if diff.empty:
+                continue
+            top = diff.loc[diff["delta"].abs().idxmax()]
+            cut = [round(float(t[["solar_curtailed_mw", "wind_curtailed_mw"]].fillna(0).to_numpy().sum()) / 2, 1)
+                   for t in (old, new)]
+            out.append({"area": area, "file": name, "after": before.isoformat(), "by": told.isoformat(),
+                        "days_after_month_end": [(gr._jst_day(before) - month_end).days, (gr._jst_day(told) - month_end).days],
+                        "slots": len(new), "slots_changed": int(diff["start"].nunique()),
+                        "columns_changed": int(diff["column"].nunique()), "max_abs_mw": round(abs(float(top["delta"])), 1),
+                        "max_column": top["column"], "curtailed_mwh_before": cut[0], "curtailed_mwh_after": cut[1]})
+    return out
+
+
 def _final_from(ages: dict) -> dict:
     """The first age group from which the estimate stays below FINAL_BELOW, and the first
     from which even its upper limit does, as days (None: not shown yet)."""
@@ -237,7 +278,7 @@ def build(raw: Path = gr.RAW, seen_at=None, seed: int = 0) -> dict:
     gives the same file."""
     hist = gr.history(raw, seen_at)
     rng = np.random.default_rng(seed)
-    cells: dict[tuple[str, str, str, str], list[list]] = defaultdict(list)
+    cells: dict[tuple[str, str, str, str], list[list[Tally]]] = defaultdict(list)
     sizes: dict[tuple[str, str], list[tuple[float, int]]] = defaultdict(list)
     levels: dict[tuple[str, str], float] = {}
     old: dict = {"files": 0, "file_days": 0, "files_changed": 0, "zip_only_files": 0, "changed": []}
@@ -284,8 +325,8 @@ def build(raw: Path = gr.RAW, seen_at=None, seed: int = 0) -> dict:
                     rows, cols = np.nonzero(step > 0)
                 sizes[(area, col)] += [(float(step[r, c]), int(ages[c + 1])) for r, c in zip(rows, cols)]
                 for k, days in STARTS.items():
-                    cells[(area, col, k, "any")].append(tally(ages, vals, days))
-                    cells[(area, col, k, "material")].append(tally(ages, vals, days, _tolerance(levels[(area, col)])))
+                    cells[(area, col, k, "any")].append(follow(ages, vals, days))
+                    cells[(area, col, k, "material")].append(follow(ages, vals, days, _tolerance(levels[(area, col)])))
 
     for area, info in areas.items():
         info["columns"] = {}
@@ -316,7 +357,7 @@ def build(raw: Path = gr.RAW, seen_at=None, seed: int = 0) -> dict:
     return {"horizon_days": HORIZON, "final_below": FINAL_BELOW, "material_share": MATERIAL_SHARE,
             "material_mw": MATERIAL_MW, "settle_days": gr.SETTLE_DAYS,
             "last_look": max(v.seen_at for vs in hist.values() for v in vs).isoformat(),
-            "pooled": pooled, "areas": areas, "older_files": old}
+            "pooled": pooled, "areas": areas, "closed_months": closed_month_corrections(hist, raw), "older_files": old}
 
 
 def _pct(x: float) -> str:
@@ -390,6 +431,22 @@ def report_md(rep: dict) -> str:
                      f"{g['p50']:g} / {g['p90']:g} / {g['max']:g} |")
     if quiet:
         L += ["", f"nothing changed, or nothing could be watched twice, in: {', '.join(quiet)}."]
+    L += ["", "## months corrected after they were over", ""]
+    if rep["closed_months"]:
+        L += ["the operator went back over a month that had already ended. *when*: days after the month's end, between the "
+              "last look with the old numbers and the first with the new ones. *switched off*: the month's solar and wind "
+              "curtailment before and after, which is what the ledger adds up. a correction like this hits hundreds of half "
+              "hours at once, so here months are the pieces of evidence, not days, and the intervals above are too narrow "
+              "for ages past the end of the month.", "",
+              "| area | month's file | when | half hours changed | columns | largest change | switched off, MWh |",
+              "|---|---|---|---:|---:|---|---|"]
+        for m in rep["closed_months"]:
+            a, b = m["days_after_month_end"]
+            L.append(f"| {m['area']} {areas[m['area']]['name']} | {m['file']} | {a} to {b} days | {m['slots_changed']:,} of "
+                     f"{m['slots']:,} | {m['columns_changed']} | {m['max_abs_mw']:g} MW `{m['max_column']}` | "
+                     f"{m['curtailed_mwh_before']:,.0f} → {m['curtailed_mwh_after']:,.0f} |")
+    else:
+        L.append("none so far.")
     L += ["", "## older months", "",
           f"{old['files']:,} monthly files were already {OLD_DAYS} or more days past their month's end when we first "
           f"looked. together they've been watched for {old['file_days']:,} file-days, and {old['files_changed']} changed"

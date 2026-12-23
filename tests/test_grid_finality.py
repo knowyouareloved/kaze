@@ -19,42 +19,46 @@ def test_tally_follows_values_until_they_first_change():
     ages = np.array([0.5, 1.5, 2.5])
     v = np.array([[10, 10, 10], [10, 12, 12], [10, 10, 14], [np.nan, 10, 10], [10, np.nan, 11]], float)
     # 4 have a number at the start; one disappears before the second look and is no longer watched
-    assert gf.tally(ages, v, (0, 0)) == [(0, 4, 3, 1), (4, 8, 2, 1)]
-    assert gf.tally(ages, v, (0, 0), tol=2) == [(0, 4, 3, 0), (4, 8, 3, 1)]
-    assert gf.tally(ages, v, (3, 4)) == []
+    assert gf.tally(ages, v, 0) == [(0, 4, 3, 1), (4, 8, 2, 1)]
+    assert gf.tally(ages, v, 0, tol=2) == [(0, 4, 3, 0), (4, 8, 3, 1)]
+    assert gf.tally(ages, v, 3) == [] and gf.follow(ages, v, (3, 4)) == []
 
 
-def test_tally_starts_at_the_first_look_in_the_age_group():
-    ages = np.array([3.9, 4.2, 5.0])
-    v = np.array([[1, 2, 2]], float)
-    assert gf.tally(ages, v, (3, 4))[0][3] == 1  # from 3.9 it changed, from 4.2 it didn't
+def test_every_age_in_a_group_is_its_own_start():
+    """first seen on day 20, corrected on day 33: a start on day 20 alone would call it unchanged for 7 days"""
+    ages = np.arange(20.0, 41.0)
+    v = np.where(ages < 33, 5.0, 9.0)[None, :]
+    assert gf.survival([[gf.tally(ages, v, 20)]], 7) == 1
+    starts = gf.follow(ages, v, (15, 30))
+    assert len(starts) == 11 and gf.survival([starts], 7) < 1
+    assert gf.estimate([starts], 7, np.random.default_rng(0))["days"] == 1  # still one day of evidence
 
 
 def test_two_looks_minutes_apart_are_still_two_looks():
-    t = gf.tally(np.array([1.0, 1.01, 2.01]), np.array([[1, 2, 2], [1, 1, 3]], float), (1, 1))
+    t = gf.tally(np.array([1.0, 1.01, 2.01]), np.array([[1, 2, 2], [1, 1, 3]], float), 1)
     assert t == [(0, 1, 2, 1), (1, 4, 1, 1)]
 
 
 def test_survival_is_the_example_in_the_module_doc():
     """100 values, 10 change on the first day; only 50 of the 90 left are watched on, 5 change"""
-    days = [[(0, 4, 55, 5), (4, 8, 50, 5)], [(0, 4, 45, 5)]]
+    days = [[[(0, 4, 55, 5), (4, 8, 50, 5)]], [[(0, 4, 45, 5)]]]
     assert gf.survival(days, 2) == pytest.approx(0.9 * 0.9)
 
 
 def test_a_change_in_a_long_gap_counts_for_the_part_inside_the_horizon():
     """1 of 10 changed somewhere in a 9-day gap: 7/9 of it falls in the first 7 days"""
-    gap = [[(0, 9 * gf.STEPS_PER_DAY, 10, 1)]]
+    gap = [[[(0, 9 * gf.STEPS_PER_DAY, 10, 1)]]]
     assert gf.survival(gap, 7) == pytest.approx(1 - 0.1 * 7 / 9)
     assert gf.survival(gap, 9) == pytest.approx(0.9)
 
 
 def test_nothing_watched_long_enough_gives_no_number():
-    assert gf.survival([[(0, 8, 48, 3)]], 7) is None
-    assert gf.estimate([[], [(0, 8, 48, 3)]], 7, np.random.default_rng(0)) is None
+    assert gf.survival([[[(0, 8, 48, 3)]]], 7) is None
+    assert gf.estimate([[], [[(0, 8, 48, 3)]]], 7, np.random.default_rng(0)) is None
 
 
 def test_no_change_seen_gives_the_rule_of_three_over_days_not_half_hours():
-    watched = [[(0, 28, 48, 0)]] * 30
+    watched = [[[(0, 28, 48, 0)]]] * 30
     e = gf.estimate(watched, 7, np.random.default_rng(0))
     assert (e["p"], e["low"], e["days"], e["days_changed"]) == (0, 0, 30, 0)
     assert e["high"] == pytest.approx(3 / 30, abs=0.006)  # 48 half hours a day don't make it 1440 pieces of evidence
@@ -69,7 +73,7 @@ def test_censoring_is_handled_where_a_simple_share_is_wrong():
         looks = int(rng.integers(1, 13))
         change_day = rng.geometric(hazard, 48)
         v = np.column_stack([(change_day <= d) * 1.0 for d in range(looks + 1)])
-        tallies.append(gf.tally(np.arange(looks + 1.0), v, (0, 0)))
+        tallies.append([gf.tally(np.arange(looks + 1.0), v, 0)])
         first_week = v[:, min(looks, 7)]
         seen, total = seen + first_week.sum(), total + 48
     truth = 1 - (1 - hazard) ** 7
@@ -81,7 +85,7 @@ def test_the_interval_covers_the_truth_about_as_often_as_it_says():
     """days that change as a whole (all 48 half hours or none), true chance 20%"""
     rng, hits = np.random.default_rng(2), 0
     for _ in range(120):
-        days = [[(0, 28, 48, 48 * int(rng.random() < 0.2))] for _ in range(60)]
+        days = [[[(0, 28, 48, 48 * int(rng.random() < 0.2))]] for _ in range(60)]
         e = gf.estimate(days, 7, rng)
         hits += e["low"] <= 0.2 <= e["high"]
     assert hits / 120 >= 0.88
@@ -138,6 +142,25 @@ def test_a_day_without_new_bytes_is_not_a_look(raw):  # noqa: F811
     put(raw, make_csv(days=3), "eria_jukyu_209901_08.csv", "08")
     commit(raw, "2099-01-20T00:00:00+00:00")
     assert len(gf.looks_of("09", gr.history(raw))) == 3
+
+
+def test_a_closed_month_that_is_corrected_shows_its_new_total(raw):  # noqa: F811
+    """january is over; on 20 february every hydro value and one curtailment value change"""
+    def cut(mw, hydro=0):
+        def tweak(row, d, s):
+            row["太陽光出力制御量"] = str(mw if (d, s) == (5, 24) else 0)
+            row["水力"], row["合計"], row["エリア需要"] = (str(int(row[c]) + hydro) for c in ("水力", "合計", "エリア需要"))
+        return tweak
+    put(raw, make_csv(days=31, final=False, tweak=cut(40)))
+    commit(raw, "2099-02-03T00:00:00+00:00")
+    assert gf.build(raw)["closed_months"] == []  # the month's own growth isn't a correction
+    put(raw, make_csv(days=31, final=False, tweak=cut(100, hydro=2)))
+    commit(raw, "2099-02-20T00:00:00+00:00")
+    rep = gf.build(raw)
+    m, = rep["closed_months"]
+    assert (m["days_after_month_end"], m["slots_changed"], m["slots"]) == ([3, 20], 31 * 48, 31 * 48)
+    assert (m["curtailed_mwh_before"], m["curtailed_mwh_after"], m["max_column"]) == (20, 50, "solar_curtailed_mw")
+    assert "| 3 to 20 days | 1,488 of 1,488 |" in gf.report_md(rep) and "20 → 50" in gf.report_md(rep)
 
 
 def test_main_writes_the_three_files(raw, tmp_path, capsys):  # noqa: F811
