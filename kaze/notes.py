@@ -36,17 +36,21 @@ _MARKUP = [
     r"<!--.*?-->",                                       # html comments
     r"[_*]",                                             # emphasis, so _2026_ is a word on its own
 ]
+_YEAR = r"(?:19|20)\d{2}"                                 # so "1200-50" isn't a month
+_MONTH = r"(?:0[1-9]|1[0-2])"
+# "of 40 plants 17 may be switched off": a number and a verb, not a date
+_NOT_A_VERB = r"(?! (?:be|have|not|also|still|well|never|only|need|come|go|become|change|fall|rise)\b)"
 # order matters: longer patterns first, so "17 may 2026" goes before "2026"
 _IGNORE = [
-    r"\b\d{4}-\d{2}-\d{2}\b",                            # iso dates
-    r"\b\d{4}-\d{2}\b",                                  # iso months
-    rf"\b\d{{1,2}} (?:{MONTHS})(?: \d{{4}})?\b",         # 17 may 2026
+    rf"\b{_YEAR}-{_MONTH}-\d{{2}}\b",                     # iso dates
+    rf"\b{_YEAR}-{_MONTH}\b",                            # iso months
+    rf"\b\d{{1,2}} (?:{MONTHS})(?: \d{{4}})?\b{_NOT_A_VERB}",  # 17 may 2026
     rf"\b(?:{MONTHS}) \d{{4}}\b",                        # may 2026
     r"\b(?:fiscal |FY)\d{4}\b",                          # fiscal 2024, FY2024
     r"\b\d{1,2}:\d{2}\b",                                # 10:30
     r"\bdays? \d{1,2}(?:\s*[–-]\s*\d{1,2})?\b",          # day 14, days 01–12
     r"\bweek note \d{1,2}\b",                            # week note 01
-    r"\b(?:19|20)\d{2}\b",                               # a year on its own
+    rf"(?<!\d\.)\b{_YEAR}\b(?!\.\d)",                  # a year on its own
 ]
 _NUMBER = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?%?")
 
