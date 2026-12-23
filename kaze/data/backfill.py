@@ -45,6 +45,17 @@ def _span(base: Path, area: str) -> tuple[str, str] | None:
     return f"{months[0][0]}-{months[0][1]:02d}", f"{months[-1][0]}-{months[-1][1]:02d}"
 
 
+def missing_months(store: Path, area: str) -> list[str]:
+    """Months ("YYYY-MM") with neither half-hour nor hourly rows, between the first and the last that have some."""
+    have = set()
+    for base in (store, store / ds.HOURLY):
+        have |= {int(p.parent.parent.name[5:]) * 12 + int(p.parent.name[6:]) - 1
+                 for p in base.glob(f"area={area}/year=*/month=*/{ds.PART}")}
+    if not have:
+        return []
+    return [f"{m // 12}-{m % 12 + 1:02d}" for m in range(min(have), max(have)) if m not in have]
+
+
 def collect(raw: Path = ds.RAW, store: Path | None = None, sources: Path = SOURCES) -> dict:
     raw = Path(raw)
     store = Path(store) if store is not None else ds.store_for(raw)
@@ -54,6 +65,7 @@ def collect(raw: Path = ds.RAW, store: Path | None = None, sources: Path = SOURC
     src = json.loads(Path(sources).read_text(encoding="utf-8"))["areas"] if Path(sources).exists() else {}
     zipped = {k: p["source_file"] for k, p in state.get("partitions", {}).items() if ".zip:" in p["source_file"]}
     areas = sorted(set(NAMES) | {a for a, _ in half} | {a for a, _ in hourly})
+    from kaze.grid import legacy
     per_area = []
     for a in areas:
         h = src.get(a, {}).get("history", {})
@@ -66,6 +78,9 @@ def collect(raw: Path = ds.RAW, store: Path | None = None, sources: Path = SOURC
             "history_status": h.get("status", "unknown"),
             "history_what": h.get("what", ""),
             "todo": h.get("todo", ""),
+            "older_files": len(legacy.SOURCES[a].files()) if a in legacy.SOURCES else len(h.get("file_urls") or []),
+            "older_read": sum(1 for k in state.get("hourly", {}) if k.startswith(f"{a}/")),
+            "missing_months": missing_months(store, a),
         })
     overlap = {}
     for a in sorted({a for a, _ in hourly}):
@@ -108,15 +123,22 @@ def markdown(c: dict) -> str:
     L += ["", "`h` marks hourly rows. totals: "
           f"{sum(c['half'].values()):,} half-hour rows, {sum(c['hourly'].values()):,} hourly rows.", "",
           "## where each area's history starts, and what isn't read", "",
-          "| area | half-hour | hourly | from yearly zips | older files | what's known |",
-          "|---|---|---|---:|---|---|"]
+          "| area | half-hour | hourly | from yearly zips | older files | read / listed | what's known |",
+          "|---|---|---|---:|---|---:|---|"]
     for r in c["per_area"]:
         what = r["history_what"] + (f" **next:** {r['todo']}" if r["todo"] else "")
         L.append(f"| {r['area']} {r['name']} | {r['half_hour']} | {r['hourly']} | {r['from_zips'] or ''} | "
-                 f"{r['history_status']} | {what} |")
-    L += ["", "`verified` = the operator's page lists the files and kaze reads them; `unverified` = file "
-          "names noted but not seen on the page; `unknown` = no file urls recorded. Nothing unverified or "
-          "unknown is fetched or guessed.", ""]
+                 f"{r['history_status']} | {r['older_read']} / {r['older_files'] or '?'} | {what} |")
+    L += ["", "`verified` = the operator's page lists the files and kaze reads them; `listed` = the page lists the "
+          "files, but their layout hasn't been seen, so there's no reader; `unverified` = file "
+          "names noted but not seen on the page; `unknown` = no file urls recorded. Only verified files are "
+          "fetched (up to 8 new ones per area and day), nothing is guessed.", ""]
+    holes = [(r, r["missing_months"]) for r in c["per_area"] if r["missing_months"]]
+    if holes:
+        L += ["## months missing in the middle", "",
+              "neither half-hour nor hourly rows, although there are rows before and after.", ""]
+        L += [f"- {r['area']} {r['name']}: {', '.join(m)}" for r, m in holes]
+        L.append("")
     if c["zipped"]:
         L += ["## months read from yearly zips", "",
               f"{len(c['zipped'])} monthly partitions come from inside a yearly zip "

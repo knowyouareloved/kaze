@@ -187,11 +187,11 @@ def test_unknown_column_is_an_error():
 
 
 def test_other_areas_demand_column_is_unknown_for_tokyo():
-    names = ["九州エリア需要", *NAMES[1:]]
-    data_ = make_legacy_csv(names=names, tweak=lambda r, d, h: r.__setitem__("九州エリア需要", r["合計"]))
+    names = ["中国エリア需要", *NAMES[1:]]
+    data_ = make_legacy_csv(names=names, tweak=lambda r, d, h: r.__setitem__("中国エリア需要", r["合計"]))
     with pytest.raises(legacy.ParseError, match="unknown column"):
         parse(data_)
-    assert len(parse(data_, area="09", label="start")) == 48
+    assert len(parse(data_, area="07", label="start")) == 48
 
 
 def test_hour_end_labels():
@@ -407,7 +407,7 @@ def test_fetch_legacy_downloads_once_then_keeps(tmp_path):
     s3 = FakeSession(routes)
     assert [r.status for r in gf.fetch_legacy(s3, tmp_path, "03", refresh=True, pause=0)] == ["unchanged"] * 8
     assert gf.legacy_exit_code(res) == 0
-    assert gf.fetch_legacy(FakeSession({}), tmp_path, "09") == []  # no older source known
+    assert gf.fetch_legacy(FakeSession({}), tmp_path, "07") == []  # no older source known
 
 
 def test_fetch_legacy_stops_after_a_refusal_and_respects_skip(tmp_path):
@@ -464,12 +464,16 @@ def test_sources_json_history_matches_legacy_sources():
     areas = json.loads((ROOT / "data" / "grid" / "sources.json").read_text(encoding="utf-8"))["areas"]
     for code, a in areas.items():
         h = a["history"]
-        assert h["status"] in ("verified", "unverified", "unknown")
+        assert h["status"] in ("verified", "listed", "unverified", "unknown")
         if code in legacy.SOURCES:
             src = legacy.SOURCES[code]
             assert h["status"] == "verified"
-            assert h["file_url"].replace("YYYY", "2016") == src.file_url(2016)
+            if "file_urls" in h:  # every url as it was seen on the operator's page
+                assert h["file_urls"] == [url for _, url in src.files()]
+            else:
+                assert h["file_url"].replace("YYYY", "2016") == src.file_url(2016)
             assert (h["first_fy"], h["last_fy"]) == (src.first_fy, src.last_fy)
+            assert h["page"] == src.page
         else:
             assert h["status"] != "verified", f"area {code} is verified but has no reader"
 

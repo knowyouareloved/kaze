@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import zipfile
 from pathlib import Path
 
 import pandas as pd
@@ -124,7 +125,8 @@ def test_history_survives_a_merge_and_ignores_other_files(raw):
     (raw / "09" / "eria_jukyu_2099.zip").write_bytes(b"PK\x03\x04SYNTHETIC")
     commit(raw, "2099-01-05T00:00:00+00:00")
     git(raw, "merge", "-q", "--no-edit", "-")
-    h = gr.history(raw)
+    with pytest.warns(UserWarning, match="can't be read"):  # not a real zip: left out, and said
+        h = gr.history(raw)
     assert list(h) == [("09", JAN)] and len(h[("09", JAN)]) == 3
 
 
@@ -137,6 +139,60 @@ def test_shallow_clone_fails_loudly(raw, tmp_path):
 def test_not_a_git_repo_fails_loudly(tmp_path):
     with pytest.raises(gr.RevisionError, match="git"):
         gr.history(tmp_path)
+
+
+# ---------------------------------------------------------------- months inside yearly zips
+
+FEB = "eria_jukyu_209902_09.csv"
+
+
+def put_zip(raw: Path, members: dict, packed=(2099, 1, 3, 12, 0, 0), name="eria_jukyu_2099.zip") -> None:
+    """SYNTHETIC yearly zip; `packed` is the zip's own clock, read as Japan time"""
+    with zipfile.ZipFile(raw / "09" / name, "w") as z:
+        for member, body in members.items():
+            z.writestr(zipfile.ZipInfo(member, packed), body)
+
+
+def test_a_month_that_only_exists_in_a_zip_has_a_history(raw):
+    put_zip(raw, {FEB: make_csv(days=2, month=2, final=False)})
+    commit(raw, "2099-03-01T00:00:00+00:00")
+    put_zip(raw, {FEB: make_csv(days=2, month=2, final=False, tweak=edits(SOLAR_FIX | {(1, 23): {"水力": 4}}))},
+            packed=(2099, 3, 4, 9, 0, 0))
+    commit(raw, "2099-03-05T00:00:00+00:00")
+    vs = gr.history(raw)[("09", FEB)]
+    assert [v.archive for v in vs] == ["eria_jukyu_2099.zip"] * 2 and vs[0].blob != vs[1].blob
+    assert vs[1].origin == f"eria_jukyu_2099.zip:{FEB}"
+    assert vs[1].packed_at == pd.Timestamp("2099-03-04T00:00:00Z")  # 9:00 in japan
+    a, b = (gr.read_version(v, raw) for v in vs)
+    assert value(b, "2099-02-01 11:30", "hydro_mw") - value(a, "2099-02-01 11:30", "hydro_mw") == 4
+
+
+def test_a_repacked_zip_with_the_same_bytes_inside_is_not_a_new_version(raw):
+    for packed, when in (((2099, 3, 1, 0, 0, 0), "2099-03-01T00:00:00+00:00"),
+                         ((2099, 3, 2, 0, 0, 0), "2099-03-02T00:00:00+00:00")):
+        put_zip(raw, {FEB: make_csv(days=2, month=2)}, packed)
+        commit(raw, when)
+    assert len(gr.history(raw)[("09", FEB)]) == 1
+
+
+def test_a_zip_is_ordered_by_when_it_was_packed_and_known_from_when_we_got_it(raw):
+    """the zip arrives last but holds the january numbers of 3 jan: older, not newer, than the csv"""
+    first = make_csv(days=3, final=False, slots_last_day=20)
+    put_zip(raw, {JAN: first}, packed=(2099, 1, 3, 12, 0, 0))
+    commit(raw, "2099-01-08T00:00:00+00:00")
+    vs = gr.history(raw)[("09", JAN)]
+    assert [v.archive is not None for v in vs] == [True, False, False, False]
+    pd.testing.assert_frame_equal(gr.as_of("09", "2099-02-01T00:00:00Z", raw), gp.parse_dir(raw / "09"))
+    pd.testing.assert_frame_equal(gr.as_of("09", T1, raw), gr.read_version(vs[1], raw))
+    md = gr.report_md(gr.build(raw))
+    assert "not covered: Okinawa" in md
+
+
+def test_an_uncommitted_zip_is_one_more_version(raw):
+    put_zip(raw, {FEB: make_csv(days=2, month=2)})
+    vs = gr.history(raw, seen_at="2099-03-01T00:00:00Z")[("09", FEB)]
+    assert len(vs) == 1 and not vs[0].committed
+    assert len(gr.read_version(vs[0], raw)) == 96
 
 
 # ---------------------------------------------------------------- as_of
@@ -333,10 +389,24 @@ def real():
 
 
 def test_real_history_ends_at_the_committed_files(real):
-    assert len(real) == sum(1 for p in RAW.glob("*/eria_jukyu_*.csv"))
+    csvs = {(p.parent.name, p.name) for p in RAW.glob("*/eria_jukyu_*.csv")}
+    zipped = {("04", n) for p in RAW.glob("04/*.zip") for n in zipfile.ZipFile(p).namelist()}
+    assert set(real) == csvs | zipped and len(zipped - csvs) >= 31  # chubu's months that exist only in zips
     for (area, name), vs in real.items():
-        assert [v.seen_at for v in vs] == sorted(v.seen_at for v in vs), name
+        ages = [v.packed_at or v.seen_at for v in vs]
+        assert ages == sorted(ages), name
     assert len(real[("09", "eria_jukyu_202612_09.csv")]) >= 11
+
+
+def test_real_chubu_november_moved_after_the_zip_was_packed(real):
+    """the 2026 zip (packed 2 december) and the november csv (downloaded 11 december JST) differ:
+    solar up and その他 down by the same amount, and 13 changed values of solar curtailment"""
+    a, b = (gr.read_version(v, RAW) for v in real[("04", "eria_jukyu_202611_04.csv")][:2])
+    d = gr.compare(a, b)
+    d = d[d["kind"] == "changed"]
+    assert d["column"].value_counts().to_dict() == {"solar_mw": 264, "other_mw": 264, "solar_curtailed_mw": 13}
+    wide = d.pivot(index="start", columns="column", values="delta")
+    assert (wide["solar_mw"].fillna(0) + wide["other_mw"].fillna(0) == 0).all()
 
 
 def test_real_as_of_has_nothing_from_the_future(real):
