@@ -43,8 +43,8 @@ def test_window_and_verdict():
 def test_dark_output_only_counts_dark_half_hours_inside_the_window():
     d = nights.dark_output(month("2026-11-01", True, night_mw=30, dusk_mw=40))
     assert d["mean_mw"].tolist() == [40] and d["slots"].tolist() == [28]
-    # in july the sun is still up at 18:00
-    assert nights.dark_output(month("2026-07-01", True, dusk_mw=40))["mean_mw"].max() == 0
+    # in july it is still light at 18:00, and no half hour of the window is dark
+    assert nights.dark_output(month("2026-07-01", True, dusk_mw=40)).empty
 
 
 def test_rivals_counts():

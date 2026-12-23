@@ -46,7 +46,7 @@ def sun_elevation(when: pd.Series | pd.DatetimeIndex, lat: float = LAT, lon: flo
     Good to a few tenths of a degree, plenty to tell dusk from night; the exact
     geometry is roadmap day 19's job."""
     t = pd.DatetimeIndex(when).tz_convert("UTC")
-    g = 2 * np.pi * (t.dayofyear.values - 1 + (t.hour.values - 12) / 24) / 365
+    g = 2 * np.pi * (t.day_of_year.values - 1 + (t.hour.values - 12) / 24) / 365
     decl = (0.006918 - 0.399912 * np.cos(g) + 0.070257 * np.sin(g) - 0.006758 * np.cos(2 * g)
             + 0.000907 * np.sin(2 * g) - 0.002697 * np.cos(3 * g) + 0.00148 * np.sin(3 * g))
     eqt = 229.18 * (0.000075 + 0.001868 * np.cos(g) - 0.032077 * np.sin(g)
