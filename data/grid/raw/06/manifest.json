@@ -159,13 +159,13 @@
     },
     "eria_jukyu_202611_06.csv": {
       "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202611_06.csv",
-      "bytes": 124712,
-      "sha256": "1fe365a91044390f46b6f2f01087efb537bb586d685d333789a56a1039044f49"
+      "bytes": 124081,
+      "sha256": "257f63dc0540fc27a0fd05e4b003bb3e53b5f85bac2947f8a214975d6e12071e"
     },
     "eria_jukyu_202612_06.csv": {
       "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202612_06.csv",
-      "bytes": 89714,
-      "sha256": "d075f7c88924411f16403eb7477edfe31f049e3643f12a2ef4d9886ec7455d6e"
+      "bytes": 93674,
+      "sha256": "5d7e5f603d76039e57282f248424e6412d6f637f21e0aa1c46be79116e8bcc08"
     }
   }
 }
