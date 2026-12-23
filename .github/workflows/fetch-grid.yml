@@ -111,7 +111,7 @@ jobs:
           done
           # day 14: older hourly files (kaze/grid/legacy.py): unit, time
           # convention and 連系線 sign as read from each file, then the checks
-          for f in data/grid/raw/03/area-*.csv; do
+          for f in data/grid/raw/03/area-*.csv data/grid/raw/01/sup_dem_results_*.csv data/grid/raw/0[69]/area_jyukyu_jisseki_*.csv; do
             [ -e "$f" ] || continue
             echo "### $f" >> "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
@@ -176,6 +176,37 @@ jobs:
         continue-on-error: true
         run: python -m kaze.grid.revisions --seen-at "$SEEN_AT" | tee -a "$GITHUB_STEP_SUMMARY"
 
+      # v2: the same history as an answer: how likely a value that is k days old
+      # still changes, with an interval (data/grid/FINALITY.md)
+      - name: Rebuild finality report
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        continue-on-error: true
+        run: python -m kaze.grid.finality --seen-at "$SEEN_AT" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # v2: values the contract allows and that still look wrong (data/QUALITY.md).
+      # reports only: it changes no data and never turns the run red
+      - name: Rebuild data-quality report
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        continue-on-error: true
+        run: python -m kaze.data.anomaly | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # v2: is Kyushu's solar at night gone now that november is final? prints
+      # pending, confirmed or refuted (kaze/analysis/nights.py)
+      - name: Check the night-solar prediction
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        continue-on-error: true
+        run: python -m kaze.analysis.nights | tail -n 3 | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # v2: a gate. every raw file on disk must be the one its manifest.json records,
+      # so a file that was cut off or edited can't pass unnoticed: the run goes red
+      # and the commit step below commits nothing
+      - name: Check raw files against their manifests
+        id: provenance
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        run: |
+          set -o pipefail
+          python -m kaze.data.provenance --verify | tee -a "$GITHUB_STEP_SUMMARY"
+
       # runs even if some months failed, so the months that did download are kept;
       # the job is still marked failed so a broken fetch gets noticed
       - name: Commit changed files
@@ -183,7 +214,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/grid/raw data/grid/BACKFILL.md data/grid/summary.json site/heatmaps site/data data/grid/curtailment.json data/grid/CURTAILMENT.md data/CONTRACT.md data/grid/revisions.json data/grid/REVISIONS.md
+          # v2: nothing is committed if a raw file isn't the one its manifest records.
+          # every file and report stays at its last good version, tomorrow's run fetches again
+          if [ "${{ steps.provenance.outcome }}" != "success" ]; then
+            echo "Raw files don't match their manifests: nothing committed." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          git add data/grid/raw data/grid/BACKFILL.md data/grid/summary.json site/heatmaps site/data data/grid/curtailment.json data/grid/CURTAILMENT.md data/CONTRACT.md data/grid/revisions.json data/grid/REVISIONS.md data/grid/finality.json data/grid/FINALITY.md data/grid/finality.svg data/quality.json data/QUALITY.md
           if git diff --cached --quiet; then
             echo "No grid data changes."
           else

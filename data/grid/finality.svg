@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="system-ui, sans-serif" font-size="12" role="img"><title>chance of a material change in the next 7 days, by the value's age</title>
+<rect width="760" height="330" fill="#ffffff"/>
+<text x="48" y="22" fill="#1f2328" font-size="14" font-weight="600">chance of a material change in the next 7 days, by the value's age</text>
+<line x1="48" x2="580" y1="274.0" y2="274.0" stroke="#e3e6ea"/>
+<text x="40" y="278.0" text-anchor="end" fill="#59636e">0%</text>
+<line x1="48" x2="580" y1="161.0" y2="161.0" stroke="#e3e6ea"/>
+<text x="40" y="165.0" text-anchor="end" fill="#59636e">10%</text>
+<line x1="48" x2="580" y1="48.0" y2="48.0" stroke="#e3e6ea"/>
+<text x="40" y="52.0" text-anchor="end" fill="#59636e">20%</text>
+<text x="48.0" y="294" text-anchor="middle" fill="#59636e">D+0</text>
+<text x="143.6" y="294" text-anchor="middle" fill="#59636e">D+1</text>
+<text x="183.1" y="294" text-anchor="middle" fill="#59636e">D+2</text>
+<text x="213.5" y="294" text-anchor="middle" fill="#59636e">D+3</text>
+<text x="261.7" y="294" text-anchor="middle" fill="#59636e">D+5</text>
+<text x="318.3" y="294" text-anchor="middle" fill="#59636e">D+8</text>
+<text x="418.1" y="294" text-anchor="middle" fill="#59636e">D+15</text>
+<text x="580.0" y="294" text-anchor="middle" fill="#59636e">D+31</text>
+<polyline fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" points="48.0,270.4 143.6,274.0 183.1,274.0 213.5,274.0 261.7,274.0 318.3,274.0 418.1,274.0 580.0,274.0"/>
+<circle cx="48.0" cy="270.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+0: 0.3%, 95% interval 0.0% to 1.0%, 77 days × areas</title></circle>
+<circle cx="143.6" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+1: 0.0%, 95% interval 0.0% to 3.8%, 78 days × areas</title></circle>
+<circle cx="183.1" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+2: 0.0%, 95% interval 0.0% to 3.7%, 79 days × areas</title></circle>
+<circle cx="213.5" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+3: 0.0%, 95% interval 0.0% to 3.0%, 97 days × areas</title></circle>
+<circle cx="261.7" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+5: 0.0%, 95% interval 0.0% to 2.7%, 109 days × areas</title></circle>
+<circle cx="318.3" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+8: 0.0%, 95% interval 0.0% to 2.0%, 145 days × areas</title></circle>
+<circle cx="418.1" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+15: 0.0%, 95% interval 0.0% to 1.4%, 219 days × areas</title></circle>
+<circle cx="580.0" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+31: 0.0%, 95% interval 0.0% to 1.0%, 302 days × areas</title></circle>
+<polyline fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" points="48.0,269.4 143.6,274.0 183.1,274.0 213.5,273.7 261.7,274.0 318.3,272.0 418.1,272.1 580.0,273.7"/>
+<circle cx="48.0" cy="269.4" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+0: 0.4%, 95% interval 0.0% to 0.8%, 61 days × areas</title></circle>
+<circle cx="143.6" cy="274.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+1: 0.0%, 95% interval 0.0% to 3.8%, 78 days × areas</title></circle>
+<circle cx="183.1" cy="274.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+2: 0.0%, 95% interval 0.0% to 3.7%, 79 days × areas</title></circle>
+<circle cx="213.5" cy="273.7" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+3: 0.0%, 95% interval 0.0% to 0.1%, 97 days × areas</title></circle>
+<circle cx="261.7" cy="274.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+5: 0.0%, 95% interval 0.0% to 2.7%, 109 days × areas</title></circle>
+<circle cx="318.3" cy="272.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+8: 0.2%, 95% interval 0.0% to 0.4%, 145 days × areas</title></circle>
+<circle cx="418.1" cy="272.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+15: 0.2%, 95% interval 0.0% to 0.3%, 219 days × areas</title></circle>
+<circle cx="580.0" cy="273.7" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+31: 0.0%, 95% interval 0.0% to 0.1%, 302 days × areas</title></circle>
+<polyline fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" points="48.0,159.5 143.6,176.7 183.1,209.8 213.5,242.0 261.7,267.7 318.3,274.0 418.1,274.0 580.0,271.4"/>
+<circle cx="48.0" cy="159.5" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+0: 10%, 95% interval 2.8% to 18%, 77 days × areas</title></circle>
+<circle cx="143.6" cy="176.7" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+1: 8.6%, 95% interval 3.5% to 15%, 78 days × areas</title></circle>
+<circle cx="183.1" cy="209.8" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+2: 5.7%, 95% interval 1.6% to 11%, 79 days × areas</title></circle>
+<circle cx="213.5" cy="242.0" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+3: 2.8%, 95% interval 0.6% to 5.3%, 97 days × areas</title></circle>
+<circle cx="261.7" cy="267.7" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+5: 0.6%, 95% interval 0.0% to 1.4%, 109 days × areas</title></circle>
+<circle cx="318.3" cy="274.0" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+8: 0.0%, 95% interval 0.0% to 2.0%, 145 days × areas</title></circle>
+<circle cx="418.1" cy="274.0" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+15: 0.0%, 95% interval 0.0% to 1.4%, 219 days × areas</title></circle>
+<circle cx="580.0" cy="271.4" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+31: 0.2%, 95% interval 0.0% to 0.7%, 302 days × areas</title></circle>
+<polyline fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" points="213.5,274.0 261.7,274.0 318.3,274.0 418.1,222.4 580.0,266.5"/>
+<circle cx="213.5" cy="274.0" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>solar_curtailed_mw D+3: 0.0%, 95% interval 0.0% to 45%, 5 days × areas</title></circle>
+<circle cx="261.7" cy="274.0" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>solar_curtailed_mw D+5: 0.0%, 95% interval 0.0% to 31%, 8 days × areas</title></circle>
+<circle cx="318.3" cy="274.0" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>solar_curtailed_mw D+8: 0.0%, 95% interval 0.0% to 17%, 16 days × areas</title></circle>
+<circle cx="418.1" cy="222.4" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>solar_curtailed_mw D+15: 4.6%, 95% interval 0.0% to 14%, 26 days × areas</title></circle>
+<circle cx="580.0" cy="266.5" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>solar_curtailed_mw D+31: 0.7%, 95% interval 0.0% to 1.9%, 73 days × areas</title></circle>
+<line x1="596" x2="612" y1="58" y2="58" stroke="#00b894" stroke-width="3"/>
+<text x="620" y="62" fill="#1f2328">wind_mw</text>
+<line x1="596" x2="612" y1="78" y2="78" stroke="#f47230" stroke-width="3"/>
+<text x="620" y="82" fill="#1f2328">solar_mw</text>
+<line x1="596" x2="612" y1="98" y2="98" stroke="#257de0" stroke-width="3"/>
+<text x="620" y="102" fill="#1f2328">demand_mw</text>
+<line x1="596" x2="612" y1="118" y2="118" stroke="#f2a600" stroke-width="3"/>
+<text x="620" y="122" fill="#1f2328">solar_curtailed_mw</text>
+<text x="48" y="320" fill="#59636e">all areas together. a point stands for its age group, drawn at the first day. intervals: FINALITY.md</text></svg>
