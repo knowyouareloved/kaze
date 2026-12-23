@@ -40,11 +40,12 @@ If the roadmap changed (slipped, re-ordered, blocked fetch), say so here and upd
 ```
 git checkout -b day-NN-<slug> <base>      # base = previous unmerged day branch, else main
 git add -A
-git commit -m "day NN: <task title>" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: <session url>"
+git commit -m "day NN: <task title>" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 git -c push.negotiate=true push -u origin day-NN-<slug>
 ```
 Small, logical commits are fine (e.g. code, then tests, then log). Never push to `main`, never force-push, never merge.
+
+This repo is public, so no `claude.ai` links in commit messages, PRs, issues, comments or files (Hiro's call, 23 Dec 2026). Keep the `Co-Authored-By` line; leave out `Claude-Session`. `.claude/settings.json` turns the session link off too.
 
 Then hand the PR to Hiro. If the GitHub REST API works (`gh api repos/knowyouareloved/kaze/pulls -f title=... -f head=day-NN-<slug> -f base=<base> -f body=...`), open the PR yourself using the template, and set the base to the branch you branched from. If not, finish your run with the compare link
 `https://github.com/knowyouareloved/kaze/compare/main...day-NN-<slug>?expand=1`
