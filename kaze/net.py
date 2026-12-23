@@ -156,7 +156,7 @@ class Client:
             failure: Exception | None = None
             try:
                 resp = self.session.get(url, timeout=timeout, **kwargs)
-            except Exception as exc:  # noqa: BLE001  network errors from requests or a fake session
+            except Exception as exc:  # network errors from requests or a fake session  # noqa: BLE001
                 failure = exc
             self._answered[host] = self._clock()
             if resp is not None and resp.status_code not in self.retry.statuses:
