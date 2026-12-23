@@ -34,7 +34,7 @@ function readUrl() {
   try { hash = decodeURIComponent(location.hash.slice(1)); } catch { /* a cut-off link like #area=%E4: open the default view */ }
   const q = new URLSearchParams(hash.includes("=") ? hash : `area=${hash}`);    // #kyushu, the old form, still works
   const out = {};
-  const a = page.areas.find((x) => slug(x) === q.get("area") && days.areas[x.code]);
+  const a = page.areas.find((x) => slug(x) === q.get("area")?.toLowerCase() && days.areas[x.code]);
   if (a) out.area = a.code;
   const e = days.areas[out.area ?? state.area ?? days.default_area], day = q.get("day") ?? "";
   if (/^\d{4}-\d\d-\d\d$/.test(day) && day >= e.first && day <= e.last) Object.assign(out, { day, picked: true });
@@ -244,7 +244,11 @@ function wire() {
     b.addEventListener("click", () => { state.year = y; drawJapanSection(); writeUrl(); });
     return b;
   }));
-  addEventListener("hashchange", () => go({ picked: false, ...readUrl() }));
+  addEventListener("hashchange", () => {
+    // "skip to the data" goes to #main: a place on the page, not a view. keep the reader's day
+    if (document.getElementById(location.hash.slice(1))) { if (state.area) writeUrl(); return; }
+    go({ picked: false, ...readUrl() });
+  });
   let w = innerWidth;
   addEventListener("resize", () => {
     if (innerWidth === w) return;

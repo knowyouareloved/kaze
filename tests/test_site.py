@@ -196,3 +196,37 @@ def test_share_image_is_there_at_the_size_the_page_says():
     assert png[:8] == b"\x89PNG\r\n\x1a\n" and len(png) < 100_000
     assert [int.from_bytes(png[i:i + 4], "big") for i in (16, 20)] == [
         int(meta["og:image:width"]), int(meta["og:image:height"])]
+
+
+# --- the closing section, and three things a first visitor could trip over ---
+
+def closing_section() -> str:
+    text = (SITE / "index.html").read_text(encoding="utf-8")
+    return text[text.index('id="continued"'):text.index("</main>")]
+
+
+def test_the_open_questions_quote_the_research_note():
+    """These numbers are typed into the page, so nothing would update them if the
+    note's numbers moved. Then this fails, and the page has to be read again."""
+    shown = {k: v["shown"] for k, v in json.loads((ROOT / "notes" / "r1-numbers.json").read_text(encoding="utf-8"))["numbers"].items()}
+    items = re.findall(r"<p>(.+?)</p>", closing_section().split("</ul>")[0].split("<ul", 1)[1], re.S)
+    night, hokuriku, kyushu = (set(re.findall(r"\d+\.\d+%?|\d+%", p)) for p in items)
+    assert night == set()
+    assert hokuriku == {shown["hok_year_ours"], shown["hok_year_pub"]}
+    assert kyushu == {shown[k] for k in ("rate_09_2024", "rate_09_2025", "rate_09_2026", "kyu_may_share")}
+
+
+def test_links_into_the_repo_lead_to_files_that_exist():
+    blob = "https://github.com/knowyouareloved/kaze/blob/main/"
+    paths = [a["href"].removeprefix(blob) for a in index().all("a") if a["href"].startswith(blob)]
+    assert "notes/r1-anatomy-of-curtailment.md" in paths and "ROADMAP.md" in paths
+    for path in paths:
+        assert (ROOT / path).is_file(), path
+
+
+def test_the_sticky_row_never_covers_what_has_the_focus():
+    """Going backwards with shift+tab, the browser scrolls a control only just into
+    view, which is behind the sticky row unless the page says how tall that is."""
+    css = (SITE / "style.css").read_text(encoding="utf-8")
+    assert re.search(r"^html \{[^}]*scroll-padding-top: \d+px", css, re.M)
+    assert "scroll-margin-top" not in css       # the two add up

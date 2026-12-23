@@ -1,7 +1,12 @@
 """Tests for kaze.grid.fetch. No network: a fake session returns canned
 responses. The CSV bytes below are SYNTHETIC placeholders, not real grid data."""
+import argparse
 import datetime as dt
+import io
 import json
+import re
+import zipfile
+from dataclasses import replace
 
 import pytest
 
@@ -371,6 +376,40 @@ def test_chubu_monthly_fetch_only_asks_for_the_newest_two_months(tmp_path):
     assert [r.name for r in res] == ["eria_jukyu_202611_04.csv", "eria_jukyu_202612_04.csv"]
     assert [r.status for r in res] == ["new", "new"]
     assert gf.exit_code(res, (2026, 12), "04") == 0  # the 31 older months aren't "missing" any more
+
+
+def zip_with(*months: str) -> bytes:
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w") as z:
+        for m in months:
+            z.writestr(f"eria_jukyu_{m}_04.csv", SYNTHETIC_CSV)
+    return out.getvalue()
+
+
+@pytest.mark.parametrize("held,status,code", [
+    (("202610", "202611"), "archived", 0),   # what happened on 20 december 2026
+    (("202610",), "missing", 1)])            # in neither place: a real gap
+def test_a_month_that_left_the_folder_is_fine_only_if_a_zip_has_it(tmp_path, monkeypatch, capsys, held, status, code):
+    monkeypatch.setitem(gf.AREAS, "04", replace(gf.AREAS["04"], archive_first_year=2026))
+    routes = {gf.file_url(2026, 12, "04"): FakeResponse(200, SYNTHETIC_CSV),
+              gf.archive_url(2026, "04"): FakeResponse(200, zip_with(*held))}
+    args = argparse.Namespace(probe=False, start=None, dest=str(tmp_path), pause=0)
+    assert gf._run_area(FakeSession(routes), "04", args, (2026, 12)) == code
+    out = capsys.readouterr().out
+    assert re.search(rf"{status}\s+eria_jukyu_202611_04\.csv", out)
+    assert not (tmp_path / "eria_jukyu_202611_04.csv").exists()
+
+
+def test_a_damaged_zip_proves_nothing(tmp_path):
+    (tmp_path / "eria_jukyu_2026.zip").write_bytes(SYNTHETIC_ZIP)
+    gone = [gf.Result("eria_jukyu_202611_04.csv", "u", "missing")]
+    assert gf.mark_archived(gone, tmp_path) == gone
+
+
+def test_the_real_zip_holds_the_month_that_left():
+    folder = gf.GRID_SOURCES.parent / "raw" / "04"
+    (r,) = gf.mark_archived([gf.Result("eria_jukyu_202611_04.csv", "u", "missing")], folder)
+    assert r.status == "archived"
 
 
 def test_window_does_not_affect_other_areas(tmp_path):

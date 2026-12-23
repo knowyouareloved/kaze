@@ -145,7 +145,7 @@ Holidays are read from the Cabinet Office's own list ([`data/calendar/raw/`](dat
 
 ## the page
 
-[`site/`](site/) is what hiroyukisen.com/kaze serves: one html file, one stylesheet, a few small scripts, no libraries and no build step. It opens on the half hour with the most solar switched off and shows that day in 48 steps: what was made, what was used, and the solar that was turned away. Below it: every day so far as a calendar, a map and a table of the nine areas, the month × hour heatmap, and how far to trust the numbers. Pick an area or a day anywhere and everything follows; the address keeps the view, so a link opens the same one.
+[`site/`](site/) is what hiroyukisen.com/kaze serves: one html file, one stylesheet, a few small scripts, no libraries and no build step. It opens on the half hour with the most solar switched off and shows that day in 48 steps: what was made, what was used, and the solar that was turned away. Below it: every day so far as a calendar, a map and a table of the nine areas, the month × hour heatmap, how far to trust the numbers, and what's still open. Pick an area or a day anywhere and everything follows; the address keeps the view, so a link opens the same one.
 
 | file | written by | when |
 |---|---|---|
