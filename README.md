@@ -172,9 +172,11 @@ for code, filing in state["filings"].items():
 ## run it
 
 ```bash
-pip install -e ".[dev]"
-pytest
+uv sync --locked --extra dev   # the exact versions in uv.lock, as CI uses them
+uv run pytest
 ```
+
+or, without uv, `pip install -e ".[dev]"` and `pytest` (newest versions, not the locked ones). To move to newer versions on purpose: `uv lock --upgrade`, run the tests, commit `uv.lock`.
 
 ## the company universe (from the first plan)
 

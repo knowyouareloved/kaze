@@ -1,5 +1,11 @@
 name: CI
 
+# Since day 17 (HQ motion 7) CI installs exactly what uv.lock pins, so a new
+# release of pyarrow, pandas or duckdb can't break a day's PR by itself.
+# To move to newer versions on purpose: `uv lock --upgrade`, run the tests,
+# and commit uv.lock in its own PR. `--locked` fails if pyproject.toml and
+# uv.lock disagree (e.g. a dependency added without re-locking).
+
 on:
   push:
   pull_request:
@@ -7,6 +13,8 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      UV_PYTHON: "3.12"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -14,6 +22,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
-      - run: pip install -e ".[dev]"
-      - run: python -m pytest -q
+      - run: python -m pip install "uv==0.11.32"   # the version that wrote uv.lock
+      - run: uv sync --locked --extra dev
+      - run: uv run --locked python -m pytest -q
