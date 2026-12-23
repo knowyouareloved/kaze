@@ -246,7 +246,9 @@ def one_round(df: pd.DataFrame, before: set, rng: np.random.Generator, round_no:
     planted, faults = plant(df, rng, round_no)
     alarms = [a for a in an.scan(planted, elevations) if a.severity != "low" or a.check in ("level_shift", "night_solar")]
     found: list[set] = [set() for _ in faults]
-    true, fresh, there = defaultdict(int), defaultdict(int), defaultdict(int)
+    true: dict[str, int] = defaultdict(int)
+    fresh: dict[str, int] = defaultdict(int)
+    there: dict[str, int] = defaultdict(int)
     for a in alarms:
         if (a.check, a.area, a.column, a.start[:10]) in before:
             there[a.check] += 1  # raised without our help, so it can't take credit for a fault it happens to touch

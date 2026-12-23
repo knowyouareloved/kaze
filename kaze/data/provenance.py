@@ -89,6 +89,10 @@ class CellOrigin:
 
 # ---------------------------------------------------------------- one file
 
+def _month(name: str) -> str:
+    return "{}-{:02d}".format(*gr.month_of(name))
+
+
 def _label(path: Path, raw: Path) -> str:
     base = raw.parents[2] if raw.name == "raw" and len(raw.parents) > 2 else raw
     return str(path.relative_to(base))
@@ -122,8 +126,7 @@ def _origin(f: ds.RawFile, raw: Path) -> FileOrigin:
         with zipfile.ZipFile(f.path) as z:
             packed = "{}-{:02d}-{:02d} {:02d}:{:02d}".format(*z.getinfo(f.member).date_time)
     commit, recorded = _commit(f.path)
-    m = ds.MONTHLY.match(f.name)
-    return FileOrigin(f.area, f"{m.group(1)}-{m.group(2)}", _label(f.path, raw), f.member, sha,
+    return FileOrigin(f.area, _month(f.name), _label(f.path, raw), f.member, sha,
                       f.sha256 if f.member else None, listed["url"] if listed else None, commit, recorded, packed)
 
 
@@ -133,11 +136,7 @@ def _raw_files(raw: Path, area: str) -> dict[str, ds.RawFile]:
     bad = {k: v for k, v in errors.items() if k.startswith(f"area={area}/")}
     if bad:
         raise ProvenanceError(f"area {area}: {next(iter(bad.values()))}")
-    out = {}
-    for f in files:
-        if f.area == area:
-            m = ds.MONTHLY.match(f.name)
-            out[f"{m.group(1)}-{m.group(2)}"] = f
+    out = {_month(f.name): f for f in files if f.area == area}
     if not out:
         raise ProvenanceError(f"area {area!r} has no monthly files")
     return out

@@ -167,7 +167,8 @@ def parse_date_once(rows: list[list[str]], area: str, name: str) -> pd.DataFrame
     while head and not head[-1]:
         head.pop()
     names = _names(head, name, legacy.REQUIRED)
-    body, day, before = [], None, 23
+    body: list[tuple[int, str, int, list[str]]] = []
+    day, before = "", 23
     for i, r in enumerate(rows[at + 1:], start=at + 2):
         m = _HOUR.match(gp._norm(r[1])) if len(r) > 1 else None
         if not m:

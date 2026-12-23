@@ -103,6 +103,14 @@ class Version:
         return f"{self.archive}:{self.name}" if self.archive else self.name
 
 
+def month_of(name: str) -> tuple[int, int]:
+    """'eria_jukyu_202605_09.csv' -> (2026, 5)."""
+    m = MONTHLY.match(name)
+    if m is None:
+        raise ValueError(f"{name!r} isn't a monthly file name")
+    return int(m.group(1)), int(m.group(2))
+
+
 # ---------------------------------------------------------------- git as the snapshot store
 
 def _git(cwd: Path, *args: str) -> bytes:
@@ -225,7 +233,7 @@ def history(raw: Path = RAW, seen_at=None) -> dict[tuple[str, str], list[Version
             for v in _zip_versions(content, area, p.name, b, when, committed):
                 packed[(area, v.name)].append(v)
     for key in sorted({*csvs, *packed}):
-        kept = []
+        kept: list[Version] = []
         for v in sorted(csvs.get(key, []) + packed.get(key, []), key=_order):
             if not kept or kept[-1].blob != v.blob:
                 kept.append(v)
@@ -253,9 +261,7 @@ def version_bytes(v: Version, raw: Path = RAW) -> bytes:
 
 def read_version(v: Version, raw: Path = RAW) -> pd.DataFrame:
     """One version, through today's parser."""
-    data = version_bytes(v, raw)
-    m = MONTHLY.match(v.name)
-    return gp.parse_bytes(data, area=v.area, source_file=v.name, month=(int(m.group(1)), int(m.group(2))))
+    return gp.parse_bytes(version_bytes(v, raw), area=v.area, source_file=v.name, month=month_of(v.name))
 
 
 def as_of(area: str, when, raw: Path = RAW, hist=None) -> pd.DataFrame:
@@ -269,12 +275,12 @@ def as_of(area: str, when, raw: Path = RAW, hist=None) -> pd.DataFrame:
     if not mine:
         raise RevisionError(f"area {area!r} has no files")
     known = [[v for v in vs if v.seen_at <= when] for _, vs in sorted(mine.items())]
-    known = [vs[-1] for vs in known if vs]
-    if not known:
+    newest = [vs[-1] for vs in known if vs]
+    if not newest:
         first = min(v.seen_at for vs in mine.values() for v in vs)
         raise RevisionError(f"area {area}: nothing recorded by {when:%Y-%m-%d %H:%M} UTC, "
                             f"the first snapshot is {first:%Y-%m-%d %H:%M} UTC")
-    df = pd.concat([read_version(v, raw) for v in known], ignore_index=True)
+    df = pd.concat([read_version(v, raw) for v in newest], ignore_index=True)
     return df.sort_values("start").reset_index(drop=True)
 
 
@@ -399,7 +405,8 @@ def build(raw: Path = RAW, seen_at=None) -> dict:
                 "columns": sorted(ch["column"].unique(), key=gp.VALUE_COLUMNS.index),
                 "max_abs_mw": round(abs(float(top["delta"])), 1), "max_column": top["column"],
                 "max_slot": top["start"].strftime("%Y-%m-%d %H:%M"),
-                **({"older_copy": v0.origin, "older_copy_packed": v0.packed_at.isoformat()} if v0.archive else {}),
+                **({"older_copy": v0.origin, "older_copy_packed": v0.packed_at.isoformat()}
+                   if v0.packed_at is not None else {}),
             })
             y, mo = int(name[11:15]), int(name[15:17])
             if (y, mo) < (_jst_day(v1.seen_at).year, _jst_day(v1.seen_at).month) \
@@ -476,7 +483,8 @@ def _settled_check(by_age: dict) -> dict:
     late = [b for b in BUCKETS if b not in [f"D+{k}" for k in range(SETTLE_DAYS)]]
     out = {}
     for col in TARGETS:
-        total, per_area = _Tally(), {}
+        total = _Tally()
+        per_area: dict[str, _Tally] = {}
         for (area, c, b), t in by_age.items():
             if c != col or b not in late:
                 continue

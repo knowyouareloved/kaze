@@ -58,7 +58,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from kaze.data.store import MONTHLY
 from kaze.grid import parse as gp
 from kaze.grid import revisions as gr
 from kaze.grid.fetch import AREAS
@@ -249,8 +248,7 @@ def build(raw: Path = gr.RAW, seen_at=None, seed: int = 0) -> dict:
         looks = file_looks(vs, area_looks)
         areas.setdefault(area, {"name": AREAS[area].name if area in AREAS else area,
                                 "look_days": len({gr._jst_day(t) for t in area_looks})})
-        m = MONTHLY.match(name)
-        month_end = pd.Period(f"{m.group(1)}-{m.group(2)}", "M").end_time.date()
+        month_end = pd.Period("{}-{:02d}".format(*gr.month_of(name)), "M").end_time.date()
         if len(looks) < 2:
             old["zip_only_files"] += int(vs[-1].archive is not None)
             continue
