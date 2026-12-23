@@ -371,15 +371,34 @@ _MONTHLY_NAME = re.compile(r"^eria_jukyu_(\d{4})(\d{2})_(\d{2})\.csv$")
 _YEARLY_ZIP = re.compile(r"^eria_jukyu_\d{4}\.zip$")
 
 
+def current_csvs(folder: str | Path) -> set[str]:
+    """The names of the monthly csvs in an area's folder that are its newest
+    copy of their month.
+
+    For most areas that is all of them: every month is downloaded again every
+    day. Chubu's server only keeps the newest two months as csvs
+    (`kaze.grid.fetch.AREAS`, `window`), so an older csv on disk was last
+    refreshed before its month left that window, while the yearly zip with the
+    same month goes on being corrected. There only the newest `window` csvs count."""
+    from kaze.grid.fetch import AREAS
+
+    folder = Path(folder)
+    names = sorted(p.name for p in folder.glob("eria_jukyu_*.csv") if _MONTHLY_NAME.match(p.name))
+    window = AREAS[folder.name].window if folder.name in AREAS else None
+    return set(names if window is None else names[-window:])
+
+
 def zip_members(folder: str | Path) -> list[tuple[Path, str]]:
     """(zip, member) for every monthly csv inside the folder's yearly zips
     (`eria_jukyu_YYYY.zip`, Chubu; day 14) whose month isn't also on disk as
     its own csv: the csv on disk is the newer download and wins. When two zips
-    hold the same month, the later zip (by name) wins."""
+    hold the same month, the later zip (by name) wins.
+
+    v2: a csv on disk only wins while it is still being refreshed (`current_csvs`)."""
     import zipfile
 
     folder = Path(folder)
-    on_disk = {p.name for p in folder.glob("eria_jukyu_*.csv")}
+    on_disk = current_csvs(folder)
     chosen: dict[str, Path] = {}
     for z in sorted(p for p in folder.glob("eria_jukyu_*.zip") if _YEARLY_ZIP.match(p.name)):
         try:
@@ -410,8 +429,9 @@ def parse_dir(folder: str | Path, pattern: str = "eria_jukyu_*.csv") -> pd.DataF
     """Parse every monthly file in a folder into one table, oldest first.
     With the default pattern, the monthly csvs inside the folder's yearly zips
     are read too (`zip_members`)."""
-    files = sorted(Path(folder).glob(pattern))
     members = zip_members(folder) if pattern == "eria_jukyu_*.csv" else []
+    from_zip = {n for _, n in members}
+    files = [f for f in sorted(Path(folder).glob(pattern)) if f.name not in from_zip]
     if not files and not members:
         raise ParseError(f"no files matching {pattern} in {folder}")
     frames = [parse_file(f) for f in files] + [parse_member(z, n) for z, n in members]
