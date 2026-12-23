@@ -64,7 +64,7 @@ When is a number final? [`data/grid/FINALITY.md`](data/grid/FINALITY.md) (v2) tu
 
 ## kaze.data: one store, one way in
 
-Since day 08 every area's tidy table also lives in a Parquet store, `data/grid/store/area=NN/year=YYYY/month=MM/part-0.parquet`: one file per raw monthly csv, rebuilt **incrementally** (a month is rewritten only when its raw bytes change, by the fetch manifest's sha256, or when the parser changes) and queried with DuckDB. The store is a cache of `data/grid/raw/`, so it isn't in git; `python -m kaze.data` builds it (about 4 s from scratch, about 0.02 s when nothing changed), and the fetch workflow keeps it between runs with `actions/cache`.
+Since day 08 every area's tidy table also lives in a Parquet store, `data/grid/store/area=NN/year=YYYY/month=MM/part-0.parquet`: one file per raw monthly csv, rebuilt **incrementally** (a month is rewritten only when its raw bytes change, by the fetch manifest's sha256, or when the parser changes) and queried with DuckDB. The store is a cache of `data/grid/raw/`, so it isn't in git; `python -m kaze.data` builds it (about 9 s from scratch, about 0.01 s when nothing changed), and the fetch workflow keeps it between runs with `actions/cache`.
 
 ```python
 from kaze import data
