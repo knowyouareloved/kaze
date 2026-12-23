@@ -177,3 +177,11 @@ def test_fetch_workflow_rebuilds_the_day_files_before_the_commit():
     runs = [s.get("run", "") for s in steps]
     order = [next(i for i, r in enumerate(runs) if cmd in r) for cmd in ("kaze.grid.curtailment", "kaze.sitedata", "git add")]
     assert order == sorted(order)
+
+
+def test_share_image_is_there_at_the_size_the_page_says():
+    meta = {a.get("property"): a["content"] for a in index().all("meta") if "property" in a}
+    png = (SITE / meta["og:image"].removeprefix("https://hiroyukisen.com/kaze/")).read_bytes()
+    assert png[:8] == b"\x89PNG\r\n\x1a\n" and len(png) < 100_000
+    assert [int.from_bytes(png[i:i + 4], "big") for i in (16, 20)] == [
+        int(meta["og:image:width"]), int(meta["og:image:height"])]
