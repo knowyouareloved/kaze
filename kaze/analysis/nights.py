@@ -12,23 +12,34 @@ else is counted as solar. What each explanation would leave behind in the files:
 | a plug that closes the balance | follows supply − demand |
 | wind booked as solar | follows wind |
 | final files are cut to daylight hours, provisional ones aren't | a sharp edge at a fixed time in final months, and output after dark *before* that edge already in older final months |
+| what counts as solar was redefined on 1 November 2026 | other operators change on the same date, and final files keep the night values |
 
 `window()` looks for the edge, `dark_output()` measures what is reported after
-dark inside it, and `verdict()` is a prediction that checks itself: once a
-month goes final, its night values should be exactly 0 again.
+dark inside it, and `chubu()` looks at the one other area that changed on that
+date. The last two explanations both survive so far (and could both be true).
+`verdict()` tells them apart: if the cut is what's missing, a month's night
+values are exactly 0 again once it goes final; if solar was redefined, they stay.
 
     python -m kaze.analysis.nights
 """
 from __future__ import annotations
 
+import io
+import subprocess
 import sys
+import zipfile
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from kaze import data
+from kaze.grid import parse as gp
+from kaze.weather.points import load_points
 
+RAW = Path(__file__).resolve().parents[2] / "data" / "grid" / "raw"
 AREA = "09"
+CHUBU_COMMIT = "02a5f8d"          # main, data of 2026-12-22: holds both copies of november
 # Nagasaki, the westernmost of kaze's Kyushu weather points, so the sun sets
 # there last. Civil twilight ends 6 degrees below the horizon: by then the sky
 # gives a panel next to nothing.
@@ -120,6 +131,42 @@ def noon(df: pd.DataFrame) -> pd.Series:
     d = d.assign(p=p.where(d["inside"], 0.0), pc=(p * (d["clock"] + 0.25)).where(d["inside"], 0.0))
     g = d.groupby("month")[["p", "pc"]].sum()
     return g["pc"] / g["p"]
+
+
+def dark_everywhere(start: pd.Series, area: str) -> np.ndarray:
+    """True where the sun is below civil twilight for the whole half hour at every
+    one of the area's weather points."""
+    end = start + pd.Timedelta(minutes=30)
+    highest = [np.maximum(sun_elevation(start, p.lat, p.lon), sun_elevation(end, p.lat, p.lon))
+               for p in load_points(area=area)]
+    return np.max(highest, axis=0) < DARK_BELOW_DEG
+
+
+def chubu(old: pd.DataFrame, new: pd.DataFrame) -> dict:
+    """Two copies of the same Chubu month: solar reported in the dark in each, and
+    whether what was added to solar was taken out of `other` (その他)."""
+    m = old.merge(new, on="start", suffixes=("_old", "_new"))
+    m = m[dark_everywhere(m["start"], "04")]
+    moved = m[m["solar_mw_old"] != m["solar_mw_new"]]
+    gain = moved["solar_mw_new"] - moved["solar_mw_old"]
+    loss = moved["other_mw_old"] - moved["other_mw_new"]
+    return {"dark_slots": len(m), "old_nonzero": int((m["solar_mw_old"] != 0).sum()),
+            "new_nonzero": int((m["solar_mw_new"] != 0).sum()), "max_mw": float(m["solar_mw_new"].max()),
+            "nights": int(m[m["solar_mw_new"] != 0]["start"].dt.date.nunique()),
+            "all_from_other": bool(len(moved) and (gain == loss).all())}
+
+
+def chubu_november(commit: str = CHUBU_COMMIT, raw: Path = RAW) -> dict:
+    """November 2026 as Chubu packed it in its zip on 2 December, against the csv
+    downloaded later. Read from git at a fixed commit, because Chubu repacks the zip
+    every month and the first copy will be gone from the folder."""
+    def stored(name: str) -> bytes:
+        return subprocess.run(["git", "show", f"{commit}:./04/{name}"], cwd=raw, check=True, capture_output=True).stdout
+
+    name = "eria_jukyu_202611_04.csv"
+    with zipfile.ZipFile(io.BytesIO(stored("eria_jukyu_2026.zip"))) as z:
+        old = z.read(next(n for n in z.namelist() if n.endswith(name)))
+    return chubu(gp.parse_bytes(old, name), gp.parse_bytes(stored(name), name))
 
 
 def verdict(df: pd.DataFrame, since: str = "2026-11") -> dict[str, str]:

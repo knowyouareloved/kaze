@@ -10,7 +10,7 @@ Short answers:
 
 - An area curtails when demand minus potential sun and wind gets small. That one quantity sorts Kyushu's days almost perfectly.
 - Kyushu's rate over the same months went 3.8%, 5.5%, 9.1%. But 89% of the last jump was may alone, and three years are too few to call it a trend.
-- Kyushu's night solar very probably didn't start in november. Final files cut the evening off, provisional files don't.
+- Kyushu's night solar has two explanations left, and they can both be true: final files cut the evening off and provisional ones don't, or what counts as solar changed on 1 november. A prediction will tell.
 - Hokuriku's gap is still unexplained, but it is now confined to four months, and three explanations are out.
 
 ## the data and one definition
@@ -92,9 +92,11 @@ The window looks like a cut, not like sunset. *Inside* it, output after dark was
 
 The rivals do badly. A slipped clock would move the whole solar day, which moved by 1 minute. Noise would go both ways, and 532 values are above zero against 3 below. A plug to close the balance, or wind booked as solar, would follow those columns; the correlations are 0.07 and −0.07.
 
-**So: very probably the cut-off step is missing from provisional files, not a new event in november.** What the evening power itself *is* stays open. Batteries at solar farms, charged by day and emptied in the evening, would fit the shape (85% of it comes before midnight) and the growth. Nothing in the files proves it.
+So a missing cut-off step in provisional files fits everything in *Kyushu's* files. But Chubu weakens it. Since 1 november 2026, the same date, Chubu reports solar in the dark every night too: in 188 of 728 dark half hours that month, up to 30 MW. The copy of the month that Chubu packed on 2 december had none. The correction moved it, MW for MW, out of the "other" column. Chubu never marks a month final, so a missing cut can't explain that.
 
-This makes a prediction that can fail: when november turns final, its nights will be exactly zero again. `python -m kaze.analysis.nights` prints "pending" until then, and "confirmed" or "refuted" after.
+**So two explanations stand: the missing cut, and a change on 1 november in what is booked as solar.** What the evening power itself *is* stays open. Batteries at solar farms, charged by day and emptied in the evening, would fit the shape (85% of it comes before midnight) and the growth. Nothing in the files proves it.
+
+The next final file separates them. If only the cut is missing, november's nights will be exactly zero again once the month is final. If solar was redefined, they will stay. `python -m kaze.analysis.nights` prints "pending" until then, and "confirmed" (the cut) or "refuted" after.
 
 ## puzzle: Hokuriku's fiscal 2024
 

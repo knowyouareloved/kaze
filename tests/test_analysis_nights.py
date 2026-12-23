@@ -59,6 +59,19 @@ def test_noon_moves_when_the_clock_slips():
     assert nights.noon(late).iloc[0] - nights.noon(df).iloc[0] == pytest.approx(0.5)
 
 
+def test_chubu_by_hand():
+    old = month("2026-11-01", False).assign(other_mw=50.0)
+    new = old.assign(solar_mw=old["solar_mw"], other_mw=old["other_mw"])
+    at = new["start"].dt.hour.eq(18) & new["start"].dt.minute.eq(0)
+    new.loc[at, ["solar_mw", "other_mw"]] = [12.0, 38.0]
+    r = nights.chubu(old, new)
+    assert (r["old_nonzero"], r["new_nonzero"], r["nights"], r["max_mw"]) == (0, 28, 28, 12)
+    assert r["all_from_other"] is True
+    new.loc[at, "other_mw"] = 40.0
+    assert nights.chubu(old, new)["all_from_other"] is False
+    assert nights.chubu(old, old)["all_from_other"] is False
+
+
 def test_real_final_months_have_no_solar_outside_the_window():
     df = data.load("09", None, "2026-11-01")
     w = nights.window(df)

@@ -39,11 +39,12 @@ def study() -> dict:
     s = frame.slots()
     m = frame.midday(s)
     return {"s": s, "m": m, "kyushu": data.load("09", None, frame.CUTOFF, refresh=False),
+            "chubu": nights.chubu_november(),
             "hokuriku": hokuriku.study(m), "regime": regime.study(s, m), "trend": trend.study(m),
             "concentration": concentration.study(s, m)}
 
 
-def compute(r: dict) -> dict:
+def compute(r: dict, strict: bool = True) -> dict:
     nums: dict[str, dict] = {}
     claims: dict[str, bool] = {}
     intervals: dict[str, str] = {}
@@ -106,6 +107,15 @@ def compute(r: dict) -> dict:
     add("noon_shift_min", f(shift, 0), "minutes the centre of the solar day moved, november 2026 against 2024 and 2025", "nights.noon")
     claims["dark_output_grew_in_final_files_before_november_2026"] = bool(
         dark.loc["2024-11", "mean_mw"] < 2 and dark.loc["2025-11", "mean_mw"] > 8 and dark.loc["2026-10", "mean_mw"] > 40)
+
+    ch = r["chubu"]
+    how, src = "nights.chubu_november", "data/grid/raw/04/ (eria_jukyu_2026.zip and eria_jukyu_202611_04.csv)"
+    add("chubu_dark", f(ch["dark_slots"]), "Chubu, november 2026: half hours dark over the whole area", how, src)
+    add("chubu_dark_solar", f(ch["new_nonzero"]), "of those, with solar in today's csv", how, src)
+    add("chubu_dark_max", f(ch["max_mw"]), "largest of them, MW", how, src)
+    claims["chubus_earlier_copy_had_no_solar_in_the_dark"] = ch["old_nonzero"] == 0
+    claims["chubus_dark_solar_was_all_moved_out_of_other"] = ch["all_from_other"]
+    claims["chubu_reports_it_every_night_of_november"] = ch["nights"] == 30
 
     # --- puzzle 2: Hokuriku ---
     h = r["hokuriku"]
@@ -270,7 +280,7 @@ def compute(r: dict) -> dict:
     add("others_all", str(ky["others"]), "other 60 Hz areas", "concentration.company")
 
     bad = [c for c, ok in claims.items() if not ok]
-    if bad:
+    if bad and strict:
         raise SystemExit("false claims: " + ", ".join(bad))
     return {"note": NOTE, "cutoff": frame.CUTOFF, "numbers": nums, "intervals": intervals, "claims": claims}
 
@@ -280,14 +290,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check", action="store_true", help="compare with the committed file, don't write")
     a = ap.parse_args(argv)
     r = study()
-    new = compute(r)
+    new = compute(r, strict=not a.check)
     if a.check:
         old = json.loads(OUT.read_text(encoding="utf-8"))["numbers"]
         moved = [k for k, v in new["numbers"].items() if old.get(k, {}).get("shown") != v["shown"]]
         for key in moved:
             print(f"{key}: note has {old.get(key, {}).get('shown')}, data now gives {new['numbers'][key]['shown']}")
+        false = [c for c, ok in new["claims"].items() if not ok]
+        for c in false:
+            print(f"no longer true: {c}")
         print(f"{len(moved)} numbers moved since the note was written" if moved else "numbers unchanged")
-        return 1 if moved else 0
+        return 1 if moved or false else 0
     OUT.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)}: {len(new['numbers'])} numbers, {len(new['claims'])} claims, all true")
     for p in figures.write(r, FIGURES):

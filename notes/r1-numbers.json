@@ -134,6 +134,24 @@
    "how": "nights.noon",
    "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
   },
+  "chubu_dark": {
+   "shown": "728",
+   "what": "Chubu, november 2026: half hours dark over the whole area",
+   "how": "nights.chubu_november",
+   "source": "data/grid/raw/04/ (eria_jukyu_2026.zip and eria_jukyu_202611_04.csv)"
+  },
+  "chubu_dark_solar": {
+   "shown": "188",
+   "what": "of those, with solar in today's csv",
+   "how": "nights.chubu_november",
+   "source": "data/grid/raw/04/ (eria_jukyu_2026.zip and eria_jukyu_202611_04.csv)"
+  },
+  "chubu_dark_max": {
+   "shown": "30",
+   "what": "largest of them, MW",
+   "how": "nights.chubu_november",
+   "source": "data/grid/raw/04/ (eria_jukyu_2026.zip and eria_jukyu_202611_04.csv)"
+  },
   "hok_early_ours": {
    "shown": "20.8",
    "what": "Hokuriku april to july 2024, ours, GWh",
@@ -1643,6 +1661,9 @@
   "november_2026_is_the_only_provisional_month_before_the_cutoff": true,
   "night_solar_does_not_follow_the_balance_or_wind": true,
   "dark_output_grew_in_final_files_before_november_2026": true,
+  "chubus_earlier_copy_had_no_solar_in_the_dark": true,
+  "chubus_dark_solar_was_all_moved_out_of_other": true,
+  "chubu_reports_it_every_night_of_november": true,
   "the_other_basis_is_still_below_ours": true,
   "hokuriku_days_match_occto_every_month_both_years": true,
   "the_ratio_constant_is_current": true,
