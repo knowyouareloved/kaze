@@ -16,6 +16,10 @@ holds the root, so nothing has to import anything heavy to catch one.
     ├── kaze.data.contract.ContractError     a table breaks a rule of the data contract
     ├── kaze.data.provenance.ProvenanceError a number can't be traced back to its file
     ├── kaze.grid.revisions.RevisionError    the git history can't answer
+    ├── kaze.capacity.portal.PortalError     the FIT/FIP page or a download isn't what kaze expects (`.status`)
+    ├── kaze.capacity.read.FormatError       a portal Excel file isn't in the known layout
+    ├── kaze.capacity.municipality.MunicipalityError  the code list or an alias makes no sense
+    ├── kaze.capacity.build.AreaError        the prefecture -> grid area rule makes no sense
     └── kaze.edinet.client.EdinetError an EDINET request failed
 
 Each class also keeps the built-in base it had before (`ValueError` or

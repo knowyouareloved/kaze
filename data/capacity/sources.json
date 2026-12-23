@@ -1,0 +1,57 @@
+{
+ "note": "sources for kaze/capacity (roadmap day 17: where the panels are). read_on = the day the page was read.",
+ "portal": {
+  "what": "METI/ANRE's monthly list of certified renewable facilities under the FIT/FIP act (再生可能エネルギー発電事業計画の認定情報), one Excel file per prefecture. kaze reads the first sheet (認定設備: one row per facility, its representative address) and keeps only the columns it needs: facility kind, output (kW), panel output (kW), operating or not, and the municipality of the address.",
+  "publisher": "経済産業省 資源エネルギー庁 (Agency for Natural Resources and Energy), 再生可能エネルギー電子申請サイト",
+  "page": "https://www.fit-portal.go.jp/PublicInfo",
+  "read_on": "2026-12-23",
+  "as_read": "the page said 「事業計画認定情報　公表用ウェブサイト　2026年11月30日 時点」 and, in a notice dated 令和8年12月14日, that it is updated once a month, that it covers facilities certified (or moved to the new system) by that date, solar under 20 kW excluded, and that paper applications, changes and closures were only reflected up to 8月31日 this time.",
+  "files": "47 links on the page, one per prefecture (servlet.FileDownload?file=<id>); the ids change, so kaze reads them from the page on every run. Each download names itself '<JIS code>.<prefecture>_<YYYYMM>.xlsx' in Content-Disposition, e.g. '13.東京都_202611.xlsx'; kaze refuses a file whose name doesn't match the prefecture or the page's date.",
+  "excluded": "solar under 20 kW (almost all rooftop solar on houses) is not in the list at all; neither are applications still pending, facilities whose certification lapsed and was removed, or projects outside FIT/FIP. So the totals are certified non-residential capacity, not all installed solar.",
+  "operating": "a facility counts as 'operating' when its 運転開始報告年月 column has a month (operation start reported), 'not_reported' when it is '-'. The page warns that a certification past its deadline may still be listed until the lapse is confirmed.",
+  "output_columns": "output_kw = 発電出力（kW）, the certified output (for solar: the inverter / grid-connection side). pv_kw = 太陽電池の合計出力（kW）, the panels' total (DC) output, only for solar ('-' for other kinds).",
+  "not_kept": "names, representatives, phone numbers, operator addresses, street addresses and lot numbers are read and dropped: none of it is committed. The raw Excel files (about 84 MB a month) are not committed either; their names, sizes and SHA-256 are in data/capacity/manifest.json and the workflow keeps them for 90 days as a run artifact.",
+  "licence": "the site's terms of use (https://www.fit-portal.go.jp/Terms, read 2026-12-23) follow the Government Standard Terms of Use 2.0 and are compatible with CC BY 4.0: free use including commercial, with the source credited, and a note that the content was processed. Processed data must not be presented as if the government made it.",
+  "credit": "出典：再生可能エネルギー電子申請サイト（https://www.fit-portal.go.jp/）の事業計画認定情報を加工して作成 (Source: METI/ANRE, Renewable Energy e-application site, certified facility data, processed by kaze)."
+ },
+ "municipalities": {
+  "what": "the official list of municipality codes, to turn each facility's address into a municipality (longest name that the address starts with, inside its prefecture; a county name '…郡' in front is skipped).",
+  "publisher": "総務省 (Ministry of Internal Affairs and Communications), 全国地方公共団体コード",
+  "page": "https://www.soumu.go.jp/denshijiti/code.html",
+  "url": "https://www.soumu.go.jp/main_content/000925835.xlsx",
+  "read_on": "2026-12-23",
+  "as_read": "linked on the page as 「都道府県コード及び市区町村コード」（令和6年1月1日更新）, Excel; first sheet 'R6.1.1現在の団体' (code, prefecture, municipality). Designated cities count as one municipality (their wards aren't split out).",
+  "raw": "data/capacity/raw/municipalities.xlsx, exactly as downloaded (about 97 KB), rewritten only when its bytes change.",
+  "licence": "MIC's site terms (https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html, read 2026-12-23): 公共データ利用規約（第1.0版）, credit the source and say when it was processed.",
+  "credit": "出典：総務省「全国地方公共団体コード」（https://www.soumu.go.jp/denshijiti/code.html）を加工して作成"
+ },
+ "aliases": {
+  "note": "address spellings in the portal's files that the code list doesn't have, each with why. Applied only when nothing matches first. Renames are from MIC's change table (改正一覧表, https://www.soumu.go.jp/main_content/000875488.xlsx, R5.4.1時点, read 2026-12-23).",
+  "list": [
+   {"prefecture": "兵庫県", "written": "篠山市", "is": "丹波篠山市", "why": "renamed (名称変更) on R1.5.1, same code 282219"},
+   {"prefecture": "福岡県", "written": "那珂川町", "is": "那珂川市", "why": "became a city (市制施行) on H30.10.1, code 403059 → 402311"},
+   {"prefecture": "栃木県", "written": "岩舟町", "is": "栃木市", "why": "merged: the change table says 「合併後は栃木市」 for code 093670; addresses keep the county, 下都賀郡岩舟町"},
+   {"prefecture": "福岡県", "written": "須惠町", "is": "須恵町", "why": "older form of the character 恵"},
+   {"prefecture": "長野県", "written": "駒ケ根市", "is": "駒ヶ根市", "why": "ケ written for ヶ"},
+   {"prefecture": "高知県", "written": "檮原町", "is": "梼原町", "why": "older form of the character 梼"},
+   {"prefecture": "東京都", "written": "八丈島八丈町", "is": "八丈町", "why": "the island's name written in front of the town"}
+  ]
+ },
+ "areas": {
+  "rule": "a prefecture's capacity goes to the grid area whose operator serves its prefectural office's city, the same rule and the same list as the weather points (data/weather/sources.json, key points), plus 沖縄県 = 10. kaze checks that the two lists agree.",
+  "split": "some prefectures are served by more than one operator. Until a municipality is moved with a source of its own, all of such a prefecture's capacity goes to one area, and data/capacity/CAPACITY.md says how much of each area's capacity sits in a split prefecture.",
+  "split_prefectures": [
+   {"prefecture": "静岡県", "as_read": "TEPCO PG serves 「静岡県（富士川以東）」, Chubu PG 「静岡県（富士川以西）」", "assigned_to": "04"},
+   {"prefecture": "岐阜県", "as_read": "Chubu PG serves 「岐阜県（一部を除きます。）」, Kansai T&D 「岐阜県の一部」", "assigned_to": "04"},
+   {"prefecture": "三重県", "as_read": "Chubu PG serves 「三重県（一部を除きます。）」, Kansai T&D 「三重県の一部」", "assigned_to": "04"},
+   {"prefecture": "福井県", "as_read": "Kansai T&D serves 「福井県の一部」", "assigned_to": "05"},
+   {"prefecture": "兵庫県", "as_read": "Kansai T&D serves 「兵庫県（一部を除きます。）」", "assigned_to": "06"}
+  ],
+  "split_sources": [
+   {"operator": "東京電力パワーグリッド (TEPCO PG)", "doc": "最終保障供給約款, change effective 2022-01-01, page 1, 1(2): 「栃木県，群馬県，茨城県，埼玉県，千葉県，東京都，神奈川県，山梨県，静岡県（富士川以東）」, remote islands (離島) excluded", "url": "https://www.tepco.co.jp/pg/company/clause/pdf/220101henkou001-j.pdf", "read_on": "2026-12-23"},
+   {"operator": "中部電力パワーグリッド (Chubu PG)", "doc": "電気最終保障供給約款, effective 2022-09-01, page 1, 1(2): 「愛知県，岐阜県（一部を除きます。），三重県（一部を除きます。），静岡県（富士川以西），長野県」", "url": "https://www.enecho.meti.go.jp/category/electricity_and_gas/electric/pdf/prov/hp/L20220901-04.pdf", "read_on": "2026-12-23"},
+   {"operator": "関西電力送配電 (Kansai T&D)", "doc": "最終保障供給約款, effective 2022-09-01, page 1, 1(2): 「滋賀県，京都府，大阪府，奈良県，和歌山県，兵庫県（一部を除きます。），福井県の一部，岐阜県の一部，三重県の一部」", "url": "https://www.enecho.meti.go.jp/category/electricity_and_gas/electric/pdf/prov/hp/L20220901-06.pdf", "read_on": "2026-12-23"}
+  ],
+  "not_read_yet": "the other seven operators' service-area wording (Hokkaido, Tohoku, Hokuriku, Chugoku, Shikoku, Kyushu, Okinawa) wasn't read on day 17, so a prefecture split only in their wording (for example who serves the rest of Hyogo or Fukui) isn't listed yet. TEPCO's wording also excludes remote islands; islands are kept in their prefecture for now."
+ }
+}
