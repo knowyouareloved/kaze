@@ -9,8 +9,8 @@ const ENDS = [0.005, 0.01, 0.02, 0.04, 0.08];
 // the sea next to its area. this is layout, not geography.
 const NAMES = {
   "01": [1000, 110, "end"], "02": [985, 560, "end"], "03": [1155, 1075, "start"], "04": [895, 1300, "middle"],
-  "05": [740, 900, "end"], "06": [700, 1430, "middle"], "07": [250, 1085, "middle"], "08": [470, 1500, "middle"],
-  "09": [335, 1590, "start"],
+  "05": [740, 900, "end"], "06": [735, 1430, "middle"], "07": [250, 1085, "middle"], "08": [505, 1475, "middle"],
+  "09": [335, 1625, "start"],
 };
 const OKINAWA = [1180, 1470];
 
@@ -26,7 +26,7 @@ function rateIn(a, year, sameDays) {
 
 export function drawJapan(box, map, areas, days, year, yearName, code, onArea) {
   const width = Math.min(box.clientWidth, 640), k = width / map.width, small = width < 480;
-  const svg = el("svg", { width, height: map.height * k, viewBox: `0 0 ${map.width} ${map.height}`,
+  const svg = el("svg", { width, height: (map.height + 24) * k, viewBox: `0 0 ${map.width} ${map.height + 24}`,
     role: "group", "aria-label": `map of the grid areas, coloured by solar curtailment rate in fiscal ${yearName}` });
   // text and lines keep their size on screen however wide the map is
   const px = (n) => n / k;

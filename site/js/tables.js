@@ -47,11 +47,11 @@ export function drawRates(table, page, days, onArea) {
   }));
 }
 
-const VERDICT = { agrees: "agrees", differs: "differs", "no data": "no data here" };
+const VERDICT = { agrees: "agrees", differs: "differs", "no data": "no data" };
 
 export function drawOfficial(table, trust, names) {
   const head = el("tr");
-  for (const h of ["area", "kaze", "government", ""]) head.append(el("th", { scope: "col" }, h));
+  for (const h of ["area", "kaze", "government", "result"]) head.append(el("th", { scope: "col" }, h));
   table.querySelector("thead").replaceChildren(head);
   table.querySelector("tbody").replaceChildren(...trust.official.rows.map((r) => {
     const tr = el("tr"), together = r.areas.length > 1;
@@ -60,7 +60,7 @@ export function drawOfficial(table, trust, names) {
     const theirs = together ? `${gwh(r.published_curtailed_mwh)} GWh`
       : r.published_rate_pct === null ? `${gwh(r.published_curtailed_mwh)} GWh` : `${r.published_rate_pct}%`;
     tr.append(el("th", { scope: "row" }, r.areas.map((c) => names[c] ?? c).join(" + ")),
-      el("td", {}, ours), el("td", {}, theirs), el("td", { class: r.status === "agrees" ? "" : "odd" }, VERDICT[r.status] ?? r.status));
+      el("td", {}, ours), el("td", {}, theirs), el("td", { class: r.status === "differs" ? "odd" : "" }, VERDICT[r.status] ?? r.status));
     return tr;
   }));
 }

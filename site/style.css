@@ -139,6 +139,7 @@ select option { background: var(--bg); }
 /* map */
 .where { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
 .where p { margin-top: 16px; }
+#trust-words p { margin-top: 0; }
 .area { stroke: var(--bg); stroke-linejoin: round; cursor: pointer; outline: none; }
 .area:hover { stroke: var(--text-2); }
 .area[aria-pressed="true"] { stroke: var(--text); }
@@ -159,7 +160,7 @@ td small { display: block; color: var(--text-2); font-size: 12px; line-height: 1
 #rates .first-of-pair { padding-left: 24px; }
 #rates button { font: inherit; color: inherit; background: none; border: 0; min-height: 28px; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--text-2); text-underline-offset: 3px; }
 #rates button[aria-current="true"] { font-weight: 600; text-decoration-color: currentColor; }
-#official { max-width: 640px; }
+#official th:first-child { white-space: normal; }
 #official .odd { font-weight: 600; }
 details { margin: 8px 0 16px; }
 summary { cursor: pointer; min-height: 44px; display: list-item; padding: 8px 0; }
@@ -173,6 +174,7 @@ summary { cursor: pointer; min-height: 44px; display: list-item; padding: 8px 0;
   .steps { grid-template-columns: 1fr; gap: 16px; }
   .steps button { min-height: 44px; }
   .balance, .where { grid-template-columns: minmax(0, 1fr); }
+  .where { gap: 24px; }
 }
 @media (max-width: 480px) {
   body { padding-top: 24px; }
