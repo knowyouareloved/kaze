@@ -176,6 +176,15 @@ jobs:
         continue-on-error: true
         run: python -m kaze.grid.revisions --seen-at "$SEEN_AT" | tee -a "$GITHUB_STEP_SUMMARY"
 
+      # v2: the page's day explorer, one small file per area and month, and how the
+      # numbers compare with the official ones. after the revision report, because
+      # it reads revisions.json too. finished months don't change, so on a normal
+      # day this rewrites the current month of each area and the two index files
+      - name: Rebuild the page's day files
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        continue-on-error: true
+        run: python -m kaze.sitedata | tee -a "$GITHUB_STEP_SUMMARY"
+
       # runs even if some months failed, so the months that did download are kept;
       # the job is still marked failed so a broken fetch gets noticed
       - name: Commit changed files
