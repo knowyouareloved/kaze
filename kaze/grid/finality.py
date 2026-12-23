@@ -10,7 +10,8 @@ changed" says little about it, and counting it as unchanged would make the data
 look more final than it is. In statistics that value is **censored**: we know it
 survived at least one day, not how long it survives. The standard tool is the
 Kaplan-Meier estimator (Kaplan and Meier 1958, "Nonparametric Estimation from
-Incomplete Observations", JASA 53(282), 457-481). It goes through the days one
+Incomplete Observations", JASA 53(282), 457-481; named as the origin of the method,
+the paper wasn't opened for this). It goes through the days one
 at a time and only divides by the values still being watched on that day:
 
     100 values are 0 days old. next day: all looked at again, 10 of them changed -> 10% changed
@@ -448,8 +449,8 @@ def chart_svg(rep: dict, width: int = 760, height: int = 330) -> str:
         at = top + 10 + 20 * i
         t += [f'<line x1="{width - right + 16}" x2="{width - right + 32}" y1="{at}" y2="{at}" stroke="{SERIES[c]}" '
               'stroke-width="3"/>', f'<text x="{width - right + 40}" y="{at + 4}" fill="{INK}">{c}</text>']
-    t.append(f'<text x="{left}" y="{height - 10}" fill="{MUTED}">all areas, Kaplan-Meier. the age axis is stretched at the '
-             "start (square root). a point is the first day of its age group. intervals: FINALITY.md</text></svg>")
+    t.append(f'<text x="{left}" y="{height - 10}" fill="{MUTED}">all areas together. a point stands for its age group, drawn '
+             "at the first day. intervals: FINALITY.md</text></svg>")
     return "\n".join(t) + "\n"
 
 

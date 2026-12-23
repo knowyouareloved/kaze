@@ -51,4 +51,4 @@
 <text x="620" y="102" fill="#1f2328">demand_mw</text>
 <line x1="596" x2="612" y1="118" y2="118" stroke="#f2a600" stroke-width="3"/>
 <text x="620" y="122" fill="#1f2328">solar_curtailed_mw</text>
-<text x="48" y="320" fill="#59636e">all areas, Kaplan-Meier. the age axis is stretched at the start (square root). a point is the first day of its age group. intervals: FINALITY.md</text></svg>
+<text x="48" y="320" fill="#59636e">all areas together. a point stands for its age group, drawn at the first day. intervals: FINALITY.md</text></svg>
