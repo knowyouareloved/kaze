@@ -2,11 +2,15 @@
 nothing else would notice a broken link. No network, no browser."""
 from __future__ import annotations
 
+import gzip
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 
 import yaml
+
+from kaze import sitedata
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -67,7 +71,8 @@ def test_basics_for_phones_and_screen_readers():
 
 def test_without_javascript_every_area_has_its_image():
     shown = {a["src"] for a in index().all("img")}
-    assert shown == {f"heatmaps/{p.name}" for p in (SITE / "heatmaps").glob("*.svg")}
+    # v2: and the default day as a picture
+    assert shown == {f"heatmaps/{p.name}" for p in (SITE / "heatmaps").glob("*.svg")} | {"data/days/record.svg"}
 
 
 def test_committed_page_data_has_what_the_script_reads():
@@ -95,3 +100,80 @@ def test_publish_workflow_follows_the_fetch_by_its_real_name():
     assert on["workflow_run"]["workflows"] == [fetch["name"]]
     upload = next(s for s in pages["jobs"]["publish"]["steps"] if "upload-pages-artifact" in s.get("uses", ""))
     assert upload["with"]["path"] == "site"
+
+
+# --- v2: the page in modules ---
+
+SCRIPTS = [SITE / "app.js", *sorted((SITE / "js").glob("*.js"))]
+
+
+def test_every_import_exists_and_is_used_as_exported():
+    """No build step means nothing else would notice a renamed function: the
+    page would just stay empty."""
+    for path in SCRIPTS:
+        text = path.read_text(encoding="utf-8")
+        for names, target in re.findall(r'^import (.+?) from "(\./[^"]+)";', text, re.M | re.S):
+            file = (path.parent / target).resolve()
+            assert file.is_file(), f"{path.name}: {target}"
+            exported = set(re.findall(r"^export (?:async )?(?:function|const) ([\w$]+)", file.read_text(encoding="utf-8"), re.M))
+            if star := re.match(r"\* as (\w+)", names):
+                wanted = set(re.findall(rf"\b{star[1]}\.(\w+)", text))
+            else:
+                wanted = {n.strip() for n in names.strip("{} \n").split(",") if n.strip()}
+            assert wanted <= exported, f"{path.name} wants {sorted(wanted - exported)} from {target}"
+
+
+def test_modules_are_preloaded():
+    """Without this the browser finds them one after the other."""
+    listed = {a["href"] for a in index().all("link") if a.get("rel") == "modulepreload"}
+    assert listed == {f"js/{p.name}" for p in SCRIPTS[1:]}
+
+
+def test_the_page_asks_no_other_server_for_anything():
+    for path in [*SCRIPTS, SITE / "style.css"]:
+        urls = set(re.findall(r"https?://[^\s\"')`]+", path.read_text(encoding="utf-8")))
+        assert urls <= {"http://www.w3.org/2000/svg"}, path.name
+
+
+def test_data_never_becomes_html():
+    for path in SCRIPTS:
+        assert not re.search(r"innerHTML|outerHTML|insertAdjacentHTML|document\.write", path.read_text(encoding="utf-8")), path.name
+
+
+def test_every_id_the_scripts_look_up_is_in_the_page():
+    ids = {a["id"] for _, a in index().tags if "id" in a}
+    wanted = {m for p in SCRIPTS for m in re.findall(r'\$\("#([\w-]+)', p.read_text(encoding="utf-8"))}
+    assert wanted and wanted <= ids, sorted(wanted - ids)
+
+
+def test_controls_have_names():
+    page = index()
+    labelled = page.all("select") + page.all("input")
+    assert len(page.all("label")) >= len(labelled) == 3
+    (day,) = [a for a in page.all("input") if a.get("type") == "date"]
+    assert day["id"] == "date"
+
+
+def test_the_day_colours_are_the_same_in_the_picture_and_the_page():
+    text = (SITE / "js" / "day.js").read_text(encoding="utf-8")
+    for key in ("solar", "solar_off"):
+        assert re.search(rf'key: "{key}", name: "[^"]+", colour: "{sitedata.INK[key]}"', text)
+
+
+def test_first_visit_stays_light():
+    """Everything the page loads before the reader does anything, as gzip: the
+    budget is 150 kB. The font is already compressed."""
+    days = json.loads((SITE / "data" / "days" / "index.json").read_text(encoding="utf-8"))
+    code = days["default_area"]
+    first = [SITE / "index.html", SITE / "style.css", *SCRIPTS, *(SITE / "data").glob("*.json"),
+             SITE / "data" / "days" / "index.json", SITE / "data" / "days" / code / "index.json",
+             SITE / "data" / "days" / code / f"{days['areas'][code]['record']['day'][:7]}.json"]
+    size = sum(len(gzip.compress(p.read_bytes(), 6)) for p in first) + (SITE / "fonts" / "space-grotesk.woff2").stat().st_size
+    assert size < 150_000, size
+
+
+def test_fetch_workflow_rebuilds_the_day_files_before_the_commit():
+    steps = yaml.safe_load((WORKFLOWS / "fetch-grid.yml").read_text(encoding="utf-8"))["jobs"]["fetch"]["steps"]
+    runs = [s.get("run", "") for s in steps]
+    order = [next(i for i, r in enumerate(runs) if cmd in r) for cmd in ("kaze.grid.curtailment", "kaze.sitedata", "git add")]
+    assert order == sorted(order)
