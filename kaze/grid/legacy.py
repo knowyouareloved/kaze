@@ -58,6 +58,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from kaze.grid import parse as gp
@@ -79,12 +80,25 @@ class Source:
     page: str
     checked: str
     status: str = "verified"
+    # v2: operators with other layouts (kaze.grid.legacy_formats) or a file per quarter
+    layout: str = "date_and_time"
+    quarters: tuple[int, ...] = ()  # () = one file per fiscal year; else {q} is in the templates
+    era_until: int = 0              # up to this fiscal year {fy} is written H28, H29, … (the Heisei year)
+    not_csv: tuple[tuple[int, int], ...] = ()  # (fiscal year, quarter) published in another file type, not fetched
 
-    def name(self, fy: int) -> str:
-        return self.name_template.format(fy=fy)
+    def _fill(self, template: str, fy: int, q: int | None) -> str:
+        return template.format(fy=f"H{fy - 1988}" if fy <= self.era_until else fy, q=q)
 
-    def file_url(self, fy: int) -> str:
-        return self.url.format(fy=fy)
+    def name(self, fy: int, q: int | None = None) -> str:
+        return self._fill(self.name_template, fy, q)
+
+    def file_url(self, fy: int, q: int | None = None) -> str:
+        return self._fill(self.url, fy, q)
+
+    def files(self) -> list[tuple[str, str]]:
+        """(file name, url) of every older file kaze can read, oldest first."""
+        return [(self.name(fy, q), self.file_url(fy, q)) for fy in range(self.first_fy, self.last_fy + 1)
+                for q in (self.quarters or (None,)) if (fy, q) not in self.not_csv]
 
 
 SOURCES: dict[str, Source] = {
@@ -93,6 +107,21 @@ SOURCES: dict[str, Source] = {
     "03": Source("03", r"^area-(\d{4})\.csv$", "area-{fy}.csv", "https://www.tepco.co.jp/forecast/html/images/area-{fy}.csv",
                  2016, 2023, "start", "https://www.tepco.co.jp/forecast/html/area_jukyu_p-j.html",
                  "2026-12-20"),
+    # the three below: every url seen on the operator's page and real rows read on 2026-12-23
+    # (all of them are listed in data/grid/sources.json); layouts in kaze/grid/legacy_formats.py
+    "01": Source("01", r"^sup_dem_results_(\d{4})_([1-4])q\.csv$", "sup_dem_results_{fy}_{q}q.csv",
+                 "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/"
+                 "sup_dem_results_{fy}_{q}q.csv", 2016, 2023, "start",
+                 "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/index.html",
+                 "2026-12-23", layout="date_once", quarters=(1, 2, 3, 4), not_csv=((2018, 2),)),
+    "06": Source("06", r"^area_jyukyu_jisseki_(\d{4})\.csv$", "area_jyukyu_jisseki_{fy}.csv",
+                 "https://www.kansai-td.co.jp/denkiyoho/area-performance/csv/area_jyukyu_jisseki_{fy}.csv",
+                 2016, 2023, "start", "https://www.kansai-td.co.jp/denkiyoho/area-performance/past.html",
+                 "2026-12-23", layout="date_time"),
+    "09": Source("09", r"^area_jyukyu_jisseki_(H\d{2}|\d{4})_([1-4])Q\.csv$", "area_jyukyu_jisseki_{fy}_{q}Q.csv",
+                 "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_{fy}_{q}Q.csv",
+                 2016, 2023, "start", "https://www.kyuden.co.jp/td_area_jukyu/jukyu.html",
+                 "2026-12-23", layout="date_time", quarters=(1, 2, 3, 4), era_until=2018),
 }
 
 # old header (NFKC) -> tidy column. Thermal isn't split by fuel in these files.
@@ -149,6 +178,12 @@ def unit_factor(rows: list[list[str]]) -> tuple[str, float]:
                     raise ParseError(f"unknown unit {m.group(1)!r}; known: {sorted(UNITS)}")
                 return unit, UNITS[unit]
     raise ParseError("no 単位[...] cell above the header, so the unit is unknown; not guessing")
+
+
+def balance_tolerance(unit: str) -> float:
+    """How far a row may be off balance, in MW. Values are rounded to whole
+    units, so a file in 万kWh (10 MWh each) can be off by ten times as much."""
+    return BALANCE_MW * max(UNITS[unit], 1.0)
 
 
 def hour_from_time(text: str, label: str) -> int:
@@ -229,7 +264,7 @@ def interconnector_sign(df: pd.DataFrame, tol: float) -> str | None:
     ic, total = df.loc[flow, "interconnector_mw"], df.loc[flow, "supply_total_mw"]
     share = {"export": float(((parts - ic - total).abs() <= tol).mean()),
              "import": float(((parts + ic - total).abs() <= tol).mean())}
-    best = max(share, key=share.get)
+    best = max(share, key=lambda sign: share[sign])
     if share[best] < SIGN_SHARE:
         raise ParseError(f"generation doesn't balance 合計 with either 連系線 sign "
                          f"(export-positive {share['export']:.1%}, import-positive {share['import']:.1%} of "
@@ -241,6 +276,9 @@ def parse_bytes(data: bytes, area: str, source_file: str = "", label: str | None
     """One older hourly file's raw bytes -> tidy hourly table (HOURLY_COLUMNS).
     `label` is the documented time convention (default: SOURCES[area])."""
     name = source_file or "file"
+    if area in SOURCES and SOURCES[area].layout != "date_and_time":
+        from kaze.grid import legacy_formats
+        return legacy_formats.parse_bytes(data, area, name, SOURCES[area].layout)
     try:
         text = gp._decode(data)
     except gp.ParseError as e:
@@ -258,7 +296,7 @@ def parse_bytes(data: bytes, area: str, source_file: str = "", label: str | None
     if not body:
         raise ParseError(f"{name}: no data rows")
 
-    times = {gp._minutes(r[1]) for _, r in body}
+    times = {gp._minutes(t) for t in dict.fromkeys(r[1] for _, r in body)}
     seen = ({"start"} if 0 in times else set()) | ({"end"} if 24 * 60 in times else set())
     known = label or (SOURCES[area].time_label if area in SOURCES else None)
     if len(seen) == 2:
@@ -270,24 +308,36 @@ def parse_bytes(data: bytes, area: str, source_file: str = "", label: str | None
     if label is None:
         raise ParseError(f"{name}: can't tell whether TIME is the start or the end of the hour")
 
-    records = []
-    for i, r in body:
+    # column by column, the first problem in reading order wins (see gp.parse_bytes)
+    problems: list[tuple[int, int, str]] = []
+    row_of = [i for i, _ in body]
+    columns = list(zip(*(r[: 2 + len(names)] for _, r in body)))
+    dates, hours = {}, {}
+    for text in dict.fromkeys(columns[0]):
         try:
-            rec = {"date": gp.date_from_text(r[0]), "hour": hour_from_time(r[1], label)}
+            dates[text] = gp.date_from_text(text)
         except gp.ParseError as e:
-            raise ParseError(f"{name} row {i}: {e}") from None
-        for col, cell in zip(names, r[2:]):
-            cell = cell.strip().replace(",", "")
-            try:
-                rec[col] = float(cell) * factor if cell else float("nan")
-            except ValueError:
-                raise ParseError(f"{name} row {i}: {col} is not a number: {cell!r}") from None
-        records.append(rec)
-    df = pd.DataFrame.from_records(records)
+            problems.append((row_of[columns[0].index(text)], 0, str(e)))
+    for text in dict.fromkeys(columns[1]):
+        try:
+            hours[text] = hour_from_time(text, label)
+        except gp.ParseError as e:
+            problems.append((row_of[columns[1].index(text)], 1, str(e)))
+    values = {}
+    for j, (col, cells) in enumerate(zip(names, columns[2:]), start=2):
+        published, bad = gp.number_column(cells)
+        values[col] = published * factor
+        if bad is not None:
+            problems.append((row_of[bad], j, f"{col} is not a number: {cells[bad].strip().replace(',', '')!r}"))
+    if problems:
+        i, _, what = min(problems)
+        raise ParseError(f"{name} row {i}: {what}")
+    df = pd.DataFrame({"date": pd.Series([dates[t] for t in columns[0]], dtype=object),
+                       "hour": np.array([hours[t] for t in columns[1]], dtype="int64"), **values})
     for c in VALUE_COLUMNS:
         if c not in df:
             df[c] = float("nan")
-    tol = BALANCE_MW * max(factor, 1.0)
+    tol = balance_tolerance(unit)
     sign = interconnector_sign(df, tol) or gp.AREA_INTERCONNECTOR_SIGN.get(area, "export")
     if sign == "import":
         df["interconnector_mw"] = -df["interconnector_mw"]  # tidy: positive = export
@@ -312,11 +362,13 @@ def balance_residual(df: pd.DataFrame) -> pd.Series:
     return df[SUPPLY_PARTS].fillna(0).sum(axis=1) - df["interconnector_mw"] - df["supply_total_mw"]
 
 
-def validate(df: pd.DataFrame, tol_mw: float = BALANCE_MW) -> gp.Report:
+def validate(df: pd.DataFrame, tol_mw: float | None = None) -> gp.Report:
     """The hourly version of the day 04 / day 09 checks: one row per hour, 24
     hours a day, no missing days, required values present, curtailment never
     negative, demand > 0, the balance within `tol_mw`, solar highest around
     noon. Errors mean the table isn't served."""
+    if tol_mw is None:  # the tolerance of the unit the file was published in
+        tol_mw = balance_tolerance(df.attrs.get("unit", "MW"))
     rep = gp.Report(rows=len(df))
     if df.empty:
         rep.errors.append("empty table")

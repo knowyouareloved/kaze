@@ -1,0 +1,1685 @@
+{
+ "note": "notes/r1-anatomy-of-curtailment.md",
+ "cutoff": "2026-12-01",
+ "numbers": {
+  "half_hours": {
+   "shown": "429,552",
+   "what": "half hours in the study",
+   "how": "frame.slots",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "area_days": {
+   "shown": "8,949",
+   "what": "area-days in the study",
+   "how": "frame.midday",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "material_mwh": {
+   "shown": "20",
+   "what": "threshold for a curtailed day, MWh",
+   "how": "kaze.grid.curtailment",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "block_days": {
+   "shown": "14",
+   "what": "length of a bootstrap block, days",
+   "how": "regime.BLOCK_DAYS",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "hac_lag": {
+   "shown": "28",
+   "what": "Newey-West lag, days",
+   "how": "trend.HAC_LAG",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "ci": {
+   "shown": "95%",
+   "what": "level of every interval",
+   "how": "stats.interval",
+   "source": "kaze/analysis/stats.py"
+  },
+  "final_months": {
+   "shown": "32",
+   "what": "final Kyushu months, 2024-03 to 2026-10",
+   "how": "nights.window",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "final_slots_outside": {
+   "shown": "19,857",
+   "what": "half hours outside the daylight window in those months",
+   "how": "nights.window",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "nov_outside": {
+   "shown": "535",
+   "what": "half hours outside the window with solar, november 2026",
+   "how": "nights.window",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "nov_slots_outside": {
+   "shown": "690",
+   "what": "half hours outside the window, november 2026",
+   "how": "nights.window",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "dark_nov24": {
+   "shown": "1",
+   "what": "mean solar after dark, inside the window, 2024-11, MW (30 half hours)",
+   "how": "nights.dark_output",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "dark_nov25": {
+   "shown": "11",
+   "what": "mean solar after dark, inside the window, 2025-11, MW (30 half hours)",
+   "how": "nights.dark_output",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "dark_oct26": {
+   "shown": "50",
+   "what": "mean solar after dark, inside the window, 2026-10, MW (4 half hours)",
+   "how": "nights.dark_output",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "dark_nov26": {
+   "shown": "50",
+   "what": "mean solar after dark, inside the window, 2026-11, MW (30 half hours)",
+   "how": "nights.dark_output",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "night_negative": {
+   "shown": "3",
+   "what": "half hours below 0 outside the window, november 2026",
+   "how": "nights.rivals",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "night_positive": {
+   "shown": "532",
+   "what": "half hours above 0 outside the window, november 2026",
+   "how": "nights.rivals",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "night_evening_share": {
+   "shown": "85%",
+   "what": "share of that energy between 18:30 and midnight",
+   "how": "nights.rivals",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "night_corr_gap": {
+   "shown": "0.07",
+   "what": "correlation with supply minus demand, clock time removed",
+   "how": "nights.rivals",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "night_corr_wind": {
+   "shown": "0.07",
+   "what": "correlation with wind (negative), clock time removed",
+   "how": "nights.rivals",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "night_corr_battery": {
+   "shown": "0.11",
+   "what": "correlation with the battery column, clock time removed",
+   "how": "nights.rivals",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "dark_oct26_slots": {
+   "shown": "4",
+   "what": "fully dark half hours inside the window, october 2026",
+   "how": "nights.dark_output",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "noon_shift_min": {
+   "shown": "1",
+   "what": "minutes the centre of the solar day moved, november 2026 against 2024 and 2025",
+   "how": "nights.noon",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "chubu_dark": {
+   "shown": "728",
+   "what": "Chubu, november 2026: half hours dark over the whole area",
+   "how": "nights.chubu_november",
+   "source": "data/grid/raw/04/ (eria_jukyu_2026.zip and eria_jukyu_202611_04.csv)"
+  },
+  "chubu_dark_solar": {
+   "shown": "188",
+   "what": "of those, with solar in today's csv",
+   "how": "nights.chubu_november",
+   "source": "data/grid/raw/04/ (eria_jukyu_2026.zip and eria_jukyu_202611_04.csv)"
+  },
+  "chubu_dark_max": {
+   "shown": "30",
+   "what": "largest of them, MW",
+   "how": "nights.chubu_november",
+   "source": "data/grid/raw/04/ (eria_jukyu_2026.zip and eria_jukyu_202611_04.csv)"
+  },
+  "hok_early_ours": {
+   "shown": "20.8",
+   "what": "Hokuriku april to july 2024, ours, GWh",
+   "how": "hokuriku.split_year",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "hok_early_pub": {
+   "shown": "15.5",
+   "what": "the operator's own figure for the same months, GWh",
+   "how": "hokuriku.split_year",
+   "source": "data/grid/published_curtailment.json"
+  },
+  "hok_late_ours": {
+   "shown": "1.06",
+   "what": "Hokuriku august 2024 to march 2025, ours, GWh",
+   "how": "hokuriku.split_year",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "hok_late_pub": {
+   "shown": "1.02",
+   "what": "published year minus the operator's april to july, GWh",
+   "how": "hokuriku.split_year",
+   "source": "data/grid/published_curtailment.json"
+  },
+  "hok_gap": {
+   "shown": "5.3",
+   "what": "april to july gap, GWh",
+   "how": "hokuriku.split_year",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "hok_year_ours": {
+   "shown": "21.9",
+   "what": "Hokuriku FY2024, ours, GWh",
+   "how": "hokuriku.split_year",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "hok_year_pub": {
+   "shown": "16.5",
+   "what": "Hokuriku FY2024, published, GWh",
+   "how": "hokuriku.split_year",
+   "source": "data/grid/published_curtailment.json"
+  },
+  "hok_other_basis": {
+   "shown": "18.9",
+   "what": "april to july on the operator's other basis, scaled like the year, GWh",
+   "how": "hokuriku.split_year",
+   "source": "data/grid/published_curtailment.json"
+  },
+  "hok_days_24": {
+   "shown": "22",
+   "what": "Hokuriku curtailed days, FY2024",
+   "how": "hokuriku.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "hok_days_25": {
+   "shown": "5",
+   "what": "Hokuriku curtailed days, FY2025",
+   "how": "hokuriku.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "toh_early_ours": {
+   "shown": "164.18",
+   "what": "Tohoku april to july 2024, ours, GWh",
+   "how": "hokuriku.part_year",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "toh_early_pub": {
+   "shown": "164.18",
+   "what": "Tohoku april to july 2024, the operator's, GWh",
+   "how": "hokuriku.part_year",
+   "source": "data/grid/published_curtailment.json"
+  },
+  "hok_25_ours": {
+   "shown": "0.09",
+   "what": "Hokuriku april to july 2025, ours, GWh",
+   "how": "hokuriku.part_year",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "hok_25_pub": {
+   "shown": "0.18",
+   "what": "Hokuriku april to july 2025, the operator's, GWh",
+   "how": "hokuriku.part_year",
+   "source": "data/grid/published_curtailment.json"
+  },
+  "hok_ratio": {
+   "shown": "0.74",
+   "what": "april to july 2024: published ÷ ours",
+   "how": "hokuriku.PUBLISHED_RATIO",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "addback_fits": {
+   "shown": "8",
+   "what": "versions of the add-back regression",
+   "how": "hokuriku.addback_range",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "addback_hok_low": {
+   "shown": "0.86",
+   "what": "Hokuriku, lowest estimate",
+   "how": "hokuriku.addback_range",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "addback_hok_high": {
+   "shown": "1.04",
+   "what": "Hokuriku, highest estimate",
+   "how": "hokuriku.addback_range",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "addback_other_low": {
+   "shown": "0.62",
+   "what": "Tohoku, Kansai, Chugoku, Shikoku: lowest",
+   "how": "hokuriku.addback_range",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "addback_other_high": {
+   "shown": "1.18",
+   "what": "the same four: highest",
+   "how": "hokuriku.addback_range",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "addback_excludes": {
+   "shown": "3",
+   "what": "versions whose 95% interval leaves out the published ratio",
+   "how": "hokuriku.addback_range",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "occto_kyushu_25": {
+   "shown": "129",
+   "what": "OCCTO's Kyushu curtailment days, FY2025",
+   "how": "hokuriku.days",
+   "source": "data/grid/published_curtailment.json"
+  },
+  "months_in_year": {
+   "shown": "12",
+   "what": "months compared",
+   "how": "hokuriku.days",
+   "source": "data/grid/published_curtailment.json"
+  },
+  "occto_months_equal": {
+   "shown": "10",
+   "what": "months of FY2025 in which our count equals OCCTO's",
+   "how": "hokuriku.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_threshold": {
+   "shown": "4.0",
+   "what": "Kyushu: residual load at which a day is as likely as not curtailed, GW",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_threshold_low": {
+   "shown": "3.8",
+   "what": "Kyushu: residual load at which a day is as likely as not curtailed, GW, 95% interval, lower end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_threshold_high": {
+   "shown": "4.2",
+   "what": "Kyushu: residual load at which a day is as likely as not curtailed, GW, 95% interval, upper end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_width": {
+   "shown": "2.1",
+   "what": "Kyushu: GW of residual load from a 10% to a 90% chance",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_width_low": {
+   "shown": "1.7",
+   "what": "Kyushu: GW of residual load from a 10% to a 90% chance, 95% interval, lower end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_width_high": {
+   "shown": "2.4",
+   "what": "Kyushu: GW of residual load from a 10% to a 90% chance, 95% interval, upper end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "width_from": {
+   "shown": "10%",
+   "what": "lower end of that range of chances",
+   "how": "regime.WIDTH",
+   "source": "kaze/analysis/regime.py"
+  },
+  "width_to": {
+   "shown": "90%",
+   "what": "upper end of that range of chances",
+   "how": "regime.WIDTH",
+   "source": "kaze/analysis/regime.py"
+  },
+  "thr_01": {
+   "shown": "0.6",
+   "what": "Hokkaido: threshold, GW",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_01_low": {
+   "shown": "0.3",
+   "what": "Hokkaido: threshold, GW, 95% interval, lower end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_01_high": {
+   "shown": "0.8",
+   "what": "Hokkaido: threshold, GW, 95% interval, upper end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_share_01": {
+   "shown": "17%",
+   "what": "Hokkaido: threshold as a share of mean midday demand",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "auc_01": {
+   "shown": "0.89",
+   "what": "Hokkaido: how well residual load alone sorts the days (0.5 coin, 1 perfect)",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "days_01": {
+   "shown": "73",
+   "what": "Hokkaido: curtailed days",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_02": {
+   "shown": "2.4",
+   "what": "Tohoku: threshold, GW",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_02_low": {
+   "shown": "2.1",
+   "what": "Tohoku: threshold, GW, 95% interval, lower end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_02_high": {
+   "shown": "2.6",
+   "what": "Tohoku: threshold, GW, 95% interval, upper end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_share_02": {
+   "shown": "24%",
+   "what": "Tohoku: threshold as a share of mean midday demand",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "auc_02": {
+   "shown": "0.97",
+   "what": "Tohoku: how well residual load alone sorts the days (0.5 coin, 1 perfect)",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "days_02": {
+   "shown": "188",
+   "what": "Tohoku: curtailed days",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_03": {
+   "shown": "9.7",
+   "what": "Tokyo: threshold, GW",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_03_low": {
+   "shown": "6.8",
+   "what": "Tokyo: threshold, GW, 95% interval, lower end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_03_high": {
+   "shown": "11.6",
+   "what": "Tokyo: threshold, GW, 95% interval, upper end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_share_03": {
+   "shown": "27%",
+   "what": "Tokyo: threshold as a share of mean midday demand",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "auc_03": {
+   "shown": "0.98",
+   "what": "Tokyo: how well residual load alone sorts the days (0.5 coin, 1 perfect)",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "days_03": {
+   "shown": "23",
+   "what": "Tokyo: curtailed days",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_04": {
+   "shown": "3.4",
+   "what": "Chubu: threshold, GW",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_04_low": {
+   "shown": "2.7",
+   "what": "Chubu: threshold, GW, 95% interval, lower end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_04_high": {
+   "shown": "3.9",
+   "what": "Chubu: threshold, GW, 95% interval, upper end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_share_04": {
+   "shown": "21%",
+   "what": "Chubu: threshold as a share of mean midday demand",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "auc_04": {
+   "shown": "0.97",
+   "what": "Chubu: how well residual load alone sorts the days (0.5 coin, 1 perfect)",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "days_04": {
+   "shown": "59",
+   "what": "Chubu: curtailed days",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_05": {
+   "shown": "1.4",
+   "what": "Hokuriku: threshold, GW",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_05_low": {
+   "shown": "1.2",
+   "what": "Hokuriku: threshold, GW, 95% interval, lower end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_05_high": {
+   "shown": "1.5",
+   "what": "Hokuriku: threshold, GW, 95% interval, upper end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_share_05": {
+   "shown": "41%",
+   "what": "Hokuriku: threshold as a share of mean midday demand",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "auc_05": {
+   "shown": "0.96",
+   "what": "Hokuriku: how well residual load alone sorts the days (0.5 coin, 1 perfect)",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "days_05": {
+   "shown": "52",
+   "what": "Hokuriku: curtailed days",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_06": {
+   "shown": "10.6",
+   "what": "Kansai: threshold, GW",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_06_low": {
+   "shown": "10.1",
+   "what": "Kansai: threshold, GW, 95% interval, lower end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_06_high": {
+   "shown": "11.0",
+   "what": "Kansai: threshold, GW, 95% interval, upper end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_share_06": {
+   "shown": "59%",
+   "what": "Kansai: threshold as a share of mean midday demand",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "auc_06": {
+   "shown": "0.94",
+   "what": "Kansai: how well residual load alone sorts the days (0.5 coin, 1 perfect)",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "days_06": {
+   "shown": "189",
+   "what": "Kansai: curtailed days",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_07": {
+   "shown": "1.5",
+   "what": "Chugoku: threshold, GW",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_07_low": {
+   "shown": "1.2",
+   "what": "Chugoku: threshold, GW, 95% interval, lower end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_07_high": {
+   "shown": "1.6",
+   "what": "Chugoku: threshold, GW, 95% interval, upper end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_share_07": {
+   "shown": "21%",
+   "what": "Chugoku: threshold as a share of mean midday demand",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "auc_07": {
+   "shown": "0.96",
+   "what": "Chugoku: how well residual load alone sorts the days (0.5 coin, 1 perfect)",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "days_07": {
+   "shown": "167",
+   "what": "Chugoku: curtailed days",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_08": {
+   "shown": "0.8",
+   "what": "Shikoku: threshold, GW",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_08_low": {
+   "shown": "0.7",
+   "what": "Shikoku: threshold, GW, 95% interval, lower end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_08_high": {
+   "shown": "0.9",
+   "what": "Shikoku: threshold, GW, 95% interval, upper end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_share_08": {
+   "shown": "24%",
+   "what": "Shikoku: threshold as a share of mean midday demand",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "auc_08": {
+   "shown": "0.95",
+   "what": "Shikoku: how well residual load alone sorts the days (0.5 coin, 1 perfect)",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "days_08": {
+   "shown": "212",
+   "what": "Shikoku: curtailed days",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_09": {
+   "shown": "4.0",
+   "what": "Kyushu: threshold, GW",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_09_low": {
+   "shown": "3.8",
+   "what": "Kyushu: threshold, GW, 95% interval, lower end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_09_high": {
+   "shown": "4.2",
+   "what": "Kyushu: threshold, GW, 95% interval, upper end",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "thr_share_09": {
+   "shown": "37%",
+   "what": "Kyushu: threshold as a share of mean midday demand",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "auc_09": {
+   "shown": "0.98",
+   "what": "Kyushu: how well residual load alone sorts the days (0.5 coin, 1 perfect)",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "days_09": {
+   "shown": "371",
+   "what": "Kyushu: curtailed days",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "auc_min": {
+   "shown": "0.89",
+   "what": "lowest of the areas' scores",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "auc_max": {
+   "shown": "0.98",
+   "what": "highest of the areas' scores",
+   "how": "regime.boundary",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_nuclear": {
+   "shown": "1.0",
+   "what": "Kyushu: GW the threshold moves per GW of nuclear",
+   "how": "regime.exchange",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_nuclear_low": {
+   "shown": "0.8",
+   "what": "Kyushu: GW the threshold moves per GW of nuclear, 95% interval, lower end",
+   "how": "regime.exchange",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_nuclear_high": {
+   "shown": "1.4",
+   "what": "Kyushu: GW the threshold moves per GW of nuclear, 95% interval, upper end",
+   "how": "regime.exchange",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_nuc_min": {
+   "shown": "2.1",
+   "what": "Kyushu nuclear, lowest midday, GW",
+   "how": "regime.exchange",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_nuc_max": {
+   "shown": "4.2",
+   "what": "Kyushu nuclear, highest midday, GW",
+   "how": "regime.exchange",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_off": {
+   "shown": "0.3",
+   "what": "Kyushu: GW the threshold is lower on a day off, all else equal",
+   "how": "regime.exchange",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_working": {
+   "shown": "32%",
+   "what": "Kyushu: share of working days curtailed",
+   "how": "regime.by_day_type",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_dayoff": {
+   "shown": "47%",
+   "what": "Kyushu: share of days off curtailed",
+   "how": "regime.by_day_type",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_during_curtailed_mw": {
+   "shown": "2.6",
+   "what": "Kyushu while curtailing: switched off, GW",
+   "how": "regime.responses (weighted by curtailed energy)",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_during_demand": {
+   "shown": "8.6",
+   "what": "Kyushu while curtailing: demand, GW",
+   "how": "regime.responses (weighted by curtailed energy)",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_during_potential": {
+   "shown": "7.8",
+   "what": "Kyushu while curtailing: potential solar and wind, GW",
+   "how": "regime.responses (weighted by curtailed energy)",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_during_nuclear": {
+   "shown": "3.6",
+   "what": "Kyushu while curtailing: nuclear, GW",
+   "how": "regime.responses (weighted by curtailed energy)",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_during_firm": {
+   "shown": "1.2",
+   "what": "Kyushu while curtailing: hydro, geothermal and biomass, GW",
+   "how": "regime.responses (weighted by curtailed energy)",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_during_thermal": {
+   "shown": "1.6",
+   "what": "Kyushu while curtailing: thermal, GW",
+   "how": "regime.responses (weighted by curtailed energy)",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_during_storing": {
+   "shown": "1.4",
+   "what": "Kyushu while curtailing: pumped hydro and batteries storing, GW",
+   "how": "regime.responses (weighted by curtailed energy)",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_during_export": {
+   "shown": "1.7",
+   "what": "Kyushu while curtailing: exports, GW",
+   "how": "regime.responses (weighted by curtailed energy)",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_store_room": {
+   "shown": "33%",
+   "what": "upper bound: curtailed energy that would fit under the best storing rate seen",
+   "how": "regime.responses (weighted by curtailed energy)",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_export_room": {
+   "shown": "50%",
+   "what": "upper bound: the same for the best export seen",
+   "how": "regime.responses (weighted by curtailed energy)",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_either_room": {
+   "shown": "68%",
+   "what": "upper bound: both together",
+   "how": "regime.responses (weighted by curtailed energy)",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "importing_03": {
+   "shown": "100%",
+   "what": "Tokyo: share of curtailed energy switched off while the area was a net importer",
+   "how": "regime.responses (weighted by curtailed energy)",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "importing_04": {
+   "shown": "80%",
+   "what": "Chubu: share of curtailed energy switched off while the area was a net importer",
+   "how": "regime.responses (weighted by curtailed energy)",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "importing_06": {
+   "shown": "99%",
+   "what": "Kansai: share of curtailed energy switched off while the area was a net importer",
+   "how": "regime.responses (weighted by curtailed energy)",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_01_2024": {
+   "shown": "0.1%",
+   "what": "Hokkaido: solar + wind curtailment rate, FY2024, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_01_2025": {
+   "shown": "0.2%",
+   "what": "Hokkaido: solar + wind curtailment rate, FY2025, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_01_2026": {
+   "shown": "1.6%",
+   "what": "Hokkaido: solar + wind curtailment rate, FY2026, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_01": {
+   "shown": "1.5",
+   "what": "Hokkaido: change FY2024 to FY2026, points",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_01_low": {
+   "shown": "0.7",
+   "what": "Hokkaido: change FY2024 to FY2026, points, 95% interval, lower end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_01_high": {
+   "shown": "2.4",
+   "what": "Hokkaido: change FY2024 to FY2026, points, 95% interval, upper end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_02_2024": {
+   "shown": "1.8%",
+   "what": "Tohoku: solar + wind curtailment rate, FY2024, 1 april to 31 october",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_02_2025": {
+   "shown": "4.4%",
+   "what": "Tohoku: solar + wind curtailment rate, FY2025, 1 april to 31 october",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_02_2026": {
+   "shown": "4.9%",
+   "what": "Tohoku: solar + wind curtailment rate, FY2026, 1 april to 31 october",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_02": {
+   "shown": "3.0",
+   "what": "Tohoku: change FY2024 to FY2026, points",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_02_low": {
+   "shown": "1.6",
+   "what": "Tohoku: change FY2024 to FY2026, points, 95% interval, lower end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_02_high": {
+   "shown": "4.4",
+   "what": "Tohoku: change FY2024 to FY2026, points, 95% interval, upper end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_03_2024": {
+   "shown": "0.0%",
+   "what": "Tokyo: solar + wind curtailment rate, FY2024, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_03_2025": {
+   "shown": "0.0%",
+   "what": "Tokyo: solar + wind curtailment rate, FY2025, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_03_2026": {
+   "shown": "1.3%",
+   "what": "Tokyo: solar + wind curtailment rate, FY2026, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_03": {
+   "shown": "1.3",
+   "what": "Tokyo: change FY2024 to FY2026, points",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_03_low": {
+   "shown": "0.2",
+   "what": "Tokyo: change FY2024 to FY2026, points, 95% interval, lower end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_03_high": {
+   "shown": "2.9",
+   "what": "Tokyo: change FY2024 to FY2026, points, 95% interval, upper end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_04_2024": {
+   "shown": "0.4%",
+   "what": "Chubu: solar + wind curtailment rate, FY2024, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_04_2025": {
+   "shown": "0.4%",
+   "what": "Chubu: solar + wind curtailment rate, FY2025, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_04_2026": {
+   "shown": "0.4%",
+   "what": "Chubu: solar + wind curtailment rate, FY2026, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_04": {
+   "shown": "0.0",
+   "what": "Chubu: change FY2024 to FY2026, points",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_04_low": {
+   "shown": "0.3",
+   "what": "Chubu: change FY2024 to FY2026, points, 95% interval, lower end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_04_high": {
+   "shown": "0.2",
+   "what": "Chubu: change FY2024 to FY2026, points, 95% interval, upper end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_05_2024": {
+   "shown": "1.5%",
+   "what": "Hokuriku: solar + wind curtailment rate, FY2024, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_05_2025": {
+   "shown": "0.0%",
+   "what": "Hokuriku: solar + wind curtailment rate, FY2025, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_05_2026": {
+   "shown": "2.0%",
+   "what": "Hokuriku: solar + wind curtailment rate, FY2026, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_05": {
+   "shown": "0.4",
+   "what": "Hokuriku: change FY2024 to FY2026, points",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_05_low": {
+   "shown": "0.4",
+   "what": "Hokuriku: change FY2024 to FY2026, points, 95% interval, lower end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_05_high": {
+   "shown": "1.4",
+   "what": "Hokuriku: change FY2024 to FY2026, points, 95% interval, upper end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_06_2024": {
+   "shown": "2.7%",
+   "what": "Kansai: solar + wind curtailment rate, FY2024, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_06_2025": {
+   "shown": "1.3%",
+   "what": "Kansai: solar + wind curtailment rate, FY2025, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_06_2026": {
+   "shown": "2.3%",
+   "what": "Kansai: solar + wind curtailment rate, FY2026, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_06": {
+   "shown": "0.4",
+   "what": "Kansai: change FY2024 to FY2026, points",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_06_low": {
+   "shown": "2.3",
+   "what": "Kansai: change FY2024 to FY2026, points, 95% interval, lower end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_06_high": {
+   "shown": "1.1",
+   "what": "Kansai: change FY2024 to FY2026, points, 95% interval, upper end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_07_2024": {
+   "shown": "2.6%",
+   "what": "Chugoku: solar + wind curtailment rate, FY2024, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_07_2025": {
+   "shown": "1.6%",
+   "what": "Chugoku: solar + wind curtailment rate, FY2025, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_07_2026": {
+   "shown": "2.0%",
+   "what": "Chugoku: solar + wind curtailment rate, FY2026, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_07": {
+   "shown": "0.6",
+   "what": "Chugoku: change FY2024 to FY2026, points",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_07_low": {
+   "shown": "1.8",
+   "what": "Chugoku: change FY2024 to FY2026, points, 95% interval, lower end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_07_high": {
+   "shown": "0.4",
+   "what": "Chugoku: change FY2024 to FY2026, points, 95% interval, upper end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_08_2024": {
+   "shown": "2.8%",
+   "what": "Shikoku: solar + wind curtailment rate, FY2024, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_08_2025": {
+   "shown": "3.5%",
+   "what": "Shikoku: solar + wind curtailment rate, FY2025, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_08_2026": {
+   "shown": "3.2%",
+   "what": "Shikoku: solar + wind curtailment rate, FY2026, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_08": {
+   "shown": "0.4",
+   "what": "Shikoku: change FY2024 to FY2026, points",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_08_low": {
+   "shown": "1.1",
+   "what": "Shikoku: change FY2024 to FY2026, points, 95% interval, lower end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_08_high": {
+   "shown": "1.9",
+   "what": "Shikoku: change FY2024 to FY2026, points, 95% interval, upper end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_09_2024": {
+   "shown": "3.8%",
+   "what": "Kyushu: solar + wind curtailment rate, FY2024, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_09_2025": {
+   "shown": "5.5%",
+   "what": "Kyushu: solar + wind curtailment rate, FY2025, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "rate_09_2026": {
+   "shown": "9.1%",
+   "what": "Kyushu: solar + wind curtailment rate, FY2026, 1 april to 30 november",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_09": {
+   "shown": "5.3",
+   "what": "Kyushu: change FY2024 to FY2026, points",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_09_low": {
+   "shown": "1.6",
+   "what": "Kyushu: change FY2024 to FY2026, points, 95% interval, lower end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "change_09_high": {
+   "shown": "9.5",
+   "what": "Kyushu: change FY2024 to FY2026, points, 95% interval, upper end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_change_25_26": {
+   "shown": "3.6",
+   "what": "Kyushu: change FY2025 to FY2026, points",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_change_25_26_low": {
+   "shown": "0.6",
+   "what": "Kyushu: change FY2025 to FY2026, points, 95% interval, lower end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_change_25_26_high": {
+   "shown": "7.7",
+   "what": "Kyushu: change FY2025 to FY2026, points, 95% interval, upper end",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_may_share": {
+   "shown": "89%",
+   "what": "share of Kyushu's FY2025 to FY2026 increase that is may alone",
+   "how": "trend.month_driving",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_01": {
+   "shown": "0.7",
+   "what": "Hokkaido: points per year, season removed",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_01_low": {
+   "shown": "0.2",
+   "what": "Hokkaido: points per year, season removed, 95% interval, lower end",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_01_high": {
+   "shown": "1.2",
+   "what": "Hokkaido: points per year, season removed, 95% interval, upper end",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_01_p": {
+   "shown": "0.003",
+   "what": "Hokkaido: p-value alone",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_01_holm": {
+   "shown": "0.03",
+   "what": "Hokkaido: p-value after Holm (0.01 = below 0.01)",
+   "how": "trend.slopes",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_cond_01": {
+   "shown": "0.7",
+   "what": "Hokkaido: points per year with sun, demand and nuclear held fixed",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_cond_01_low": {
+   "shown": "0.3",
+   "what": "Hokkaido: points per year with sun, demand and nuclear held fixed, 95% interval, lower end",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_cond_01_high": {
+   "shown": "1.1",
+   "what": "Hokkaido: points per year with sun, demand and nuclear held fixed, 95% interval, upper end",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_02": {
+   "shown": "1.5",
+   "what": "Tohoku: points per year, season removed",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_02_low": {
+   "shown": "0.8",
+   "what": "Tohoku: points per year, season removed, 95% interval, lower end",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_02_high": {
+   "shown": "2.2",
+   "what": "Tohoku: points per year, season removed, 95% interval, upper end",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_02_p": {
+   "shown": "0.000",
+   "what": "Tohoku: p-value alone",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_02_holm": {
+   "shown": "0.01",
+   "what": "Tohoku: p-value after Holm (0.01 = below 0.01)",
+   "how": "trend.slopes",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_cond_02": {
+   "shown": "0.1",
+   "what": "Tohoku: points per year with sun, demand and nuclear held fixed",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_cond_02_low": {
+   "shown": "0.8",
+   "what": "Tohoku: points per year with sun, demand and nuclear held fixed, 95% interval, lower end",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_cond_02_high": {
+   "shown": "0.6",
+   "what": "Tohoku: points per year with sun, demand and nuclear held fixed, 95% interval, upper end",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_09": {
+   "shown": "2.3",
+   "what": "Kyushu: points per year, season removed",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_09_low": {
+   "shown": "0.2",
+   "what": "Kyushu: points per year, season removed, 95% interval, lower end",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_09_high": {
+   "shown": "4.5",
+   "what": "Kyushu: points per year, season removed, 95% interval, upper end",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_09_p": {
+   "shown": "0.03",
+   "what": "Kyushu: p-value alone",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_09_holm": {
+   "shown": "0.23",
+   "what": "Kyushu: p-value after Holm (0.01 = below 0.01)",
+   "how": "trend.slopes",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_cond_09": {
+   "shown": "0.5",
+   "what": "Kyushu: points per year with sun, demand and nuclear held fixed",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_cond_09_low": {
+   "shown": "0.3",
+   "what": "Kyushu: points per year with sun, demand and nuclear held fixed, 95% interval, lower end",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "slope_cond_09_high": {
+   "shown": "1.3",
+   "what": "Kyushu: points per year with sun, demand and nuclear held fixed, 95% interval, upper end",
+   "how": "trend.slope",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "yearly_09": {
+   "shown": "2.6",
+   "what": "Kyushu: points per year from three yearly rates, 1 degree of freedom",
+   "how": "trend.yearly",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "yearly_09_low": {
+   "shown": "4.1",
+   "what": "Kyushu: points per year from three yearly rates, 1 degree of freedom, 95% interval, lower end",
+   "how": "trend.yearly",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "yearly_09_high": {
+   "shown": "9.4",
+   "what": "Kyushu: points per year from three yearly rates, 1 degree of freedom, 95% interval, upper end",
+   "how": "trend.yearly",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_exp_change": {
+   "shown": "353",
+   "what": "Kyushu: change in midday curtailed MW, FY2024 to FY2026",
+   "how": "trend.explained",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_exp_often": {
+   "shown": "333",
+   "what": "part from how often room was short (after nuclear), MW",
+   "how": "trend.explained",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_exp_often_low": {
+   "shown": "102",
+   "what": "part from how often room was short (after nuclear), MW, 95% interval, lower end",
+   "how": "trend.explained",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_exp_often_high": {
+   "shown": "572",
+   "what": "part from how often room was short (after nuclear), MW, 95% interval, upper end",
+   "how": "trend.explained",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_exp_much": {
+   "shown": "20",
+   "what": "part from more curtailed at the same room, MW",
+   "how": "trend.explained",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_exp_much_low": {
+   "shown": "71",
+   "what": "part from more curtailed at the same room, MW, 95% interval, lower end",
+   "how": "trend.explained",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_exp_much_high": {
+   "shown": "127",
+   "what": "part from more curtailed at the same room, MW, 95% interval, upper end",
+   "how": "trend.explained",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_spring_nuclear_2024": {
+   "shown": "3.0",
+   "what": "Kyushu: mean midday nuclear, april and may 2024, GW",
+   "how": "frame.midday",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_spring_nuclear_2025": {
+   "shown": "3.0",
+   "what": "Kyushu: mean midday nuclear, april and may 2025, GW",
+   "how": "frame.midday",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_spring_nuclear_2026": {
+   "shown": "4.1",
+   "what": "Kyushu: mean midday nuclear, april and may 2026, GW",
+   "how": "frame.midday",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_potential_25": {
+   "shown": "6.0",
+   "what": "Kyushu: mean midday potential solar + wind, april to november 2025, GW",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_potential_26": {
+   "shown": "5.8",
+   "what": "the same, 2026, GW",
+   "how": "trend.season",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "history_2018": {
+   "shown": "0.9%",
+   "what": "Kyushu, whole fiscal year 2018, solar + wind",
+   "how": "trend.kyushu_history",
+   "source": "data/grid/published_curtailment.json"
+  },
+  "history_2019": {
+   "shown": "4.0%",
+   "what": "Kyushu, whole fiscal year 2019, solar + wind",
+   "how": "trend.kyushu_history",
+   "source": "data/grid/published_curtailment.json"
+  },
+  "history_2020": {
+   "shown": "2.9%",
+   "what": "Kyushu, whole fiscal year 2020, solar + wind",
+   "how": "trend.kyushu_history",
+   "source": "data/grid/published_curtailment.json"
+  },
+  "history_2021": {
+   "shown": "3.9%",
+   "what": "Kyushu, whole fiscal year 2021, solar + wind",
+   "how": "trend.kyushu_history",
+   "source": "data/grid/published_curtailment.json"
+  },
+  "history_2022": {
+   "shown": "3.0%",
+   "what": "Kyushu, whole fiscal year 2022, solar + wind",
+   "how": "trend.kyushu_history",
+   "source": "data/grid/published_curtailment.json"
+  },
+  "history_2023": {
+   "shown": "8.3%",
+   "what": "Kyushu, whole fiscal year 2023, solar + wind",
+   "how": "trend.kyushu_history",
+   "source": "data/grid/published_curtailment.json"
+  },
+  "history_2024": {
+   "shown": "4.8%",
+   "what": "Kyushu, whole fiscal year 2024, solar + wind",
+   "how": "trend.kyushu_history",
+   "source": "data/grid/published_curtailment.json"
+  },
+  "history_2025": {
+   "shown": "5.8%",
+   "what": "Kyushu, whole fiscal year 2025, solar + wind",
+   "how": "trend.kyushu_history",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "history_step": {
+   "shown": "2.8",
+   "what": "typical (root mean square) change from one year to the next, points",
+   "how": "trend.kyushu_history",
+   "source": "data/grid/published_curtailment.json"
+  },
+  "history_ups": {
+   "shown": "4",
+   "what": "years in which it rose",
+   "how": "trend.kyushu_history",
+   "source": "data/grid/published_curtailment.json"
+  },
+  "history_downs": {
+   "shown": "3",
+   "what": "years in which it fell",
+   "how": "trend.kyushu_history",
+   "source": "data/grid/published_curtailment.json"
+  },
+  "top10_02_2024": {
+   "shown": "59%",
+   "what": "Tohoku FY2024: share of curtailed energy on the 10 biggest days",
+   "how": "concentration.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "half_02_2024": {
+   "shown": "8",
+   "what": "Tohoku FY2024: days that hold half of it",
+   "how": "concentration.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "top10_02_2025": {
+   "shown": "37%",
+   "what": "Tohoku FY2025: share of curtailed energy on the 10 biggest days",
+   "how": "concentration.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "half_02_2025": {
+   "shown": "16",
+   "what": "Tohoku FY2025: days that hold half of it",
+   "how": "concentration.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "top10_05_2024": {
+   "shown": "83%",
+   "what": "Hokuriku FY2024: share of curtailed energy on the 10 biggest days",
+   "how": "concentration.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "half_05_2024": {
+   "shown": "4",
+   "what": "Hokuriku FY2024: days that hold half of it",
+   "how": "concentration.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "top10_05_2025": {
+   "shown": "100%",
+   "what": "Hokuriku FY2025: share of curtailed energy on the 10 biggest days",
+   "how": "concentration.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "half_05_2025": {
+   "shown": "1",
+   "what": "Hokuriku FY2025: days that hold half of it",
+   "how": "concentration.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "top10_06_2024": {
+   "shown": "59%",
+   "what": "Kansai FY2024: share of curtailed energy on the 10 biggest days",
+   "how": "concentration.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "half_06_2024": {
+   "shown": "9",
+   "what": "Kansai FY2024: days that hold half of it",
+   "how": "concentration.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "top10_06_2025": {
+   "shown": "72%",
+   "what": "Kansai FY2025: share of curtailed energy on the 10 biggest days",
+   "how": "concentration.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "half_06_2025": {
+   "shown": "7",
+   "what": "Kansai FY2025: days that hold half of it",
+   "how": "concentration.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "top10_09_2024": {
+   "shown": "31%",
+   "what": "Kyushu FY2024: share of curtailed energy on the 10 biggest days",
+   "how": "concentration.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "half_09_2024": {
+   "shown": "20",
+   "what": "Kyushu FY2024: days that hold half of it",
+   "how": "concentration.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "top10_09_2025": {
+   "shown": "25%",
+   "what": "Kyushu FY2025: share of curtailed energy on the 10 biggest days",
+   "how": "concentration.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "half_09_2025": {
+   "shown": "24",
+   "what": "Kyushu FY2025: days that hold half of it",
+   "how": "concentration.days",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "top_n": {
+   "shown": "10",
+   "what": "days counted in the top share",
+   "how": "concentration.days",
+   "source": "kaze/analysis/concentration.py"
+  },
+  "pairs": {
+   "shown": "36",
+   "what": "pairs of areas",
+   "how": "concentration.together",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "pairs_solid": {
+   "shown": "11",
+   "what": "pairs sharing more days than season and calendar explain, after Holm",
+   "how": "concentration.together",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "pairs_solid_west": {
+   "shown": "10",
+   "what": "of those, both on 60 Hz",
+   "how": "concentration.together",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "hz_west": {
+   "shown": "60",
+   "what": "frequency of the western grid, Hz",
+   "how": "constant",
+   "source": "public knowledge"
+  },
+  "lift_low": {
+   "shown": "1.4",
+   "what": "smallest lift among those pairs",
+   "how": "concentration.together",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "lift_high": {
+   "shown": "1.7",
+   "what": "largest lift among those pairs",
+   "how": "concentration.together",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_company": {
+   "shown": "78%",
+   "what": "Kyushu: share of curtailed energy while another 60 Hz area was curtailing",
+   "how": "concentration.company",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "kyu_company_most": {
+   "shown": "50%",
+   "what": "Kyushu: the same with at least 3 of the 5 others",
+   "how": "concentration.company",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  },
+  "others_most": {
+   "shown": "3",
+   "what": "how many others that means",
+   "how": "concentration.company",
+   "source": "kaze/analysis/concentration.py"
+  },
+  "others_all": {
+   "shown": "5",
+   "what": "other 60 Hz areas",
+   "how": "concentration.company",
+   "source": "data/grid/raw/ via kaze.data.load(), half hours before 2026-12-01"
+  }
+ },
+ "intervals": {
+  "kyu_threshold": "4.0 [3.8 to 4.2]",
+  "kyu_width": "2.1 [1.7 to 2.4]",
+  "thr_01": "0.6 [0.3 to 0.8]",
+  "thr_02": "2.4 [2.1 to 2.6]",
+  "thr_03": "9.7 [6.8 to 11.6]",
+  "thr_04": "3.4 [2.7 to 3.9]",
+  "thr_05": "1.4 [1.2 to 1.5]",
+  "thr_06": "10.6 [10.1 to 11.0]",
+  "thr_07": "1.5 [1.2 to 1.6]",
+  "thr_08": "0.8 [0.7 to 0.9]",
+  "thr_09": "4.0 [3.8 to 4.2]",
+  "kyu_nuclear": "1.0 [0.8 to 1.4]",
+  "change_01": "1.5 [0.7 to 2.4]",
+  "change_02": "3.0 [1.6 to 4.4]",
+  "change_03": "1.3 [0.2 to 2.9]",
+  "change_04": "0.0 [−0.3 to 0.2]",
+  "change_05": "0.4 [−0.4 to 1.4]",
+  "change_06": "−0.4 [−2.3 to 1.1]",
+  "change_07": "−0.6 [−1.8 to 0.4]",
+  "change_08": "0.4 [−1.1 to 1.9]",
+  "change_09": "5.3 [1.6 to 9.5]",
+  "kyu_change_25_26": "3.6 [0.6 to 7.7]",
+  "slope_01": "0.7 [0.2 to 1.2]",
+  "slope_cond_01": "0.7 [0.3 to 1.1]",
+  "slope_02": "1.5 [0.8 to 2.2]",
+  "slope_cond_02": "−0.1 [−0.8 to 0.6]",
+  "slope_09": "2.3 [0.2 to 4.5]",
+  "slope_cond_09": "0.5 [−0.3 to 1.3]",
+  "yearly_09": "2.6 [−4.1 to 9.4]",
+  "kyu_exp_often": "333 [102 to 572]",
+  "kyu_exp_much": "20 [−71 to 127]"
+ },
+ "claims": {
+  "no_final_month_has_solar_outside_the_window": true,
+  "november_2026_is_the_only_provisional_month_before_the_cutoff": true,
+  "night_solar_does_not_follow_the_balance_or_wind": true,
+  "dark_output_grew_in_final_files_before_november_2026": true,
+  "chubus_earlier_copy_had_no_solar_in_the_dark": true,
+  "chubus_dark_solar_was_all_moved_out_of_other": true,
+  "chubu_reports_it_every_night_of_november": true,
+  "the_other_basis_is_still_below_ours": true,
+  "hokuriku_days_match_occto_every_month_both_years": true,
+  "the_ratio_constant_is_current": true,
+  "kyushu_fy2025_total_equals_occto": true,
+  "kyushu_fy2024_matches_every_month": true,
+  "kyushu_nuclear_interval_holds_one_and_not_zero": true,
+  "a_day_off_does_not_raise_kyushus_threshold": true,
+  "kansai_and_chugoku_nuclear_intervals_hold_zero": true,
+  "four_areas_rose_over_the_same_days": true,
+  "no_area_fell_clearly": true,
+  "the_driving_month_is_may": true,
+  "after_holm_only_hokkaido_and_tohoku_rise": true,
+  "given_conditions_only_hokkaido_rises": true,
+  "no_area_has_a_yearly_interval_without_zero": true,
+  "kyushus_same_room_part_holds_zero": true,
+  "fy2025_is_below_fy2023": true,
+  "every_solid_pair_has_a_lift_above_one": true
+ }
+}

@@ -49,6 +49,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from kaze.errors import KazeError
+
 ROOT = Path(__file__).resolve().parent.parent
 CAL_DIR = ROOT / "data" / "calendar"
 HOLIDAY_CSV = CAL_DIR / "raw" / "syukujitsu.csv"
@@ -66,7 +68,7 @@ FEATURES = ["dow", "weekend", "holiday", "new_year", "day_off", "golden_week", "
             "prev_day_off", "next_day_off", "days_off_run", "school_break"]
 
 
-class CalendarError(ValueError):
+class CalendarError(KazeError, ValueError):
     """The holiday list isn't what it should be."""
 
 
@@ -134,7 +136,8 @@ def coverage(hol: dict[dt.date, str] | None = None) -> tuple[dt.date, dt.date]:
 def fetch(session, path: Path | None = None, url: str = HOLIDAY_URL) -> tuple[str, list[str]]:
     """Download the list, check it, and write it only if its bytes changed.
     Returns the status and one line per date that was added, removed or renamed."""
-    from kaze.grid.fetch import FetchError, fetch_one, write_if_changed
+    from kaze.files import write_if_changed
+    from kaze.grid.fetch import FetchError, fetch_one
 
     path = Path(path or HOLIDAY_CSV)
     data = fetch_one(session, url)
@@ -401,7 +404,7 @@ def main(argv: list[str] | None = None) -> int:
         print("\n".join(f"  {line}" for line in diff), end="\n" if diff else "")
     if args.show:
         with pd.option_context("display.width", 200, "display.max_columns", None, "display.max_rows", None):
-            print(days(*args.show, area=args.area).to_string(index=False))
+            print(days(args.show[0], args.show[1], area=args.area).to_string(index=False))
     if args.report:
         REPORT.write_text(report(), encoding="utf-8")
         print(f"wrote {REPORT.relative_to(ROOT)}")

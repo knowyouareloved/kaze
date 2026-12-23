@@ -4,6 +4,7 @@ the backfill is left. Rebuilt by `fetch-weather.yml` after every run."""
 from __future__ import annotations
 
 import datetime as dt
+from dataclasses import dataclass
 from pathlib import Path
 
 from kaze.grid.fetch import month_range, parse_month
@@ -19,6 +20,16 @@ def _mb(n: int) -> str:
     return f"{n / 1e6:.1f} MB"
 
 
+@dataclass
+class _Coverage:
+    """What is on disk for one point."""
+    point: wp.Point
+    months: list[tuple[int, int]]
+    ok: int
+    grid: tuple[float, float, float] | None
+    bytes: int
+
+
 def build(today: dt.date, raw: Path = wpp.RAW, points: list[wp.Point] | None = None,
           cfg: dict | None = None, budget: int | None = None) -> str:
     cfg = cfg or wp.load_config()
@@ -28,7 +39,7 @@ def build(today: dt.date, raw: Path = wpp.RAW, points: list[wp.Point] | None = N
     expected = month_range(first, last)
     manifest = wf.read_manifest(raw)
 
-    per_point = {}
+    per_point: dict[str, _Coverage] = {}
     failing: list[wpp.Report] = []
     warned: list[wpp.Report] = []
     for p in points:
@@ -46,12 +57,12 @@ def build(today: dt.date, raw: Path = wpp.RAW, points: list[wp.Point] | None = N
             if rep.warnings:
                 warned.append(rep)
         size = sum(f.stat().st_size for f in fs)
-        per_point[p.id] = dict(point=p, months=months, ok=ok, grid=grid, bytes=size)
+        per_point[p.id] = _Coverage(p, months, ok, grid, size)
 
     todo = wf.plan(points, cfg, today, raw, manifest)
-    n_files = sum(len(v["months"]) for v in per_point.values())
-    n_ok = sum(v["ok"] for v in per_point.values())
-    n_bytes = sum(v["bytes"] for v in per_point.values())
+    n_files = sum(len(v.months) for v in per_point.values())
+    n_ok = sum(v.ok for v in per_point.values())
+    n_bytes = sum(v.bytes for v in per_point.values())
     n_expected = len(expected) * len(points)
 
     out = ["# weather: observed (ERA5 via Open-Meteo)", "",
@@ -74,12 +85,12 @@ def build(today: dt.date, raw: Path = wpp.RAW, points: list[wp.Point] | None = N
            "| area | points | point-months | of | passing | first | last | raw |",
            "|---|---:|---:|---:|---:|---|---|---:|"]
     for a in sorted({p.area for p in points}):
-        vs = [v for v in per_point.values() if v["point"].area == a]
-        months = sorted({m for v in vs for m in v["months"]})
-        out.append(f"| {a} {AREA_NAMES.get(a, '')} | {len(vs)} | {sum(len(v['months']) for v in vs):,} | "
-                   f"{len(expected) * len(vs):,} | {sum(v['ok'] for v in vs):,} | "
+        vs = [v for v in per_point.values() if v.point.area == a]
+        months = sorted({m for v in vs for m in v.months})
+        out.append(f"| {a} {AREA_NAMES.get(a, '')} | {len(vs)} | {sum(len(v.months) for v in vs):,} | "
+                   f"{len(expected) * len(vs):,} | {sum(v.ok for v in vs):,} | "
                    + (f"{months[0][0]}-{months[0][1]:02d} | {months[-1][0]}-{months[-1][1]:02d}" if months else " | ")
-                   + f" | {_mb(sum(v['bytes'] for v in vs))} |")
+                   + f" | {_mb(sum(v.bytes for v in vs))} |")
 
     out += ["", "## points", "",
             "asked = the coordinates kaze sends (the prefectural office, approximate); "
@@ -87,10 +98,10 @@ def build(today: dt.date, raw: Path = wpp.RAW, points: list[wp.Point] | None = N
             "read from the newest passing file.", "",
             "| point | area | asked | cell | months on disk |", "|---|---|---|---|---:|"]
     for v in per_point.values():
-        p = v["point"]
-        g = v["grid"]
+        p = v.point
+        g = v.grid
         cell = f"{g[0]:.3f}, {g[1]:.3f}, {g[2]:.0f} m" if g else "not fetched yet"
-        out.append(f"| {p.id} ({p.office}) | {p.area} | {p.lat:.2f}, {p.lon:.2f} | {cell} | {len(v['months'])} |")
+        out.append(f"| {p.id} ({p.office}) | {p.area} | {p.lat:.2f}, {p.lon:.2f} | {cell} | {len(v.months)} |")
 
     out += ["", "## checks", "",
             "every file on disk is checked by `kaze.weather.parse.check_month`: units as asked, JST offset, "

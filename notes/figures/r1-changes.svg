@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" width="680" height="440" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="Same months, two years later: a clear rise in 4 of 9 areas">
+<title>Same months, two years later: a clear rise in 4 of 9 areas</title>
+<rect width="680" height="440" fill="#ffffff"/>
+<text x="16.0" y="24.0" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">Same months, two years later: a clear rise in 4 of 9 areas</text>
+<text x="16.0" y="44.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">change in the solar + wind curtailment rate, FY2024 to FY2026, 1 april to 30 november*</text>
+<polyline points="150.0,374.0 150.0,66.0" fill="none" stroke="#e3e7eb" stroke-width="1"/>
+<text x="150.0" y="392.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">−4</text>
+<polyline points="222.3,374.0 222.3,66.0" fill="none" stroke="#e3e7eb" stroke-width="1"/>
+<text x="222.3" y="392.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">−2</text>
+<polyline points="294.6,374.0 294.6,66.0" fill="none" stroke="#e3e7eb" stroke-width="1"/>
+<text x="294.6" y="392.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">0</text>
+<polyline points="366.9,374.0 366.9,66.0" fill="none" stroke="#e3e7eb" stroke-width="1"/>
+<text x="366.9" y="392.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">+2</text>
+<polyline points="439.1,374.0 439.1,66.0" fill="none" stroke="#e3e7eb" stroke-width="1"/>
+<text x="439.1" y="392.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">+4</text>
+<polyline points="511.4,374.0 511.4,66.0" fill="none" stroke="#e3e7eb" stroke-width="1"/>
+<text x="511.4" y="392.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">+6</text>
+<polyline points="583.7,374.0 583.7,66.0" fill="none" stroke="#e3e7eb" stroke-width="1"/>
+<text x="583.7" y="392.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">+8</text>
+<polyline points="656.0,374.0 656.0,66.0" fill="none" stroke="#e3e7eb" stroke-width="1"/>
+<text x="656.0" y="392.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">+10</text>
+<polyline points="150.0,374.0 656.0,374.0" fill="none" stroke="#9aa5b1" stroke-width="1"/>
+<text x="403.0" y="428.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="400">percentage points · dot: change, bar: 95% block-bootstrap interval</text>
+<polyline points="294.6,374.0 294.6,66.0" fill="none" stroke="#9aa5b1" stroke-width="1.5"/>
+<polyline points="229.1,353.9 309.0,353.9" fill="none" stroke="#5b6672" stroke-width="2.4"/>
+<circle cx="273.0" cy="353.9" r="5" fill="#ffffff" stroke="#5b6672" stroke-width="1.2" opacity="1"/>
+<text x="140.0" y="352.9" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">Chugoku</text>
+<text x="140.0" y="366.9" font-size="11" fill="#59636e" text-anchor="end" font-weight="400">2.6% → 2.0%</text>
+<polyline points="212.3,320.4 334.7,320.4" fill="none" stroke="#5b6672" stroke-width="2.4"/>
+<circle cx="280.0" cy="320.4" r="5" fill="#ffffff" stroke="#5b6672" stroke-width="1.2" opacity="1"/>
+<text x="140.0" y="319.4" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">Kansai</text>
+<text x="140.0" y="333.4" font-size="11" fill="#59636e" text-anchor="end" font-weight="400">2.7% → 2.3%</text>
+<polyline points="284.5,287.0 301.3,287.0" fill="none" stroke="#5b6672" stroke-width="2.4"/>
+<circle cx="293.0" cy="287.0" r="5" fill="#ffffff" stroke="#5b6672" stroke-width="1.2" opacity="1"/>
+<text x="140.0" y="286.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">Chubu</text>
+<text x="140.0" y="300.0" font-size="11" fill="#59636e" text-anchor="end" font-weight="400">0.4% → 0.4%</text>
+<polyline points="279.8,253.5 345.0,253.5" fill="none" stroke="#5b6672" stroke-width="2.4"/>
+<circle cx="309.8" cy="253.5" r="5" fill="#ffffff" stroke="#5b6672" stroke-width="1.2" opacity="1"/>
+<text x="140.0" y="252.5" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">Hokuriku</text>
+<text x="140.0" y="266.5" font-size="11" fill="#59636e" text-anchor="end" font-weight="400">1.5% → 2.0%</text>
+<polyline points="255.3,220.0 362.0,220.0" fill="none" stroke="#5b6672" stroke-width="2.4"/>
+<circle cx="310.1" cy="220.0" r="5" fill="#ffffff" stroke="#5b6672" stroke-width="1.2" opacity="1"/>
+<text x="140.0" y="219.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">Shikoku</text>
+<text x="140.0" y="233.0" font-size="11" fill="#59636e" text-anchor="end" font-weight="400">2.8% → 3.2%</text>
+<polyline points="301.4,186.5 398.1,186.5" fill="none" stroke="#b4430f" stroke-width="2.4"/>
+<circle cx="341.2" cy="186.5" r="5" fill="#b4430f" opacity="1"/>
+<text x="140.0" y="185.5" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">Tokyo</text>
+<text x="140.0" y="199.5" font-size="11" fill="#59636e" text-anchor="end" font-weight="400">0.0% → 1.3%</text>
+<polyline points="321.1,153.0 381.4,153.0" fill="none" stroke="#b4430f" stroke-width="2.4"/>
+<circle cx="349.3" cy="153.0" r="5" fill="#b4430f" opacity="1"/>
+<text x="140.0" y="152.0" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">Hokkaido</text>
+<text x="140.0" y="166.0" font-size="11" fill="#59636e" text-anchor="end" font-weight="400">0.1% → 1.6%</text>
+<polyline points="352.2,119.6 453.3,119.6" fill="none" stroke="#b4430f" stroke-width="2.4"/>
+<circle cx="404.7" cy="119.6" r="5" fill="#b4430f" opacity="1"/>
+<text x="140.0" y="118.6" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">Tohoku*</text>
+<text x="140.0" y="132.6" font-size="11" fill="#59636e" text-anchor="end" font-weight="400">1.8% → 4.9%</text>
+<polyline points="353.1,86.1 637.2,86.1" fill="none" stroke="#b4430f" stroke-width="2.4"/>
+<circle cx="484.9" cy="86.1" r="5" fill="#b4430f" opacity="1"/>
+<text x="140.0" y="85.1" font-size="12" fill="#1f2328" text-anchor="end" font-weight="400">Kyushu</text>
+<text x="140.0" y="99.1" font-size="11" fill="#59636e" text-anchor="end" font-weight="400">3.8% → 9.1%</text>
+<text x="16.0" y="410.0" font-size="11" fill="#59636e" text-anchor="start" font-weight="400">*Tohoku to 31 october</text>
+</svg>

@@ -19,10 +19,51 @@
       "notes": "values are 送電端 (after in-plant use); solar self-consumption shows up as lower demand.",
       "fetched_by": ".github/workflows/fetch-grid.yml",
       "history": {
-        "status": "unknown",
-        "what": "older data in quarterly sup_dem_results_*.csv files (hourly format), per the operator's page on 2026-12-10",
-        "file_url": null,
-        "todo": "read the page and record the file urls and the first quarter"
+        "status": "verified",
+        "what": "one hourly file per quarter, sup_dem_results_YYYY_Nq.csv, FY2016 to FY2023 (2016-04 to 2024-03), 32 files listed on the operator's page. 2018 q2 is an .xls and isn't fetched, so 2018-07 to 2018-09 stays missing. first rows of 2016 1q, 2019 1q and 2023 4q read: 単位[MWh], 月日 only at 0時, 時刻 like 0時, columns end in 供給力合計.",
+        "page": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/index.html",
+        "seen": "read through a web reader on 2026-12-23 (page copy from 2026-12-22)",
+        "file_url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_YYYY_Nq.csv",
+        "file_urls": [
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2016_1q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2016_2q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2016_3q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2016_4q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2017_1q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2017_2q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2017_3q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2017_4q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2018_1q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2018_3q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2018_4q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2019_1q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2019_2q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2019_3q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2019_4q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2020_1q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2020_2q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2020_3q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2020_4q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2021_1q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2021_2q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2021_3q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2021_4q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2022_1q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2022_2q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2022_3q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2022_4q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2023_1q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2023_2q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2023_3q.csv",
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2023_4q.csv"
+        ],
+        "not_fetched": [
+          "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/xls/sup_dem_results_2018_2q.xls"
+        ],
+        "first_fy": 2016,
+        "last_fy": 2023,
+        "read_by": "kaze/grid/legacy_formats.py (date_once)",
+        "fetched_by": ".github/workflows/fetch-grid.yml (once per file, at most 8 new files per area and run, kaze.grid.fetch.fetch_legacy)"
       }
     },
     "02": {
@@ -52,9 +93,9 @@
       "fetched_by": ".github/workflows/fetch-grid.yml",
       "history": {
         "status": "unknown",
-        "what": "not looked for yet: the download page lists the 30-minute monthly files from 2024-02 only",
+        "what": "not looked for: the operator's data site has been paused since 2026-12-18 (see outage). the download page listed the 30-minute monthly files from 2024-02 only",
         "file_url": null,
-        "todo": "find whether Tohoku still publishes anything before 2024-02"
+        "todo": "when the site is back, find whether Tohoku still publishes anything before 2024-02"
       }
     },
     "03": {
@@ -93,10 +134,10 @@
       "archive_first_year": 2023,
       "notes": "fetch keeps only the newest two monthly csvs (window=2) plus the yearly zips, all as downloaded. checked 2026-12-20 (day 14): each zip is one fiscal year of monthly eria_jukyu_YYYYMM_04.csv files in the same format (eria_jukyu_2023.zip holds only 2024-03; eria_jukyu_2026.zip holds 2026-04 → 2026-11). the store reads them; a monthly csv on disk wins over the zip copy of the same month.",
       "history": {
-        "status": "unknown",
-        "what": "the yearly zips eria_jukyu_2023.zip … eria_jukyu_2026.zip hold the 30-minute monthly files from 2024-03 and are read into the store since day 14. FY2022 and earlier are YYYY_areabalance_current_term.csv files (a different format), per the operator's page on 2026-12-10; their urls weren't recorded",
+        "status": "unverified",
+        "what": "the yearly zips eria_jukyu_2023.zip … eria_jukyu_2026.zip hold the 30-minute monthly files from 2024-03 and are read into the store since day 14. FY2022 and earlier are YYYY_areabalance_current_term.csv files (a different format), per the operator's page on 2026-12-10; their urls weren't recorded. on 2026-12-23 the page (https://powergrid.chuden.co.jp/denkiyoho/) was read again without javascript and showed no areabalance link, so the file urls are still not known",
         "file_url": null,
-        "todo": "record the areabalance file urls and check their format"
+        "todo": "open the operator's page in a browser and copy the areabalance links, then check their format"
       }
     },
     "05": {
@@ -111,10 +152,91 @@
       "notes": "the page says values are 30-minute averages of kW readings.",
       "fetched_by": ".github/workflows/fetch-grid.yml",
       "history": {
-        "status": "unknown",
-        "what": "data up to 2024-03 is on a separate archive page, per the operator's page on 2026-12-10",
+        "status": "listed",
+        "what": "76 csv files, 2016-04 to 2024-03, listed on the operator's archive page: one per quarter until 2018-09, one per month from 2018-10. their content couldn't be read (the web reader showed only binary data), so the layout is unknown and nothing is fetched yet.",
+        "page": "https://www.rikuden.co.jp/nw_jyukyudata/area_jisseki.html",
+        "linked_from": "https://www.rikuden.co.jp/nw/denki-yoho/results_jyukyu.html",
+        "seen": "read through a web reader on 2026-12-23",
         "file_url": null,
-        "todo": "find the archive page's file urls"
+        "file_urls": [
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201604_06.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201607_09.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201610_12.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201701_03.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201704_06.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201707_09.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201710_12.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201801_03.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201804_06.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201807_09.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201810.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201811.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201812.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201901.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201902.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201903.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201904.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201905.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201906.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201907.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201908.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201909.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201910_01.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201911.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201912.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202001.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202002.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202003.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202004.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202005.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202006.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202007.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202008.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202009.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202010.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202011.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202012.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202101.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202102.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202103.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202104.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202105.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202106.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202107.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202108.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202109.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202110.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202111.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202112.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202201.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202202.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202203.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202204.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202205.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202206.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202207.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202208.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202209.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202210.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202211.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202212.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202301.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202302.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202303.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202304.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202305.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202306.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202307.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202308.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202309.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202310.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202311.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202312.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202401.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202402.csv",
+          "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202403.csv"
+        ],
+        "todo": "look at one file's first rows, then add a layout in kaze/grid/legacy_formats.py"
       }
     },
     "06": {
@@ -128,10 +250,25 @@
       "evidence": "2026-12-10: confirmed by the probe run https://github.com/knowyouareloved/kaze/actions/runs/48631784061, which found the 2026-12 file at this url. earlier: 2026-12-10: the operator's page has a CSV download for エリア需給実績 but the link isn't visible without javascript. the url pattern here is from a third-party page (everylastjoule.com/region/japan-kansai), so it is UNVERIFIED. FY2016–2023 are yearly area_jyukyu_jisseki_YYYY.csv files on past.html (different format, not fetched). first_month 2024-04 is an assumption.",
       "fetched_by": ".github/workflows/fetch-grid.yml",
       "history": {
-        "status": "unverified",
-        "what": "FY2016–2023 as yearly area_jyukyu_jisseki_YYYY.csv files on past.html, noted on 2026-12-10 but the file urls weren't seen on the page itself",
-        "file_url": null,
-        "todo": "open past.html, record the exact urls, then add a Source in kaze/grid/legacy.py"
+        "status": "verified",
+        "what": "one hourly file per fiscal year, area_jyukyu_jisseki_YYYY.csv, FY2016 to FY2023, 8 files listed on the operator's page. the page says the 2023 file covers april to february, and its last row is 2024-02-29 23:00, so 2024-03 stays missing between it and the 30-minute files (from 2024-04). first rows of 2016 and 2023 read: DATE_TIME in one cell, unit 〔MWh〕 in every column name, no 合計 column.",
+        "page": "https://www.kansai-td.co.jp/denkiyoho/area-performance/past.html",
+        "seen": "read through a web reader on 2026-12-23",
+        "file_url": "https://www.kansai-td.co.jp/denkiyoho/area-performance/csv/area_jyukyu_jisseki_YYYY.csv",
+        "file_urls": [
+          "https://www.kansai-td.co.jp/denkiyoho/area-performance/csv/area_jyukyu_jisseki_2016.csv",
+          "https://www.kansai-td.co.jp/denkiyoho/area-performance/csv/area_jyukyu_jisseki_2017.csv",
+          "https://www.kansai-td.co.jp/denkiyoho/area-performance/csv/area_jyukyu_jisseki_2018.csv",
+          "https://www.kansai-td.co.jp/denkiyoho/area-performance/csv/area_jyukyu_jisseki_2019.csv",
+          "https://www.kansai-td.co.jp/denkiyoho/area-performance/csv/area_jyukyu_jisseki_2020.csv",
+          "https://www.kansai-td.co.jp/denkiyoho/area-performance/csv/area_jyukyu_jisseki_2021.csv",
+          "https://www.kansai-td.co.jp/denkiyoho/area-performance/csv/area_jyukyu_jisseki_2022.csv",
+          "https://www.kansai-td.co.jp/denkiyoho/area-performance/csv/area_jyukyu_jisseki_2023.csv"
+        ],
+        "first_fy": 2016,
+        "last_fy": 2023,
+        "read_by": "kaze/grid/legacy_formats.py (date_time)",
+        "fetched_by": ".github/workflows/fetch-grid.yml (once per file, at most 8 new files per area and run, kaze.grid.fetch.fetch_legacy)"
       }
     },
     "07": {
@@ -147,9 +284,11 @@
       "fetched_by": ".github/workflows/fetch-grid.yml",
       "history": {
         "status": "unknown",
-        "what": "FY2023 and earlier are on a separate page, per the operator's page on 2026-12-10",
+        "what": "FY2023 and earlier are on https://www.energia.co.jp/nw/service/retailer/data/area/, linked from the operator's page as 需給調整情報 (link seen on 2026-12-23). that page itself didn't load from here, so no file url is known",
         "file_url": null,
-        "todo": "find that page and its file urls"
+        "todo": "open that page in a browser and record the file urls",
+        "page": "https://www.energia.co.jp/nw/service/retailer/data/area/",
+        "linked_from": "https://www.energia.co.jp/nw/jukyuu/eria_jukyu.html"
       }
     },
     "08": {
@@ -164,10 +303,22 @@
       "notes": "the page says values are 30-minute averages of kW readings. terms: https://www.yonden.co.jp/nw/supply_demand/site_info.html",
       "fetched_by": ".github/workflows/fetch-grid.yml",
       "history": {
-        "status": "unknown",
-        "what": "not looked for yet: the download page lists the 30-minute monthly files from 2024-03",
+        "status": "listed",
+        "what": "one Excel file per fiscal year, jukyu2016.xlsx to jukyu2023.xlsx (the last one until 2024-02), listed on the operator's download page. kaze reads no Excel files and the layout hasn't been seen, so nothing is fetched yet.",
+        "page": "https://www.yonden.co.jp/nw/supply_demand/data_download.html",
+        "seen": "read through a web reader on 2026-12-23",
         "file_url": null,
-        "todo": "find whether Shikoku still publishes anything before 2024-03"
+        "file_urls": [
+          "https://www.yonden.co.jp/nw/supply_demand/jukyu2016.xlsx",
+          "https://www.yonden.co.jp/nw/supply_demand/jukyu2017.xlsx",
+          "https://www.yonden.co.jp/nw/supply_demand/jukyu2018.xlsx",
+          "https://www.yonden.co.jp/nw/supply_demand/jukyu2019.xlsx",
+          "https://www.yonden.co.jp/nw/supply_demand/jukyu2020.xlsx",
+          "https://www.yonden.co.jp/nw/supply_demand/jukyu2021.xlsx",
+          "https://www.yonden.co.jp/nw/supply_demand/jukyu2022.xlsx",
+          "https://www.yonden.co.jp/nw/supply_demand/jukyu2023.xlsx"
+        ],
+        "todo": "look at one file, then decide whether an Excel reader (openpyxl, a new dependency) is worth it"
       }
     },
     "09": {
@@ -181,10 +332,49 @@
       "evidence": "day 03 (2026-12-08): the operator's page links the monthly files from 2024-03; 34 real files fetched by fetch-grid.yml and validated on day 04.",
       "fetched_by": ".github/workflows/fetch-grid.yml",
       "history": {
-        "status": "unknown",
-        "what": "not looked for yet: the page lists the 30-minute monthly files from 2024-03",
-        "file_url": null,
-        "todo": "find whether Kyushu still publishes anything before 2024-03"
+        "status": "verified",
+        "what": "one hourly file per quarter, area_jyukyu_jisseki_YYYY_NQ.csv, FY2016 to FY2023 (2016-04 to 2024-03), 32 files listed on the operator's page; FY2016 to FY2018 are named by Heisei year (H28, H29, H30). first rows of H28 1Q, 2023 1Q and 2023 4Q read: the same layout as Kansai, the pumping column is 揚水等 in 2023. 2024-03 is also in the 30-minute files, which win.",
+        "page": "https://www.kyuden.co.jp/td_area_jukyu/jukyu.html",
+        "seen": "read through a web reader on 2026-12-23 (page copy from 2026-12-21)",
+        "file_url": "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_YYYY_NQ.csv",
+        "file_urls": [
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H28_1Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H28_2Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H28_3Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H28_4Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H29_1Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H29_2Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H29_3Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H29_4Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H30_1Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H30_2Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H30_3Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H30_4Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2019_1Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2019_2Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2019_3Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2019_4Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2020_1Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2020_2Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2020_3Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2020_4Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2021_1Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2021_2Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2021_3Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2021_4Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2022_1Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2022_2Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2022_3Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2022_4Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2023_1Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2023_2Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2023_3Q.csv",
+          "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_2023_4Q.csv"
+        ],
+        "first_fy": 2016,
+        "last_fy": 2023,
+        "read_by": "kaze/grid/legacy_formats.py (date_time)",
+        "fetched_by": ".github/workflows/fetch-grid.yml (once per file, at most 8 new files per area and run, kaze.grid.fetch.fetch_legacy)"
       }
     },
     "10": {
@@ -206,7 +396,8 @@
     }
   },
   "history_meaning": {
-    "verified": "the operator's own page lists the older files at file_url; fetched once and read into the store's hourly table (day 14)",
+    "verified": "the operator's own page lists the older files and their real first rows were read; fetched once and read into the store's hourly table",
+    "listed": "the operator's own page lists the files at file_urls, but their layout hasn't been seen; not fetched, no reader",
     "unverified": "file names noted but the urls not seen on the operator's page; not fetched",
     "unknown": "no file urls recorded yet; not fetched, listed in data/grid/BACKFILL.md"
   }

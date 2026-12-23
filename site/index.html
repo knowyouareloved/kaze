@@ -11,25 +11,110 @@
 <meta property="og:description" content="Where and when Japan's grid operators switch solar farms off, from their own half-hourly data.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hiroyukisen.com/kaze/">
+<meta property="og:image" content="https://hiroyukisen.com/kaze/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kyushu on 17 may 2026: more solar switched off than delivered, half hour by half hour">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0e1f'/%3E%3Cg fill='%23519ced'%3E%3Crect x='7' y='7' width='5' height='18' rx='1'/%3E%3Crect x='14' y='7' width='5' height='18' rx='1' opacity='.6'/%3E%3Crect x='21' y='7' width='5' height='18' rx='1' opacity='.3'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<link rel="modulepreload" href="js/util.js">
+<link rel="modulepreload" href="js/data.js">
+<link rel="modulepreload" href="js/day.js">
+<link rel="modulepreload" href="js/calendar.js">
+<link rel="modulepreload" href="js/japan.js">
+<link rel="modulepreload" href="js/heat.js">
+<link rel="modulepreload" href="js/tables.js">
+<script src="app.js" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">skip to the data</a>
 <header>
-  <h1>kaze <span lang="ja">風</span></h1>
+  <p class="brand">kaze <span lang="ja">風</span></p>
+  <h1>when japan switches its solar off</h1>
+  <div>
   <p class="lead">on sunny days, parts of japan make more solar power than the grid can use. so the grid operators switch solar farms off. it's called <span class="nowrap" lang="ja">出力制御</span>, or curtailment.</p>
   <p>this page shows where and when it happens, from the operators' own half-hourly data. there's no forecast here yet: predicting tomorrow is the plan for january 2027.</p>
+  </div>
 </header>
 
 <main id="main">
-  <section aria-labelledby="h-map">
-    <h2 id="h-map">by month and hour</h2>
-    <div id="live" hidden>
+  <p id="status" class="muted" role="status">loading the data…</p>
+  <noscript>
+    <style>#status{display:none}</style>
+    <p class="muted">the interactive charts need javascript. here's the half hour by half hour of one day, and then the solar share of demand for each area, as plain images.</p>
+    <img src="data/days/record.svg" alt="Power in one grid area over one day, in half hours: demand, solar delivered and solar switched off">
+    <img src="heatmaps/solar-share-01.svg" alt="Hokkaido: solar share of demand by hour and month" loading="lazy">
+    <img src="heatmaps/solar-share-02.svg" alt="Tohoku: solar share of demand by hour and month" loading="lazy">
+    <img src="heatmaps/solar-share-03.svg" alt="Tokyo: solar share of demand by hour and month" loading="lazy">
+    <img src="heatmaps/solar-share-04.svg" alt="Chubu: solar share of demand by hour and month" loading="lazy">
+    <img src="heatmaps/solar-share-05.svg" alt="Hokuriku: solar share of demand by hour and month" loading="lazy">
+    <img src="heatmaps/solar-share-06.svg" alt="Kansai: solar share of demand by hour and month" loading="lazy">
+    <img src="heatmaps/solar-share-07.svg" alt="Chugoku: solar share of demand by hour and month" loading="lazy">
+    <img src="heatmaps/solar-share-08.svg" alt="Shikoku: solar share of demand by hour and month" loading="lazy">
+    <img src="heatmaps/solar-share-09.svg" alt="Kyushu: solar share of demand by hour and month" loading="lazy">
+  </noscript>
+
+  <div id="live" hidden>
+    <!-- one row of controls for everything below it: pick an area or a day once -->
+    <div class="bar" role="group" aria-label="area and day">
+      <label><span class="sr">area</span><select id="area"></select></label>
+      <div class="days">
+        <button type="button" id="prev" aria-label="the day before">‹</button>
+        <label><span class="sr">day</span><input type="date" id="date" required></label>
+        <button type="button" id="next" aria-label="the day after">›</button>
+      </div>
+    </div>
+
+    <section aria-labelledby="h-day" id="day">
+      <h2 id="h-day"></h2>
+      <p id="day-words" class="headline" aria-live="polite"></p>
+      <div id="day-chart" class="chart"></div>
+      <label class="time"><span class="sr">time of day</span><input type="range" id="slot" min="0" max="47" step="1"></label>
+      <div class="under">
+        <p id="day-status" class="muted"></p>
+        <p class="jump">open <button type="button" id="biggest">the biggest half hour</button> <button type="button" id="newest">the newest day</button> <button type="button" id="copy">copy a link to this view</button></p>
+      </div>
+
+      <h3 id="h-how">how it works, in this half hour</h3>
+      <ol id="steps" class="steps" aria-labelledby="h-how"></ol>
+      <p class="muted">that order is the national rule for a grid with too much power, <span class="nowrap" lang="ja">優先給電ルール</span>, as <a href="https://www.enecho.meti.go.jp/about/special/johoteikyo/qa_syuturyokuseigyo.html">the energy agency explains it</a>.</p>
+
+      <h3 id="h-balance"></h3>
+      <div id="balance" class="balance"></div>
+    </section>
+
+    <section aria-labelledby="h-calendar">
+      <h2 id="h-calendar">every day so far</h2>
+      <p id="calendar-words"></p>
+      <div id="calendar" class="chart"></div>
+      <div id="calendar-legend" class="legend"></div>
+      <p class="muted">each square is a day, each column a week, monday at the top. the colour is the share of the day's possible solar that was switched off. a dot marks a public holiday on a weekday. pick a day to open it above.</p>
+    </section>
+
+    <section aria-labelledby="h-areas" id="areas">
+      <h2 id="h-areas">area by area</h2>
+      <p>how much of the solar each area could have made was switched off. pick an area on the map or in the table, and the whole page follows.</p>
+      <div class="where">
+        <div>
+          <div class="toggle" id="years" role="group" aria-label="fiscal year on the map"></div>
+          <div id="japan" class="chart"></div>
+          <div id="japan-legend" class="legend"></div>
+        </div>
+        <div>
+          <div class="scroll" tabindex="0" role="region" aria-label="curtailment rate by area and fiscal year">
+            <table id="rates"><thead></thead><tbody></tbody></table>
+          </div>
+          <p class="muted">a fiscal year runs april to march, so 2024 means april 2024 to march 2025. the newest year isn't over: it already has the sunny spring but not the whole winter, so don't compare it with a full year. the last two columns are the fair comparison: 1 april to the same date in both years. “–” means there's no data.</p>
+        </div>
+      </div>
+      <p class="muted" id="japan-note"></p>
+    </section>
+
+    <section aria-labelledby="h-map">
+      <h2 id="h-map">by month and hour</h2>
       <div class="controls">
-        <label>area <select id="area"></select></label>
         <div class="toggle" role="group" aria-label="what to show">
           <button type="button" data-view="curtailed_share" aria-pressed="true">switched off</button>
           <button type="button" data-view="solar_share" aria-pressed="false">delivered</button>
@@ -37,9 +122,9 @@
       </div>
       <p id="headline" class="headline" aria-live="polite"></p>
       <p id="caption" class="muted"></p>
-      <div id="map"></div>
-      <div id="legend" class="legend" aria-hidden="true"></div>
-      <p class="muted">each column is a month, each row an hour of the day in japan. point at a cell, tap it, or use the arrow keys.</p>
+      <div id="map" class="chart"></div>
+      <div id="legend" class="legend"></div>
+      <p class="muted">each column is a month, each row an hour of the day in japan. point at a cell, tap it, or use the arrow keys. enter or a second tap opens that month's biggest day.</p>
       <details>
         <summary>the same data as a table, month by month</summary>
         <div class="scroll" tabindex="0" role="region" aria-label="monthly table">
@@ -49,40 +134,30 @@
           </table>
         </div>
       </details>
-    </div>
-    <p id="status" class="muted" role="status">loading the data…</p>
-    <noscript>
-      <style>#status{display:none}</style>
-      <p class="muted">the interactive chart needs javascript. here's the solar share of demand for each area as a plain image.</p>
-      <img src="heatmaps/solar-share-01.svg" alt="Hokkaido: solar share of demand by hour and month" loading="lazy">
-      <img src="heatmaps/solar-share-02.svg" alt="Tohoku: solar share of demand by hour and month" loading="lazy">
-      <img src="heatmaps/solar-share-03.svg" alt="Tokyo: solar share of demand by hour and month" loading="lazy">
-      <img src="heatmaps/solar-share-04.svg" alt="Chubu: solar share of demand by hour and month" loading="lazy">
-      <img src="heatmaps/solar-share-05.svg" alt="Hokuriku: solar share of demand by hour and month" loading="lazy">
-      <img src="heatmaps/solar-share-06.svg" alt="Kansai: solar share of demand by hour and month" loading="lazy">
-      <img src="heatmaps/solar-share-07.svg" alt="Chugoku: solar share of demand by hour and month" loading="lazy">
-      <img src="heatmaps/solar-share-08.svg" alt="Shikoku: solar share of demand by hour and month" loading="lazy">
-      <img src="heatmaps/solar-share-09.svg" alt="Kyushu: solar share of demand by hour and month" loading="lazy">
-    </noscript>
-  </section>
+    </section>
 
-  <section aria-labelledby="h-areas" id="areas" hidden>
-    <h2 id="h-areas">area by area</h2>
-    <p>how much of the solar each area could have made was switched off. pick a name to see it above.</p>
-    <div class="scroll" tabindex="0" role="region" aria-label="curtailment rate by area and fiscal year">
-      <table id="rates"><thead></thead><tbody></tbody></table>
-    </div>
-    <p class="muted">a fiscal year runs april to march, so 2024 means april 2024 to march 2025. the newest year isn't over: it already has the sunny spring but not the whole winter, so don't compare it with a full year. “–” means there's no data.</p>
-  </section>
+    <section aria-labelledby="h-trust" id="trust">
+      <h2 id="h-trust">how far to trust the numbers</h2>
+      <div class="where">
+      <div id="trust-words"></div>
+      <div>
+      <div class="scroll" tabindex="0" role="region" aria-label="comparison with the government's figures">
+        <table id="official"><thead></thead><tbody></tbody></table>
+      </div>
+      <p class="muted" id="official-source"></p>
+      </div>
+      </div>
+    </section>
+  </div>
 
   <section aria-labelledby="h-notes">
     <h2 id="h-notes">what to know before quoting this</h2>
     <ul>
       <li><b>delivered</b> is solar ÷ demand in the same hours, after curtailment. <b>switched off</b> is the curtailed solar ÷ demand. the two add up to what solar could have covered.</li>
       <li>the <b>rate</b> is switched off ÷ (delivered + switched off), solar only. the government's own figure also counts wind.</li>
-      <li>a <b>day</b> counts when 20 MWh or more of solar and wind was switched off. that cut-off matches the official count for kyushu in fiscal 2024, and hasn't been checked anywhere else.</li>
-      <li>recent months are provisional, and the operators can still change them.</li>
-      <li>kyushu's own files report a few MW of solar at night since november 2026. i kept it as published and don't know why yet.</li>
+      <li>a <b>day</b> counts when 20 MWh or more of solar and wind was switched off. that cut-off was picked to match the official count for kyushu in fiscal 2024. checked on hokuriku, it matches the official count in every month of fiscal 2024 and 2025. for kyushu in fiscal 2025 the year's total matches, but two months are off by a day.</li>
+      <li>recent months are provisional, and the operators can still change them, even weeks after the month is over.</li>
+      <li>kyushu's and chubu's own files report a little solar after dark since 1 november 2026. i kept it as published and don't know why yet. in the months kyushu has marked final, solar is always exactly 0 outside a fixed set of hours. so either that cut is still missing, or what counts as solar changed on that date. <a href="https://github.com/knowyouareloved/kaze/blob/main/notes/r1-anatomy-of-curtailment.md">what was tested</a></li>
       <li>for fiscal 2024, six areas agree with the government's table, and kansai and shikoku agree when added together. hokuriku doesn't, and i can't explain it yet. <a href="https://github.com/knowyouareloved/kaze/blob/main/data/grid/CURTAILMENT.md">the full check</a></li>
       <li>every area starts in february to april 2024, when the operators switched to 30-minute files. chubu's older months come out of its yearly zips. older hourly files are being added area by area (<a href="https://github.com/knowyouareloved/kaze/blob/main/data/grid/BACKFILL.md">what's in so far</a>). okinawa is missing: its server refuses the download.</li>
     </ul>
@@ -93,6 +168,7 @@
   <p>built in public by <a href="https://hiroyukisen.com/">hiroyuki sen</a>, december 2026 to february 2027. <a href="https://github.com/knowyouareloved/kaze">code and data</a> · <a href="https://github.com/knowyouareloved/kaze/blob/main/LOG.md">daily log</a></p>
   <p class="muted">data: the area supply and demand results (<span lang="ja">エリア需給実績</span>) each grid operator publishes, processed by kaze.</p>
   <p class="muted" id="credits" lang="ja"></p>
+  <p class="muted" id="map-credit"></p>
   <p class="muted">for education. not an official source.</p>
 </footer>
 </body>

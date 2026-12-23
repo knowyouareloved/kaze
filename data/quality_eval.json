@@ -1,0 +1,138 @@
+{
+ "tune": ["2024-04-01", "2025-04-01"],
+ "test": ["2025-04-01", "2026-04-01"],
+ "budget": 2.0,
+ "seed": 1223,
+ "limits_used": {"spike": 2.5, "jump": 1.5, "level_shift": 2.5, "interconnector_sum": 1.0, "stuck": 4},
+ "tuning": {
+  "table": {"spike": [{"limit": 0.75, "alarms_per_area_year": 871.89, "recall": 0.852}, {"limit": 1.0, "alarms_per_area_year": 162.0, "recall": 0.864}, {"limit": 1.25, "alarms_per_area_year": 40.11, "recall": 0.691}, {"limit": 1.5, "alarms_per_area_year": 15.78, "recall": 0.63}, {"limit": 2.0, "alarms_per_area_year": 5.0, "recall": 0.506}, {"limit": 2.5, "alarms_per_area_year": 1.78, "recall": 0.383}, {"limit": 3.0, "alarms_per_area_year": 1.33, "recall": 0.358}, {"limit": 4.0, "alarms_per_area_year": 0.56, "recall": 0.247}], "jump": [{"limit": 0.75, "alarms_per_area_year": 81.56, "recall": 0.841}, {"limit": 1.0, "alarms_per_area_year": 15.67, "recall": 0.873}, {"limit": 1.25, "alarms_per_area_year": 4.44, "recall": 0.714}, {"limit": 1.5, "alarms_per_area_year": 1.78, "recall": 0.683}, {"limit": 2.0, "alarms_per_area_year": 0.22, "recall": 0.603}, {"limit": 2.5, "alarms_per_area_year": 0.0, "recall": 0.365}, {"limit": 3.0, "alarms_per_area_year": 0.0, "recall": 0.27}, {"limit": 4.0, "alarms_per_area_year": 0.0, "recall": 0.222}], "level_shift": [{"limit": 0.75, "alarms_per_area_year": 42.0, "recall": 0.778}, {"limit": 1.0, "alarms_per_area_year": 27.11, "recall": 0.833}, {"limit": 1.25, "alarms_per_area_year": 15.78, "recall": 0.778}, {"limit": 1.5, "alarms_per_area_year": 9.22, "recall": 0.5}, {"limit": 2.0, "alarms_per_area_year": 2.11, "recall": 0.444}, {"limit": 2.5, "alarms_per_area_year": 0.56, "recall": 0.389}, {"limit": 3.0, "alarms_per_area_year": 0.33, "recall": 0.333}, {"limit": 4.0, "alarms_per_area_year": 0.33, "recall": 0.278}], "interconnector_sum": [{"limit": 0.75, "alarms_per_area_year": 8.44, "recall": 0.593}, {"limit": 1.0, "alarms_per_area_year": 1.44, "recall": 0.407}, {"limit": 1.25, "alarms_per_area_year": 0.0, "recall": 0.333}, {"limit": 1.5, "alarms_per_area_year": 0.0, "recall": 0.296}, {"limit": 2.0, "alarms_per_area_year": 0.0, "recall": 0.222}, {"limit": 2.5, "alarms_per_area_year": 0.0, "recall": 0.222}, {"limit": 3.0, "alarms_per_area_year": 0.0, "recall": 0.185}, {"limit": 4.0, "alarms_per_area_year": 0.0, "recall": 0.148}]},
+  "chosen": {"spike": 2.5, "jump": 1.5, "level_shift": 2.5, "interconnector_sum": 1.0}
+ },
+ "result": {
+  "rounds": 12,
+  "areas": 9,
+  "faults": 972,
+  "found": 794,
+  "recall": 0.817,
+  "recall_95": [0.791, 0.84],
+  "all": {"alarms_on_planted": 1848, "new_false": 14, "already_there": 749, "precision_kind": 0.992, "precision_harsh": 0.708, "false_per_area_year": 0.13, "untouched_per_area_year": 8.44},
+  "checks": {
+   "balance": {"alarms_on_planted": 87, "new_false": 0, "already_there": 0, "precision_kind": 1.0, "precision_harsh": 1.0, "false_per_area_year": 0.0, "untouched_per_area_year": 0.0},
+   "frozen_rows": {"alarms_on_planted": 108, "new_false": 0, "already_there": 0, "precision_kind": 1.0, "precision_harsh": 1.0, "false_per_area_year": 0.0, "untouched_per_area_year": 0.0},
+   "night_solar": {"alarms_on_planted": 106, "new_false": 2, "already_there": 187, "precision_kind": 0.981, "precision_harsh": 0.359, "false_per_area_year": 0.02, "untouched_per_area_year": 1.78},
+   "interconnector_sum": {"alarms_on_planted": 142, "new_false": 0, "already_there": 10, "precision_kind": 1.0, "precision_harsh": 0.934, "false_per_area_year": 0.0, "untouched_per_area_year": 1.0},
+   "stuck": {"alarms_on_planted": 429, "new_false": 3, "already_there": 144, "precision_kind": 0.993, "precision_harsh": 0.745, "false_per_area_year": 0.03, "untouched_per_area_year": 1.33},
+   "spike": {"alarms_on_planted": 331, "new_false": 2, "already_there": 237, "precision_kind": 0.994, "precision_harsh": 0.581, "false_per_area_year": 0.02, "untouched_per_area_year": 2.22},
+   "jump": {"alarms_on_planted": 559, "new_false": 2, "already_there": 39, "precision_kind": 0.996, "precision_harsh": 0.932, "false_per_area_year": 0.02, "untouched_per_area_year": 0.89},
+   "solar_clock": {"alarms_on_planted": 35, "new_false": 1, "already_there": 24, "precision_kind": 0.972, "precision_harsh": 0.583, "false_per_area_year": 0.01, "untouched_per_area_year": 0.22},
+   "level_shift": {"alarms_on_planted": 51, "new_false": 4, "already_there": 108, "precision_kind": 0.927, "precision_harsh": 0.313, "false_per_area_year": 0.04, "untouched_per_area_year": 1.0}
+  },
+  "kinds": {
+   "one cell": {
+    "planted": 108,
+    "found": 98,
+    "sizes": {
+     "5% of the mean": {"planted": 48, "found": 38},
+     "20% of the mean": {"planted": 60, "found": 60}
+    },
+    "by_check": {"balance": 87, "night_solar": 12, "jump": 11, "spike": 10, "interconnector_sum": 2}
+   },
+   "wrong demand reading": {
+    "planted": 108,
+    "found": 73,
+    "sizes": {
+     "5%": {"planted": 39, "found": 5},
+     "10%": {"planted": 33, "found": 32},
+     "20%": {"planted": 36, "found": 36}
+    },
+    "by_check": {"jump": 71, "spike": 36, "night_solar": 1}
+   },
+   "wrong solar reading": {
+    "planted": 108,
+    "found": 94,
+    "sizes": {
+     "−25%": {"planted": 38, "found": 27},
+     "−50%": {"planted": 31, "found": 29},
+     "−100%": {"planted": 39, "found": 38}
+    },
+    "by_check": {"jump": 94, "spike": 75}
+   },
+   "flow in the wrong half hour": {
+    "planted": 108,
+    "found": 78,
+    "sizes": {
+     "25% of the mean flow": {"planted": 38, "found": 13},
+     "50% of the mean flow": {"planted": 37, "found": 32},
+     "100% of the mean flow": {"planted": 33, "found": 33}
+    },
+    "by_check": {"night_solar": 1, "interconnector_sum": 36, "jump": 74, "spike": 29}
+   },
+   "frozen feed": {
+    "planted": 108,
+    "found": 108,
+    "sizes": {
+     "2 half hours": {"planted": 29, "found": 29},
+     "4 half hours": {"planted": 41, "found": 41},
+     "8 half hours": {"planted": 38, "found": 38}
+    },
+    "by_check": {"frozen_rows": 108, "interconnector_sum": 10, "spike": 18, "stuck": 79, "jump": 45, "night_solar": 5}
+   },
+   "stuck meter": {
+    "planted": 108,
+    "found": 68,
+    "sizes": {
+     "4 equal values": {"planted": 54, "found": 35},
+     "7 equal values": {"planted": 54, "found": 33}
+    },
+    "by_check": {"night_solar": 1, "stuck": 67, "jump": 19, "spike": 1}
+   },
+   "missing feeder": {
+    "planted": 108,
+    "found": 108,
+    "sizes": {
+     "−10% for 3 h": {"planted": 32, "found": 32},
+     "−20% for 3 h": {"planted": 33, "found": 33},
+     "−10% for 12 h": {"planted": 17, "found": 17},
+     "−20% for 12 h": {"planted": 26, "found": 26}
+    },
+    "by_check": {"jump": 108, "night_solar": 1, "spike": 10}
+   },
+   "solar at night": {
+    "planted": 108,
+    "found": 88,
+    "sizes": {
+     "0.2% of the peak": {"planted": 59, "found": 41},
+     "1.0% of the peak": {"planted": 49, "found": 47}
+    },
+    "by_check": {"night_solar": 88}
+   },
+   "shifted clock": {
+    "planted": 36,
+    "found": 35,
+    "sizes": {
+     "7 days": {"planted": 20, "found": 19},
+     "30 days": {"planted": 16, "found": 16}
+    },
+    "by_check": {"night_solar": 2, "solar_clock": 35, "interconnector_sum": 21}
+   },
+   "relabelled column": {
+    "planted": 36,
+    "found": 29,
+    "sizes": {
+     "10% of hydro": {"planted": 21, "found": 15},
+     "30% of hydro": {"planted": 15, "found": 14}
+    },
+    "by_check": {"level_shift": 29, "spike": 19}
+   },
+   "demand step": {
+    "planted": 36,
+    "found": 15,
+    "sizes": {
+     "+5%": {"planted": 21, "found": 0},
+     "+15%": {"planted": 15, "found": 15}
+    },
+    "by_check": {"jump": 15, "level_shift": 3}
+   }
+  }
+ }
+}

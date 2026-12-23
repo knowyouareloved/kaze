@@ -443,3 +443,36 @@ def test_cli_plan_and_report_need_no_network(tmp_path, capsys):
     printed = capsys.readouterr().out
     assert "point-month(s) due" in printed and "first: 01/hokkaido/" in printed
     assert out.read_text().startswith("# weather: observed")
+
+
+# ---------------------------------------------------------------- v2: interrupted runs
+
+def test_an_interrupted_run_keeps_the_manifest_of_what_it_wrote(tmp_path):
+    """Before v2 the manifest was only written at the very end, so cancelling a
+    run left files without an entry, and `plan` never re-checks those."""
+    tasks = wf.plan([POINT, OTHER], CFG_SMALL, TODAY, tmp_path, manifest={})
+    routes = routes_for(tasks, lambda t: FakeResponse(200, make_observed(t.year, t.month)))
+
+    class Cancelled(FakeSession):
+        def get(self, url, timeout=None, headers=None):
+            if len(self.calls) == 3:
+                raise KeyboardInterrupt
+            return super().get(url, timeout, headers)
+    with pytest.raises(KeyboardInterrupt):
+        wf.run(Cancelled(routes), tasks, CFG_SMALL, 10, tmp_path, pause=0, now=NOW)
+    on_disk = {p.relative_to(tmp_path).as_posix() for p in wpp.files(tmp_path)}
+    assert len(on_disk) == 3 and set(wf.read_manifest(tmp_path)) == on_disk
+    results = wf.run(FakeSession(routes), wf.plan([POINT, OTHER], CFG_SMALL, TODAY, tmp_path), CFG_SMALL, 10,
+                     tmp_path, pause=0, now=NOW)
+    assert wf.summarize(results) == {"new": 1}
+
+
+def test_the_manifest_is_saved_along_the_way(tmp_path, monkeypatch):
+    monkeypatch.setattr(wf, "CHECKPOINT", 2)
+    saved = []
+    real = wf.write_manifest
+    monkeypatch.setattr(wf, "write_manifest", lambda m, raw: (saved.append(len(m)), real(m, raw)))
+    tasks = wf.plan([POINT, OTHER], CFG_SMALL, TODAY, tmp_path, manifest={})[:3]
+    session = FakeSession(routes_for(tasks, lambda t: FakeResponse(200, make_observed(t.year, t.month))))
+    wf.run(session, tasks, CFG_SMALL, 10, tmp_path, pause=0, now=NOW)
+    assert saved == [2, 3]

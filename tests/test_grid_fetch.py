@@ -434,3 +434,49 @@ def test_an_outage_does_not_stop_the_retry():
     # the area stays in the daily fetch: still verified, still at the same url
     assert gf.AREAS["02"].status == "verified"
     assert gf.AREAS["02"].base_url.startswith("https://setsuden.nw.tohoku-epco.co.jp/")
+
+
+# ---------------------------------------------------------------- v2: one client for every area
+
+def test_fetch_area_defaults_to_this_month_for_an_area_with_a_window(tmp_path, monkeypatch):
+    # crashed before v2: the window was applied before `end` got its default
+    monkeypatch.setattr(gf, "current_month", lambda: (2026, 12))
+    res = gf.fetch_area(FakeSession({}), tmp_path, area="04")
+    assert [r.name for r in res] == ["eria_jukyu_202611_04.csv", "eria_jukyu_202612_04.csv"]
+
+
+def test_a_hiccup_no_longer_fails_the_run(tmp_path):
+    u3, u4 = gf.file_url(2024, 3), gf.file_url(2024, 4)
+
+    class Flaky(FakeSession):
+        def get(self, url, timeout=None, headers=None):
+            first = url not in [u for u, _ in self.calls]
+            answer = super().get(url, timeout, headers)
+            return FakeResponse(503) if first and url == u4 else answer
+    s = Flaky({u3: FakeResponse(200, SYNTHETIC_CSV), u4: FakeResponse(200, SYNTHETIC_CSV)})
+    res = gf.fetch_area(s, tmp_path, start=(2024, 3), end=(2024, 4))
+    assert [r.status for r in res] == ["new", "new"] and gf.exit_code(res, (2024, 4)) == 0
+    assert [u for u, _ in s.calls] == [u3, u4, u4]
+
+
+def test_a_dead_server_is_still_asked_for_every_file(tmp_path):
+    # Tohoku's outage: every month is asked for on every run, and the run stays red
+    months = gf.month_range((2024, 2), (2026, 12))
+    s = FakeSession({gf.file_url(y, m, "02"): ConnectionError("NameResolutionError") for y, m in months})
+    res = gf.fetch_area(s, tmp_path, area="02", end=(2026, 12))
+    assert {u for u, _ in s.calls} == set(s.routes) and len(s.calls) <= len(months) + 4
+    assert all(r.status == "error" and "NameResolutionError" in r.error for r in res)
+    assert gf.exit_code(res, (2026, 12), "02") == 1
+
+
+def test_killed_between_file_and_manifest_the_next_run_catches_up(tmp_path):
+    # the raw file is written, then the run dies before manifest.json is: the
+    # next run lists the file with its real checksum although nothing changed
+    url = gf.file_url(2024, 4)
+    s = FakeSession({url: FakeResponse(200, SYNTHETIC_CSV)})
+    gf.fetch_area(s, tmp_path, start=(2024, 4), end=(2024, 4))          # and no update_manifest
+    again = gf.fetch_area(s, tmp_path, start=(2024, 4), end=(2024, 4))
+    assert [r.status for r in again] == ["unchanged"]
+    assert gf.update_manifest(tmp_path / "manifest.json", again, "09") == "new"
+    listed = json.loads((tmp_path / "manifest.json").read_text())["files"][gf.file_name(2024, 4)]
+    assert listed["sha256"] == gf.sha256(SYNTHETIC_CSV)

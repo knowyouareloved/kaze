@@ -190,12 +190,13 @@ def compare_fiscal_year(ledgers: dict, published: dict) -> list[dict]:
         entry = {"areas": p["areas"], "fiscal_year": p["fiscal_year"], "source": p["source"],
                  "published_rate_pct": p.get("rate_pct"), "published_curtailed": p["curtailed"],
                  "note": p.get("note", ""), "why_ours_differs": p.get("why_ours_differs", "")}
-        rows = [fy_rows.get((a, p["fiscal_year"])) for a in p["areas"]]
-        if any(r is None for r in rows):
+        found = [fy_rows.get((a, p["fiscal_year"])) for a in p["areas"]]
+        if any(r is None for r in found):
             entry["status"] = "no data"
-            entry["why"] = "no files for " + ", ".join(a for a, r in zip(p["areas"], rows) if r is None)
+            entry["why"] = "no files for " + ", ".join(a for a, r in zip(p["areas"], found) if r is None)
             out.append(entry)
             continue
+        rows = [r for r in found if r is not None]
         complete = all(r["complete"] for r in rows)
         cur_mwh = sum(r["solar_curtailed_mwh"] + r["wind_curtailed_mwh"] for r in rows)
         gen_mwh = sum(r["solar_mwh"] + r["wind_mwh"] for r in rows)
@@ -253,6 +254,28 @@ def compare_days(ledgers: dict, published: dict) -> list[dict]:
     return out
 
 
+def compare_part_year(ledgers: dict, published: dict) -> list[dict]:
+    """Our curtailed energy over a run of months vs an operator's own total for
+    the same months. A fiscal year can agree by luck, or differ without saying
+    when; part of a year narrows it down (see notes/r1 on Hokuriku)."""
+    out = []
+    for p in published.get("part_year", []):
+        rows = [r for r in ledgers.get(p["area"], {}).get("by_month", []) if p["from"] <= r["month"] <= p["to"]]
+        entry = {"area": p["area"], "from": p["from"], "to": p["to"], "source": p["source"],
+                 "published_curtailed": p["curtailed"]}
+        months = len(pd.period_range(p["from"], p["to"], freq="M"))
+        if len(rows) < months or any(r["complete_days"] < r["days"] for r in rows):
+            out.append({**entry, "status": "no data"})
+            continue
+        ours = sum(r["solar_curtailed_mwh"] + r["wind_curtailed_mwh"] for r in rows)
+        pub_kwh, precision = parse_kwh(p["curtailed"])
+        # the publisher's rounding, plus ours: each month's solar and wind are stored in whole MWh
+        allowed = precision / 2 + 500 * 2 * len(rows)
+        out.append({**entry, "ours_curtailed_mwh": ours, "diff_mwh": round(ours - pub_kwh / 1000),
+                    "status": "agrees" if abs(ours * 1000 - pub_kwh) <= allowed else "differs"})
+    return out
+
+
 # ------------------------------------------------------------------ build
 
 def build(raw: Path = RAW, published_path: Path = PUBLISHED,
@@ -260,7 +283,7 @@ def build(raw: Path = RAW, published_path: Path = PUBLISHED,
     """Since day 08 the data comes through `kaze.data.load()` (the Parquet
     store, refreshed from `raw` first); an area with a file that doesn't parse
     is still skipped whole, as before."""
-    out = {"definitions": DEFINITIONS, "material_day_mwh": min_day_mwh, "areas": {}, "skipped": {}}
+    out: dict = {"definitions": DEFINITIONS, "material_day_mwh": min_day_mwh, "areas": {}, "skipped": {}}
     data.build(raw, store)
     for area, why in data.areas(raw, store).items():
         if why:
@@ -278,6 +301,8 @@ def build(raw: Path = RAW, published_path: Path = PUBLISHED,
         "fiscal_year": compare_fiscal_year(out["areas"], published),
         "days": compare_days(out["areas"], published),
     }
+    if published.get("part_year"):
+        out["checks"]["part_year"] = compare_part_year(out["areas"], published)
     return out
 
 
@@ -336,6 +361,15 @@ def report_md(led: dict) -> str:
             note = "; ".join(x for x in (why, c.get("note", ""), c.get("why_ours_differs", "")) if x)
             L.append(f"| {'+'.join(c['areas'])} | {c['fiscal_year']} | {ours_g} | {c['published_curtailed']} "
                      f"| {ours_r} | {pub_r} | **{c['status']}** | {note} |")
+    if checks.get("part_year"):
+        L += ["", "## check: part of a year vs the operators' own totals", "",
+              "| area | months | ours: vre curtailed GWh | published | difference GWh | status |",
+              "|---|---|---:|---|---:|---|"]
+        for c in checks["part_year"]:
+            ours_g = f"{c['ours_curtailed_mwh'] / 1000:,.2f}" if "ours_curtailed_mwh" in c else "–"
+            diff_g = f"{c['diff_mwh'] / 1000:+,.2f}" if "diff_mwh" in c else "–"
+            L.append(f"| {c['area']} | {c['from']} → {c['to']} | {ours_g} | {c['published_curtailed']} "
+                     f"| {diff_g} | **{c['status']}** |")
     for c in checks.get("days", []):
         L += ["", f"## check: curtailed days per month, area {c['area']}, FY{c['fiscal_year']}", "",
               f"published: {c['scope']}", "",

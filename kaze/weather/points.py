@@ -14,6 +14,8 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
+from kaze.errors import KazeError
+
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ROOT / "data" / "weather" / "sources.json"
 
@@ -27,7 +29,7 @@ LON_RANGE = (122.9, 146.0)
 _ID = re.compile(r"^[a-z][a-z0-9_]*$")
 
 
-class PointError(ValueError):
+class PointError(KazeError, ValueError):
     """The point list in sources.json doesn't make sense."""
 
 

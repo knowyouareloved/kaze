@@ -54,10 +54,14 @@ import datetime as dt
 import re
 import sys
 import unicodedata
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
+
+from kaze.errors import KazeError
 
 JST = "Asia/Tokyo"
 SLOTS_PER_DAY = 48
@@ -135,7 +139,7 @@ _TIME = re.compile(r"^(\d{1,2}):(\d{2})(?::00)?$")
 _DATE = re.compile(r"^(\d{4})/(\d{1,2})/(\d{1,2})$|^(\d{4})(\d{2})(\d{2})$")
 
 
-class ParseError(ValueError):
+class ParseError(KazeError, ValueError):
     """The file isn't in the format this parser knows. Fails loudly on purpose."""
 
 
@@ -145,7 +149,7 @@ def _norm(text: str) -> str:
 
 def _minutes(text: str) -> int:
     m = _TIME.match(text.strip())
-    if not m:
+    if not m or int(m.group(2)) > 59:
         raise ParseError(f"unexpected TIME {text!r}")
     return int(m.group(1)) * 60 + int(m.group(2))
 
@@ -173,7 +177,7 @@ def time_label(times: list[str], area: str = "", source_file: str = "") -> str:
     end. If the area's convention is known (AREA_TIME_LABEL), the file must
     agree with it, so an operator changing its format fails loudly instead
     of shifting every value by 30 minutes."""
-    mins = {_minutes(t) for t in times}
+    mins = {_minutes(t) for t in dict.fromkeys(times)}
     seen = {"start"} if 0 in mins else set()
     if 24 * 60 in mins:
         seen.add("end")
@@ -235,6 +239,41 @@ def _decode(data: bytes) -> str:
         raise ParseError(f"neither UTF-8 nor Shift-JIS/cp932: {e}") from None
 
 
+def number(cell: str) -> float:
+    """A cell -> MW. Blank is NaN and "1,234" is 1234. Python's float() also
+    reads "nan", "inf" and "1_000"; an operator never means those, so they are
+    a ValueError here instead of a gap or a number."""
+    text = cell.strip().replace(",", "")
+    if not text:
+        return float("nan")
+    value = float(text)
+    if "_" in text or not np.isfinite(value):
+        raise ValueError(f"not a published number: {cell!r}")
+    return value
+
+
+def number_column(cells: Sequence[str]) -> tuple[np.ndarray, int | None]:
+    """A whole column of cells through `number`, plus the position of the first
+    cell that isn't one (None if all are).
+
+    Almost every column is plain digits, and then one pass of float() over it
+    is enough. Only a column where that fails, or gives something `number`
+    would refuse, is read cell by cell."""
+    try:
+        values = np.fromiter(map(float, cells), dtype="float64", count=len(cells))
+        if np.isfinite(values).all() and "_" not in "".join(cells):
+            return values, None
+    except ValueError:
+        pass
+    values = np.full(len(cells), np.nan)
+    for k, cell in enumerate(cells):
+        try:
+            values[k] = number(cell)
+        except ValueError:
+            return values, k
+    return values, None
+
+
 def parse_bytes(data: bytes, area: str = "09", source_file: str = "",
                 month: tuple[int, int] | None = None) -> pd.DataFrame:
     """One monthly file's raw bytes -> tidy DataFrame (see module doc).
@@ -249,8 +288,8 @@ def parse_bytes(data: bytes, area: str = "09", source_file: str = "",
     final = any("確報" in c for c in banner)
     if header[:2] != ["DATE", "TIME"]:
         raise ParseError(f"{source_file or 'file'}: header doesn't start DATE,TIME: {rows[1][:3]!r}")
-    names = [column_name(h, area) for h in header[2:]]
-    unknown = [h for h, n in zip(header[2:], names) if n is None]
+    names = [n for n in (column_name(h, area) for h in header[2:]) if n is not None]
+    unknown = [h for h in header[2:] if column_name(h, area) is None]
     if unknown:
         raise ParseError(f"{source_file or 'file'}: unknown column(s) {unknown} for area {area!r}; "
                          "add them to COLUMNS")
@@ -269,33 +308,43 @@ def parse_bytes(data: bytes, area: str = "09", source_file: str = "",
         body.append((i, r))
     label = time_label([r[1] for _, r in body], area, source_file) if body else "end"
 
-    records = []
-    for i, r in body:
+    # read column by column (a month has about 1,500 rows but only 31 dates and
+    # 48 times, so each distinct text is parsed once). `problems` keeps
+    # (row, column, message) so that the error raised is the first one in
+    # reading order, as if the file had been read cell by cell.
+    problems: list[tuple[int, int, str]] = []
+    row_of = [i for i, _ in body]
+    columns = list(zip(*(r for _, r in body))) or [()] * len(header)
+    days: dict[str, dt.date] = {}
+    for text in dict.fromkeys(columns[0]):
+        at = row_of[columns[0].index(text)]
         try:
-            day = date_from_text(r[0])
+            days[text] = day = date_from_text(text)
         except ParseError as e:
-            raise ParseError(f"{source_file or 'file'} row {i}: {e}") from None
+            problems.append((at, 0, str(e)))
+            continue
         if month is not None and (day.year, day.month) != month:
-            raise ParseError(f"{source_file or 'file'} row {i}: {day} is outside the file's month "
-                             f"{month[0]}-{month[1]:02d}")
+            problems.append((at, 0, f"{day} is outside the file's month {month[0]}-{month[1]:02d}"))
+    slots: dict[str, int] = {}
+    for text in dict.fromkeys(columns[1]):
         try:
-            rec = {"date": day, "slot": slot_from_time(r[1], label)}
+            slots[text] = slot_from_time(text, label)
         except ParseError as e:
-            raise ParseError(f"{source_file or 'file'} row {i}: {e}") from None
-        for name, cell in zip(names, r[2:]):
-            cell = cell.strip().replace(",", "")
-            try:
-                rec[name] = float(cell) if cell else float("nan")
-            except ValueError:
-                raise ParseError(f"{source_file or 'file'} row {i}: {name} is not a number: {cell!r}") from None
-        records.append(rec)
+            problems.append((row_of[columns[1].index(text)], 1, str(e)))
+    values: dict[str, np.ndarray] = {}
+    for j, (name, cells) in enumerate(zip(names, columns[2:]), start=2):
+        values[name], bad = number_column(cells)
+        if bad is not None:
+            problems.append((row_of[bad], j, f"{name} is not a number: {cells[bad].strip().replace(',', '')!r}"))
+    if problems:
+        i, _, what = min(problems)
+        raise ParseError(f"{source_file or 'file'} row {i}: {what}")
 
-    df = pd.DataFrame.from_records(records)
+    df = pd.DataFrame({"date": pd.Series([days[t] for t in columns[0]], dtype=object),
+                       "slot": np.array([slots[t] for t in columns[1]], dtype="int64"), **values})
     for c in VALUE_COLUMNS:
         if c not in df:
             df[c] = float("nan")  # column not published in this file
-    if df.empty:
-        df = pd.DataFrame(columns=["date", "slot", *VALUE_COLUMNS])
     df["start"] = (pd.to_datetime(df["date"]) + pd.to_timedelta(df["slot"].astype(int) * 30, unit="min")
                    ).dt.tz_localize(JST)
     df["slot"] = df["slot"].astype(int)
@@ -322,15 +371,71 @@ _MONTHLY_NAME = re.compile(r"^eria_jukyu_(\d{4})(\d{2})_(\d{2})\.csv$")
 _YEARLY_ZIP = re.compile(r"^eria_jukyu_\d{4}\.zip$")
 
 
+def _packed_on(folder: Path) -> dict[str, dt.date]:
+    """Monthly csv name -> the newest day (the operator's clock) on which one of
+    the folder's yearly zips was packed with it."""
+    import zipfile
+
+    out: dict[str, dt.date] = {}
+    for z in folder.glob("eria_jukyu_*.zip"):
+        if not _YEARLY_ZIP.match(z.name):
+            continue
+        try:
+            with zipfile.ZipFile(z) as zf:
+                for info in zf.infolist():
+                    day = dt.date(*info.date_time[:3])
+                    out[info.filename] = max(day, out.get(info.filename, day))
+        except (zipfile.BadZipFile, OSError, ValueError):
+            continue  # whoever reads the zip itself reports it
+    return out
+
+
+def current_csvs(folder: str | Path) -> set[str]:
+    """The names of the monthly csvs in an area's folder that are its newest
+    copy of their month.
+
+    For most areas that is all of them: every month is downloaded again every
+    day. Chubu's server only keeps the newest two months as csvs
+    (`kaze.grid.fetch.AREAS`, `window`), so an older csv on disk was last
+    refreshed before its month left that window, while the yearly zip with the
+    same month goes on being corrected.
+
+    Leaving the window isn't enough, though: the zip is only packed about once a
+    month. On 2 january 2027 november's csv stops being refreshed, but until the
+    next packing the zip still holds the november of 2 december, from before
+    Chubu's correction. So the zip's copy counts as newer only if it was packed
+    after the csv's last possible refresh:
+
+        month 2026-11, window 2 -> refreshed until 2026-12-31 -> a zip packed from 2027-01-01 on wins
+    """
+    from kaze.grid.fetch import AREAS
+
+    folder = Path(folder)
+    names = sorted(p.name for p in folder.glob("eria_jukyu_*.csv") if _MONTHLY_NAME.match(p.name))
+    window = AREAS[folder.name].window if folder.name in AREAS else None
+    if window is None or len(names) <= window:
+        return set(names)
+    packed = _packed_on(folder)
+
+    def replaced(name: str) -> bool:
+        year, month = int(name[11:15]), int(name[15:17])
+        left = year * 12 + month - 1 + window  # the month in which it wasn't refreshed any more
+        return name in packed and packed[name] >= dt.date(left // 12, left % 12 + 1, 1)
+
+    return {n for i, n in enumerate(names) if i >= len(names) - window or not replaced(n)}
+
+
 def zip_members(folder: str | Path) -> list[tuple[Path, str]]:
     """(zip, member) for every monthly csv inside the folder's yearly zips
     (`eria_jukyu_YYYY.zip`, Chubu; day 14) whose month isn't also on disk as
     its own csv: the csv on disk is the newer download and wins. When two zips
-    hold the same month, the later zip (by name) wins."""
+    hold the same month, the later zip (by name) wins.
+
+    v2: a csv on disk only wins while it is still being refreshed (`current_csvs`)."""
     import zipfile
 
     folder = Path(folder)
-    on_disk = {p.name for p in folder.glob("eria_jukyu_*.csv")}
+    on_disk = current_csvs(folder)
     chosen: dict[str, Path] = {}
     for z in sorted(p for p in folder.glob("eria_jukyu_*.zip") if _YEARLY_ZIP.match(p.name)):
         try:
@@ -361,8 +466,9 @@ def parse_dir(folder: str | Path, pattern: str = "eria_jukyu_*.csv") -> pd.DataF
     """Parse every monthly file in a folder into one table, oldest first.
     With the default pattern, the monthly csvs inside the folder's yearly zips
     are read too (`zip_members`)."""
-    files = sorted(Path(folder).glob(pattern))
     members = zip_members(folder) if pattern == "eria_jukyu_*.csv" else []
+    from_zip = {n for _, n in members}
+    files = [f for f in sorted(Path(folder).glob(pattern)) if f.name not in from_zip]
     if not files and not members:
         raise ParseError(f"no files matching {pattern} in {folder}")
     frames = [parse_file(f) for f in files] + [parse_member(z, n) for z, n in members]

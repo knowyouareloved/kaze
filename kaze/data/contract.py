@@ -46,6 +46,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from kaze.errors import KazeError
 from kaze.grid import parse as gp
 
 SLOTS = gp.SLOTS_PER_DAY
@@ -165,7 +166,7 @@ class ContractReport:
             raise ContractError(self, what)
 
 
-class ContractError(ValueError):
+class ContractError(KazeError, ValueError):
     """A table broke the data contract. The message names every broken rule,
     how many rows break it, and the first offending row with its source file."""
 
@@ -442,7 +443,7 @@ def write_report(raw: Path | None = None, store: Path | None = None,
     from kaze.data import store as ds
     raw = Path(raw) if raw is not None else ds.RAW
     t0 = time.perf_counter()
-    results = []
+    results: list[tuple[str, ContractReport | None, str | None]] = []
     for area, why in ds.areas(raw, store).items():
         if why is not None:
             results.append((area, None, why))

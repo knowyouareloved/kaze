@@ -36,16 +36,22 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import functools
+import hashlib
+import io
 import json
 import subprocess
 import sys
+import warnings
+import zipfile
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
 import pandas as pd
 
-from kaze.data.store import MONTHLY
+from kaze.data.store import MONTHLY, YEARLY_ZIP
+from kaze.errors import KazeError
 from kaze.grid import parse as gp
 from kaze.grid.fetch import AREAS
 
@@ -77,7 +83,7 @@ RULES = [
 ]
 
 
-class RevisionError(RuntimeError):
+class RevisionError(KazeError, RuntimeError):
     """The version history can't answer the question."""
 
 
@@ -88,6 +94,22 @@ class Version:
     seen_at: pd.Timestamp  # UTC
     blob: str             # git blob id
     committed: bool = True  # False: still only in the working tree
+    archive: str | None = None   # the yearly zip this copy sits in, e.g. eria_jukyu_2026.zip
+    archive_blob: str | None = None  # git blob id of that zip (`blob` is the member's own id)
+    packed_at: pd.Timestamp | None = None  # the zip's own timestamp for the member, UTC (operator's clock)
+
+    @property
+    def origin(self) -> str:
+        """`eria_jukyu_2026.zip:eria_jukyu_202611_04.csv` for a copy in a zip, else the file name."""
+        return f"{self.archive}:{self.name}" if self.archive else self.name
+
+
+def month_of(name: str) -> tuple[int, int]:
+    """'eria_jukyu_202605_09.csv' -> (2026, 5)."""
+    m = MONTHLY.match(name)
+    if m is None:
+        raise ValueError(f"{name!r} isn't a monthly file name")
+    return int(m.group(1)), int(m.group(2))
 
 
 # ---------------------------------------------------------------- git as the snapshot store
@@ -106,10 +128,52 @@ def _utc(when) -> pd.Timestamp:
     return t.tz_convert("UTC")
 
 
+def _blob_id(data: bytes) -> str:
+    """The id git gives these bytes as a file. Computed here for zip members, which git
+    never stores on their own, so a copy in a zip and a csv compare by the same id."""
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def _zip_versions(data: bytes, area: str, archive: str, archive_blob: str, when: pd.Timestamp,
+                  committed: bool) -> list[Version]:
+    """Every monthly csv of `area` in a yearly zip as a version recorded at `when`.
+
+    `packed_at` is when the operator's machine wrote the member (zip timestamps have no
+    zone; Japan time is assumed). It dates the numbers better than our download does, but
+    `as_of()` must not use it: we didn't have the file yet."""
+    out = []
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            for info in z.infolist():
+                m = MONTHLY.match(info.filename)
+                if info.is_dir() or not m or m.group(3) != area:
+                    continue
+                packed = pd.Timestamp(*info.date_time).tz_localize(gp.JST).tz_convert("UTC")
+                out.append(Version(area, info.filename, when, _blob_id(z.read(info)), committed,
+                                   archive, archive_blob, packed))
+    except zipfile.BadZipFile as e:
+        # not fatal: one broken download stays in git forever, and must not end the report with it
+        warnings.warn(f"{area}/{archive} as recorded {when:%Y-%m-%d %H:%M} UTC can't be read ({e}); "
+                      "its months are left out of the history", stacklevel=2)
+        return []
+    return out
+
+
+def _order(v: Version) -> tuple:
+    """Oldest numbers first. A csv shows the operator's numbers when we downloaded it, a
+    zip those of the moment it was packed, which can be weeks before we downloaded it:
+    eria_jukyu_2026.zip came 13 minutes after the november csv, but was packed 8 days before."""
+    return v.packed_at or v.seen_at, v.archive is None
+
+
 def history(raw: Path = RAW, seen_at=None) -> dict[tuple[str, str], list[Version]]:
     """(area, file name) -> its versions, oldest first. A file whose bytes in
     the working tree aren't committed yet gets one more version, recorded at
-    `seen_at` (default: now); that's how the workflow reports before it commits."""
+    `seen_at` (default: now); that's how the workflow reports before it commits.
+
+    Chubu's months inside yearly zips are versions too: a month's history is every
+    different copy we recorded, from a zip or as a csv, ordered by the age of the numbers
+    (`_order`). So with a zip in the list `seen_at` need not increase along it."""
     raw = Path(raw).resolve()
     if _git(raw, "rev-parse", "--is-shallow-repository").strip() == b"true":
         raise RevisionError("shallow clone: older versions are missing. run `git fetch --unshallow` "
@@ -117,6 +181,7 @@ def history(raw: Path = RAW, seen_at=None) -> dict[tuple[str, str], list[Version
     out = _git(raw, "log", "--full-history", "--no-merges", "--no-renames", "--relative", "--raw",
                "--no-abbrev", "--format=commit %aI", "--", ".").decode()
     found: dict[tuple[str, str], list[Version]] = defaultdict(list)
+    zips: dict[tuple[str, str], list[tuple[pd.Timestamp, str]]] = defaultdict(list)
     when = None
     for line in out.splitlines():
         if line.startswith("commit "):
@@ -128,6 +193,8 @@ def history(raw: Path = RAW, seen_at=None) -> dict[tuple[str, str], list[Version
             m = MONTHLY.match(name)
             if status != "D" and m and m.group(3) == folder:
                 found[(folder, name)].append(Version(folder, name, when, blob))
+            elif status != "D" and YEARLY_ZIP.match(name):
+                zips[(folder, name)].append((when, blob))
 
     now = _utc(seen_at) if seen_at is not None else pd.Timestamp.now(tz="UTC").floor("s")
     result = {}
@@ -136,28 +203,87 @@ def history(raw: Path = RAW, seen_at=None) -> dict[tuple[str, str], list[Version
     ids = {}
     if on_disk:
         ids = dict(zip(on_disk, _git(raw, "hash-object", "--no-filters", "--", *map(str, on_disk)).decode().split()))
-    for p in on_disk:
-        key = (p.parent.name, p.name)
+    current: dict[tuple[str, str], str] = {(p.parent.name, p.name): ids[p] for p in on_disk}
+
+    def keep_new(key: tuple[str, str], versions: list[Version], newest: str) -> list[Version]:
         kept: list[Version] = []
-        for v in sorted(found.get(key, []), key=lambda v: v.seen_at):
+        for v in sorted(versions, key=_order):
             if not kept or kept[-1].blob != v.blob:
                 kept.append(v)
-        if not kept or kept[-1].blob != ids[p]:
+        if not kept or kept[-1].blob != newest:
             if kept and now < kept[-1].seen_at:
+                raise RevisionError(f"{key[1]}: seen_at {now} is before its last committed version")
+            kept.append(Version(*key, now, newest, committed=False))
+        return kept
+
+    # csv history first on its own (the working tree decides its last version), then the zips' copies go in between
+    csvs = {key: keep_new(key, found.get(key, []), blob) for key, blob in current.items()}
+    packed: dict[tuple[str, str], list[Version]] = defaultdict(list)
+    for p in sorted(raw.glob("*/eria_jukyu_*.zip")):
+        if not YEARLY_ZIP.match(p.name):
+            continue
+        area, versions = p.parent.name, sorted(zips.get((p.parent.name, p.name), []))
+        data = p.read_bytes()
+        blob = _blob_id(data)
+        looks = [(when, b, _git(raw, "cat-file", "blob", b), True) for when, b in versions]
+        if not versions or versions[-1][1] != blob:
+            if versions and now < versions[-1][0]:
                 raise RevisionError(f"{p.name}: seen_at {now} is before its last committed version")
-            kept.append(Version(*key, now, ids[p], committed=False))
+            looks.append((now, blob, data, False))
+        for when, b, content, committed in looks:
+            for v in _zip_versions(content, area, p.name, b, when, committed):
+                packed[(area, v.name)].append(v)
+    for key in sorted({*csvs, *packed}):
+        kept: list[Version] = []
+        for v in sorted(csvs.get(key, []) + packed.get(key, []), key=_order):
+            if not kept or kept[-1].blob != v.blob:
+                kept.append(v)
         result[key] = kept
     if not result:
         raise RevisionError(f"no monthly files under {raw}")
     return result
 
 
+@functools.lru_cache(maxsize=16)
+def _committed_blob(raw: Path, blob: str) -> bytes:
+    return _git(raw, "cat-file", "blob", blob)
+
+
+def version_bytes(v: Version, raw: Path = RAW) -> bytes:
+    """The monthly csv's bytes in this version, wherever they are: git, the working tree, or a zip in either."""
+    raw = Path(raw).resolve()
+    stored, name = v.archive_blob or v.blob, v.archive or v.name
+    data = _committed_blob(raw, stored) if v.committed else (raw / v.area / name).read_bytes()
+    if v.archive is None:
+        return data
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        return z.read(v.name)
+
+
 def read_version(v: Version, raw: Path = RAW) -> pd.DataFrame:
     """One version, through today's parser."""
-    raw = Path(raw).resolve()
-    data = _git(raw, "cat-file", "blob", v.blob) if v.committed else (raw / v.area / v.name).read_bytes()
-    m = MONTHLY.match(v.name)
-    return gp.parse_bytes(data, area=v.area, source_file=v.name, month=(int(m.group(1)), int(m.group(2))))
+    return gp.parse_bytes(version_bytes(v, raw), area=v.area, source_file=v.name, month=month_of(v.name))
+
+
+def readable_history(raw: Path = RAW, seen_at=None) -> dict[tuple[str, str], list[Version]]:
+    """`history()` without older copies that don't parse. A bad download that was
+    committed once stays in git for ever, and would otherwise end every later
+    report with it. The newest copy isn't checked here: if that one is broken,
+    the report should stop and keep its last good version."""
+    out = {}
+    for key, vs in history(raw, seen_at).items():
+        kept: list[Version] = []
+        for v in vs[:-1]:
+            try:
+                read_version(v, raw)
+            except gp.ParseError as e:
+                warnings.warn(f"{v.area}/{v.origin} as recorded {v.seen_at:%Y-%m-%d %H:%M} UTC doesn't parse ({e}); "
+                              "that copy is left out of the history", stacklevel=2)
+                continue
+            if not kept or kept[-1].blob != v.blob:
+                kept.append(v)
+        out[key] = kept if kept and kept[-1].blob == vs[-1].blob else [*kept, vs[-1]]
+    return out
 
 
 def as_of(area: str, when, raw: Path = RAW, hist=None) -> pd.DataFrame:
@@ -171,12 +297,12 @@ def as_of(area: str, when, raw: Path = RAW, hist=None) -> pd.DataFrame:
     if not mine:
         raise RevisionError(f"area {area!r} has no files")
     known = [[v for v in vs if v.seen_at <= when] for _, vs in sorted(mine.items())]
-    known = [vs[-1] for vs in known if vs]
-    if not known:
-        first = min(vs[0].seen_at for vs in mine.values())
+    newest = [vs[-1] for vs in known if vs]
+    if not newest:
+        first = min(v.seen_at for vs in mine.values() for v in vs)
         raise RevisionError(f"area {area}: nothing recorded by {when:%Y-%m-%d %H:%M} UTC, "
                             f"the first snapshot is {first:%Y-%m-%d %H:%M} UTC")
-    df = pd.concat([read_version(v, raw) for v in known], ignore_index=True)
+    df = pd.concat([read_version(v, raw) for v in newest], ignore_index=True)
     return df.sort_values("start").reset_index(drop=True)
 
 
@@ -251,7 +377,7 @@ class _Tally:
 
 def build(raw: Path = RAW, seen_at=None) -> dict:
     """The whole revision report as one dict (see module doc)."""
-    hist = history(raw, seen_at)
+    hist = readable_history(raw, seen_at)
     fetches = sorted({v.seen_at for vs in hist.values() for v in vs})
 
     first_vs_newest: dict[tuple[str, str], _Tally] = defaultdict(_Tally)
@@ -263,7 +389,7 @@ def build(raw: Path = RAW, seen_at=None) -> dict:
     for (area, name), vs in sorted(hist.items()):
         info = areas_out.setdefault(area, {
             "name": AREAS[area].name if area in AREAS else area,
-            "first_snapshot": min(v[0].seen_at for k, v in hist.items() if k[0] == area).isoformat(),
+            "first_snapshot": min(v.seen_at for k, vs_ in hist.items() if k[0] == area for v in vs_).isoformat(),
             "files": 0, "files_changed": 0, "past_month_files_changed": []})
         info["files"] += 1
         # only the last months can hold an area's newest slot, or have versions: parse no more than needed
@@ -301,6 +427,8 @@ def build(raw: Path = RAW, seen_at=None) -> dict:
                 "columns": sorted(ch["column"].unique(), key=gp.VALUE_COLUMNS.index),
                 "max_abs_mw": round(abs(float(top["delta"])), 1), "max_column": top["column"],
                 "max_slot": top["start"].strftime("%Y-%m-%d %H:%M"),
+                **({"older_copy": v0.origin, "older_copy_packed": v0.packed_at.isoformat()}
+                   if v0.packed_at is not None else {}),
             })
             y, mo = int(name[11:15]), int(name[15:17])
             if (y, mo) < (_jst_day(v1.seen_at).year, _jst_day(v1.seen_at).month) \
@@ -320,7 +448,7 @@ def build(raw: Path = RAW, seen_at=None) -> dict:
         # what each fetch but the last one had, vs the newest version. per fetch, not per
         # day: two fetches on one day can straddle a correction (Chugoku, 2026-12-11)
         diffs = {}
-        for f in (f for f in fetches[:-1] if f >= vs[0].seen_at):
+        for f in (f for f in fetches[:-1] if f >= min(v.seen_at for v in vs)):
             i = max(i for i, v in enumerate(vs) if v.seen_at <= f)
             if i not in diffs:
                 d = compare(tables[i], newest)
@@ -377,7 +505,8 @@ def _settled_check(by_age: dict) -> dict:
     late = [b for b in BUCKETS if b not in [f"D+{k}" for k in range(SETTLE_DAYS)]]
     out = {}
     for col in TARGETS:
-        total, per_area = _Tally(), {}
+        total = _Tally()
+        per_area: dict[str, _Tally] = {}
         for (area, c, b), t in by_age.items():
             if c != col or b not in late:
                 continue
@@ -403,7 +532,7 @@ def _provisional(hist: dict, raw: Path) -> list[dict]:
         newest = {n: vs[-1] for (a, n), vs in sorted(hist.items()) if a == area}
         flags = {}
         for n, v in newest.items():
-            data = (Path(raw) / v.area / v.name).read_bytes()
+            data = version_bytes(v, raw)
             flags[n] = any("確報" in c for c in gp._decode(data).splitlines()[0].split(","))
         if not any(flags.values()):
             continue
@@ -522,7 +651,19 @@ def report_md(rep: dict) -> str:
     if notes:
         L += ["", "## blanks and removed slots", "",
               "not counted as changes. a whole column going from blank to filled means the operator added it.", "", *notes]
-    L += ["", "not covered: Chubu's yearly zips (not parsed yet, day 14) and Okinawa (no files)."]
+    zipped = [e for e in rep["events"] if "older_copy" in e]
+    if zipped:
+        L += ["", "## differences between a yearly zip and the monthly csv", "",
+              "Chubu keeps older months in yearly zips. when the zip's copy of a month differs from the csv, the "
+              "numbers changed between the moment the operator packed the zip and our download of the csv, even if both "
+              "reached us on the same day. *which columns move* counts such a pair as a first and a newest number; *how "
+              "long they keep moving* doesn't, because it only looks at the newest numbers we held at each fetch.", "",
+              "| file | zip packed (JST) | csv recorded (JST) | slots that differ | columns | largest difference |",
+              "|---|---|---|---:|---|---|"]
+        L += [f"| {e['area']} {e['file']} | {_when(e['older_copy_packed'])} | {_when(e['seen_at'])} | {e['slots_changed']} "
+              f"| {', '.join(f'`{c}`' for c in e['columns'])} | {e['max_abs_mw']:g} MW `{e['max_column']}`, "
+              f"{e['max_slot']} |" for e in zipped]
+    L += ["", "not covered: Okinawa (no files)."]
     return "\n".join(L) + "\n"
 
 
