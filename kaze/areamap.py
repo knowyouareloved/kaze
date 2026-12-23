@@ -26,10 +26,9 @@ stays. What's left is joined end to end into rings.
 **How it gets small.** Arcs are first joined into long lines that stop only
 where three areas (or two and the sea) meet. Each line is then simplified once
 with Visvalingam's method, and both neighbours use the same simplified line,
-so no gap or overlap can open between them. Visvalingam repeatedly removes the
-point that makes the smallest triangle with its two neighbours, i.e. the
-bend you would miss least (Visvalingam & Whyatt 1993,
-https://doi.org/10.1179/000870493786962263).
+so no gap or overlap can open between them. It repeatedly removes the point
+that makes the smallest triangle with its two neighbours, i.e. the bend you
+would miss least.
 
 **Projection:** Lambert azimuthal equal-area. The map is coloured by value, and
 on a map that isn't equal-area a northern area would look bigger, and so more
@@ -119,7 +118,7 @@ Point = tuple[float, float]
 
 def project(lon: float, lat: float) -> Point:
     """Lambert azimuthal equal-area on a sphere: km east and km *south* of
-    CENTRE (y grows downwards, as in svg). Snyder 1987, eq. 24-2 to 24-4."""
+    CENTRE (y grows downwards, as in svg). The test checks that it keeps areas."""
     lam, phi = math.radians(lon - CENTRE[0]), math.radians(lat)
     phi0 = math.radians(CENTRE[1])
     k = math.sqrt(2 / (1 + math.sin(phi0) * math.sin(phi) + math.cos(phi0) * math.cos(phi) * math.cos(lam)))
