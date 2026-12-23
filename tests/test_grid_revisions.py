@@ -425,3 +425,18 @@ def test_real_chubu_moved_hydro_into_other_on_10_december(real):
     d = d[d["date"].astype(str) == "2026-12-10"].pivot(index="start", columns="column", values="delta")
     assert len(d) == 48 and d["other_mw"].max() == 88
     assert (d["hydro_mw"] + d["other_mw"] == 0).all() and (d["supply_total_mw"] == 0).all()
+
+
+def test_one_bad_download_in_git_does_not_end_every_later_report(raw):
+    """committed once, a broken copy is in the history for ever; the reports go round it"""
+    from kaze.grid import finality as gf
+    put(raw, b"SYNTHETIC, not a grid file\r\n")
+    commit(raw, "2099-01-07T01:00:00+00:00")
+    put(raw, make_csv(days=6, final=False, tweak=edits({**LATE_FIX, (2, 20): {"太陽光発電実績": 9}})))
+    commit(raw, "2099-01-08T01:00:00+00:00")
+    assert len(gr.history(raw)[("09", JAN)]) == 5
+    with pytest.warns(UserWarning, match="doesn't parse"):
+        rep = gr.build(raw)
+    assert [e["slots_changed"] for e in rep["events"]] == [1, 1, 1]      # the good copies are still compared
+    with pytest.warns(UserWarning, match="doesn't parse"):
+        gf.build(raw)

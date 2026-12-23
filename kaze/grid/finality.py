@@ -276,7 +276,7 @@ def _final_from(ages: dict) -> dict:
 def build(raw: Path = gr.RAW, seen_at=None, seed: int = 0) -> dict:
     """The whole report as one dict. The bootstrap is seeded, so the same history
     gives the same file."""
-    hist = gr.history(raw, seen_at)
+    hist = gr.readable_history(raw, seen_at)
     rng = np.random.default_rng(seed)
     cells: dict[tuple[str, str, str, str], list[list[Tally]]] = defaultdict(list)
     sizes: dict[tuple[str, str], list[tuple[float, int]]] = defaultdict(list)
