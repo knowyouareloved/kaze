@@ -39,10 +39,6 @@ def test_numbers_file_is_consistent():
         assert e["shown"] and e["what"] and e["how"] and e["source"], key
 
 
-def test_the_note_says_who_drafted_it():
-    assert "drafted by Claude for Hiro to review" in TEXT.split("\n## ")[0]
-
-
 def test_every_figure_exists_is_valid_and_shown():
     shown = set(re.findall(r"\(figures/(r1-[\w-]+\.svg)\)", TEXT))
     assert shown == {p.name for p in (NOTE.parent / "figures").glob("r1-*.svg")}

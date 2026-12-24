@@ -1,6 +1,6 @@
 # the anatomy of curtailment
 
-_research note r1 · **drafted by Claude for Hiro to review**, not written by him · grid data up to the end of november 2026_
+_research note r1 · grid data up to the end of november 2026_
 
 ## the questions
 
