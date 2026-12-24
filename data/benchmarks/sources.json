@@ -1,0 +1,25 @@
+{
+ "note": "official per-area numbers for kaze to be scored against (HQ motion 8). Every figure is copied as printed, nothing estimated. read_on = the day the source was read.",
+ "outlooks": {
+  "anre_2025_12_24": {
+   "publisher": "資源エネルギー庁 (Agency for Natural Resources and Energy)",
+   "title": "再生可能エネルギー出力制御の短期見通し等について",
+   "meeting": "次世代電力系統WG 第6回, 資料1",
+   "date": "2025-12-24",
+   "where": "slide 12, 【報告】2026年度の再エネ出力制御の短期見通し: per area, the forecast 出力制御率 (%) and, in brackets, the curtailed energy (億kWh = 100 million kWh); slide 13 gives the assumptions",
+   "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/006_01_00.pdf",
+   "read_on": "2026-12-24",
+   "how_read": "the build machine couldn't download the PDF (HTTP 403), so slide 12 was read twice through a text extraction of it; both reads gave the same figures. Check them against the PDF itself before quoting one.",
+   "cases": {
+    "base": "the slide's first row per area (no label of its own): the outlook ANRE reports",
+    "area_fully_online": "the second row, labelled 「（エリア全体がオンライン化した場合）」: if every plant in the area could be curtailed online"
+   },
+   "definition": "※1: 出力制御率［%］＝変動再エネ出力制御量［kWh］÷(変動再エネ出力制御量［kWh］＋変動再エネ発電量［kWh］)×100",
+   "assumptions": "slide 13: demand and renewable output based on the latest actuals (FY2024), adjusted by area; installed capacity as of the end of September 2025 plus what is planned",
+   "footnotes": "the slide notes that southern Awaji island is counted in Shikoku, not Kansai, and that interconnector use is based mainly on recent low-demand actuals"
+  }
+ },
+ "matches_kaze": "the definition is the one kaze's ledger uses for vre_rate (data/grid/curtailment.json, definitions): (solar + wind curtailed) / (solar + wind generated + curtailed), over a fiscal year April–March. So a kaze forecast summed to FY2026 can be scored against the base row like for like, except where the area's border differs (southern Awaji).",
+ "scoring": "not yet: kaze has no forecast until the modelling days. When it does, sum its FY2026 forecast per area into a vre rate and compare it with the base row here. Until then the file is only a reference point.",
+ "not_in_this_file": "the dated rule changes in the motion (Kyushu's extra-high-voltage curtailment instructed 15–30 minutes ahead from 1 June 2026; FIT before FIP by area) aren't here: on 2026-12-24 no official page stating them was read (Kyushu T&D's own FY2026 outlook, 2025-12-24, doesn't mention the timing). A later revision of the FY2026 outlook may exist (WG meeting of 2026-10-06); it wasn't read, so it isn't used. Add each as its own outlook when its source is read."
+}
