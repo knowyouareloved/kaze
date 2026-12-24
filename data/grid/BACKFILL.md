@@ -10,35 +10,43 @@ half-hour rows (48 a day) / hourly rows (24 a day). blank = nothing in the store
 
 | area | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 01 Hokkaido |  |  |  |  |  |  |  |  | 13,200 | 17,520 | 16,992 |
+| 01 Hokkaido | 6,600 h | 8,760 h | 2,160 h |  |  |  |  |  | 13,200 | 17,520 | 16,992 |
 | 02 Tohoku |  |  |  |  |  |  |  |  | 16,080 | 17,520 | 14,592 |
-| 03 Tokyo | 6,600 h | 8,760 h | 8,760 h | 8,760 h | 8,784 h | 8,760 h | 8,760 h | 8,760 h | 16,080 / 744 h | 17,520 | 17,111 |
-| 04 Chubu |  |  |  |  |  |  |  |  | 14,688 | 17,520 | 17,110 |
-| 05 Hokuriku |  |  |  |  |  |  |  |  | 13,200 | 17,520 | 17,110 |
-| 06 Kansai |  |  |  |  |  |  |  |  | 13,200 | 17,520 | 17,110 |
-| 07 Chugoku |  |  |  |  |  |  |  |  | 13,200 | 17,520 | 17,111 |
-| 08 Shikoku |  |  |  |  |  |  |  |  | 14,688 | 17,520 | 17,110 |
-| 09 Kyushu |  |  |  |  |  |  |  |  | 14,688 | 17,520 | 17,110 |
+| 03 Tokyo | 6,600 h | 8,760 h | 8,760 h | 8,760 h | 8,784 h | 8,760 h | 8,760 h | 8,760 h | 16,080 / 744 h | 17,520 | 17,159 |
+| 04 Chubu |  |  |  |  |  |  |  |  | 14,688 | 17,520 | 17,158 |
+| 05 Hokuriku |  |  |  |  |  |  |  |  | 13,200 | 17,520 | 17,158 |
+| 06 Kansai | 6,600 h | 8,760 h | 8,760 h | 8,760 h | 8,784 h | 8,760 h | 8,760 h | 8,760 h | 13,200 / 1,440 h | 17,520 | 17,158 |
+| 07 Chugoku |  |  |  |  |  |  |  |  | 13,200 | 17,520 | 17,159 |
+| 08 Shikoku |  |  |  |  |  |  |  |  | 14,688 | 17,520 | 17,159 |
+| 09 Kyushu | 6,600 h | 8,760 h | 2,160 h |  |  |  |  |  | 14,688 | 17,520 | 17,159 |
 | 10 Okinawa |  |  |  |  |  |  |  |  |  |  |  |
 
-`h` marks hourly rows. totals: 438,060 half-hour rows, 68,688 hourly rows.
+`h` marks hourly rows. totals: 438,398 half-hour rows, 173,112 hourly rows.
 
 ## where each area's history starts, and what isn't read
 
-| area | half-hour | hourly | from yearly zips | older files | what's known |
-|---|---|---|---:|---|---|
-| 01 Hokkaido | 2024-04 → 2026-12 | none |  | unknown | older data in quarterly sup_dem_results_*.csv files (hourly format), per the operator's page on 2026-12-10 **next:** read the page and record the file urls and the first quarter |
-| 02 Tohoku | 2024-02 → 2026-10 | none |  | unknown | not looked for yet: the download page lists the 30-minute monthly files from 2024-02 only **next:** find whether Tohoku still publishes anything before 2024-02 |
-| 03 Tokyo | 2024-02 → 2026-12 | 2016-04 → 2024-01 |  | verified | one hourly file per fiscal year, area-2016.csv … area-2023.csv, listed on area_jukyu_p-j.html (checked 2026-12-20). the page says TIME is the start of the hour, values are the hour's energy (1時間値), 揚水 is + for generation and − for pumping; it doesn't name the unit. from 2024-02 Tokyo publishes the 30-minute monthly files instead. |
-| 04 Chubu | 2024-03 → 2026-12 | none | 32 | unknown | the yearly zips eria_jukyu_2023.zip … eria_jukyu_2026.zip hold the 30-minute monthly files from 2024-03 and are read into the store since day 14. FY2022 and earlier are YYYY_areabalance_current_term.csv files (a different format), per the operator's page on 2026-12-10; their urls weren't recorded **next:** record the areabalance file urls and check their format |
-| 05 Hokuriku | 2024-04 → 2026-12 | none |  | unknown | data up to 2024-03 is on a separate archive page, per the operator's page on 2026-12-10 **next:** find the archive page's file urls |
-| 06 Kansai | 2024-04 → 2026-12 | none |  | unverified | FY2016–2023 as yearly area_jyukyu_jisseki_YYYY.csv files on past.html, noted on 2026-12-10 but the file urls weren't seen on the page itself **next:** open past.html, record the exact urls, then add a Source in kaze/grid/legacy.py |
-| 07 Chugoku | 2024-04 → 2026-12 | none |  | unknown | FY2023 and earlier are on a separate page, per the operator's page on 2026-12-10 **next:** find that page and its file urls |
-| 08 Shikoku | 2024-03 → 2026-12 | none |  | unknown | not looked for yet: the download page lists the 30-minute monthly files from 2024-03 **next:** find whether Shikoku still publishes anything before 2024-03 |
-| 09 Kyushu | 2024-03 → 2026-12 | none |  | unknown | not looked for yet: the page lists the 30-minute monthly files from 2024-03 **next:** find whether Kyushu still publishes anything before 2024-03 |
-| 10 Okinawa | none | none |  | unknown | no files fetched at all yet (the monthly url gets HTTP 403) **next:** first get the current files |
+| area | half-hour | hourly | from yearly zips | older files | read / listed | what's known |
+|---|---|---|---:|---|---:|---|
+| 01 Hokkaido | 2024-04 → 2026-12 | 2016-04 → 2018-03 |  | verified | 8 / 31 | one hourly file per quarter, sup_dem_results_YYYY_Nq.csv, FY2016 to FY2023 (2016-04 to 2024-03), 32 files listed on the operator's page. 2018 q2 is an .xls and isn't fetched, so 2018-07 to 2018-09 stays missing. first rows of 2016 1q, 2019 1q and 2023 4q read: 単位[MWh], 月日 only at 0時, 時刻 like 0時, columns end in 供給力合計. |
+| 02 Tohoku | 2024-02 → 2026-10 | none |  | unknown | 0 / ? | not looked for: the operator's data site has been paused since 2026-12-18 (see outage). the download page listed the 30-minute monthly files from 2024-02 only **next:** when the site is back, find whether Tohoku still publishes anything before 2024-02 |
+| 03 Tokyo | 2024-02 → 2026-12 | 2016-04 → 2024-01 |  | verified | 8 / 8 | one hourly file per fiscal year, area-2016.csv … area-2023.csv, listed on area_jukyu_p-j.html (checked 2026-12-20). the page says TIME is the start of the hour, values are the hour's energy (1時間値), 揚水 is + for generation and − for pumping; it doesn't name the unit. from 2024-02 Tokyo publishes the 30-minute monthly files instead. |
+| 04 Chubu | 2024-03 → 2026-12 | none | 32 | unverified | 0 / ? | the yearly zips eria_jukyu_2023.zip … eria_jukyu_2026.zip hold the 30-minute monthly files from 2024-03 and are read into the store since day 14. FY2022 and earlier are YYYY_areabalance_current_term.csv files (a different format), per the operator's page on 2026-12-10; their urls weren't recorded. on 2026-12-23 the page (https://powergrid.chuden.co.jp/denkiyoho/) was read again without javascript and showed no areabalance link, so the file urls are still not known **next:** open the operator's page in a browser and copy the areabalance links, then check their format |
+| 05 Hokuriku | 2024-04 → 2026-12 | none |  | listed | 0 / 76 | 76 csv files, 2016-04 to 2024-03, listed on the operator's archive page: one per quarter until 2018-09, one per month from 2018-10. their content couldn't be read (the web reader showed only binary data), so the layout is unknown and nothing is fetched yet. **next:** look at one file's first rows, then add a layout in kaze/grid/legacy_formats.py |
+| 06 Kansai | 2024-04 → 2026-12 | 2016-04 → 2024-02 |  | verified | 8 / 8 | one hourly file per fiscal year, area_jyukyu_jisseki_YYYY.csv, FY2016 to FY2023, 8 files listed on the operator's page. the page says the 2023 file covers april to february, and its last row is 2024-02-29 23:00, so 2024-03 stays missing between it and the 30-minute files (from 2024-04). first rows of 2016 and 2023 read: DATE_TIME in one cell, unit 〔MWh〕 in every column name, no 合計 column. |
+| 07 Chugoku | 2024-04 → 2026-12 | none |  | unknown | 0 / ? | FY2023 and earlier are on https://www.energia.co.jp/nw/service/retailer/data/area/, linked from the operator's page as 需給調整情報 (link seen on 2026-12-23). that page itself didn't load from here, so no file url is known **next:** open that page in a browser and record the file urls |
+| 08 Shikoku | 2024-03 → 2026-12 | none |  | listed | 0 / 8 | one Excel file per fiscal year, jukyu2016.xlsx to jukyu2023.xlsx (the last one until 2024-02), listed on the operator's download page. kaze reads no Excel files and the layout hasn't been seen, so nothing is fetched yet. **next:** look at one file, then decide whether an Excel reader (openpyxl, a new dependency) is worth it |
+| 09 Kyushu | 2024-03 → 2026-12 | 2016-04 → 2018-03 |  | verified | 8 / 32 | one hourly file per quarter, area_jyukyu_jisseki_YYYY_NQ.csv, FY2016 to FY2023 (2016-04 to 2024-03), 32 files listed on the operator's page; FY2016 to FY2018 are named by Heisei year (H28, H29, H30). first rows of H28 1Q, 2023 1Q and 2023 4Q read: the same layout as Kansai, the pumping column is 揚水等 in 2023. 2024-03 is also in the 30-minute files, which win. |
+| 10 Okinawa | none | none |  | unknown | 0 / ? | no files fetched at all yet (the monthly url gets HTTP 403) **next:** first get the current files |
 
-`verified` = the operator's page lists the files and kaze reads them; `unverified` = file names noted but not seen on the page; `unknown` = no file urls recorded. Nothing unverified or unknown is fetched or guessed.
+`verified` = the operator's page lists the files and kaze reads them; `listed` = the page lists the files, but their layout hasn't been seen, so there's no reader; `unverified` = file names noted but not seen on the page; `unknown` = no file urls recorded. Only verified files are fetched (up to 8 new ones per area and day), nothing is guessed.
+
+## months missing in the middle
+
+neither half-hour nor hourly rows, although there are rows before and after.
+
+- 01 Hokkaido: 2018-04, 2018-05, 2018-06, 2018-07, 2018-08, 2018-09, 2018-10, 2018-11, 2018-12, 2019-01, 2019-02, 2019-03, 2019-04, 2019-05, 2019-06, 2019-07, 2019-08, 2019-09, 2019-10, 2019-11, 2019-12, 2020-01, 2020-02, 2020-03, 2020-04, 2020-05, 2020-06, 2020-07, 2020-08, 2020-09, 2020-10, 2020-11, 2020-12, 2021-01, 2021-02, 2021-03, 2021-04, 2021-05, 2021-06, 2021-07, 2021-08, 2021-09, 2021-10, 2021-11, 2021-12, 2022-01, 2022-02, 2022-03, 2022-04, 2022-05, 2022-06, 2022-07, 2022-08, 2022-09, 2022-10, 2022-11, 2022-12, 2023-01, 2023-02, 2023-03, 2023-04, 2023-05, 2023-06, 2023-07, 2023-08, 2023-09, 2023-10, 2023-11, 2023-12, 2024-01, 2024-02, 2024-03
+- 06 Kansai: 2024-03
+- 09 Kyushu: 2018-04, 2018-05, 2018-06, 2018-07, 2018-08, 2018-09, 2018-10, 2018-11, 2018-12, 2019-01, 2019-02, 2019-03, 2019-04, 2019-05, 2019-06, 2019-07, 2019-08, 2019-09, 2019-10, 2019-11, 2019-12, 2020-01, 2020-02, 2020-03, 2020-04, 2020-05, 2020-06, 2020-07, 2020-08, 2020-09, 2020-10, 2020-11, 2020-12, 2021-01, 2021-02, 2021-03, 2021-04, 2021-05, 2021-06, 2021-07, 2021-08, 2021-09, 2021-10, 2021-11, 2021-12, 2022-01, 2022-02, 2022-03, 2022-04, 2022-05, 2022-06, 2022-07, 2022-08, 2022-09, 2022-10, 2022-11, 2022-12, 2023-01, 2023-02, 2023-03, 2023-04, 2023-05, 2023-06, 2023-07, 2023-08, 2023-09, 2023-10, 2023-11, 2023-12, 2024-01, 2024-02
 
 ## months read from yearly zips
 
@@ -49,6 +57,14 @@ zip copies not used because a newer monthly csv of the same month is on disk: `0
 
 | file | rows | months | unit | TIME | 連系線 as published | warnings |
 |---|---:|---:|---|---|---|---|
+| `01/sup_dem_results_2016_1q.csv` | 2,184 | 3 | MWh | hour start | import-positive | - |
+| `01/sup_dem_results_2016_2q.csv` | 2,208 | 3 | MWh | hour start | import-positive | - |
+| `01/sup_dem_results_2016_3q.csv` | 2,208 | 3 | MWh | hour start | import-positive | - |
+| `01/sup_dem_results_2016_4q.csv` | 2,160 | 3 | MWh | hour start | import-positive | - |
+| `01/sup_dem_results_2017_1q.csv` | 2,184 | 3 | MWh | hour start | import-positive | - |
+| `01/sup_dem_results_2017_2q.csv` | 2,208 | 3 | MWh | hour start | import-positive | - |
+| `01/sup_dem_results_2017_3q.csv` | 2,208 | 3 | MWh | hour start | import-positive | - |
+| `01/sup_dem_results_2017_4q.csv` | 2,160 | 3 | MWh | hour start | import-positive | - |
 | `03/area-2016.csv` | 8,760 | 12 | 万kWh | hour start | import-positive | - |
 | `03/area-2017.csv` | 8,760 | 12 | 万kWh | hour start | import-positive | - |
 | `03/area-2018.csv` | 8,760 | 12 | 万kWh | hour start | import-positive | - |
@@ -57,6 +73,22 @@ zip copies not used because a newer monthly csv of the same month is on disk: `0
 | `03/area-2021.csv` | 8,760 | 12 | 万kWh | hour start | import-positive | - |
 | `03/area-2022.csv` | 8,760 | 12 | 万kWh | hour start | import-positive | - |
 | `03/area-2023.csv` | 7,344 | 10 | 万kWh | hour start | import-positive | - |
+| `06/area_jyukyu_jisseki_2016.csv` | 8,760 | 12 | MWh | hour start | import-positive | - |
+| `06/area_jyukyu_jisseki_2017.csv` | 8,760 | 12 | MWh | hour start | import-positive | - |
+| `06/area_jyukyu_jisseki_2018.csv` | 8,760 | 12 | MWh | hour start | import-positive | - |
+| `06/area_jyukyu_jisseki_2019.csv` | 8,784 | 12 | MWh | hour start | import-positive | - |
+| `06/area_jyukyu_jisseki_2020.csv` | 8,760 | 12 | MWh | hour start | import-positive | - |
+| `06/area_jyukyu_jisseki_2021.csv` | 8,760 | 12 | MWh | hour start | import-positive | - |
+| `06/area_jyukyu_jisseki_2022.csv` | 8,760 | 12 | MWh | hour start | import-positive | - |
+| `06/area_jyukyu_jisseki_2023.csv` | 8,040 | 11 | MWh | hour start | import-positive | - |
+| `09/area_jyukyu_jisseki_H28_1Q.csv` | 2,184 | 3 | MWh | hour start | import-positive | - |
+| `09/area_jyukyu_jisseki_H28_2Q.csv` | 2,208 | 3 | MWh | hour start | import-positive | - |
+| `09/area_jyukyu_jisseki_H28_3Q.csv` | 2,208 | 3 | MWh | hour start | import-positive | - |
+| `09/area_jyukyu_jisseki_H28_4Q.csv` | 2,160 | 3 | MWh | hour start | import-positive | - |
+| `09/area_jyukyu_jisseki_H29_1Q.csv` | 2,184 | 3 | MWh | hour start | import-positive | - |
+| `09/area_jyukyu_jisseki_H29_2Q.csv` | 2,208 | 3 | MWh | hour start | import-positive | - |
+| `09/area_jyukyu_jisseki_H29_3Q.csv` | 2,208 | 3 | MWh | hour start | import-positive | - |
+| `09/area_jyukyu_jisseki_H29_4Q.csv` | 2,160 | 3 | MWh | hour start | import-positive | - |
 
 ## errors and files not read
 

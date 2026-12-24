@@ -166,6 +166,46 @@
       "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202612_01.csv",
       "bytes": 101149,
       "sha256": "9a16dbd0fe392fb2959f39b17ae12983f17f986bd09e99a967122beaa32bc580"
+    },
+    "sup_dem_results_2016_1q.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2016_1q.csv",
+      "bytes": 106437,
+      "sha256": "e4dcca06b743730af0ae822c420ead8d2db6f359fa92b84baaeb394eaa011632"
+    },
+    "sup_dem_results_2016_2q.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2016_2q.csv",
+      "bytes": 106300,
+      "sha256": "0e835a616fc475bd5b1e5f60bd995e344841cdc170ff9876457f88bc8e2237ba"
+    },
+    "sup_dem_results_2016_3q.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2016_3q.csv",
+      "bytes": 108025,
+      "sha256": "6105ec9000080ff94cc5b6d7f441339c25cc120eb2f441ee9394da3c3e5189a4"
+    },
+    "sup_dem_results_2016_4q.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2016_4q.csv",
+      "bytes": 106009,
+      "sha256": "3be46eec8c22dcb18bff36da71dc2e964aa230d7a2f04078c293ba89f92ee62d"
+    },
+    "sup_dem_results_2017_1q.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2017_1q.csv",
+      "bytes": 107652,
+      "sha256": "baf47f20cecc79df6301ecc3d893c57ea885f174578daf9e30784ee578a248c5"
+    },
+    "sup_dem_results_2017_2q.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2017_2q.csv",
+      "bytes": 107041,
+      "sha256": "04ee81d11a2e0048fe104d77ce1e15808072512efac525ccfcee2b2aa03e81c2"
+    },
+    "sup_dem_results_2017_3q.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2017_3q.csv",
+      "bytes": 108102,
+      "sha256": "b8be1916226e7ca479eae29f49cc60f44d1c5f9fe14864bd525c3451d148c42b"
+    },
+    "sup_dem_results_2017_4q.csv": {
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2017_4q.csv",
+      "bytes": 106903,
+      "sha256": "b7509f658336714c2bc5d8bed328686065131840a5826f24c947740eddf73869"
     }
   }
 }

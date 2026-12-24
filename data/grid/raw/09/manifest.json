@@ -2,6 +2,46 @@
   "area": "09",
   "note": "raw files exactly as downloaded; see data/grid/sources.json for the source and credit",
   "files": {
+    "area_jyukyu_jisseki_H28_1Q.csv": {
+      "url": "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H28_1Q.csv",
+      "bytes": 136264,
+      "sha256": "fab74f1383bcbc95d69560de5d9c416e20dd0b1c8b0aaf150695503e8918a629"
+    },
+    "area_jyukyu_jisseki_H28_2Q.csv": {
+      "url": "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H28_2Q.csv",
+      "bytes": 138616,
+      "sha256": "f126f0450ccd1f91a25bedb1add9eeddd57b1d1254f7aa2f6bc8264d1ba4ec26"
+    },
+    "area_jyukyu_jisseki_H28_3Q.csv": {
+      "url": "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H28_3Q.csv",
+      "bytes": 137231,
+      "sha256": "65e1d5467f8a88259abab6247b91290aaad78814fe1e01aee9cb2f725b4b16b1"
+    },
+    "area_jyukyu_jisseki_H28_4Q.csv": {
+      "url": "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H28_4Q.csv",
+      "bytes": 135077,
+      "sha256": "4c871b18ab68c400b4af95464a8019ff67efba84a72ecf31e38d701f0a3746e1"
+    },
+    "area_jyukyu_jisseki_H29_1Q.csv": {
+      "url": "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H29_1Q.csv",
+      "bytes": 136767,
+      "sha256": "1e4c40a919b4d94a9564ac031e54e5f1596665fe5a6ac4a133f5859b4910fc03"
+    },
+    "area_jyukyu_jisseki_H29_2Q.csv": {
+      "url": "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H29_2Q.csv",
+      "bytes": 138755,
+      "sha256": "5b76b9c03793e4e15a33194c903ee1efac06a1bda8f4da051174a16958e03061"
+    },
+    "area_jyukyu_jisseki_H29_3Q.csv": {
+      "url": "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H29_3Q.csv",
+      "bytes": 138717,
+      "sha256": "361ccee2ae5a328063579e8b77385292a0256984689984baede24384421c74db"
+    },
+    "area_jyukyu_jisseki_H29_4Q.csv": {
+      "url": "https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H29_4Q.csv",
+      "bytes": 136272,
+      "sha256": "b2be7fed8effbfa3165108729c3a17b1f1cfc53e4250007fbe082e939ac9e599"
+    },
     "eria_jukyu_202403_09.csv": {
       "url": "https://www.kyuden.co.jp/td_area_jukyu/csv/eria_jukyu_202403_09.csv",
       "bytes": 129387,
@@ -169,8 +209,8 @@
     },
     "eria_jukyu_202612_09.csv": {
       "url": "https://www.kyuden.co.jp/td_area_jukyu/csv/eria_jukyu_202612_09.csv",
-      "bytes": 135346,
-      "sha256": "f90cf5bebf44371f64e7761edd65b326019239f0d68fe06c9f2d4f0b5d439328"
+      "bytes": 141600,
+      "sha256": "6ee1de69605168a2ba70e6218b975ab7507154e6c51b6fbe6d88fba48f76eb06"
     }
   }
 }

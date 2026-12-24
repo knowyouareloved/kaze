@@ -18,28 +18,28 @@ Definitions are in `data/grid/curtailment.json` (`definitions`). Rates are energ
 | 03 Tokyo | 2023 | no | 4,082.3 | 0.0 | 0.00% | 0.00% | 0.00% | 0 | 0 | 0 |
 | 03 Tokyo | 2024 | yes | 25,484.0 | 0.0 | 0.00% | 0.00% | 0.00% | 0 | 0 | 0 |
 | 03 Tokyo | 2025 | yes | 25,956.4 | 25.0 | 0.10% | 0.03% | 0.09% | 5 | 5 | 34 |
-| 03 Tokyo | 2026 | no | 17,542.0 | 221.9 | 1.25% | 0.81% | 1.23% | 18 | 18 | 142 |
+| 03 Tokyo | 2026 | no | 17,588.5 | 221.9 | 1.25% | 0.80% | 1.22% | 18 | 18 | 142 |
 | 04 Chubu | 2023 | no | 1,336.6 | 2.6 | 0.19% | 0.04% | 0.18% | 2 | 2 | 6.5 |
 | 04 Chubu | 2024 | yes | 15,408.8 | 50.4 | 0.33% | 0.08% | 0.31% | 23 | 23 | 134.5 |
 | 04 Chubu | 2025 | yes | 16,131.1 | 46.7 | 0.29% | 0.21% | 0.29% | 28 | 20 | 143 |
-| 04 Chubu | 2026 | no | 11,623.5 | 45.9 | 0.39% | 0.19% | 0.39% | 37 | 14 | 145 |
+| 04 Chubu | 2026 | no | 11,643.0 | 45.9 | 0.39% | 0.19% | 0.39% | 37 | 14 | 145 |
 | 05 Hokuriku | 2024 | yes | 1,621.3 | 21.5 | 1.31% | 0.29% | 1.22% | 22 | 22 | 176 |
 | 05 Hokuriku | 2025 | yes | 1,751.8 | 1.2 | 0.07% | 0.05% | 0.07% | 5 | 5 | 40 |
-| 05 Hokuriku | 2026 | no | 1,284.1 | 25.9 | 1.98% | 1.06% | 1.87% | 26 | 25 | 213.5 |
+| 05 Hokuriku | 2026 | no | 1,286.1 | 25.9 | 1.97% | 1.05% | 1.86% | 26 | 25 | 213.5 |
 | 06 Kansai | 2024 | yes | 9,110.7 | 211.3 | 2.27% | 1.04% | 2.22% | 80 | 65 | 456.5 |
 | 06 Kansai | 2025 | yes | 9,736.8 | 119.1 | 1.21% | 0.49% | 1.19% | 82 | 72 | 482.5 |
-| 06 Kansai | 2026 | no | 7,015.3 | 157.3 | 2.19% | 1.67% | 2.18% | 60 | 52 | 358.5 |
+| 06 Kansai | 2026 | no | 7,030.3 | 157.3 | 2.19% | 1.66% | 2.17% | 60 | 52 | 358.5 |
 | 07 Chugoku | 2024 | yes | 8,730.9 | 207.6 | 2.32% | 1.15% | 2.27% | 67 | 67 | 339.5 |
 | 07 Chugoku | 2025 | yes | 9,662.2 | 134.5 | 1.37% | 1.10% | 1.36% | 59 | 59 | 257 |
-| 07 Chugoku | 2026 | no | 7,072.7 | 139.0 | 1.93% | 0.88% | 1.90% | 42 | 42 | 208.5 |
+| 07 Chugoku | 2026 | no | 7,088.5 | 139.0 | 1.92% | 0.88% | 1.89% | 42 | 42 | 208.5 |
 | 08 Shikoku | 2023 | no | 389.1 | 13.0 | 3.23% | 0.19% | 2.84% | 5 | 5 | 32.5 |
 | 08 Shikoku | 2024 | yes | 4,105.8 | 143.0 | 3.37% | 0.74% | 3.07% | 81 | 77 | 460 |
 | 08 Shikoku | 2025 | yes | 4,157.3 | 144.1 | 3.35% | 0.83% | 3.03% | 74 | 72 | 449.5 |
-| 08 Shikoku | 2026 | no | 2,934.4 | 103.8 | 3.42% | 0.73% | 3.09% | 63 | 61 | 322.5 |
+| 08 Shikoku | 2026 | no | 2,939.8 | 103.8 | 3.41% | 0.73% | 3.09% | 63 | 61 | 322.5 |
 | 09 Kyushu | 2023 | no | 1,138.0 | 182.2 | 13.80% | 4.92% | 13.24% | 23 | 22 | 160 |
 | 09 Kyushu | 2024 | yes | 14,221.1 | 727.6 | 4.87% | 2.88% | 4.76% | 148 | 128 | 938 |
 | 09 Kyushu | 2025 | yes | 15,013.5 | 947.3 | 5.94% | 3.17% | 5.77% | 157 | 129 | 1068 |
-| 09 Kyushu | 2026 | no | 10,030.4 | 1,015.8 | 9.20% | 3.48% | 8.74% | 103 | 96 | 736 |
+| 09 Kyushu | 2026 | no | 10,058.2 | 1,015.8 | 9.17% | 3.47% | 8.72% | 103 | 96 | 736 |
 
 ## check: fiscal-year totals vs published
 
@@ -49,13 +49,24 @@ Definitions are in `data/grid/curtailment.json` (`definitions`). Rates are energ
 | 02 | 2024 | 207.6 | 2.1億kWh | 1.32% | 1.3% | **agrees** |  |
 | 03 | 2024 | 0.0 | 0kWh | 0.00% | – | **agrees** | Tokyo has no 2024 figure in the table; ※6 says it had not curtailed as of June 2025 |
 | 04 | 2024 | 51.0 | 5,099万kWh | 0.32% | 0.3% | **agrees** |  |
-| 05 | 2024 | 21.9 | 1,652万kWh | 1.22% | 0.9% | **differs** | not explained yet. ours is 21.9 GWh, published 16.5 GWh; 19.3 GWh of ours is in april and may 2024. candidates, none checked: the published figure may count only supply-demand-balance curtailment, or Hokuriku's monthly files (never marked final) still hold provisional values. |
+| 05 | 2024 | 21.9 | 1,652万kWh | 1.22% | 0.9% | **differs** | narrowed down, not explained (notes/r1). ours is 21.9 GWh, published 16.5 GWh, and the whole gap is in april to july 2024. the days are the same (22, OCCTO), so it isn't another kind of curtailment on other days; Tohoku's april to july total agrees with its operator's to the last digit, so it isn't how kaze adds up. |
 | 06 | 2024 | 215.0 | 2.0億kWh | 2.22% | 2.1% | **differs** | ※5: southern Awaji is counted in Shikoku here, but it is in Kansai's area file; Kansai is 15 GWh above the published figure and Shikoku 13 GWh below; the two together agree (next rows). consistent with ※5 (southern Awaji's curtailment is in Kansai's area file but in Shikoku's published figure); not proven, the area files don't split Awaji out. |
 | 07 | 2024 | 212.6 | 2.1億kWh | 2.27% | 2.3% | **agrees** |  |
 | 08 | 2024 | 147.0 | 1.6億kWh | 3.07% | 3.2% | **differs** | ※5: includes southern Awaji, which is in Kansai's area file; see Kansai: Shikoku is 13 GWh below, Kansai 15 GWh above, together they agree. |
 | 06+08 | 2024 | 361.9 | 3.6億kWh | 2.50% | – | **agrees** | Kansai + Shikoku together (2.0 + 1.6億kWh), so where southern Awaji is counted doesn't matter; tolerance is two roundings of ±0.05億kWh |
 | 09 | 2024 | 751.4 | 7.5億kWh | 4.76% | 4.8% | **agrees** |  |
 | 10 | 2024 | – | 70万kWh | – | 0.15% | **no data** | no files for 10 |
+
+## check: part of a year vs the operators' own totals
+
+| area | months | ours: vre curtailed GWh | published | difference GWh | status |
+|---|---|---:|---|---:|---|
+| 02 | 2024-04 → 2024-07 | 164.18 | 16,418万kWh | +0.00 | **agrees** |
+| 05 | 2024-04 → 2024-07 | 20.82 | 1,550万kWh | +5.32 | **differs** |
+| 06 | 2024-04 → 2024-07 | 168.10 | 1.62億kWh | +6.10 | **differs** |
+| 08 | 2024-04 → 2024-07 | 75.19 | 0.870億kWh | -11.81 | **differs** |
+| 09 | 2024-04 → 2024-07 | 324.94 | 3.2億kWh | +4.94 | **agrees** |
+| 05 | 2025-04 → 2025-07 | 0.09 | 18万kWh | -0.09 | **differs** |
 
 ## check: curtailed days per month, area 09, FY2024
 
@@ -81,7 +92,84 @@ material days (≥ 20 MWh) match every month: **yes**
 
 counting every day with any curtailed slot gives 148 days, 20 more than OCCTO. each of those 20 days has under 20 MWh of solar + wind curtailed (3 to 17 MWh, a few slots of a few MW), and with a 20 MWh threshold the count matches OCCTO in all 12 months. the threshold was picked by looking at this one table (anything in (17, 60] MWh works), so it is a fit to one area and one year until another published count confirms it.
 
+## check: curtailed days per month, area 09, FY2025
+
+published: OCCTO 抑制実績日数, 九州エリア, FY2025 total 129 days; August is printed as － and recorded here as 0
+
+| month | published | ours: any curtailment | ours: material days |
+|---|---:|---:|---:|
+| 2025-04 | 22 | 25 | 23 |
+| 2025-05 | 20 | 20 | 20 |
+| 2025-06 | 8 | 9 | 8 |
+| 2025-07 | 2 | 2 | 2 |
+| 2025-08 | 0 | 0 | 0 |
+| 2025-09 | 1 | 1 | 1 |
+| 2025-10 | 5 | 5 | 5 |
+| 2025-11 | 17 | 19 | 17 |
+| 2025-12 | 4 | 13 | 4 |
+| 2026-01 | 12 | 17 | 12 |
+| 2026-02 | 14 | 18 | 13 |
+| 2026-03 | 24 | 28 | 24 |
+| **total** | **129** | **157** | **129** |
+
+material days (≥ 20 MWh) match every month: **no**
+
+the first check of the 20 MWh rule on a year it wasn't fitted to. the totals are both 129, but partly by luck: april has one day more here (14 april 2025, exactly 20 MWh) and february one day fewer (nearest day below the line: 16 february 2026, 19 MWh), so no threshold gets both right. ten of twelve months match; with any threshold above 20 and up to 60 MWh eleven do, and FY2024 still matches in all twelve.
+
+## check: curtailed days per month, area 05, FY2024
+
+published: OCCTO 抑制実績日数, 北陸エリア, FY2024 total 22 days; months printed as － are recorded here as 0
+
+| month | published | ours: any curtailment | ours: material days |
+|---|---:|---:|---:|
+| 2024-04 | 11 | 11 | 11 |
+| 2024-05 | 5 | 5 | 5 |
+| 2024-06 | 2 | 2 | 2 |
+| 2024-07 | 1 | 1 | 1 |
+| 2024-08 | 0 | 0 | 0 |
+| 2024-09 | 0 | 0 | 0 |
+| 2024-10 | 1 | 1 | 1 |
+| 2024-11 | 1 | 1 | 1 |
+| 2024-12 | 0 | 0 | 0 |
+| 2025-01 | 0 | 0 | 0 |
+| 2025-02 | 0 | 0 | 0 |
+| 2025-03 | 1 | 1 | 1 |
+| **total** | **22** | **22** | **22** |
+
+material days (≥ 20 MWh) match every month: **yes**
+
+## check: curtailed days per month, area 05, FY2025
+
+published: OCCTO 抑制実績日数, 北陸エリア, FY2025 total 5 days; months printed as － are recorded here as 0
+
+| month | published | ours: any curtailment | ours: material days |
+|---|---:|---:|---:|
+| 2025-04 | 1 | 1 | 1 |
+| 2025-05 | 1 | 1 | 1 |
+| 2025-06 | 0 | 0 | 0 |
+| 2025-07 | 0 | 0 | 0 |
+| 2025-08 | 0 | 0 | 0 |
+| 2025-09 | 0 | 0 | 0 |
+| 2025-10 | 0 | 0 | 0 |
+| 2025-11 | 0 | 0 | 0 |
+| 2025-12 | 0 | 0 | 0 |
+| 2026-01 | 0 | 0 | 0 |
+| 2026-02 | 0 | 0 | 0 |
+| 2026-03 | 3 | 3 | 3 |
+| **total** | **5** | **5** | **5** |
+
+material days (≥ 20 MWh) match every month: **yes**
+
 ## sources
 
 - `anre_2026_03_16`: 資源エネルギー庁 (Agency for Natural Resources and Energy), 「再生可能エネルギー出力制御の長期見通し等について」, 2026-03-16, slide 9, 【参考】再エネ出力制御の実施状況等, 2024年度 column (its own source: 第3回次世代系統WG, 2025-06-27, 資料1). <https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/008_01_00.pdf> (read 2026-12-12)
 - `occto_2025_08_27`: 電力広域的運営推進機関 (OCCTO), 「九州エリアの需給バランス制約による再生可能エネルギー発電設備(自然変動電源)の出力抑制における公平性の検証結果 ～2024年度実施分～」, 2025-08-27, slide 4, 2024年度の出力抑制実績, row 抑制実績日数. <https://www.occto.or.jp/oshirase/shutsuryokuyokusei/2025/files/250827_kenshokekka_kyushu_kouhei2024.pdf> (read 2026-12-12)
+- `occto_2026_11_11_kyushu`: 電力広域的運営推進機関 (OCCTO), 「九州エリアの需給バランス制約による再生可能エネルギー発電設備(自然変動電源)の出力抑制における公平性の検証結果 2025年度実施分」, 2026-11-11, slide 4, 2025年度の出力抑制実績, row 抑制実績日数. <https://www.occto.or.jp/assets/news/shutsuryokuyokusei_1/261111_kenshokekka_kyushu_kouhei.pdf> (read 2026-12-23)
+- `occto_2025_08_27_hokuriku`: 電力広域的運営推進機関 (OCCTO), 「北陸エリアの需給バランス制約による再生可能エネルギー発電設備(自然変動電源)の出力抑制における公平性の検証結果 ～2024年度実施分～」, 2025-08-27, the FY2024 table before slide 5, row 抑制実績日数. <https://www.occto.or.jp/oshirase/shutsuryokuyokusei/2025/files/250827_kenshokekka_hokuriku_kouhei.pdf> (read 2026-12-23)
+- `occto_2026_11_11_hokuriku`: 電力広域的運営推進機関 (OCCTO), 「北陸エリアの需給バランス制約による再生可能エネルギー発電設備(自然変動電源)の出力抑制における公平性の検証結果 2025年度実施分」, 2026-11-11, slide 4, row 抑制実績日数. <https://www.occto.or.jp/assets/news/shutsuryokuyokusei_1/261111_kenshokekka_hokuriku_kouhei.pdf> (read 2026-12-23)
+- `hokuriku_2024_09_18`: 北陸電力送配電, 「2024年度出力制御見通しについて (第52回系統ワーキンググループ)」, 2024-09-18, slide 3, 4〜7月 (実績), 全設備. <https://www.meti.go.jp/shingikai/enecho/shoene_shinene/shin_energy/keito_wg/pdf/052_s02_04.pdf> (read 2026-12-23)
+- `tohoku_2024_09_18`: 東北電力ネットワーク, 「2024年度出力制御見通しについて (第52回系統ワーキンググループ)」, 2024-09-18, 4〜7月 (実績), 全設備. <https://www.meti.go.jp/shingikai/enecho/shoene_shinene/shin_energy/keito_wg/pdf/052_s02_02.pdf> (read 2026-12-23)
+- `kansai_2024_09_18`: 関西電力送配電, 「2024年度出力制御見通しについて (第52回系統ワーキンググループ)」, 2024-09-18, 4〜7月 (実績), 全設備. <https://www.meti.go.jp/shingikai/enecho/shoene_shinene/shin_energy/keito_wg/pdf/052_s02_05.pdf> (read 2026-12-23)
+- `shikoku_2024_09_18`: 四国電力送配電, 「2024年度出力制御見通しについて (第52回系統ワーキンググループ)」, 2024-09-18, 4〜7月 (実績), 全設備. <https://www.meti.go.jp/shingikai/enecho/shoene_shinene/shin_energy/keito_wg/pdf/052_s02_07.pdf> (read 2026-12-23)
+- `kyushu_2024_09_18`: 九州電力送配電, 「2024年度出力制御見通しについて (第52回系統ワーキンググループ)」, 2024-09-18, 4〜7月 (実績), 全設備. <https://www.meti.go.jp/shingikai/enecho/shoene_shinene/shin_energy/keito_wg/pdf/052_s02_08.pdf> (read 2026-12-23)
+- `hokuriku_2025_12_24`: 北陸電力送配電, 「2026年度出力制御見通しについて (第6回次世代電力系統ワーキンググループ)」, 2025-12-24, page 4, 2025年度, 4〜7月 (実績), 全設備. <https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/006_s01_05.pdf> (read 2026-12-23)

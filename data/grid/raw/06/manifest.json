@@ -2,6 +2,46 @@
   "area": "06",
   "note": "raw files exactly as downloaded; see data/grid/sources.json for the source and credit",
   "files": {
+    "area_jyukyu_jisseki_2016.csv": {
+      "url": "https://www.kansai-td.co.jp/denkiyoho/area-performance/csv/area_jyukyu_jisseki_2016.csv",
+      "bytes": 505212,
+      "sha256": "2aac813ac1c6435a5e8f1474509f3228ecd592a0b07dc140769e38183a9341d5"
+    },
+    "area_jyukyu_jisseki_2017.csv": {
+      "url": "https://www.kansai-td.co.jp/denkiyoho/area-performance/csv/area_jyukyu_jisseki_2017.csv",
+      "bytes": 527117,
+      "sha256": "d20a5cbeeb3deef75aace96cad8abc383c3fb50473e7fe05b4d050884e6920de"
+    },
+    "area_jyukyu_jisseki_2018.csv": {
+      "url": "https://www.kansai-td.co.jp/denkiyoho/area-performance/csv/area_jyukyu_jisseki_2018.csv",
+      "bytes": 531086,
+      "sha256": "5382cf190416bef59f12d57ce73d98ba22e348a66764e6a516b852f0954fabb2"
+    },
+    "area_jyukyu_jisseki_2019.csv": {
+      "url": "https://www.kansai-td.co.jp/denkiyoho/area-performance/csv/area_jyukyu_jisseki_2019.csv",
+      "bytes": 537615,
+      "sha256": "51d3430c0d0a07d07b50c3637c51626060208152487ac710e156aad92647c850"
+    },
+    "area_jyukyu_jisseki_2020.csv": {
+      "url": "https://www.kansai-td.co.jp/denkiyoho/area-performance/csv/area_jyukyu_jisseki_2020.csv",
+      "bytes": 528897,
+      "sha256": "af8712d807334037a9889d98c2604b4ac08717b990487e0f5b19b34e06b2ade9"
+    },
+    "area_jyukyu_jisseki_2021.csv": {
+      "url": "https://www.kansai-td.co.jp/denkiyoho/area-performance/csv/area_jyukyu_jisseki_2021.csv",
+      "bytes": 535803,
+      "sha256": "2b2028e3c0e850b596be3e4abf6d5c50301f36de698b643908be7fea72a5e5a9"
+    },
+    "area_jyukyu_jisseki_2022.csv": {
+      "url": "https://www.kansai-td.co.jp/denkiyoho/area-performance/csv/area_jyukyu_jisseki_2022.csv",
+      "bytes": 539715,
+      "sha256": "257a1cd67f7dd8b9d8d911d86928325a6ff2ab1b4e24427e23d6c0724740ef4b"
+    },
+    "area_jyukyu_jisseki_2023.csv": {
+      "url": "https://www.kansai-td.co.jp/denkiyoho/area-performance/csv/area_jyukyu_jisseki_2023.csv",
+      "bytes": 498381,
+      "sha256": "5068fdddfa1a6052cd64b4c2b21543b6a183d50feaad33f4cf4346f785c116ff"
+    },
     "eria_jukyu_202404_06.csv": {
       "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202404_06.csv",
       "bytes": 123500,
@@ -164,8 +204,8 @@
     },
     "eria_jukyu_202612_06.csv": {
       "url": "https://www.kansai-td.co.jp/interchange/denkiyoho/area-performance/eria_jukyu_202612_06.csv",
-      "bytes": 93674,
-      "sha256": "5d7e5f603d76039e57282f248424e6412d6f637f21e0aa1c46be79116e8bcc08"
+      "bytes": 97854,
+      "sha256": "f30390b521a1516fc5b07a6651c196b7887008fd3ac75f5111c3d4573e7e681e"
     }
   }
 }

@@ -1654,7 +1654,7 @@
   "03": {
    "name": "Tokyo",
    "first": "2024-02-01 00:00:00+09:00",
-   "last": "2026-12-23 11:00:00+09:00",
+   "last": "2026-12-24 11:00:00+09:00",
    "by_month": [
     {
      "month": "2024-02",
@@ -2270,12 +2270,12 @@
     },
     {
      "month": "2026-12",
-     "days": 23,
-     "complete_days": 22,
+     "days": 24,
+     "complete_days": 23,
      "final": false,
-     "solar_mwh": 824126,
+     "solar_mwh": 870608,
      "solar_curtailed_mwh": 0,
-     "wind_mwh": 91012,
+     "wind_mwh": 94033,
      "wind_curtailed_mwh": 0,
      "solar_rate": 0.0,
      "wind_rate": 0.0,
@@ -2350,16 +2350,16 @@
     },
     {
      "fiscal_year": 2026,
-     "days": 267,
-     "complete_days": 266,
+     "days": 268,
+     "complete_days": 267,
      "final": false,
-     "solar_mwh": 17542020,
+     "solar_mwh": 17588502,
      "solar_curtailed_mwh": 221943,
-     "wind_mwh": 933280,
+     "wind_mwh": 936300,
      "wind_curtailed_mwh": 7579,
-     "solar_rate": 0.01249,
-     "wind_rate": 0.00806,
-     "vre_rate": 0.01227,
+     "solar_rate": 0.01246,
+     "wind_rate": 0.00803,
+     "vre_rate": 0.01224,
      "curtailed_days": 18,
      "material_days": 18,
      "curtailed_hours": 142.0,
@@ -2426,13 +2426,13 @@
     },
     {
      "hour": 9,
-     "solar_rate": 0.00362,
+     "solar_rate": 0.00361,
      "share_of_curtailed": 0.123,
      "curtailed_slots": 42
     },
     {
      "hour": 10,
-     "solar_rate": 0.00388,
+     "solar_rate": 0.00387,
      "share_of_curtailed": 0.1585,
      "curtailed_slots": 42
     },
@@ -2462,7 +2462,7 @@
     },
     {
      "hour": 15,
-     "solar_rate": 0.00214,
+     "solar_rate": 0.00213,
      "share_of_curtailed": 0.0389,
      "curtailed_slots": 42
     },
@@ -2519,7 +2519,7 @@
   "04": {
    "name": "Chubu",
    "first": "2024-03-01 00:00:00+09:00",
-   "last": "2026-12-23 10:30:00+09:00",
+   "last": "2026-12-24 10:30:00+09:00",
    "by_month": [
     {
      "month": "2024-03",
@@ -3117,12 +3117,12 @@
     },
     {
      "month": "2026-12",
-     "days": 23,
-     "complete_days": 22,
+     "days": 24,
+     "complete_days": 23,
      "final": false,
-     "solar_mwh": 474279,
+     "solar_mwh": 493870,
      "solar_curtailed_mwh": 0,
-     "wind_mwh": 39465,
+     "wind_mwh": 41140,
      "wind_curtailed_mwh": 0,
      "solar_rate": 0.0,
      "wind_rate": 0.0,
@@ -3197,16 +3197,16 @@
     },
     {
      "fiscal_year": 2026,
-     "days": 267,
-     "complete_days": 266,
+     "days": 268,
+     "complete_days": 267,
      "final": false,
-     "solar_mwh": 11623450,
+     "solar_mwh": 11643041,
      "solar_curtailed_mwh": 45917,
-     "wind_mwh": 388386,
+     "wind_mwh": 390061,
      "wind_curtailed_mwh": 750,
      "solar_rate": 0.00393,
-     "wind_rate": 0.00193,
-     "vre_rate": 0.00387,
+     "wind_rate": 0.00192,
+     "vre_rate": 0.00386,
      "curtailed_days": 37,
      "material_days": 14,
      "curtailed_hours": 145.0,
@@ -3279,7 +3279,7 @@
     },
     {
      "hour": 10,
-     "solar_rate": 0.00444,
+     "solar_rate": 0.00443,
      "share_of_curtailed": 0.1819,
      "curtailed_slots": 126
     },
@@ -3366,7 +3366,7 @@
   "05": {
    "name": "Hokuriku",
    "first": "2024-04-01 00:00:00+09:00",
-   "last": "2026-12-23 10:30:00+09:00",
+   "last": "2026-12-24 10:30:00+09:00",
    "by_month": [
     {
      "month": "2024-04",
@@ -3946,16 +3946,16 @@
     },
     {
      "month": "2026-12",
-     "days": 23,
-     "complete_days": 22,
+     "days": 24,
+     "complete_days": 23,
      "final": false,
-     "solar_mwh": 42700,
+     "solar_mwh": 44656,
      "solar_curtailed_mwh": 18,
-     "wind_mwh": 26844,
+     "wind_mwh": 27697,
      "wind_curtailed_mwh": 0,
-     "solar_rate": 0.00042,
+     "solar_rate": 0.0004,
      "wind_rate": 0.0,
-     "vre_rate": 0.00026,
+     "vre_rate": 0.00025,
      "curtailed_days": 1,
      "material_days": 0,
      "curtailed_hours": 8.0,
@@ -4006,16 +4006,16 @@
     },
     {
      "fiscal_year": 2026,
-     "days": 267,
-     "complete_days": 266,
+     "days": 268,
+     "complete_days": 267,
      "final": false,
-     "solar_mwh": 1284108,
+     "solar_mwh": 1286065,
      "solar_curtailed_mwh": 25881,
-     "wind_mwh": 172696,
+     "wind_mwh": 173550,
      "wind_curtailed_mwh": 1845,
-     "solar_rate": 0.01976,
-     "wind_rate": 0.01057,
-     "vre_rate": 0.01868,
+     "solar_rate": 0.01973,
+     "wind_rate": 0.01052,
+     "vre_rate": 0.01864,
      "curtailed_days": 26,
      "material_days": 25,
      "curtailed_hours": 213.5,
@@ -4088,7 +4088,7 @@
     },
     {
      "hour": 10,
-     "solar_rate": 0.01189,
+     "solar_rate": 0.01188,
      "share_of_curtailed": 0.1479,
      "curtailed_slots": 106
     },
@@ -4100,25 +4100,25 @@
     },
     {
      "hour": 12,
-     "solar_rate": 0.01279,
+     "solar_rate": 0.01278,
      "share_of_curtailed": 0.17,
      "curtailed_slots": 106
     },
     {
      "hour": 13,
-     "solar_rate": 0.01227,
+     "solar_rate": 0.01226,
      "share_of_curtailed": 0.1488,
      "curtailed_slots": 106
     },
     {
      "hour": 14,
-     "solar_rate": 0.01092,
+     "solar_rate": 0.01091,
      "share_of_curtailed": 0.108,
      "curtailed_slots": 106
     },
     {
      "hour": 15,
-     "solar_rate": 0.00882,
+     "solar_rate": 0.00881,
      "share_of_curtailed": 0.0604,
      "curtailed_slots": 104
     },
@@ -4175,7 +4175,7 @@
   "06": {
    "name": "Kansai",
    "first": "2024-04-01 00:00:00+09:00",
-   "last": "2026-12-23 10:30:00+09:00",
+   "last": "2026-12-24 10:30:00+09:00",
    "by_month": [
     {
      "month": "2024-04",
@@ -4755,12 +4755,12 @@
     },
     {
      "month": "2026-12",
-     "days": 23,
-     "complete_days": 22,
+     "days": 24,
+     "complete_days": 23,
      "final": false,
-     "solar_mwh": 306642,
+     "solar_mwh": 321691,
      "solar_curtailed_mwh": 0,
-     "wind_mwh": 23368,
+     "wind_mwh": 24520,
      "wind_curtailed_mwh": 0,
      "solar_rate": 0.0,
      "wind_rate": 0.0,
@@ -4815,16 +4815,16 @@
     },
     {
      "fiscal_year": 2026,
-     "days": 267,
-     "complete_days": 266,
+     "days": 268,
+     "complete_days": 267,
      "final": false,
-     "solar_mwh": 7015286,
+     "solar_mwh": 7030335,
      "solar_curtailed_mwh": 157292,
-     "wind_mwh": 198980,
+     "wind_mwh": 200132,
      "wind_curtailed_mwh": 3374,
-     "solar_rate": 0.02193,
-     "wind_rate": 0.01667,
-     "vre_rate": 0.02179,
+     "solar_rate": 0.02188,
+     "wind_rate": 0.01658,
+     "vre_rate": 0.02174,
      "curtailed_days": 60,
      "material_days": 52,
      "curtailed_hours": 358.5,
@@ -4885,49 +4885,49 @@
     },
     {
      "hour": 8,
-     "solar_rate": 0.01646,
+     "solar_rate": 0.01645,
      "share_of_curtailed": 0.0686,
      "curtailed_slots": 224
     },
     {
      "hour": 9,
-     "solar_rate": 0.01913,
+     "solar_rate": 0.01911,
      "share_of_curtailed": 0.1143,
      "curtailed_slots": 283
     },
     {
      "hour": 10,
-     "solar_rate": 0.02137,
+     "solar_rate": 0.02135,
      "share_of_curtailed": 0.1523,
      "curtailed_slots": 343
     },
     {
      "hour": 11,
-     "solar_rate": 0.02333,
+     "solar_rate": 0.02331,
      "share_of_curtailed": 0.1767,
      "curtailed_slots": 400
     },
     {
      "hour": 12,
-     "solar_rate": 0.02708,
+     "solar_rate": 0.02706,
      "share_of_curtailed": 0.2006,
      "curtailed_slots": 424
     },
     {
      "hour": 13,
-     "solar_rate": 0.0218,
+     "solar_rate": 0.02178,
      "share_of_curtailed": 0.1477,
      "curtailed_slots": 364
     },
     {
      "hour": 14,
-     "solar_rate": 0.01648,
+     "solar_rate": 0.01647,
      "share_of_curtailed": 0.0919,
      "curtailed_slots": 294
     },
     {
      "hour": 15,
-     "solar_rate": 0.01233,
+     "solar_rate": 0.01232,
      "share_of_curtailed": 0.0475,
      "curtailed_slots": 232
     },
@@ -4984,7 +4984,7 @@
   "07": {
    "name": "Chugoku",
    "first": "2024-04-01 00:00:00+09:00",
-   "last": "2026-12-23 11:00:00+09:00",
+   "last": "2026-12-24 11:00:00+09:00",
    "by_month": [
     {
      "month": "2024-04",
@@ -5564,16 +5564,16 @@
     },
     {
      "month": "2026-12",
-     "days": 23,
-     "complete_days": 22,
+     "days": 24,
+     "complete_days": 23,
      "final": false,
-     "solar_mwh": 281823,
+     "solar_mwh": 297602,
      "solar_curtailed_mwh": 168,
-     "wind_mwh": 23678,
+     "wind_mwh": 24488,
      "wind_curtailed_mwh": 0,
-     "solar_rate": 0.0006,
+     "solar_rate": 0.00057,
      "wind_rate": 0.0,
-     "vre_rate": 0.00055,
+     "vre_rate": 0.00052,
      "curtailed_days": 1,
      "material_days": 1,
      "curtailed_hours": 1.0,
@@ -5624,16 +5624,16 @@
     },
     {
      "fiscal_year": 2026,
-     "days": 267,
-     "complete_days": 266,
+     "days": 268,
+     "complete_days": 267,
      "final": false,
-     "solar_mwh": 7072708,
+     "solar_mwh": 7088487,
      "solar_curtailed_mwh": 138960,
-     "wind_mwh": 218839,
+     "wind_mwh": 219649,
      "wind_curtailed_mwh": 1942,
-     "solar_rate": 0.01927,
-     "wind_rate": 0.0088,
-     "vre_rate": 0.01896,
+     "solar_rate": 0.01923,
+     "wind_rate": 0.00877,
+     "vre_rate": 0.01892,
      "curtailed_days": 42,
      "material_days": 42,
      "curtailed_hours": 208.5,
@@ -5700,31 +5700,31 @@
     },
     {
      "hour": 9,
-     "solar_rate": 0.01122,
+     "solar_rate": 0.01121,
      "share_of_curtailed": 0.0637,
      "curtailed_slots": 153
     },
     {
      "hour": 10,
-     "solar_rate": 0.0211,
+     "solar_rate": 0.02108,
      "share_of_curtailed": 0.1445,
      "curtailed_slots": 230
     },
     {
      "hour": 11,
-     "solar_rate": 0.02895,
+     "solar_rate": 0.02893,
      "share_of_curtailed": 0.2129,
      "curtailed_slots": 268
     },
     {
      "hour": 12,
-     "solar_rate": 0.03546,
+     "solar_rate": 0.03543,
      "share_of_curtailed": 0.2598,
      "curtailed_slots": 309
     },
     {
      "hour": 13,
-     "solar_rate": 0.02355,
+     "solar_rate": 0.02353,
      "share_of_curtailed": 0.1606,
      "curtailed_slots": 226
     },
@@ -5793,7 +5793,7 @@
   "08": {
    "name": "Shikoku",
    "first": "2024-03-01 00:00:00+09:00",
-   "last": "2026-12-23 10:30:00+09:00",
+   "last": "2026-12-24 11:00:00+09:00",
    "by_month": [
     {
      "month": "2024-03",
@@ -6391,16 +6391,16 @@
     },
     {
      "month": "2026-12",
-     "days": 23,
-     "complete_days": 22,
+     "days": 24,
+     "complete_days": 23,
      "final": false,
-     "solar_mwh": 131830,
+     "solar_mwh": 137153,
      "solar_curtailed_mwh": 750,
-     "wind_mwh": 41734,
+     "wind_mwh": 44654,
      "wind_curtailed_mwh": 0,
-     "solar_rate": 0.00566,
+     "solar_rate": 0.00544,
      "wind_rate": 0.0,
-     "vre_rate": 0.00431,
+     "vre_rate": 0.00411,
      "curtailed_days": 3,
      "material_days": 3,
      "curtailed_hours": 5.5,
@@ -6471,16 +6471,16 @@
     },
     {
      "fiscal_year": 2026,
-     "days": 267,
-     "complete_days": 266,
+     "days": 268,
+     "complete_days": 267,
      "final": false,
-     "solar_mwh": 2934444,
+     "solar_mwh": 2939767,
      "solar_curtailed_mwh": 103818,
-     "wind_mwh": 414595,
+     "wind_mwh": 417515,
      "wind_curtailed_mwh": 3064,
-     "solar_rate": 0.03417,
-     "wind_rate": 0.00734,
-     "vre_rate": 0.03093,
+     "solar_rate": 0.03411,
+     "wind_rate": 0.00729,
+     "vre_rate": 0.03085,
      "curtailed_days": 63,
      "material_days": 61,
      "curtailed_hours": 322.5,
@@ -6541,49 +6541,49 @@
     },
     {
      "hour": 8,
-     "solar_rate": 0.01944,
+     "solar_rate": 0.01943,
      "share_of_curtailed": 0.0424,
      "curtailed_slots": 200
     },
     {
      "hour": 9,
-     "solar_rate": 0.02835,
+     "solar_rate": 0.02833,
      "share_of_curtailed": 0.0888,
      "curtailed_slots": 272
     },
     {
      "hour": 10,
-     "solar_rate": 0.0393,
+     "solar_rate": 0.03928,
      "share_of_curtailed": 0.1494,
      "curtailed_slots": 330
     },
     {
      "hour": 11,
-     "solar_rate": 0.04833,
+     "solar_rate": 0.04829,
      "share_of_curtailed": 0.1985,
      "curtailed_slots": 399
     },
     {
      "hour": 12,
-     "solar_rate": 0.0556,
+     "solar_rate": 0.05558,
      "share_of_curtailed": 0.2265,
      "curtailed_slots": 432
     },
     {
      "hour": 13,
-     "solar_rate": 0.04156,
+     "solar_rate": 0.04154,
      "share_of_curtailed": 0.1554,
      "curtailed_slots": 364
     },
     {
      "hour": 14,
-     "solar_rate": 0.02915,
+     "solar_rate": 0.02914,
      "share_of_curtailed": 0.0909,
      "curtailed_slots": 290
     },
     {
      "hour": 15,
-     "solar_rate": 0.01839,
+     "solar_rate": 0.01838,
      "share_of_curtailed": 0.0408,
      "curtailed_slots": 212
     },
@@ -6640,7 +6640,7 @@
   "09": {
    "name": "Kyushu",
    "first": "2024-03-01 00:00:00+09:00",
-   "last": "2026-12-23 10:30:00+09:00",
+   "last": "2026-12-24 11:00:00+09:00",
    "by_month": [
     {
      "month": "2024-03",
@@ -7238,16 +7238,16 @@
     },
     {
      "month": "2026-12",
-     "days": 23,
-     "complete_days": 22,
+     "days": 24,
+     "complete_days": 23,
      "final": false,
-     "solar_mwh": 418402,
+     "solar_mwh": 446269,
      "solar_curtailed_mwh": 4229,
-     "wind_mwh": 93674,
+     "wind_mwh": 95336,
      "wind_curtailed_mwh": 138,
-     "solar_rate": 0.01001,
-     "wind_rate": 0.00147,
-     "vre_rate": 0.00846,
+     "solar_rate": 0.00939,
+     "wind_rate": 0.00145,
+     "vre_rate": 0.008,
      "curtailed_days": 6,
      "material_days": 4,
      "curtailed_hours": 26.5,
@@ -7318,16 +7318,16 @@
     },
     {
      "fiscal_year": 2026,
-     "days": 267,
-     "complete_days": 266,
+     "days": 268,
+     "complete_days": 267,
      "final": false,
-     "solar_mwh": 10030362,
+     "solar_mwh": 10058229,
      "solar_curtailed_mwh": 1015834,
-     "wind_mwh": 928600,
+     "wind_mwh": 930262,
      "wind_curtailed_mwh": 33441,
-     "solar_rate": 0.09196,
-     "wind_rate": 0.03476,
-     "vre_rate": 0.08738,
+     "solar_rate": 0.09173,
+     "wind_rate": 0.0347,
+     "vre_rate": 0.08717,
      "curtailed_days": 103,
      "material_days": 96,
      "curtailed_hours": 736.0,
@@ -7388,49 +7388,49 @@
     },
     {
      "hour": 8,
-     "solar_rate": 0.03548,
+     "solar_rate": 0.03547,
      "share_of_curtailed": 0.0324,
      "curtailed_slots": 510
     },
     {
      "hour": 9,
-     "solar_rate": 0.05458,
+     "solar_rate": 0.05456,
      "share_of_curtailed": 0.0797,
      "curtailed_slots": 646
     },
     {
      "hour": 10,
-     "solar_rate": 0.07159,
+     "solar_rate": 0.07156,
      "share_of_curtailed": 0.1336,
      "curtailed_slots": 736
     },
     {
      "hour": 11,
-     "solar_rate": 0.08802,
+     "solar_rate": 0.0879,
      "share_of_curtailed": 0.1832,
      "curtailed_slots": 804
     },
     {
      "hour": 12,
-     "solar_rate": 0.10358,
+     "solar_rate": 0.10349,
      "share_of_curtailed": 0.2201,
      "curtailed_slots": 840
     },
     {
      "hour": 13,
-     "solar_rate": 0.08783,
+     "solar_rate": 0.08776,
      "share_of_curtailed": 0.1757,
      "curtailed_slots": 782
     },
     {
      "hour": 14,
-     "solar_rate": 0.06388,
+     "solar_rate": 0.06384,
      "share_of_curtailed": 0.1102,
      "curtailed_slots": 675
     },
     {
      "hour": 15,
-     "solar_rate": 0.03691,
+     "solar_rate": 0.03689,
      "share_of_curtailed": 0.0476,
      "curtailed_slots": 546
     },
@@ -7499,7 +7499,8 @@
     "footnotes": {
      "※5": "淡路島南部地域は四国に含む。 (southern Awaji island is counted in Shikoku; applies to Kansai and Shikoku)",
      "※6": "2025年6月時点では、東京エリアにおいて再エネ出力制御は実施していない。"
-    }
+    },
+    "history_note": "read again on 2026-12-23 for the rows in fiscal_year_rates (slide 9, 年間の出力制御率 by area and year)"
    },
    "occto_2025_08_27": {
     "publisher": "電力広域的運営推進機関 (OCCTO)",
@@ -7509,6 +7510,87 @@
     "url": "https://www.occto.or.jp/oshirase/shutsuryokuyokusei/2025/files/250827_kenshokekka_kyushu_kouhei2024.pdf",
     "read_on": "2026-12-12",
     "definition": "抑制実績日数: days curtailment for the supply-demand balance actually happened (not days instructed; days where the instruction was cancelled are not counted), 九州エリア excluding islands, solar and wind"
+   },
+   "occto_2026_11_11_kyushu": {
+    "publisher": "電力広域的運営推進機関 (OCCTO)",
+    "title": "九州エリアの需給バランス制約による再生可能エネルギー発電設備(自然変動電源)の出力抑制における公平性の検証結果 2025年度実施分",
+    "date": "2026-11-11",
+    "where": "slide 4, 2025年度の出力抑制実績, row 抑制実績日数",
+    "url": "https://www.occto.or.jp/assets/news/shutsuryokuyokusei_1/261111_kenshokekka_kyushu_kouhei.pdf",
+    "read_on": "2026-12-23",
+    "definition": "as occto_2025_08_27"
+   },
+   "occto_2025_08_27_hokuriku": {
+    "publisher": "電力広域的運営推進機関 (OCCTO)",
+    "title": "北陸エリアの需給バランス制約による再生可能エネルギー発電設備(自然変動電源)の出力抑制における公平性の検証結果 ～2024年度実施分～",
+    "date": "2025-08-27",
+    "where": "the FY2024 table before slide 5, row 抑制実績日数",
+    "url": "https://www.occto.or.jp/oshirase/shutsuryokuyokusei/2025/files/250827_kenshokekka_hokuriku_kouhei.pdf",
+    "read_on": "2026-12-23",
+    "definition": "days of curtailment for the supply-demand balance (需給バランス制約) only; curtailment for grid congestion isn't in this report"
+   },
+   "occto_2026_11_11_hokuriku": {
+    "publisher": "電力広域的運営推進機関 (OCCTO)",
+    "title": "北陸エリアの需給バランス制約による再生可能エネルギー発電設備(自然変動電源)の出力抑制における公平性の検証結果 2025年度実施分",
+    "date": "2026-11-11",
+    "where": "slide 4, row 抑制実績日数",
+    "url": "https://www.occto.or.jp/assets/news/shutsuryokuyokusei_1/261111_kenshokekka_hokuriku_kouhei.pdf",
+    "read_on": "2026-12-23",
+    "definition": "as occto_2025_08_27_hokuriku"
+   },
+   "hokuriku_2024_09_18": {
+    "publisher": "北陸電力送配電",
+    "title": "2024年度出力制御見通しについて (第52回系統ワーキンググループ)",
+    "date": "2024-09-18",
+    "where": "slide 3, 4〜7月 (実績), 全設備",
+    "url": "https://www.meti.go.jp/shingikai/enecho/shoene_shinene/shin_energy/keito_wg/pdf/052_s02_04.pdf",
+    "read_on": "2026-12-23",
+    "definition": "全設備: evaluated on actual control time (実際の制御時間で評価した値): offline plants' own curtailment + online plants' own and proxy curtailment. the other basis in the same document, 制御対象設備計, counts proxied offline plants as if they had stopped for 8 hours"
+   },
+   "tohoku_2024_09_18": {
+    "publisher": "東北電力ネットワーク",
+    "title": "2024年度出力制御見通しについて (第52回系統ワーキンググループ)",
+    "date": "2024-09-18",
+    "where": "4〜7月 (実績), 全設備",
+    "url": "https://www.meti.go.jp/shingikai/enecho/shoene_shinene/shin_energy/keito_wg/pdf/052_s02_02.pdf",
+    "read_on": "2026-12-23",
+    "definition": "全設備: evaluated on actual control time (実際の制御時間で評価した値): offline plants' own curtailment + online plants' own and proxy curtailment. the other basis in the same document, 制御対象設備計, counts proxied offline plants as if they had stopped for 8 hours"
+   },
+   "kansai_2024_09_18": {
+    "publisher": "関西電力送配電",
+    "title": "2024年度出力制御見通しについて (第52回系統ワーキンググループ)",
+    "date": "2024-09-18",
+    "where": "4〜7月 (実績), 全設備",
+    "url": "https://www.meti.go.jp/shingikai/enecho/shoene_shinene/shin_energy/keito_wg/pdf/052_s02_05.pdf",
+    "read_on": "2026-12-23",
+    "definition": "全設備; its footnotes don't name the basis the way the other three do"
+   },
+   "shikoku_2024_09_18": {
+    "publisher": "四国電力送配電",
+    "title": "2024年度出力制御見通しについて (第52回系統ワーキンググループ)",
+    "date": "2024-09-18",
+    "where": "4〜7月 (実績), 全設備",
+    "url": "https://www.meti.go.jp/shingikai/enecho/shoene_shinene/shin_energy/keito_wg/pdf/052_s02_07.pdf",
+    "read_on": "2026-12-23",
+    "definition": "全設備: evaluated on actual control time (実際の制御時間で評価した値): offline plants' own curtailment + online plants' own and proxy curtailment. the other basis in the same document, 制御対象設備計, counts proxied offline plants as if they had stopped for 8 hours"
+   },
+   "kyushu_2024_09_18": {
+    "publisher": "九州電力送配電",
+    "title": "2024年度出力制御見通しについて (第52回系統ワーキンググループ)",
+    "date": "2024-09-18",
+    "where": "4〜7月 (実績), 全設備",
+    "url": "https://www.meti.go.jp/shingikai/enecho/shoene_shinene/shin_energy/keito_wg/pdf/052_s02_08.pdf",
+    "read_on": "2026-12-23",
+    "definition": "全設備: evaluated on actual control time (実際の制御時間で評価した値): offline plants' own curtailment + online plants' own and proxy curtailment. the other basis in the same document, 制御対象設備計, counts proxied offline plants as if they had stopped for 8 hours"
+   },
+   "hokuriku_2025_12_24": {
+    "publisher": "北陸電力送配電",
+    "title": "2026年度出力制御見通しについて (第6回次世代電力系統ワーキンググループ)",
+    "date": "2025-12-24",
+    "where": "page 4, 2025年度, 4〜7月 (実績), 全設備",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/006_s01_05.pdf",
+    "read_on": "2026-12-23",
+    "definition": "全設備: evaluated on actual control time (実際の制御時間で評価した値): offline plants' own curtailment + online plants' own and proxy curtailment. the other basis in the same document, 制御対象設備計, counts proxied offline plants as if they had stopped for 8 hours"
    }
   },
   "fiscal_year": [
@@ -7597,7 +7679,7 @@
     "published_rate_pct": "0.9",
     "published_curtailed": "1,652万kWh",
     "note": "",
-    "why_ours_differs": "not explained yet. ours is 21.9 GWh, published 16.5 GWh; 19.3 GWh of ours is in april and may 2024. candidates, none checked: the published figure may count only supply-demand-balance curtailment, or Hokuriku's monthly files (never marked final) still hold provisional values.",
+    "why_ours_differs": "narrowed down, not explained (notes/r1). ours is 21.9 GWh, published 16.5 GWh, and the whole gap is in april to july 2024. the days are the same (22, OCCTO), so it isn't another kind of curtailment on other days; Tohoku's april to july total agrees with its operator's to the last digit, so it isn't how kaze adds up.",
     "complete": true,
     "ours_curtailed_mwh": 21888,
     "ours_rate_pct": 1.221,
@@ -7802,6 +7884,323 @@
     "curtailed_days_total": 148,
     "material_days_total": 128,
     "material_matches_every_month": true
+   },
+   {
+    "area": "09",
+    "fiscal_year": 2025,
+    "source": "occto_2026_11_11_kyushu",
+    "scope": "OCCTO 抑制実績日数, 九州エリア, FY2025 total 129 days; August is printed as － and recorded here as 0",
+    "why_ours_differs": "the first check of the 20 MWh rule on a year it wasn't fitted to. the totals are both 129, but partly by luck: april has one day more here (14 april 2025, exactly 20 MWh) and february one day fewer (nearest day below the line: 16 february 2026, 19 MWh), so no threshold gets both right. ten of twelve months match; with any threshold above 20 and up to 60 MWh eleven do, and FY2024 still matches in all twelve.",
+    "months": [
+     {
+      "month": "2025-04",
+      "published": 22,
+      "curtailed_days": 25,
+      "material_days": 23
+     },
+     {
+      "month": "2025-05",
+      "published": 20,
+      "curtailed_days": 20,
+      "material_days": 20
+     },
+     {
+      "month": "2025-06",
+      "published": 8,
+      "curtailed_days": 9,
+      "material_days": 8
+     },
+     {
+      "month": "2025-07",
+      "published": 2,
+      "curtailed_days": 2,
+      "material_days": 2
+     },
+     {
+      "month": "2025-08",
+      "published": 0,
+      "curtailed_days": 0,
+      "material_days": 0
+     },
+     {
+      "month": "2025-09",
+      "published": 1,
+      "curtailed_days": 1,
+      "material_days": 1
+     },
+     {
+      "month": "2025-10",
+      "published": 5,
+      "curtailed_days": 5,
+      "material_days": 5
+     },
+     {
+      "month": "2025-11",
+      "published": 17,
+      "curtailed_days": 19,
+      "material_days": 17
+     },
+     {
+      "month": "2025-12",
+      "published": 4,
+      "curtailed_days": 13,
+      "material_days": 4
+     },
+     {
+      "month": "2026-01",
+      "published": 12,
+      "curtailed_days": 17,
+      "material_days": 12
+     },
+     {
+      "month": "2026-02",
+      "published": 14,
+      "curtailed_days": 18,
+      "material_days": 13
+     },
+     {
+      "month": "2026-03",
+      "published": 24,
+      "curtailed_days": 28,
+      "material_days": 24
+     }
+    ],
+    "published_total": 129,
+    "curtailed_days_total": 157,
+    "material_days_total": 129,
+    "material_matches_every_month": false
+   },
+   {
+    "area": "05",
+    "fiscal_year": 2024,
+    "source": "occto_2025_08_27_hokuriku",
+    "scope": "OCCTO 抑制実績日数, 北陸エリア, FY2024 total 22 days; months printed as － are recorded here as 0",
+    "why_ours_differs": "",
+    "months": [
+     {
+      "month": "2024-04",
+      "published": 11,
+      "curtailed_days": 11,
+      "material_days": 11
+     },
+     {
+      "month": "2024-05",
+      "published": 5,
+      "curtailed_days": 5,
+      "material_days": 5
+     },
+     {
+      "month": "2024-06",
+      "published": 2,
+      "curtailed_days": 2,
+      "material_days": 2
+     },
+     {
+      "month": "2024-07",
+      "published": 1,
+      "curtailed_days": 1,
+      "material_days": 1
+     },
+     {
+      "month": "2024-08",
+      "published": 0,
+      "curtailed_days": 0,
+      "material_days": 0
+     },
+     {
+      "month": "2024-09",
+      "published": 0,
+      "curtailed_days": 0,
+      "material_days": 0
+     },
+     {
+      "month": "2024-10",
+      "published": 1,
+      "curtailed_days": 1,
+      "material_days": 1
+     },
+     {
+      "month": "2024-11",
+      "published": 1,
+      "curtailed_days": 1,
+      "material_days": 1
+     },
+     {
+      "month": "2024-12",
+      "published": 0,
+      "curtailed_days": 0,
+      "material_days": 0
+     },
+     {
+      "month": "2025-01",
+      "published": 0,
+      "curtailed_days": 0,
+      "material_days": 0
+     },
+     {
+      "month": "2025-02",
+      "published": 0,
+      "curtailed_days": 0,
+      "material_days": 0
+     },
+     {
+      "month": "2025-03",
+      "published": 1,
+      "curtailed_days": 1,
+      "material_days": 1
+     }
+    ],
+    "published_total": 22,
+    "curtailed_days_total": 22,
+    "material_days_total": 22,
+    "material_matches_every_month": true
+   },
+   {
+    "area": "05",
+    "fiscal_year": 2025,
+    "source": "occto_2026_11_11_hokuriku",
+    "scope": "OCCTO 抑制実績日数, 北陸エリア, FY2025 total 5 days; months printed as － are recorded here as 0",
+    "why_ours_differs": "",
+    "months": [
+     {
+      "month": "2025-04",
+      "published": 1,
+      "curtailed_days": 1,
+      "material_days": 1
+     },
+     {
+      "month": "2025-05",
+      "published": 1,
+      "curtailed_days": 1,
+      "material_days": 1
+     },
+     {
+      "month": "2025-06",
+      "published": 0,
+      "curtailed_days": 0,
+      "material_days": 0
+     },
+     {
+      "month": "2025-07",
+      "published": 0,
+      "curtailed_days": 0,
+      "material_days": 0
+     },
+     {
+      "month": "2025-08",
+      "published": 0,
+      "curtailed_days": 0,
+      "material_days": 0
+     },
+     {
+      "month": "2025-09",
+      "published": 0,
+      "curtailed_days": 0,
+      "material_days": 0
+     },
+     {
+      "month": "2025-10",
+      "published": 0,
+      "curtailed_days": 0,
+      "material_days": 0
+     },
+     {
+      "month": "2025-11",
+      "published": 0,
+      "curtailed_days": 0,
+      "material_days": 0
+     },
+     {
+      "month": "2025-12",
+      "published": 0,
+      "curtailed_days": 0,
+      "material_days": 0
+     },
+     {
+      "month": "2026-01",
+      "published": 0,
+      "curtailed_days": 0,
+      "material_days": 0
+     },
+     {
+      "month": "2026-02",
+      "published": 0,
+      "curtailed_days": 0,
+      "material_days": 0
+     },
+     {
+      "month": "2026-03",
+      "published": 3,
+      "curtailed_days": 3,
+      "material_days": 3
+     }
+    ],
+    "published_total": 5,
+    "curtailed_days_total": 5,
+    "material_days_total": 5,
+    "material_matches_every_month": true
+   }
+  ],
+  "part_year": [
+   {
+    "area": "02",
+    "from": "2024-04",
+    "to": "2024-07",
+    "source": "tohoku_2024_09_18",
+    "published_curtailed": "16,418万kWh",
+    "ours_curtailed_mwh": 164182,
+    "diff_mwh": 2,
+    "status": "agrees"
+   },
+   {
+    "area": "05",
+    "from": "2024-04",
+    "to": "2024-07",
+    "source": "hokuriku_2024_09_18",
+    "published_curtailed": "1,550万kWh",
+    "ours_curtailed_mwh": 20824,
+    "diff_mwh": 5324,
+    "status": "differs"
+   },
+   {
+    "area": "06",
+    "from": "2024-04",
+    "to": "2024-07",
+    "source": "kansai_2024_09_18",
+    "published_curtailed": "1.62億kWh",
+    "ours_curtailed_mwh": 168097,
+    "diff_mwh": 6097,
+    "status": "differs"
+   },
+   {
+    "area": "08",
+    "from": "2024-04",
+    "to": "2024-07",
+    "source": "shikoku_2024_09_18",
+    "published_curtailed": "0.870億kWh",
+    "ours_curtailed_mwh": 75191,
+    "diff_mwh": -11809,
+    "status": "differs"
+   },
+   {
+    "area": "09",
+    "from": "2024-04",
+    "to": "2024-07",
+    "source": "kyushu_2024_09_18",
+    "published_curtailed": "3.2億kWh",
+    "ours_curtailed_mwh": 324943,
+    "diff_mwh": 4943,
+    "status": "agrees"
+   },
+   {
+    "area": "05",
+    "from": "2025-04",
+    "to": "2025-07",
+    "source": "hokuriku_2025_12_24",
+    "published_curtailed": "18万kWh",
+    "ours_curtailed_mwh": 88,
+    "diff_mwh": -92,
+    "status": "differs"
    }
   ]
  }
