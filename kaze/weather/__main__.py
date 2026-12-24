@@ -1,4 +1,4 @@
-"""python -m kaze.weather [--kind observed|forecast] --plan | --fetch | --probe | --report PATH"""
+"""python -m kaze.weather [--kind observed|forecast] --plan | --fetch | --probe | --report PATH | --index-report PATH"""
 from __future__ import annotations
 
 import argparse
@@ -9,6 +9,7 @@ from kaze.grid.fetch import parse_month
 from kaze.weather import fetch as wf
 from kaze.weather import forecast as fc
 from kaze.weather import forecast_report as fr
+from kaze.weather import index as wi
 from kaze.weather import parse as wpp
 from kaze.weather import points as wp
 from kaze.weather import report as wr
@@ -25,6 +26,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--probe", action="store_true",
                     help="fetch the newest closed month for one point, print it, write nothing")
     ap.add_argument("--report", type=Path, help="write the coverage report (WEATHER.md) here")
+    ap.add_argument("--index-report", type=Path,
+                    help="write the capacity-weighted index report (INDEX.md, day 18) here")
     ap.add_argument("--budget", type=int, default=DEFAULT_BUDGET, help="most point-months per run")
     ap.add_argument("--area", help="only this area (e.g. 03)")
     ap.add_argument("--point", help="only this point id (e.g. tokyo)")
@@ -91,7 +94,12 @@ def main(argv: list[str] | None = None) -> int:
         text = writer(args.report, today, raw=args.raw, cfg=cfg, budget=args.budget)
         print(text.split("## points")[0].split("## checks")[0].strip())
 
-    if not (args.plan or args.fetch or args.probe or args.report):
+    if args.index_report:
+        text = wi.write_report(args.index_report, raw=wpp.RAW)
+        print(text.split("## the rule")[0].strip())
+        print(f"wrote {args.index_report}")
+
+    if not (args.plan or args.fetch or args.probe or args.report or args.index_report):
         ap.print_help()
     return code
 

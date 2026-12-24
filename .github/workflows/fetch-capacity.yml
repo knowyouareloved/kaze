@@ -7,6 +7,7 @@ name: Fetch solar capacity (FIT/FIP portal)
 # facility's address to a municipality with MIC's code list, and commits
 # capacity per municipality, prefecture and grid area (data/capacity/*.csv,
 # CAPACITY.md, manifest.json). Same release: nothing is downloaded.
+# Day 18: it also rebuilds data/weather/INDEX.md, the weather points' weights.
 #
 # The Excel files themselves (about 84 MB a month, with operators' names and
 # phone numbers) are NOT committed: they are kept as a run artifact for 90
@@ -53,6 +54,11 @@ jobs:
           python -m kaze.capacity --fetch --scratch "$RUNNER_TEMP/capacity" $FORCE 2>&1 | tail -n 70 | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Rebuild the capacity-weighted weather index report (day 18)
+        # a failure here shows on the run, but mustn't keep the new capacity tables from being committed
+        continue-on-error: true
+        run: python -m kaze.weather --index-report data/weather/INDEX.md
+
       - name: Keep the raw files for 90 days (not in git)
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
@@ -66,7 +72,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/capacity
+          git add data/capacity data/weather/INDEX.md
           if git diff --cached --quiet; then
             echo "No capacity changes."
             exit 0
