@@ -2,7 +2,7 @@
 
 **japan's shift to renewables, in data.**
 
-> 🚧 **status: day 17 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
+> 🚧 **status: day 18 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
 
 ## the idea
 
@@ -129,6 +129,15 @@ solar = cap.query("kind == 'solar' and status == 'operating'")   # day 18 weight
 ```
 
 Before using it: solar under 20 kW (rooftops on houses) is not in the list at all, a prefecture goes to the grid area that serves its prefectural office (as for the weather points), and five prefectures (Shizuoka, Gifu, Mie, Fukui, Hyogo) are served by more than one operator, so `area.csv` says how much sits in them. Sources, terms and the rules: [`data/capacity/sources.json`](data/capacity/sources.json). Source: 再生可能エネルギー電子申請サイト（https://www.fit-portal.go.jp/）の事業計画認定情報を加工して作成.
+
+### one weather index per area, weighted by capacity
+
+Day 18. [`kaze/weather/index.py`](kaze/weather/index.py) turns an area's points into one series: each point is weighted by its prefecture's operating certified solar output, so Tokyo's index leans towards the prefectures with the panels, not the ones with the people. Every weather column is weighted the same way (GHI is the irradiance index), observed and forecast alike (forecasts stay apart by lead). An hour where a point is missing has no index rather than one quietly averaged over the points that are left. [`data/weather/INDEX.md`](data/weather/INDEX.md) lists the weights and how far the weighted index is from a plain mean; the capacity workflow rebuilds it when a release lands.
+
+```python
+w = kw.load_weights()                     # needs data/capacity/prefecture.csv; fallback=True gives equal weights, labelled
+idx = kw.area_index(kw.load_observed("03"), w)   # time, area, ghi_wm2, …, coverage, points
+```
 
 ## kaze.calendar
 

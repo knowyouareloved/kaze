@@ -102,13 +102,14 @@ jobs:
           echo "## coverage" >> "$GITHUB_STEP_SUMMARY"
           python -m kaze.weather --report data/weather/WEATHER.md --budget "$BUDGET" | tee -a "$GITHUB_STEP_SUMMARY"
           python -m kaze.weather --kind forecast --report data/weather/FORECASTS.md --budget "$FC_BUDGET" | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m kaze.weather --index-report data/weather/INDEX.md   # day 18: capacity-weighted index
 
       - name: Commit changed files
         if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/weather/raw data/weather/WEATHER.md data/weather/FORECASTS.md
+          git add data/weather/raw data/weather/WEATHER.md data/weather/FORECASTS.md data/weather/INDEX.md
           if git diff --cached --quiet; then
             echo "No weather changes."
             exit 0

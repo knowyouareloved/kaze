@@ -25,7 +25,14 @@ predicts.
 
     python -m kaze.weather --kind forecast --plan
     python -m kaze.weather --kind forecast --fetch --budget 300
+
+Day 18: one capacity-weighted index per area (`index`): each point weighted
+by its prefecture's operating solar capacity (day 17), `area_index(df, w)`,
+`load_weights()`, and `data/weather/INDEX.md`.
+
+    python -m kaze.weather --index-report data/weather/INDEX.md
 """
 from kaze.weather.forecast import as_of, for_day, load_forecast  # noqa: F401
+from kaze.weather.index import area_index, load_index, load_weights  # noqa: F401
 from kaze.weather.parse import load_observed  # noqa: F401
 from kaze.weather.points import Point, load_points  # noqa: F401
