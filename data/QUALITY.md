@@ -39,7 +39,7 @@ the [data contract](CONTRACT.md) stops a load when a rule is broken. these check
 | 01 Hokkaido | `night_solar` | `solar_mw` | 2025-05-04 19:30 | 2025-05-09 19:30 | 2 | 11 | 0 | 2 of 81 dark half hours aren't 0, 11 MWh, mostly around 19:30; sun -9° at the largest; 0 of them in final files |
 | 01 Hokkaido | `night_solar` | `solar_mw` | 2025-09-15 18:30 | 2025-09-15 18:30 | 1 | 16 | 0 | 1 of 1 dark half hours aren't 0, 8 MWh, mostly around 18:30; sun -9° at the largest; 0 of them in final files |
 | 09 Kyushu | `night_solar` | `solar_mw` | 2026-09-13 19:00 | 2026-09-30 19:00 | 3 | 54 | 0 | 3 of 358 dark half hours aren't 0, 73 MWh, mostly around 19:00; sun -10° at the largest; 3 of them in final files |
-| 09 Kyushu | `night_solar` | `solar_mw` | 2026-10-28 18:00 | 2026-12-23 18:00 | 70 | 92 | 0 | 70 of 1367 dark half hours aren't 0, 2,034 MWh, mostly around 18:00; sun -9° at the largest; 3 of them in final files |
+| 09 Kyushu | `night_solar` | `solar_mw` | 2026-10-28 18:00 | 2026-12-24 18:00 | 71 | 92 | 0 | 71 of 1392 dark half hours aren't 0, 2,058 MWh, mostly around 18:00; sun -9° at the largest; 3 of them in final files |
 | 02 Tohoku | `interconnector_sum` | `interconnector_mw` | 2026-02-25 15:00 | 2026-02-25 15:30 | 2 | 2,756 | 4,002 | net exports of the nine areas sum to -1,238 MW; beyond ±143 is a 1-in-1,000 event. area 02 jumps by -1,403 MW there. the gap closes itself in the next half hour, which looks like energy booked in the wrong one. |
 | 03 Tokyo | `interconnector_sum` | `interconnector_mw` | 2026-04-14 16:00 | 2026-04-14 16:30 | 2 | -3,060 | -3,416 | net exports of the nine areas sum to +361 MW; beyond ±143 is a 1-in-1,000 event. area 03 jumps by +322 MW there. the gap closes itself in the next half hour, which looks like energy booked in the wrong one. |
 | 04 Chubu | `interconnector_sum` | `interconnector_mw` | 2025-08-27 15:00 | 2025-08-27 18:30 | 8 | -1,670 | -2,041 | net exports of the nine areas sum to +397 MW; beyond ±143 is a 1-in-1,000 event. area 04 jumps by +433 MW there. |
@@ -50,7 +50,7 @@ the [data contract](CONTRACT.md) stops a load when a rule is broken. these check
 | area | check | column | from (JST) | to | half hours | value MW | expected | evidence |
 |---|---|---|---|---|---:|---:|---:|---|
 | 09 Kyushu | `stuck` | `thermal_other_mw` | 2026-12-22 19:30 | 2026-12-22 22:00 | 6 | 396 |  | 6 equal values in a row; here only 3.3% of half hours repeat the one before |
-| 05 Hokuriku | `jump` | `demand_mw` | 2026-12-14 09:30 | 2026-12-14 09:30 | 1 | 4,049 | 3,806 | demand moves +6.7% in half an hour; at 09:30 on similar days it moves +0.3% |
+| 05 Hokuriku | `jump` | `demand_mw` | 2026-12-14 09:30 | 2026-12-14 09:30 | 1 | 4,048 | 3,806 | demand moves +6.8% in half an hour; at 09:30 on similar days it moves +0.4% |
 | 09 Kyushu | `stuck` | `biomass_mw` | 2026-12-13 10:30 | 2026-12-13 13:30 | 7 | 814 |  | 7 equal values in a row; here only 3.9% of half hours repeat the one before |
 | 09 Kyushu | `stuck` | `thermal_other_mw` | 2026-12-12 11:30 | 2026-12-12 14:00 | 6 | 220 |  | 6 equal values in a row; here only 3.3% of half hours repeat the one before |
 | 09 Kyushu | `stuck` | `thermal_other_mw` | 2026-12-10 19:00 | 2026-12-10 22:00 | 7 | 86 |  | 7 equal values in a row; here only 3.3% of half hours repeat the one before |
@@ -61,7 +61,7 @@ the [data contract](CONTRACT.md) stops a load when a rule is broken. these check
 | 09 Kyushu | `stuck` | `thermal_other_mw` | 2026-12-07 14:30 | 2026-12-07 17:30 | 7 | 172 |  | 7 equal values in a row; here only 3.3% of half hours repeat the one before |
 | 08 Shikoku | `jump` | `demand_mw` | 2026-12-06 08:30 | 2026-12-06 08:30 | 1 | 2,548 | 2,360 | demand moves +6.4% in half an hour; at 08:30 on similar days it moves -1.4% |
 | 05 Hokuriku | `spike` | `demand_mw` | 2026-12-02 09:00 | 2026-12-02 09:00 | 1 | 3,710 | 3,249 | 3,710 MW between half hours of about 3,249; a jump that size is 2.6× what area 05 sees once in 1,000 half hours |
-| 05 Hokuriku | `jump` | `demand_mw` | 2026-12-02 09:00 | 2026-12-02 09:30 | 2 | 3,193 | 3,726 | demand moves -13.9% in half an hour; at 09:30 on similar days it moves +0.4% |
+| 05 Hokuriku | `jump` | `demand_mw` | 2026-12-02 09:00 | 2026-12-02 09:30 | 2 | 3,193 | 3,728 | demand moves -13.9% in half an hour; at 09:30 on similar days it moves +0.5% |
 | 09 Kyushu | `stuck` | `biomass_mw` | 2026-11-25 19:30 | 2026-11-25 22:00 | 6 | 804 |  | 6 equal values in a row; here only 3.9% of half hours repeat the one before |
 | 09 Kyushu | `stuck` | `thermal_other_mw` | 2026-11-25 05:00 | 2026-11-25 07:30 | 6 | 108 |  | 6 equal values in a row; here only 3.3% of half hours repeat the one before |
 | 09 Kyushu | `stuck` | `biomass_mw` | 2026-11-24 00:00 | 2026-11-24 02:30 | 6 | 768 |  | 6 equal values in a row; here only 3.9% of half hours repeat the one before |
