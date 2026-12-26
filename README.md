@@ -27,7 +27,7 @@ The full source table with terms and credits is in [`ROADMAP.md`](ROADMAP.md#sou
 ## layout
 
 ```
-kaze/            python package (grid, data = the Parquet store and its checks, weather, capacity, analysis, the page's data; plus the edinet reader)
+kaze/            python package (grid, data = the Parquet store and its checks, weather, physics, capacity, analysis, the page's data; plus the edinet reader)
 data/            committed data: universe.json, then raw + tidy data per source
 notes/           week notes and research notes, each with a script that recomputes its numbers
 site/            the web page (GitHub Pages), static files, no build step
@@ -137,6 +137,18 @@ Day 18. [`kaze/weather/index.py`](kaze/weather/index.py) turns an area's points 
 ```python
 w = kw.load_weights()                     # needs data/capacity/prefecture.csv; fallback=True gives equal weights, labelled
 idx = kw.area_index(kw.load_observed("03"), w)   # time, area, ghi_wm2, …, coverage, points
+```
+
+### the sun and a clear sky (pvlib)
+
+Day 19. [`kaze/physics/clearsky.py`](kaze/physics/clearsky.py) says, for any place and interval, how high the sun stands and what a cloudless sky would bring: pvlib's NREL SPA for the sun, the Ineichen–Perez clear-sky model with pvlib's Linke turbidity climatology, at each weather point's own ERA5 grid cell. Every value is the mean over the interval (samples every 5 minutes), not the value at one instant, because a grid slot is a 30-minute mean and an Open-Meteo hour the mean over the hour ending at its label; near sunrise the two are far apart. The clear-sky index kt\* = GHI ÷ clear-sky GHI takes the sun's daily and yearly path out of the weather. The tests check it against the examples in pvlib's own test suite (the SPA paper's worked example, the Ineichen and Linke examples) and against kaze's library-free `kaze/sun.py`. [`data/weather/CLEARSKY.md`](data/weather/CLEARSKY.md), rebuilt by the weather workflow, puts the clear sky next to every observed hour on disk, and checks that ERA5's label really is the end of the hour.
+
+```python
+from kaze.physics import clearsky as cs
+
+cs.slots(kyushu["start"].unique(), lat=33.5, lon=130.5, altitude=8)   # sun and clear sky per grid slot
+cs.add_clearsky(kw.load_observed("09"))                               # + cs_ghi_wm2, sun_up, kt, … per hour
+cs.area_slots(starts, "09", w)                                        # the area's clear sky, weighted like the index
 ```
 
 ## kaze.calendar
