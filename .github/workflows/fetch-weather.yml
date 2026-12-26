@@ -20,6 +20,10 @@ name: Fetch weather (observed + archived forecasts)
 # their own report (data/weather/FORECASTS.md). Same rules: newest first, a
 # failing response isn't written, a 403 or 429 stops that kind's run.
 # kind=forecast with probe=true prints one forecast month instead.
+#
+# Day 20 rebuilds data/baselines/PHYSICS.md (+ physics.json) after each run:
+# the physics baseline scored on every committed day. It reads the grid
+# through the store, which it builds from data/grid/raw/ (about a minute).
 
 on:
   schedule:
@@ -104,13 +108,14 @@ jobs:
           python -m kaze.weather --kind forecast --report data/weather/FORECASTS.md --budget "$FC_BUDGET" | tee -a "$GITHUB_STEP_SUMMARY"
           python -m kaze.weather --index-report data/weather/INDEX.md   # day 18: capacity-weighted index
           python -m kaze.physics --report data/weather/CLEARSKY.md       # day 19: clear sky and kt*
+          python -m kaze.physics --baseline data/baselines/PHYSICS.md    # day 20: the physics baseline, scored
 
       - name: Commit changed files
         if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/weather/raw data/weather/WEATHER.md data/weather/FORECASTS.md data/weather/INDEX.md data/weather/CLEARSKY.md
+          git add data/weather/raw data/weather/WEATHER.md data/weather/FORECASTS.md data/weather/INDEX.md data/weather/CLEARSKY.md data/baselines
           if git diff --cached --quiet; then
             echo "No weather changes."
             exit 0
