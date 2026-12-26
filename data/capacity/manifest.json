@@ -1,0 +1,366 @@
+{
+ "as_of": "2026-11-30",
+ "fetched_at": "2026-12-25T09:02:44Z",
+ "page": "https://www.fit-portal.go.jp/PublicInfo",
+ "raw_committed": false,
+ "files": [
+  {
+   "prefecture": "北海道",
+   "file": "01.北海道_202611.xlsx",
+   "bytes": 2149510,
+   "sha256": "1a602efab93ab559559d9a76e2226d06997ae5c47bfedc6734c2b88e78e10305",
+   "facilities": 9702
+  },
+  {
+   "prefecture": "青森県",
+   "file": "02.青森県_202611.xlsx",
+   "bytes": 940363,
+   "sha256": "7be885296fa4f6c40c73236ed989cb5f4b850103c2eb3f2b560609ef0de9ec21",
+   "facilities": 4100
+  },
+  {
+   "prefecture": "岩手県",
+   "file": "03.岩手県_202611.xlsx",
+   "bytes": 799017,
+   "sha256": "097b389869c68dcac063272f3dc63d2522340d65dca608feeab2f627b6de7d4d",
+   "facilities": 3296
+  },
+  {
+   "prefecture": "宮城県",
+   "file": "04.宮城県_202611.xlsx",
+   "bytes": 1535393,
+   "sha256": "80af4168967eef182ada4b2e081ae7eac8836f5184f9b4999ca14345a6e73195",
+   "facilities": 6577
+  },
+  {
+   "prefecture": "秋田県",
+   "file": "05.秋田県_202611.xlsx",
+   "bytes": 470311,
+   "sha256": "5cc99a9652459b6c6b0278a2650c8f3d61eec1b65547ecf180bc4c906656aa08",
+   "facilities": 1585
+  },
+  {
+   "prefecture": "山形県",
+   "file": "06.山形県_202611.xlsx",
+   "bytes": 329360,
+   "sha256": "9dfbb25cda79c1b16324e39be3cab1d93cfc1d2ba9ce6f043c1b7ec4afbe0ad6",
+   "facilities": 1156
+  },
+  {
+   "prefecture": "福島県",
+   "file": "07.福島県_202611.xlsx",
+   "bytes": 2548703,
+   "sha256": "538dc07a1f5deecb5ea04e08e4b3e84482eded6aa6e65b696a04575eadf1ff30",
+   "facilities": 9432
+  },
+  {
+   "prefecture": "茨城県",
+   "file": "08.茨城県_202611.xlsx",
+   "bytes": 6301872,
+   "sha256": "b5694f55dea6526e0d84d95c2b01b9d4a771d9b9cb251fcf3ba50ed173cd2203",
+   "facilities": 29673
+  },
+  {
+   "prefecture": "栃木県",
+   "file": "09.栃木県_202611.xlsx",
+   "bytes": 4040435,
+   "sha256": "b3c35f3f0890effcc19c86c66c6857f254ed53a1f66e483437b3a13c2b00de2d",
+   "facilities": 19121
+  },
+  {
+   "prefecture": "群馬県",
+   "file": "10.群馬県_202611.xlsx",
+   "bytes": 4510158,
+   "sha256": "524da15e743a438b7a26398cb9bbf28999dbb2903137d1dae6500c919d06261a",
+   "facilities": 21200
+  },
+  {
+   "prefecture": "埼玉県",
+   "file": "11.埼玉県_202611.xlsx",
+   "bytes": 2254640,
+   "sha256": "1a550ba5aba18051315a118b308763152695a3abdef55032ff472136fc939e5b",
+   "facilities": 9998
+  },
+  {
+   "prefecture": "千葉県",
+   "file": "12.千葉県_202611.xlsx",
+   "bytes": 4656262,
+   "sha256": "541f3f3d9c00e7a7ff3d9a074e5c9d20293387f93a44757a664b1afdaac46450",
+   "facilities": 21264
+  },
+  {
+   "prefecture": "東京都",
+   "file": "13.東京都_202611.xlsx",
+   "bytes": 282091,
+   "sha256": "edf8f89cfcbec0525e6cdd704634957f2fcb8a10a28ed6e0875e557440fc21c9",
+   "facilities": 1305
+  },
+  {
+   "prefecture": "神奈川県",
+   "file": "14.神奈川県_202611.xlsx",
+   "bytes": 500627,
+   "sha256": "dfc2044de0cc1b6615b3f4f62d8d7add32c0c86b73b4bb86d7985b34086a0208",
+   "facilities": 2158
+  },
+  {
+   "prefecture": "山梨県",
+   "file": "19.山梨県_202611.xlsx",
+   "bytes": 1298457,
+   "sha256": "e9cc4bf11cdd5ca5374026f11b0d23351b34e6eb9a3258284520f4a6e577f485",
+   "facilities": 6297
+  },
+  {
+   "prefecture": "長野県",
+   "file": "20.長野県_202611.xlsx",
+   "bytes": 2614309,
+   "sha256": "b177bcab298673d10c9505c06df0d1787ed11d62f3aa7ea47fd16dc805b00cb4",
+   "facilities": 11896
+  },
+  {
+   "prefecture": "新潟県",
+   "file": "15.新潟県_202611.xlsx",
+   "bytes": 472331,
+   "sha256": "75bc08bd027de61b47fd65845ba685797d16ab6e2628084a87d4340d496e0f71",
+   "facilities": 1636
+  },
+  {
+   "prefecture": "静岡県",
+   "file": "22.静岡県_202611.xlsx",
+   "bytes": 3411528,
+   "sha256": "d165ba8a2aebed4be98e8012a8e1e6b21970b0760243f85966346410bc5de633",
+   "facilities": 15010
+  },
+  {
+   "prefecture": "富山県",
+   "file": "16.富山県_202611.xlsx",
+   "bytes": 457435,
+   "sha256": "3cb41f14fbf2b8539e99a1637f489d8f98e3ddfec26326873ae1a1626657a354",
+   "facilities": 1605
+  },
+  {
+   "prefecture": "石川県",
+   "file": "17.石川県_202611.xlsx",
+   "bytes": 662581,
+   "sha256": "7fb511f55d84975d31265877e35d3d27accc4896c367f6fac358a4b06d3c2657",
+   "facilities": 2302
+  },
+  {
+   "prefecture": "岐阜県",
+   "file": "21.岐阜県_202611.xlsx",
+   "bytes": 2782769,
+   "sha256": "4c4db2f0b27a386a95366e1881de8228a0a9ae9a75c14ee6a6cb8492d243598a",
+   "facilities": 12580
+  },
+  {
+   "prefecture": "愛知県",
+   "file": "23.愛知県_202611.xlsx",
+   "bytes": 3422801,
+   "sha256": "98755cd04690687d07c847f72170fbf3a9ef3b5e74907ad8ee0e825308ece8c8",
+   "facilities": 15066
+  },
+  {
+   "prefecture": "三重県",
+   "file": "24.三重県_202611.xlsx",
+   "bytes": 4325712,
+   "sha256": "d36c99cc7e039338088f98fefd4a2c9e0e54b5d6301c4008ef7b198a6cbc535c",
+   "facilities": 16495
+  },
+  {
+   "prefecture": "福井県",
+   "file": "18.福井県_202611.xlsx",
+   "bytes": 365344,
+   "sha256": "80c6e46fbecf1497fd27a803b1f0b310d1c3f058dc4cac24fe4013988804957b",
+   "facilities": 1245
+  },
+  {
+   "prefecture": "滋賀県",
+   "file": "25.滋賀県_202611.xlsx",
+   "bytes": 1255226,
+   "sha256": "77331f3e4b75d6acba89a02ff0b8d41eb86cf28c8bc81e43d41af4aa28c99bdf",
+   "facilities": 5293
+  },
+  {
+   "prefecture": "京都府",
+   "file": "26.京都府_202611.xlsx",
+   "bytes": 761335,
+   "sha256": "b86b46f89cf92fbc7aaef4671961a2837978ba3b2786cf357634fd748318bcd4",
+   "facilities": 3141
+  },
+  {
+   "prefecture": "大阪府",
+   "file": "27.大阪府_202611.xlsx",
+   "bytes": 898362,
+   "sha256": "6b5044186d298a4258a4c44221173d37e821f93d168413d06bc2e3831ddbd802",
+   "facilities": 4130
+  },
+  {
+   "prefecture": "兵庫県",
+   "file": "28.兵庫県_202611.xlsx",
+   "bytes": 3205716,
+   "sha256": "4e4375322b4e024b48986e1306d04858119d360018245b34e6c1be2e69ac6e4b",
+   "facilities": 13955
+  },
+  {
+   "prefecture": "奈良県",
+   "file": "29.奈良県_202611.xlsx",
+   "bytes": 922831,
+   "sha256": "c84bfe9e8d23cd1c78b7bb143180d7bef3c0959387419532c01065ebab71a1e7",
+   "facilities": 4025
+  },
+  {
+   "prefecture": "和歌山県",
+   "file": "30.和歌山県_202611.xlsx",
+   "bytes": 1052300,
+   "sha256": "3ac50a61de3d918fd5410065114e1341a0f5e393b904ae971852eb4b1ae8ce7b",
+   "facilities": 4911
+  },
+  {
+   "prefecture": "鳥取県",
+   "file": "31.鳥取県_202611.xlsx",
+   "bytes": 438984,
+   "sha256": "d67d9ea660c26c9905156b39c7bb03d6e5e1da9857f3b5f4b9a33db36e2e6ad4",
+   "facilities": 1687
+  },
+  {
+   "prefecture": "島根県",
+   "file": "32.島根県_202611.xlsx",
+   "bytes": 429069,
+   "sha256": "c8d72fe33167b1a092dbf7612e66760a88d4083c12a89d56f16428c2361a015c",
+   "facilities": 1512
+  },
+  {
+   "prefecture": "岡山県",
+   "file": "33.岡山県_202611.xlsx",
+   "bytes": 2653226,
+   "sha256": "c9532aa94ceee21775de2a6a24b6acf8f9dfde70bd3615f48e58bcc6c942ef6e",
+   "facilities": 11808
+  },
+  {
+   "prefecture": "広島県",
+   "file": "34.広島県_202611.xlsx",
+   "bytes": 2755093,
+   "sha256": "a1f9f0b641def967a25ca8af0751bac104046d4f8006154cc5105ca90d1e064e",
+   "facilities": 12385
+  },
+  {
+   "prefecture": "山口県",
+   "file": "35.山口県_202611.xlsx",
+   "bytes": 1610427,
+   "sha256": "1ed7477575be9706b6eb5ac9ea70cbb1b3219c2609993e8f6aad0e8fe17e60d0",
+   "facilities": 6883
+  },
+  {
+   "prefecture": "徳島県",
+   "file": "36.徳島県_202611.xlsx",
+   "bytes": 1781813,
+   "sha256": "55f4b1b2692024d079d3bed863d69cff79d728bbaaa0861a3dc48f5dad61f094",
+   "facilities": 8065
+  },
+  {
+   "prefecture": "香川県",
+   "file": "37.香川県_202611.xlsx",
+   "bytes": 1314505,
+   "sha256": "f8a6ad9a6a60cc582c5821c19bec6150f438b2c336ce6986016c3fd290fd9587",
+   "facilities": 5691
+  },
+  {
+   "prefecture": "愛媛県",
+   "file": "38.愛媛県_202611.xlsx",
+   "bytes": 1302845,
+   "sha256": "3f7fb65474425e83ad8a5696074c51f9dd86e49cb40fb010ffe7091cdc4aad3a",
+   "facilities": 6022
+  },
+  {
+   "prefecture": "高知県",
+   "file": "39.高知県_202611.xlsx",
+   "bytes": 654985,
+   "sha256": "d039b4d1d8e87929947458ae88647d33389f3a236820a132755e7b57be074ec1",
+   "facilities": 2472
+  },
+  {
+   "prefecture": "福岡県",
+   "file": "40.福岡県_202611.xlsx",
+   "bytes": 2307509,
+   "sha256": "7cf3ae4ee8e0f38f7640cf4f0ebb1bad3ffb5fb9f874ba60b263a1387db43c1a",
+   "facilities": 10591
+  },
+  {
+   "prefecture": "佐賀県",
+   "file": "41.佐賀県_202611.xlsx",
+   "bytes": 1080545,
+   "sha256": "9282f024c3302084d898536a5d01adfe8da0ace9962f277686146ea4abd0c8c7",
+   "facilities": 5398
+  },
+  {
+   "prefecture": "長崎県",
+   "file": "42.長崎県_202611.xlsx",
+   "bytes": 1816277,
+   "sha256": "3b85741f5af08f2f3ea5b6d9e740fe333d298d4bcbde43e9b6d5c906a4501e26",
+   "facilities": 6981
+  },
+  {
+   "prefecture": "熊本県",
+   "file": "43.熊本県_202611.xlsx",
+   "bytes": 2222897,
+   "sha256": "4abe9419d03da829921fba85551cc2a925944489ef0ad6029691d10c752b8970",
+   "facilities": 10639
+  },
+  {
+   "prefecture": "大分県",
+   "file": "44.大分県_202611.xlsx",
+   "bytes": 1982509,
+   "sha256": "2ba2fc907a744d8cac5c5edb994069a2770ac2e36bac311cf39107b0281f24c5",
+   "facilities": 8964
+  },
+  {
+   "prefecture": "宮崎県",
+   "file": "45.宮崎県_202611.xlsx",
+   "bytes": 2205509,
+   "sha256": "94554785417b548aa80a0bec5c05524fb3aa1c4c84e81fce0c9760f34c84ccb1",
+   "facilities": 10779
+  },
+  {
+   "prefecture": "鹿児島県",
+   "file": "46.鹿児島県_202611.xlsx",
+   "bytes": 3458628,
+   "sha256": "3a4b0bfe5ad616f99c47954bfc23e0ebdadcc35763268780d77e2472ba1ad74b",
+   "facilities": 15962
+  },
+  {
+   "prefecture": "沖縄県",
+   "file": "47.沖縄県_202611.xlsx",
+   "bytes": 653771,
+   "sha256": "c03ee710a5b03ba495a1de03587519d524754c5a35e287c42df8ad4eb51c2640",
+   "facilities": 3553
+  }
+ ],
+ "municipality_code_list_sha256": "7d04c8a7f6a6e76a7823a0414a8422bf2b26bb6070766971df76eab58ea6ff78",
+ "address_match": {
+  "name": 311558,
+  "county": 77741,
+  "alias": 245,
+  "none": 2
+ },
+ "largest_facility_kw": {
+  "biomass": 1000000.0,
+  "geothermal": 46199.0,
+  "hydro": 29998.0,
+  "other": 4100000.0,
+  "solar": 400000.0,
+  "wind_offshore": 684000.0,
+  "wind_onshore": 193070.0
+ },
+ "solar_panels_over_3x_output": 1044,
+ "unmatched": [
+  {
+   "prefecture": "岐阜県",
+   "starts_with": "岐阜都市計画事業",
+   "facilities": 1
+  },
+  {
+   "prefecture": "愛知県",
+   "starts_with": "尾張北部都市計画",
+   "facilities": 1
+  }
+ ]
+}

@@ -151,6 +151,18 @@ cs.add_clearsky(kw.load_observed("09"))                               # + cs_ghi
 cs.area_slots(starts, "09", w)                                        # the area's clear sky, weighted like the index
 ```
 
+### the physics baseline: a forecast without machine learning
+
+Day 20. [`kaze/physics/pv.py`](kaze/physics/pv.py) turns each point's hourly weather into what one kW of panels gives: the sun's position, the sunshine on a panel tilted 20° south (pvlib's isotropic sky), the cell temperature (Faiman) and PVWatts' temperature loss, all written-down assumptions, then weighted over the area's points like the index. [`kaze/physics/baseline.py`](kaze/physics/baseline.py) multiplies that by the area's **effective capacity**, refitted every day from the last 28 days that were known at the issue time (18:00 the evening before; truth from D+2, and no newer than the area's publishing delay, so Tohoku's scale is almost two months old). The actual it learns from and is scored on is solar generated plus solar curtailed. Fed with JMA MSM's archived forecasts as known at the issue time, it is kaze's first day-ahead forecast. [`data/baselines/PHYSICS.md`](data/baselines/PHYSICS.md), rebuilt by the weather workflow, scores it per area and season against persistence, a 7-day mean and the same physics on the observed weather.
+
+```python
+from kaze.physics import baseline as bl, pv
+
+pts = pv.point_output(bl.day_ahead(kw.load_forecast(area="09")))    # pv_pu per point, as known at 18:00 the day before
+f = bl.forecast(pv.area_output(pts, w), bl.grid_hours(load("09")), delay=bl.delays())   # k × pv_pu per hour
+bl.score(f, "physics")                                              # MAE, nMAE, bias, daily nMAE
+```
+
 ## kaze.calendar
 
 Demand depends on whether people work, and low demand plus sun is when solar gets switched off. Since day 11 [`kaze/calendar.py`](kaze/calendar.py) turns a date into what's known about it in advance: weekday, national holiday, new year, golden week, obon, bridge days, how long the run of days off is, and school breaks where a date is documented.

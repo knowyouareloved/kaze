@@ -166,6 +166,11 @@
       "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202610_02.csv",
       "bytes": 134520,
       "sha256": "6df0147dac55406ee3b467fd5bb05161e24545b0cf50a61090afae850b776722"
+    },
+    "eria_jukyu_202611_02.csv": {
+      "url": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/eria_jukyu_202611_02.csv",
+      "bytes": 132349,
+      "sha256": "72dab4a5cb6257abe9c74cbd1557ceedf6de3c5373302363a4631eff66f6f6eb"
     }
   }
 }
