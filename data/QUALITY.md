@@ -9,14 +9,14 @@ the [data contract](CONTRACT.md) stops a load when a rule is broken. these check
 | area | years of data | high | medium | low | `balance` | `frozen_rows` | `night_solar` | `interconnector_sum` | `stuck` | `spike` | `jump` | `solar_clock` | `level_shift` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 01 Hokkaido | 2.72 | 2 | 27 | 19 |  |  | 17 |  | 13 | 6 | 3 |  | 9 |
-| 02 Tohoku | 2.75 | 1 | 19 | 4 |  |  | 3 | 1 |  | 8 | 10 |  | 2 |
+| 02 Tohoku | 2.83 | 1 | 20 | 5 |  |  | 3 | 1 |  | 9 | 10 |  | 3 |
 | 03 Tokyo | 2.9 | 1 | 15 | 1 |  |  |  | 3 |  | 7 | 4 | 2 | 1 |
 | 04 Chubu | 2.82 | 1 | 7 | 2 |  |  | 2 | 4 | 1 | 1 |  |  | 2 |
-| 05 Hokuriku | 2.73 |  | 24 | 2 |  |  | 2 | 2 |  | 13 | 6 | 1 | 2 |
-| 06 Kansai | 2.73 |  | 10 | 2 |  |  |  | 2 |  | 4 | 4 |  | 2 |
-| 07 Chugoku | 2.73 |  | 9 | 4 |  |  | 4 | 2 |  | 5 | 1 |  | 1 |
-| 08 Shikoku | 2.82 |  | 8 |  |  |  |  |  | 3 |  | 4 | 1 |  |
-| 09 Kyushu | 2.82 | 2 | 45 | 3 |  |  | 10 | 1 | 27 | 7 | 2 |  | 3 |
+| 05 Hokuriku | 2.74 |  | 24 | 2 |  |  | 2 | 2 |  | 13 | 6 | 1 | 2 |
+| 06 Kansai | 2.74 |  | 10 | 2 |  |  |  | 2 |  | 4 | 4 |  | 2 |
+| 07 Chugoku | 2.74 |  | 9 | 4 |  |  | 4 | 2 |  | 5 | 1 |  | 1 |
+| 08 Shikoku | 2.82 |  | 7 |  |  |  |  |  | 3 |  | 3 | 1 |  |
+| 09 Kyushu | 2.82 | 2 | 46 | 3 |  |  | 10 | 1 | 28 | 7 | 2 |  | 3 |
 
 | check | what it means |
 |---|---|
@@ -30,7 +30,7 @@ the [data contract](CONTRACT.md) stops a load when a rule is broken. these check
 | `solar_clock` | the middle of the solar day has moved away from true noon for a week (a shifted clock?) |
 | `level_shift` | the daily level steps up or down between one week and the next |
 
-**do the areas agree with each other?** on 45,312 half hours with all nine connected areas (until 2026-10-31 23:30), their net exports sum to 19 MW in the median, and to between -66 and 97 MW on 98% of them. nine operators publish these numbers separately, so this is the strongest outside check kaze has on them.
+**do the areas agree with each other?** on 46,752 half hours with all nine connected areas (until 2026-11-30 23:30), their net exports sum to 18 MW in the median, and to between -65 and 97 MW on 98% of them. nine operators publish these numbers separately, so this is the strongest outside check kaze has on them.
 
 ## high (8)
 
@@ -45,10 +45,11 @@ the [data contract](CONTRACT.md) stops a load when a rule is broken. these check
 | 04 Chubu | `interconnector_sum` | `interconnector_mw` | 2025-08-27 15:00 | 2025-08-27 18:30 | 8 | -1,670 | -2,041 | net exports of the nine areas sum to +397 MW; beyond ±143 is a 1-in-1,000 event. area 04 jumps by +433 MW there. |
 | all areas | `interconnector_sum` | `interconnector_mw` | 2026-03-17 19:30 | 2026-03-17 19:30 | 1 | 344 | -6 | net exports of the nine areas sum to +344 MW; beyond ±143 is a 1-in-1,000 event. no single area explains it. |
 
-## medium, newest 25 of 171
+## medium, newest 25 of 173
 
 | area | check | column | from (JST) | to | half hours | value MW | expected | evidence |
 |---|---|---|---|---|---:|---:|---:|---|
+| 09 Kyushu | `stuck` | `thermal_other_mw` | 2026-12-25 19:00 | 2026-12-25 22:30 | 8 | 98 |  | 8 equal values in a row; here only 3.3% of half hours repeat the one before |
 | 09 Kyushu | `stuck` | `thermal_other_mw` | 2026-12-22 19:30 | 2026-12-22 22:00 | 6 | 396 |  | 6 equal values in a row; here only 3.3% of half hours repeat the one before |
 | 05 Hokuriku | `jump` | `demand_mw` | 2026-12-14 09:30 | 2026-12-14 09:30 | 1 | 4,048 | 3,806 | demand moves +6.8% in half an hour; at 09:30 on similar days it moves +0.4% |
 | 09 Kyushu | `stuck` | `biomass_mw` | 2026-12-13 10:30 | 2026-12-13 13:30 | 7 | 814 |  | 7 equal values in a row; here only 3.9% of half hours repeat the one before |
@@ -59,9 +60,9 @@ the [data contract](CONTRACT.md) stops a load when a rule is broken. these check
 | 09 Kyushu | `stuck` | `thermal_other_mw` | 2026-12-08 23:00 | 2026-12-09 04:00 | 11 | 82 |  | 11 equal values in a row; here only 3.3% of half hours repeat the one before |
 | 09 Kyushu | `stuck` | `thermal_other_mw` | 2026-12-08 04:30 | 2026-12-08 07:30 | 7 | 102 |  | 7 equal values in a row; here only 3.3% of half hours repeat the one before |
 | 09 Kyushu | `stuck` | `thermal_other_mw` | 2026-12-07 14:30 | 2026-12-07 17:30 | 7 | 172 |  | 7 equal values in a row; here only 3.3% of half hours repeat the one before |
-| 08 Shikoku | `jump` | `demand_mw` | 2026-12-06 08:30 | 2026-12-06 08:30 | 1 | 2,548 | 2,360 | demand moves +6.4% in half an hour; at 08:30 on similar days it moves -1.4% |
 | 05 Hokuriku | `spike` | `demand_mw` | 2026-12-02 09:00 | 2026-12-02 09:00 | 1 | 3,710 | 3,249 | 3,710 MW between half hours of about 3,249; a jump that size is 2.6× what area 05 sees once in 1,000 half hours |
 | 05 Hokuriku | `jump` | `demand_mw` | 2026-12-02 09:00 | 2026-12-02 09:30 | 2 | 3,193 | 3,728 | demand moves -13.9% in half an hour; at 09:30 on similar days it moves +0.5% |
+| all areas | `interconnector_sum` | `interconnector_mw` | 2026-11-27 07:30 | 2026-11-27 08:00 | 2 | 161 | -3 | net exports of the nine areas sum to +161 MW; beyond ±143 is a 1-in-1,000 event. no single area explains it. the gap closes itself in the next half hour, which looks like energy booked in the wrong one. |
 | 09 Kyushu | `stuck` | `biomass_mw` | 2026-11-25 19:30 | 2026-11-25 22:00 | 6 | 804 |  | 6 equal values in a row; here only 3.9% of half hours repeat the one before |
 | 09 Kyushu | `stuck` | `thermal_other_mw` | 2026-11-25 05:00 | 2026-11-25 07:30 | 6 | 108 |  | 6 equal values in a row; here only 3.3% of half hours repeat the one before |
 | 09 Kyushu | `stuck` | `biomass_mw` | 2026-11-24 00:00 | 2026-11-24 02:30 | 6 | 768 |  | 6 equal values in a row; here only 3.9% of half hours repeat the one before |
@@ -73,6 +74,5 @@ the [data contract](CONTRACT.md) stops a load when a rule is broken. these check
 | 09 Kyushu | `stuck` | `thermal_other_mw` | 2026-11-12 23:00 | 2026-11-13 03:00 | 9 | 102 |  | 9 equal values in a row; here only 3.3% of half hours repeat the one before |
 | 09 Kyushu | `stuck` | `thermal_other_mw` | 2026-11-11 18:30 | 2026-11-11 21:00 | 6 | 110 |  | 6 equal values in a row; here only 3.3% of half hours repeat the one before |
 | 09 Kyushu | `stuck` | `thermal_other_mw` | 2026-11-10 16:30 | 2026-11-10 21:30 | 11 | 112 |  | 11 equal values in a row; here only 3.3% of half hours repeat the one before |
-| 09 Kyushu | `stuck` | `thermal_other_mw` | 2026-11-07 12:00 | 2026-11-07 14:30 | 6 | 28 |  | 6 equal values in a row; here only 3.3% of half hours repeat the one before |
 
-37 low alarms are only in the json.
+38 low alarms are only in the json.
