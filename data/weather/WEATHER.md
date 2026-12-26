@@ -6,23 +6,23 @@ Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0), model `er
 
 ## coverage
 
-as of 2026-12-25 (JST): 46 points, months 2016-04 → 2026-11 (128 months, the newest closed month after the 6-day delay).
+as of 2026-12-26 (JST): 46 points, months 2016-04 → 2026-11 (128 months, the newest closed month after the 6-day delay).
 
-- point-months on disk: **1,600 of 5,888** (27.2%), 1,600 passing the checks, 49.1 MB of raw JSON
-- still to fetch: 4,288 point-months (about 11 more runs at 400 a run); due for their one re-check: 0
+- point-months on disk: **2,000 of 5,888** (34.0%), 2,000 passing the checks, 61.4 MB of raw JSON
+- still to fetch: 3,888 point-months (about 10 more runs at 400 a run); due for their one re-check: 0
 - each run asks for the newest missing months first, so 2024 onwards (where the 30-minute grid data is) fills before the older history.
 
 | area | points | point-months | of | passing | first | last | raw |
 |---|---:|---:|---:|---:|---|---|---:|
-| 01 Hokkaido | 1 | 35 | 128 | 35 | 2024-01 | 2026-11 | 1.1 MB |
-| 02 Tohoku | 7 | 245 | 896 | 245 | 2024-01 | 2026-11 | 7.5 MB |
-| 03 Tokyo | 8 | 280 | 1,024 | 280 | 2024-01 | 2026-11 | 8.6 MB |
-| 04 Chubu | 5 | 175 | 640 | 175 | 2024-01 | 2026-11 | 5.4 MB |
-| 05 Hokuriku | 3 | 105 | 384 | 105 | 2024-01 | 2026-11 | 3.2 MB |
-| 06 Kansai | 6 | 210 | 768 | 210 | 2024-01 | 2026-11 | 6.4 MB |
-| 07 Chugoku | 5 | 175 | 640 | 175 | 2024-01 | 2026-11 | 5.4 MB |
-| 08 Shikoku | 4 | 137 | 512 | 137 | 2024-01 | 2026-11 | 4.2 MB |
-| 09 Kyushu | 7 | 238 | 896 | 238 | 2024-02 | 2026-11 | 7.3 MB |
+| 01 Hokkaido | 1 | 44 | 128 | 44 | 2023-04 | 2026-11 | 1.4 MB |
+| 02 Tohoku | 7 | 308 | 896 | 308 | 2023-04 | 2026-11 | 9.5 MB |
+| 03 Tokyo | 8 | 352 | 1,024 | 352 | 2023-04 | 2026-11 | 10.8 MB |
+| 04 Chubu | 5 | 220 | 640 | 220 | 2023-04 | 2026-11 | 6.8 MB |
+| 05 Hokuriku | 3 | 130 | 384 | 130 | 2023-04 | 2026-11 | 4.0 MB |
+| 06 Kansai | 6 | 258 | 768 | 258 | 2023-05 | 2026-11 | 7.9 MB |
+| 07 Chugoku | 5 | 215 | 640 | 215 | 2023-05 | 2026-11 | 6.6 MB |
+| 08 Shikoku | 4 | 172 | 512 | 172 | 2023-05 | 2026-11 | 5.3 MB |
+| 09 Kyushu | 7 | 301 | 896 | 301 | 2023-05 | 2026-11 | 9.3 MB |
 
 ## points
 
@@ -30,55 +30,55 @@ asked = the coordinates kaze sends (the prefectural office, approximate); cell =
 
 | point | area | asked | cell | months on disk |
 |---|---|---|---|---:|
-| hokkaido (Sapporo) | 01 | 43.06, 141.35 | 43.000, 141.250, 26 m | 35 |
-| aomori (Aomori) | 02 | 40.82, 140.74 | 40.750, 140.750, 6 m | 35 |
-| iwate (Morioka) | 02 | 39.70, 141.15 | 39.750, 141.250, 135 m | 35 |
-| miyagi (Sendai) | 02 | 38.27, 140.87 | 38.250, 140.750, 53 m | 35 |
-| akita (Akita) | 02 | 39.72, 140.10 | 39.750, 140.250, 5 m | 35 |
-| yamagata (Yamagata) | 02 | 38.24, 140.36 | 38.250, 140.250, 191 m | 35 |
-| fukushima (Fukushima) | 02 | 37.75, 140.47 | 37.750, 140.500, 66 m | 35 |
-| niigata (Niigata) | 02 | 37.90, 139.02 | 37.750, 139.000, 7 m | 35 |
-| ibaraki (Mito) | 03 | 36.34, 140.45 | 36.250, 140.500, 31 m | 35 |
-| tochigi (Utsunomiya) | 03 | 36.57, 139.88 | 36.500, 140.000, 129 m | 35 |
-| gunma (Maebashi) | 03 | 36.39, 139.06 | 36.500, 139.000, 115 m | 35 |
-| saitama (Saitama) | 03 | 35.86, 139.65 | 35.750, 139.750, 16 m | 35 |
-| chiba (Chiba) | 03 | 35.61, 140.12 | 35.500, 140.000, 11 m | 35 |
-| tokyo (Shinjuku) | 03 | 35.69, 139.69 | 35.750, 139.750, 43 m | 35 |
-| kanagawa (Yokohama) | 03 | 35.45, 139.64 | 35.500, 139.750, 2 m | 35 |
-| yamanashi (Kofu) | 03 | 35.66, 138.57 | 35.750, 138.500, 275 m | 35 |
-| nagano (Nagano) | 04 | 36.65, 138.18 | 36.750, 138.250, 377 m | 35 |
-| gifu (Gifu) | 04 | 35.39, 136.72 | 35.500, 136.750, 10 m | 35 |
-| shizuoka (Shizuoka) | 04 | 34.98, 138.38 | 35.000, 138.500, 30 m | 35 |
-| aichi (Nagoya) | 04 | 35.18, 136.91 | 35.250, 137.000, 21 m | 35 |
-| mie (Tsu) | 04 | 34.73, 136.51 | 34.750, 136.500, 10 m | 35 |
-| toyama (Toyama) | 05 | 36.70, 137.21 | 36.750, 137.250, 10 m | 35 |
-| ishikawa (Kanazawa) | 05 | 36.59, 136.63 | 36.500, 136.750, 9 m | 35 |
-| fukui (Fukui) | 05 | 36.07, 136.22 | 36.000, 136.250, 10 m | 35 |
-| shiga (Otsu) | 06 | 35.00, 135.87 | 35.000, 135.750, 111 m | 35 |
-| kyoto (Kyoto) | 06 | 35.02, 135.76 | 35.000, 135.750, 53 m | 35 |
-| osaka (Osaka) | 06 | 34.69, 135.52 | 34.750, 135.500, 11 m | 35 |
-| hyogo (Kobe) | 06 | 34.69, 135.18 | 34.750, 135.250, 39 m | 35 |
-| nara (Nara) | 06 | 34.69, 135.83 | 34.750, 135.750, 82 m | 35 |
-| wakayama (Wakayama) | 06 | 34.23, 135.17 | 34.250, 135.250, 11 m | 35 |
-| tottori (Tottori) | 07 | 35.50, 134.24 | 35.500, 134.250, 7 m | 35 |
-| shimane (Matsue) | 07 | 35.47, 133.05 | 35.500, 133.000, 4 m | 35 |
-| okayama (Okayama) | 07 | 34.66, 133.93 | 34.750, 134.000, 9 m | 35 |
-| hiroshima (Hiroshima) | 07 | 34.40, 132.46 | 34.500, 132.500, 7 m | 35 |
-| yamaguchi (Yamaguchi) | 07 | 34.19, 131.47 | 34.250, 131.500, 146 m | 35 |
-| tokushima (Tokushima) | 08 | 34.07, 134.56 | 34.000, 134.500, 3 m | 35 |
-| kagawa (Takamatsu) | 08 | 34.34, 134.04 | 34.250, 134.000, 4 m | 34 |
-| ehime (Matsuyama) | 08 | 33.84, 132.77 | 33.750, 132.750, 39 m | 34 |
-| kochi (Kochi) | 08 | 33.56, 133.53 | 33.500, 133.500, 27 m | 34 |
-| fukuoka (Fukuoka) | 09 | 33.61, 130.42 | 33.500, 130.500, 8 m | 34 |
-| saga (Saga) | 09 | 33.25, 130.30 | 33.250, 130.250, 6 m | 34 |
-| nagasaki (Nagasaki) | 09 | 32.75, 129.87 | 32.750, 130.000, 3 m | 34 |
-| kumamoto (Kumamoto) | 09 | 32.79, 130.74 | 32.750, 130.750, 22 m | 34 |
-| oita (Oita) | 09 | 33.24, 131.61 | 33.250, 131.500, 8 m | 34 |
-| miyazaki (Miyazaki) | 09 | 31.91, 131.42 | 32.000, 131.250, 9 m | 34 |
-| kagoshima (Kagoshima) | 09 | 31.56, 130.56 | 31.500, 130.500, 5 m | 34 |
+| hokkaido (Sapporo) | 01 | 43.06, 141.35 | 43.000, 141.250, 26 m | 44 |
+| aomori (Aomori) | 02 | 40.82, 140.74 | 40.750, 140.750, 6 m | 44 |
+| iwate (Morioka) | 02 | 39.70, 141.15 | 39.750, 141.250, 135 m | 44 |
+| miyagi (Sendai) | 02 | 38.27, 140.87 | 38.250, 140.750, 53 m | 44 |
+| akita (Akita) | 02 | 39.72, 140.10 | 39.750, 140.250, 5 m | 44 |
+| yamagata (Yamagata) | 02 | 38.24, 140.36 | 38.250, 140.250, 191 m | 44 |
+| fukushima (Fukushima) | 02 | 37.75, 140.47 | 37.750, 140.500, 66 m | 44 |
+| niigata (Niigata) | 02 | 37.90, 139.02 | 37.750, 139.000, 7 m | 44 |
+| ibaraki (Mito) | 03 | 36.34, 140.45 | 36.250, 140.500, 31 m | 44 |
+| tochigi (Utsunomiya) | 03 | 36.57, 139.88 | 36.500, 140.000, 129 m | 44 |
+| gunma (Maebashi) | 03 | 36.39, 139.06 | 36.500, 139.000, 115 m | 44 |
+| saitama (Saitama) | 03 | 35.86, 139.65 | 35.750, 139.750, 16 m | 44 |
+| chiba (Chiba) | 03 | 35.61, 140.12 | 35.500, 140.000, 11 m | 44 |
+| tokyo (Shinjuku) | 03 | 35.69, 139.69 | 35.750, 139.750, 43 m | 44 |
+| kanagawa (Yokohama) | 03 | 35.45, 139.64 | 35.500, 139.750, 2 m | 44 |
+| yamanashi (Kofu) | 03 | 35.66, 138.57 | 35.750, 138.500, 275 m | 44 |
+| nagano (Nagano) | 04 | 36.65, 138.18 | 36.750, 138.250, 377 m | 44 |
+| gifu (Gifu) | 04 | 35.39, 136.72 | 35.500, 136.750, 10 m | 44 |
+| shizuoka (Shizuoka) | 04 | 34.98, 138.38 | 35.000, 138.500, 30 m | 44 |
+| aichi (Nagoya) | 04 | 35.18, 136.91 | 35.250, 137.000, 21 m | 44 |
+| mie (Tsu) | 04 | 34.73, 136.51 | 34.750, 136.500, 10 m | 44 |
+| toyama (Toyama) | 05 | 36.70, 137.21 | 36.750, 137.250, 10 m | 44 |
+| ishikawa (Kanazawa) | 05 | 36.59, 136.63 | 36.500, 136.750, 9 m | 43 |
+| fukui (Fukui) | 05 | 36.07, 136.22 | 36.000, 136.250, 10 m | 43 |
+| shiga (Otsu) | 06 | 35.00, 135.87 | 35.000, 135.750, 111 m | 43 |
+| kyoto (Kyoto) | 06 | 35.02, 135.76 | 35.000, 135.750, 53 m | 43 |
+| osaka (Osaka) | 06 | 34.69, 135.52 | 34.750, 135.500, 11 m | 43 |
+| hyogo (Kobe) | 06 | 34.69, 135.18 | 34.750, 135.250, 39 m | 43 |
+| nara (Nara) | 06 | 34.69, 135.83 | 34.750, 135.750, 82 m | 43 |
+| wakayama (Wakayama) | 06 | 34.23, 135.17 | 34.250, 135.250, 11 m | 43 |
+| tottori (Tottori) | 07 | 35.50, 134.24 | 35.500, 134.250, 7 m | 43 |
+| shimane (Matsue) | 07 | 35.47, 133.05 | 35.500, 133.000, 4 m | 43 |
+| okayama (Okayama) | 07 | 34.66, 133.93 | 34.750, 134.000, 9 m | 43 |
+| hiroshima (Hiroshima) | 07 | 34.40, 132.46 | 34.500, 132.500, 7 m | 43 |
+| yamaguchi (Yamaguchi) | 07 | 34.19, 131.47 | 34.250, 131.500, 146 m | 43 |
+| tokushima (Tokushima) | 08 | 34.07, 134.56 | 34.000, 134.500, 3 m | 43 |
+| kagawa (Takamatsu) | 08 | 34.34, 134.04 | 34.250, 134.000, 4 m | 43 |
+| ehime (Matsuyama) | 08 | 33.84, 132.77 | 33.750, 132.750, 39 m | 43 |
+| kochi (Kochi) | 08 | 33.56, 133.53 | 33.500, 133.500, 27 m | 43 |
+| fukuoka (Fukuoka) | 09 | 33.61, 130.42 | 33.500, 130.500, 8 m | 43 |
+| saga (Saga) | 09 | 33.25, 130.30 | 33.250, 130.250, 6 m | 43 |
+| nagasaki (Nagasaki) | 09 | 32.75, 129.87 | 32.750, 130.000, 3 m | 43 |
+| kumamoto (Kumamoto) | 09 | 32.79, 130.74 | 32.750, 130.750, 22 m | 43 |
+| oita (Oita) | 09 | 33.24, 131.61 | 33.250, 131.500, 8 m | 43 |
+| miyazaki (Miyazaki) | 09 | 31.91, 131.42 | 32.000, 131.250, 9 m | 43 |
+| kagoshima (Kagoshima) | 09 | 31.56, 130.56 | 31.500, 130.500, 5 m | 43 |
 
 ## checks
 
 every file on disk is checked by `kaze.weather.parse.check_month`: units as asked, JST offset, every hour of the month once, no nulls, values physically possible (radiation 0–1,412 W/m², cloud 0–100 %, temperature −50…50 °C); warnings for sunshine between 0:00 and 3:00 JST and diffuse above global.
 
-all 1,600 files pass.
+all 2,000 files pass.
