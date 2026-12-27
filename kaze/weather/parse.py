@@ -9,7 +9,7 @@ The tidy table (`OBS_COLUMNS`) has one row per point per hour:
 - `time`: tz-aware JST, the time Open-Meteo labels the row with.
   **Radiation is the mean over the hour that ends at `time`**; temperature
   and cloud cover are the value at `time`. Matching this to the grid's
-  30-minute slots is day 21's job, so nothing is shifted here.
+  30-minute slots is `kaze.align`'s job (day 21), so nothing is shifted here.
 - `ghi_wm2` (global horizontal, `shortwave_radiation`), `dni_wm2` (direct
   normal), `dhi_wm2` (diffuse horizontal): W/m².
 - `temp_c` (2 m air temperature, °C), `cloud_pct` (total cloud cover, %).
