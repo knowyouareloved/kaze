@@ -208,8 +208,8 @@ def render(t: dict) -> str:
         L.append(f"| {lab.get(r['area'], r['area'])} | {r['day']} | {r['actual_gwh']:.1f} | {r['physics_gwh']:.1f} "
                  f"| {_signed(r['error_of_mean_day'])} | {r['physics_obs_gwh']:.1f} | {r['curtailed_gwh']:.1f} |")
     L += ["", "## limits", "",
-          "- hours, not slots: an hour here is the mean of its two 30-minute slots. forecasting the slots "
-          "themselves needs day 21's alignment.",
+          "- hours, not slots: an hour here is the mean of its two 30-minute slots. the same forecast on the "
+          "slots themselves is in `data/baselines/SLOTS.md` (day 21).",
           "- one scale per area and day: the model has no idea of growth inside the window, of panels that "
           "face east or west, or of snow on panels (the scale only catches up after a few weeks).",
           "- the observed column uses ERA5 reanalysis, itself a model; its sunshine isn't a measurement.",

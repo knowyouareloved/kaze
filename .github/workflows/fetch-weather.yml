@@ -24,6 +24,8 @@ name: Fetch weather (observed + archived forecasts)
 # Day 20 rebuilds data/baselines/PHYSICS.md (+ physics.json) after each run:
 # the physics baseline scored on every committed day. It reads the grid
 # through the store, which it builds from data/grid/raw/ (about a minute).
+# Day 21 rebuilds data/baselines/SLOTS.md (+ slots.json): the same forecast
+# put on the grid's 30-minute slots (kaze/align.py), scored per slot.
 
 on:
   schedule:
@@ -109,6 +111,7 @@ jobs:
           python -m kaze.weather --index-report data/weather/INDEX.md   # day 18: capacity-weighted index
           python -m kaze.physics --report data/weather/CLEARSKY.md       # day 19: clear sky and kt*
           python -m kaze.physics --baseline data/baselines/PHYSICS.md    # day 20: the physics baseline, scored
+          python -m kaze.physics --slots data/baselines/SLOTS.md         # day 21: the same on 30-minute slots
 
       - name: Commit changed files
         if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}

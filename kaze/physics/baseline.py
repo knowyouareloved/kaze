@@ -38,7 +38,8 @@ Two ways to feed it weather, scored on the same days:
 Grid hours: the hour ending at a weather label is the mean of the two
 30-minute slots that start 60 and 30 minutes before it (`grid_hours()`), and
 only hours with both slots count. That is only the simplest match, for
-scoring hours; matching the weather to the 30-minute slots themselves is day 21.
+scoring hours; the forecast on the 30-minute slots themselves is day 21's
+`kaze.physics.slots` (rules in `kaze.align`).
 
 For context, two naive forecasts known at the same issue time are scored on the
 same days: **persistence** (each hour as on day E) and **7-day mean** (the
