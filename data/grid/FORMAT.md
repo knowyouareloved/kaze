@@ -205,6 +205,11 @@ Only Tokyo's is fetched and read so far, by `kaze/grid/legacy.py`:
   (yearly `area_jyukyu_jisseki_YYYY.csv`) and Kyushu (quarterly `area_jyukyu_jisseki_YYYY_NQ.csv`).
   the two layouts, with example rows, are at the top of `kaze/grid/legacy_formats.py`. Kansai's and
   Kyushu's have no 合計 column, so `supply_total_mw` is computed there from the parts.
+- (2026-12-28) three Kyushu files (2018-10 to 2019-06) use other names for the same columns: 火力等
+  is thermal, 連系線潮流 the interconnector. In Hokkaido's `sup_dem_results_2021_4q.csv`, nine daytime
+  hours of 2022-03-31 don't add up to its own 合計 (4 to 12 MW off). They're listed in
+  `KNOWN_OFF_BALANCE` (`kaze/grid/legacy.py`), kept as published and shown as a warning; any other
+  mismatch still stops a file.
 - not seen yet: a real file. The build machine can't download it; the fetch
   workflow does, once per file, and the first run shows whether the reader
   agrees with it (run summary, "parse + validate").
