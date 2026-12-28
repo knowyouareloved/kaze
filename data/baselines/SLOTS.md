@@ -17,31 +17,31 @@ the weather is hourly and labelled by the hour's **end** (radiation is the mean 
 
 | area | days | first → last | hourly | **clear-sky split** | step | centre | label = start | bias (clear-sky) |
 |---|---:|---|---:|---:|---:|---:|---:|---:|
-| 01 Hokkaido | 788 | 2024-09-24 → 2026-11-29 | 25.3% | **25.4%** | 26.6% | 25.3% | 44.2% | -0.4% |
-| 02 Tohoku | 712 | 2024-12-10 → 2026-11-29 | 24.5% | **24.6%** | 26.0% | 25.1% | 38.9% | -4.0% |
-| 03 Tokyo | 764 | 2024-10-18 → 2026-11-29 | 20.1% | **20.3%** | 22.0% | 21.1% | 35.7% | -0.2% |
-| 04 Chubu | 764 | 2024-10-18 → 2026-11-29 | 18.3% | **18.4%** | 20.2% | 19.2% | 35.3% | -0.3% |
-| 05 Hokuriku | 764 | 2024-10-18 → 2026-11-29 | 24.3% | **24.6%** | 26.0% | 24.6% | 38.1% | -0.6% |
-| 06 Kansai | 764 | 2024-10-18 → 2026-11-29 | 20.7% | **20.8%** | 22.2% | 21.3% | 36.6% | +0.3% |
-| 07 Chugoku | 764 | 2024-10-18 → 2026-11-29 | 19.1% | **19.2%** | 20.9% | 19.7% | 35.3% | -0.3% |
-| 08 Shikoku | 764 | 2024-10-18 → 2026-11-29 | 18.2% | **18.4%** | 20.5% | 18.9% | 35.8% | +0.1% |
-| 09 Kyushu | 764 | 2024-10-18 → 2026-11-29 | 17.7% | **17.9%** | 19.6% | 18.5% | 32.0% | -0.1% |
-| **all nine** | 6,848 | 2024-09-24 → 2026-11-29 | 20.1% | **20.2%** | 21.9% | 20.8% | 35.8% | -0.6% |
+| 01 Hokkaido | 941 | 2024-04-24 → 2026-11-29 | 25.4% | **25.5%** | 26.6% | 25.3% | 43.4% | -0.6% |
+| 02 Tohoku | 939 | 2024-04-26 → 2026-11-29 | 24.5% | **24.6%** | 26.0% | 25.1% | 38.8% | -4.3% |
+| 03 Tokyo | 992 | 2024-03-04 → 2026-11-29 | 20.6% | **20.7%** | 22.4% | 21.5% | 35.4% | -0.6% |
+| 04 Chubu | 978 | 2024-03-18 → 2026-11-29 | 18.3% | **18.4%** | 20.1% | 19.2% | 34.9% | -0.6% |
+| 05 Hokuriku | 947 | 2024-04-18 → 2026-11-29 | 24.2% | **24.5%** | 25.9% | 24.5% | 37.5% | -0.7% |
+| 06 Kansai | 947 | 2024-04-18 → 2026-11-29 | 20.5% | **20.6%** | 22.0% | 21.0% | 36.1% | -0.2% |
+| 07 Chugoku | 947 | 2024-04-18 → 2026-11-29 | 18.9% | **19.0%** | 20.7% | 19.5% | 34.8% | -0.5% |
+| 08 Shikoku | 978 | 2024-03-18 → 2026-11-29 | 18.4% | **18.6%** | 20.5% | 19.0% | 35.6% | -0.2% |
+| 09 Kyushu | 978 | 2024-03-18 → 2026-11-29 | 17.8% | **17.9%** | 19.5% | 18.5% | 31.9% | -0.5% |
+| **all nine** | 8,647 | 2024-03-04 → 2026-11-29 | 20.1% | **20.3%** | 21.9% | 20.9% | 35.5% | -0.9% |
 
 ## observed weather (ERA5, not a forecast: what a perfect weather forecast would leave)
 
 | area | days | first → last | hourly | **clear-sky split** | step | centre | label = start | bias (clear-sky) |
 |---|---:|---|---:|---:|---:|---:|---:|---:|
-| 01 Hokkaido | 788 | 2024-09-24 → 2026-11-29 | 21.8% | **22.0%** | 23.2% | 21.9% | 41.8% | -1.4% |
-| 02 Tohoku | 712 | 2024-12-10 → 2026-11-29 | 24.6% | **24.7%** | 26.2% | 25.3% | 39.6% | -3.9% |
-| 03 Tokyo | 764 | 2024-10-18 → 2026-11-29 | 15.7% | **15.9%** | 17.8% | 16.8% | 32.3% | -0.3% |
-| 04 Chubu | 764 | 2024-10-18 → 2026-11-29 | 14.5% | **14.8%** | 16.7% | 15.7% | 32.8% | -0.6% |
-| 05 Hokuriku | 764 | 2024-10-18 → 2026-11-29 | 22.1% | **22.5%** | 24.0% | 22.7% | 36.2% | -0.9% |
-| 06 Kansai | 764 | 2024-10-18 → 2026-11-29 | 16.2% | **16.4%** | 18.1% | 16.9% | 33.4% | -0.2% |
-| 07 Chugoku | 764 | 2024-10-18 → 2026-11-29 | 13.8% | **13.9%** | 16.0% | 14.8% | 31.9% | -0.5% |
-| 08 Shikoku | 764 | 2024-10-18 → 2026-11-29 | 13.9% | **14.1%** | 16.4% | 14.7% | 33.2% | -0.2% |
-| 09 Kyushu | 764 | 2024-10-18 → 2026-11-29 | 13.9% | **14.1%** | 16.1% | 14.8% | 30.6% | -0.2% |
-| **all nine** | 6,848 | 2024-09-24 → 2026-11-29 | 16.4% | **16.5%** | 18.4% | 17.3% | 33.5% | -0.8% |
+| 01 Hokkaido | 941 | 2024-04-24 → 2026-11-29 | 21.4% | **21.6%** | 22.7% | 21.5% | 40.7% | -1.5% |
+| 02 Tohoku | 939 | 2024-04-26 → 2026-11-29 | 23.0% | **23.1%** | 24.6% | 23.6% | 38.4% | -4.2% |
+| 03 Tokyo | 992 | 2024-03-04 → 2026-11-29 | 15.9% | **16.0%** | 17.9% | 16.9% | 32.0% | -0.4% |
+| 04 Chubu | 978 | 2024-03-18 → 2026-11-29 | 14.3% | **14.5%** | 16.4% | 15.4% | 32.6% | -0.6% |
+| 05 Hokuriku | 947 | 2024-04-18 → 2026-11-29 | 21.1% | **21.4%** | 23.0% | 21.6% | 34.9% | -0.7% |
+| 06 Kansai | 947 | 2024-04-18 → 2026-11-29 | 16.0% | **16.1%** | 17.9% | 16.6% | 33.3% | -0.2% |
+| 07 Chugoku | 947 | 2024-04-18 → 2026-11-29 | 13.4% | **13.6%** | 15.6% | 14.3% | 31.3% | -0.6% |
+| 08 Shikoku | 978 | 2024-03-18 → 2026-11-29 | 13.7% | **13.9%** | 16.2% | 14.4% | 32.8% | -0.2% |
+| 09 Kyushu | 978 | 2024-03-18 → 2026-11-29 | 13.6% | **13.8%** | 15.7% | 14.4% | 30.2% | -0.3% |
+| **all nine** | 8,647 | 2024-03-04 → 2026-11-29 | 16.0% | **16.2%** | 18.0% | 16.9% | 33.0% | -0.9% |
 
 ## the sunrise hour
 
@@ -49,16 +49,16 @@ the first hour of each day with any clear-sky sunshine: how much of that hour's 
 
 | | hours | first slot's share |
 |---|---:|---:|
-| actual | 5,266 | 6.3% |
-| clear-sky split | 5,266 | 5.5% |
-| step | 5,266 | 50.0% |
-| centre interpolation | 5,266 | 20.2% |
+| actual | 6,627 | 6.4% |
+| clear-sky split | 6,627 | 5.3% |
+| step | 6,627 | 50.0% |
+| centre interpolation | 6,627 | 20.2% |
 
 ## checks on the real files
 
-- grid slots → hours with `align.slots_to_hours()` against day 20's `grid_hours()`: 220,414 hours on both sides, 0 on one side only, largest difference 0 MW.
-- slots that end at 0:00 (start 23:30): 9,181. 8,970 of them fall inside their area's observed weather, and 8,970 of those found their hour (labelled 00:00 the next day). 286 are on a month's last day, so their hour is in the **next** month's raw file: 286 found it. 211 are newer than the newest weather (label 2026-11-30 23:00:00+09:00: the grid runs ahead of ERA5) and 0 older than their area's first weather month; those have no weather and get no forecast.
-- clear-sky shape computed for 329,568 area-slots (5-minute samples, day 19).
+- grid slots → hours with `align.slots_to_hours()` against day 20's `grid_hours()`: 220,754 hours on both sides, 0 on one side only, largest difference 0 MW.
+- slots that end at 0:00 (start 23:30): 9,195. 8,970 of them fall inside their area's observed weather, and 8,970 of those found their hour (labelled 00:00 the next day). 286 are on a month's last day, so their hour is in the **next** month's raw file: 286 found it. 225 are newer than the newest weather (label 2026-11-30 23:00:00+09:00: the grid runs ahead of ERA5) and 0 older than their area's first weather month; those have no weather and get no forecast.
+- clear-sky shape computed for 415,920 area-slots (5-minute samples, day 19).
 
 ## limits
 

@@ -17,29 +17,29 @@ physics on JMA MSM's archived forecasts as known at 18:00 the day before (day 16
 | area | days | first → last | mean MW | MAE MW | **nMAE** | bias | daily | persistence | 7-day | observed |
 |---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 01 Hokkaido | 943 | 2024-04-23 → 2026-11-29 | 388 | 98 | **25.4%** | -0.6% | 18.4% | 40.8% | 31.0% | 21.4% |
-| 02 Tohoku | 927 | 2024-05-09 → 2026-11-29 | 1,332 | 324 | **24.3%** | -3.6% | 21.4% | 52.0% | 44.2% | 22.9% |
-| 03 Tokyo | 980 | 2024-03-17 → 2026-11-29 | 2,930 | 603 | **20.6%** | -0.5% | 15.5% | 44.3% | 37.3% | 15.9% |
+| 02 Tohoku | 941 | 2024-04-25 → 2026-11-29 | 1,338 | 328 | **24.5%** | -4.2% | 21.6% | 52.0% | 44.4% | 23.0% |
+| 03 Tokyo | 994 | 2024-03-03 → 2026-11-29 | 2,936 | 604 | **20.6%** | -0.6% | 15.5% | 44.4% | 37.4% | 15.9% |
 | 04 Chubu | 980 | 2024-03-17 → 2026-11-29 | 1,833 | 335 | **18.3%** | -0.5% | 13.6% | 42.0% | 34.8% | 14.3% |
 | 05 Hokuriku | 949 | 2024-04-17 → 2026-11-29 | 199 | 48 | **24.2%** | -0.7% | 18.8% | 52.1% | 40.7% | 21.0% |
 | 06 Kansai | 949 | 2024-04-17 → 2026-11-29 | 1,114 | 228 | **20.4%** | -0.2% | 15.7% | 38.9% | 32.5% | 15.9% |
 | 07 Chugoku | 949 | 2024-04-17 → 2026-11-29 | 1,097 | 207 | **18.8%** | -0.5% | 15.0% | 41.0% | 34.9% | 13.4% |
-| 08 Shikoku | 949 | 2024-04-17 → 2026-11-29 | 489 | 90 | **18.5%** | -0.1% | 14.6% | 39.8% | 35.3% | 13.7% |
-| 09 Kyushu | 949 | 2024-04-17 → 2026-11-29 | 1,782 | 315 | **17.7%** | -0.5% | 13.0% | 40.8% | 35.8% | 13.6% |
-| **all nine** | 8,575 | 2024-03-17 → 2026-11-29 | 1,249 | 251 | **20.1%** | -0.8% | 15.6% | 43.2% | 36.5% | 16.0% |
+| 08 Shikoku | 980 | 2024-03-17 → 2026-11-29 | 491 | 90 | **18.4%** | -0.2% | 14.5% | 40.4% | 35.8% | 13.7% |
+| 09 Kyushu | 980 | 2024-03-17 → 2026-11-29 | 1,774 | 315 | **17.8%** | -0.5% | 13.1% | 41.7% | 36.5% | 13.6% |
+| **all nine** | 8,665 | 2024-03-03 → 2026-11-29 | 1,252 | 252 | **20.1%** | -0.9% | 15.6% | 43.4% | 36.7% | 16.0% |
 
 ## by season (day-ahead nMAE)
 
 | area | DJF | MAM | JJA | SON |
 |---|---:|---:|---:|---:|
 | 01 Hokkaido | 32.7% (180) | 23.6% (218) | 25.6% (276) | 23.7% (269) |
-| 02 Tohoku | 34.9% (180) | 24.7% (202) | 21.8% (276) | 22.5% (269) |
-| 03 Tokyo | 14.9% (180) | 21.1% (255) | 21.6% (276) | 22.9% (269) |
+| 02 Tohoku | 34.9% (180) | 25.4% (216) | 21.8% (276) | 22.5% (269) |
+| 03 Tokyo | 14.9% (180) | 21.0% (269) | 21.6% (276) | 22.9% (269) |
 | 04 Chubu | 17.0% (180) | 17.9% (255) | 17.2% (276) | 21.3% (269) |
 | 05 Hokuriku | 40.1% (180) | 20.7% (224) | 21.9% (276) | 26.6% (269) |
 | 06 Kansai | 19.6% (180) | 20.6% (224) | 18.6% (276) | 23.4% (269) |
 | 07 Chugoku | 20.6% (180) | 19.3% (224) | 16.7% (276) | 20.5% (269) |
-| 08 Shikoku | 16.1% (180) | 19.4% (224) | 17.1% (276) | 21.0% (269) |
-| 09 Kyushu | 18.5% (180) | 17.5% (224) | 16.5% (276) | 19.0% (269) |
+| 08 Shikoku | 16.1% (180) | 19.1% (255) | 17.1% (276) | 21.0% (269) |
+| 09 Kyushu | 18.5% (180) | 17.8% (255) | 16.5% (276) | 19.0% (269) |
 
 (days in brackets.)
 
@@ -79,9 +79,9 @@ nMAE of the physics on observed weather, same days as the first table. the defau
 
 | setup | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | all |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| default (observed) | 21.4% | 22.9% | 15.9% | 14.3% | 21.0% | 15.9% | 13.4% | 13.7% | 13.6% | 16.0% |
-| flat panels | 21.6% | 20.9% | 17.2% | 15.4% | 21.7% | 16.2% | 14.2% | 13.7% | 13.8% | 16.5% |
-| inverter limit, DC/AC 1.35 | 21.9% | 23.2% | 16.8% | 14.9% | 21.6% | 16.5% | 14.0% | 14.2% | 14.1% | 16.6% |
+| default (observed) | 21.4% | 23.0% | 15.9% | 14.3% | 21.0% | 15.9% | 13.4% | 13.7% | 13.6% | 16.0% |
+| flat panels | 21.6% | 20.8% | 17.1% | 15.4% | 21.7% | 16.2% | 14.2% | 13.8% | 13.9% | 16.5% |
+| inverter limit, DC/AC 1.35 | 21.9% | 23.3% | 16.8% | 14.9% | 21.6% | 16.5% | 14.0% | 14.3% | 14.1% | 16.7% |
 
 - **default (observed):** tilt_deg = 20.0, azimuth_deg = 180.0, albedo = 0.2, wind_ms = 1.0, gamma_pdc = -0.004, dcac = None
 - **flat panels:** tilt_deg = 0.0, azimuth_deg = 180.0, albedo = 0.2, wind_ms = 1.0, gamma_pdc = -0.004, dcac = None
@@ -94,19 +94,19 @@ by the day's energy error as a share of the area's mean day (so a big area doesn
 | area | day | actual GWh | day-ahead GWh | error, share of a mean day | observed GWh | curtailed GWh |
 |---|---|---:|---:|---:|---:|---:|
 | 05 Hokuriku | 2025-05-30 | 8.8 | 2.5 | -133.0% | 7.7 | 0.0 |
-| 03 Tokyo | 2025-03-15 | 33.5 | 98.8 | +92.9% | 54.4 | 0.0 |
+| 03 Tokyo | 2025-03-15 | 33.5 | 98.8 | +92.7% | 54.4 | 0.0 |
 | 01 Hokkaido | 2025-05-22 | 8.8 | 17.2 | +90.2% | 14.5 | 0.0 |
 | 06 Kansai | 2026-05-20 | 38.9 | 15.1 | -88.9% | 35.4 | 0.0 |
 | 05 Hokuriku | 2024-07-30 | 1.6 | 5.8 | +88.8% | 3.6 | 0.0 |
-| 02 Tohoku | 2026-03-14 | 53.9 | 25.8 | -88.0% | 27.8 | 5.3 |
 | 06 Kansai | 2025-06-13 | 41.1 | 17.7 | -87.7% | 40.5 | 0.0 |
+| 02 Tohoku | 2026-03-14 | 53.9 | 25.8 | -87.6% | 27.8 | 5.3 |
 | 05 Hokuriku | 2024-05-21 | 3.0 | 7.2 | +87.5% | 7.4 | 0.0 |
-| 03 Tokyo | 2026-03-20 | 20.9 | 81.0 | +85.6% | 33.9 | 0.0 |
-| 08 Shikoku | 2026-04-24 | 6.0 | 15.8 | +82.9% | 6.2 | 0.0 |
+| 03 Tokyo | 2026-03-20 | 20.9 | 81.0 | +85.4% | 33.9 | 0.0 |
+| 08 Shikoku | 2026-04-24 | 6.0 | 15.8 | +82.6% | 6.2 | 0.0 |
 
 ## limits
 
-- hours, not slots: an hour here is the mean of its two 30-minute slots. forecasting the slots themselves needs day 21's alignment.
+- hours, not slots: an hour here is the mean of its two 30-minute slots. the same forecast on the slots themselves is in `data/baselines/SLOTS.md` (day 21).
 - one scale per area and day: the model has no idea of growth inside the window, of panels that face east or west, or of snow on panels (the scale only catches up after a few weeks).
 - the observed column uses ERA5 reanalysis, itself a model; its sunshine isn't a measurement.
 - before 2026-12 only the newest version of each grid file exists, so the actuals the scale learns from are revised values (rule 3 in `data/grid/REVISIONS.md`); that can flatter the scores a little.
