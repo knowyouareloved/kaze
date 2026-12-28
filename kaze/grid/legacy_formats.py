@@ -18,6 +18,9 @@ on the operators' sites on 2026-12-23 and written down here from their real firs
   fills `supply_total_mw` with generation − exports. It's the only value in the
   tidy table that isn't in the file.
 - Kyushu's newer files call the pumping column 揚水等 ("pumping etc."). It's read as pumping.
+- three of Kyushu's files (2018-10 to 2019-06) write 火力等 ("thermal etc.") for 火力, and two of
+  them 連系線潮流 ("interconnector flow") for 連系線. Only the names differ: with them read as thermal
+  and interconnector, generation + 連系線 = エリア需要 holds exactly on all 6,552 rows.
 
 **`date_once`** (Hokkaido, one file per quarter)
 
@@ -47,10 +50,12 @@ import pandas as pd
 from kaze.grid import legacy
 from kaze.grid import parse as gp
 
-NAMES = {"エリア需要": "demand_mw", "原子力": "nuclear_mw", "火力": "thermal_mw", "水力": "hydro_mw",
+NAMES = {"エリア需要": "demand_mw", "原子力": "nuclear_mw", "火力": "thermal_mw",
+         "火力等": "thermal_mw", "水力": "hydro_mw",
          "地熱": "geothermal_mw", "バイオマス": "biomass_mw", "太陽光実績": "solar_mw",
          "太陽光抑制量": "solar_curtailed_mw", "風力実績": "wind_mw", "風力抑制量": "wind_curtailed_mw",
          "揚水": "pumped_hydro_mw", "揚水等": "pumped_hydro_mw", "連系線": "interconnector_mw",
+         "連系線潮流": "interconnector_mw",
          "供給力合計": "supply_total_mw"}
 _COLUMN_UNIT = re.compile(r"〔([^〕]+)〕$")
 _WHEN = re.compile(r"^(\d{4}/\d{1,2}/\d{1,2}) (\d{1,2}):00$")

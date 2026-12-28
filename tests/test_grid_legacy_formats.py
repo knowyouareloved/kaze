@@ -30,6 +30,9 @@ REAL_KYUSHU_2016 = HEAD + ("2016/4/1 0:00,7449,1782,6381,374,145,23,0,0,44,0,0,-
                            "2016/4/1 2:00,8180,1781,7249,363,145,23,0,0,43,0,0,-1424\n")
 REAL_KYUSHU_2023 = HEAD.replace("揚水", "揚水等") + ("2024/1/1 0:00,7918,2994,4498,159,158,593,0,0,158,0,152,-794\n"
                                                 "2024/1/1 1:00,7796,2994,4450,156,158,592,0,0,149,0,137,-840\n")
+HEAD_KYUSHU_2018 = HEAD.replace("火力", "火力等").replace("揚水", "揚水等").replace("連系線", "連系線潮流")
+REAL_KYUSHU_2018 = HEAD_KYUSHU_2018 + ("2018/10/1 0:00,6665,4072,3184,931,117,287,0,0,150,0,-390,-1686\n"
+                                       "2018/10/1 1:00,6533,4076,3074,919,117,287,0,0,148,0,-588,-1500\n")
 HEAD_01 = ("単位[MWh],,,,,,,,,,,,,,\n,,,供給力,,,,,,,,,,,\n"
            "月日,時刻,エリア需要,原子力,火力,水力,地熱,バイオマス,太陽光実績,太陽光抑制量,風力実績,風力抑制量,揚水,連系線,供給力合計\n"
            ",,,,,,,,,,,,,,\n")
@@ -71,7 +74,8 @@ def date_once_csv(year: int, month: int, days: int) -> str:
 
 @pytest.mark.parametrize("text,area,first,demand,exports", [
     (REAL_KANSAI_2016, "06", "2016-04-01 00:00", 12918, -1625), (REAL_KANSAI_2023, "06", "2024-02-29 21:00", 18116, 178),
-    (REAL_KYUSHU_2016, "09", "2016-04-01 00:00", 7449, 1300), (REAL_KYUSHU_2023, "09", "2024-01-01 00:00", 7918, 794),
+    (REAL_KYUSHU_2016, "09", "2016-04-01 00:00", 7449, 1300),
+    (REAL_KYUSHU_2018, "09", "2018-10-01 00:00", 6665, 1686), (REAL_KYUSHU_2023, "09", "2024-01-01 00:00", 7918, 794),
     (REAL_HOKKAIDO_2023, "01", "2024-01-01 00:00", 3811, -154)])
 def test_real_rows_read_and_balance(text, area, first, demand, exports):
     df = parse(text, area)
@@ -88,6 +92,46 @@ def test_real_curtailment_and_output_columns_are_not_swapped():
     df = parse(REAL_KYUSHU_2023, "09")
     assert df["wind_mw"].tolist() == [158, 149] and df["wind_curtailed_mw"].tolist() == [0, 0]
     assert df["pumped_hydro_mw"].tolist() == [152, 137]  # 揚水等
+
+
+def test_kyushus_other_names_land_in_the_same_columns():
+    df = parse(REAL_KYUSHU_2018, "09")
+    assert df["thermal_mw"].tolist() == [3184, 3074]  # 火力等
+    assert df["pumped_hydro_mw"].tolist() == [-390, -588]  # 揚水等
+    assert df["interconnector_mw"].tolist() == [1686, 1500]  # 連系線潮流, tidy: positive = export
+
+
+# ------------------------------------------ known hours that don't add up (real files)
+
+OFF = "sup_dem_results_2021_4q.csv"
+
+
+def hokkaido_2021_4q() -> pd.DataFrame:
+    return legacy.parse_file(ds.RAW / "01" / OFF, "01")
+
+
+def test_the_known_hokkaido_hours_are_kept_as_published_with_a_warning():
+    df = hokkaido_2021_4q()
+    rep = legacy.validate(df)
+    assert rep.ok, rep.text()
+    assert any("9 known rows" in w and "max off 12 MW" in w for w in rep.warnings)
+    off = df[legacy.balance_residual(df).abs() > legacy.BALANCE_MW]
+    hours, _ = legacy.KNOWN_OFF_BALANCE[OFF]
+    assert set(off["start"].dt.strftime("%Y-%m-%d %H:%M")) == hours  # the list is exactly what the file has
+    assert (off["supply_total_mw"] == off["demand_mw"]).all()
+
+
+@pytest.mark.parametrize("change", ["another hour", "a bigger gap", "another file"])
+def test_any_other_mismatch_still_stops_the_file(change):
+    df = hokkaido_2021_4q()
+    if change == "another hour":  # 11:00 that day adds up as published, so it isn't on the list
+        df.loc[df["start"] == pd.Timestamp("2022-03-31 11:00", tz="Asia/Tokyo"), "hydro_mw"] += 10
+    elif change == "a bigger gap":  # 13:00 is the 12 MW one
+        df.loc[df["start"] == pd.Timestamp("2022-03-31 13:00", tz="Asia/Tokyo"), "hydro_mw"] += 1
+    else:
+        df["source_file"] = "sup_dem_results_2020_4q.csv"
+    rep = legacy.validate(df)
+    assert not rep.ok and any("generation − interconnector != 合計" in e for e in rep.errors)
 
 
 # ---------------------------------------------------------------- synthetic files

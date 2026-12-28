@@ -153,6 +153,18 @@ HOURLY_COLUMNS = ["start", "date", "hour", "area", "resolution_min", "source_fil
 UNITS: dict[str, float] = {"MWh": 1.0, "MW": 1.0, "万kWh": 10.0, "万kW": 10.0, "kWh": 0.001, "kW": 0.001}
 _UNIT = re.compile(r"単位\s*[\[(]\s*([^\])]+?)\s*[\])]")
 BALANCE_MW = 3.0   # whole-unit rounding, scaled by the unit factor
+
+# Hours an operator published with parts that don't add up to its own 合計, each one looked at by
+# hand: file -> (hours by their start in JST, the largest gap seen in MW). They're kept as published
+# and reported as a warning. BALANCE_MW stays the rule for every other hour and file, so a new
+# mismatch, or a bigger one here, still stops the file.
+#
+# Hokkaido, 2022-03-31: nine daytime hours are off by 4 to 12 MW. 合計 equals エリア需要 in all nine,
+# so one of the parts must be off; the file doesn't say which.
+KNOWN_OFF_BALANCE: dict[str, tuple[frozenset[str], float]] = {
+    "sup_dem_results_2021_4q.csv": (
+        frozenset(f"2022-03-31 {h:02d}:00" for h in (6, 7, 8, 9, 10, 12, 13, 14, 15)), 12.0),
+}
 SIGN_SHARE = 0.99  # share of flowing rows that must balance with the chosen 連系線 sign
 
 
@@ -362,11 +374,22 @@ def balance_residual(df: pd.DataFrame) -> pd.Series:
     return df[SUPPLY_PARTS].fillna(0).sum(axis=1) - df["interconnector_mw"] - df["supply_total_mw"]
 
 
+def known_off_balance(df: pd.DataFrame) -> pd.Series:
+    """True for the hours listed in KNOWN_OFF_BALANCE whose gap is no bigger than the one recorded."""
+    known = pd.Series(False, index=df.index)
+    for name, (hours, max_mw) in KNOWN_OFF_BALANCE.items():
+        at = df.index[df["source_file"] == name]
+        if len(at):
+            listed = df.loc[at, "start"].dt.strftime("%Y-%m-%d %H:%M").isin(hours)
+            known.loc[at] = listed & (balance_residual(df.loc[at]).abs() <= max_mw)
+    return known
+
+
 def validate(df: pd.DataFrame, tol_mw: float | None = None) -> gp.Report:
     """The hourly version of the day 04 / day 09 checks: one row per hour, 24
     hours a day, no missing days, required values present, curtailment never
-    negative, demand > 0, the balance within `tol_mw`, solar highest around
-    noon. Errors mean the table isn't served."""
+    negative, demand > 0, the balance within `tol_mw` (except the hours in
+    KNOWN_OFF_BALANCE, a warning), solar highest around noon. Errors mean the table isn't served."""
     if tol_mw is None:  # the tolerance of the unit the file was published in
         tol_mw = balance_tolerance(df.attrs.get("unit", "MW"))
     rep = gp.Report(rows=len(df))
@@ -399,9 +422,15 @@ def validate(df: pd.DataFrame, tol_mw: float | None = None) -> gp.Report:
     if (df["demand_mw"] <= 0).any():
         rep.errors.append(f"{int((df['demand_mw'] <= 0).sum())} rows with demand <= 0")
     res = balance_residual(df).abs()
-    if (res > tol_mw).any():
-        rep.errors.append(f"{int((res > tol_mw).sum())} rows where generation − interconnector != 合計 "
-                          f"(max off {res.max():.0f} MW)")
+    off = res > tol_mw
+    known = off & known_off_balance(df)
+    if known.any():
+        rep.warnings.append(f"{int(known.sum())} known rows where generation − interconnector != 合計 "
+                            f"(max off {res[known].max():.0f} MW), kept as published")
+    off &= ~known
+    if off.any():
+        rep.errors.append(f"{int(off.sum())} rows where generation − interconnector != 合計 "
+                          f"(max off {res[off].max():.0f} MW)")
     for area, d in df.groupby("area"):
         if d["solar_mw"].fillna(0).max() > 0 and len(d) >= HOURS_PER_DAY:
             peak = int(d.groupby(d["start"].dt.hour)["solar_mw"].mean().idxmax())
