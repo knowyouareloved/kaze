@@ -164,8 +164,8 @@
     },
     "eria_jukyu_202612_01.csv": {
       "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/eria_jukyu_202612_01.csv",
-      "bytes": 101149,
-      "sha256": "9a16dbd0fe392fb2959f39b17ae12983f17f986bd09e99a967122beaa32bc580"
+      "bytes": 116639,
+      "sha256": "8f85c0b30fe98f4ed8c23f7397bad38abd911ac9b3000597f660eb9126cb1cbc"
     },
     "sup_dem_results_2016_1q.csv": {
       "url": "https://www.hepco.co.jp/network/con_service/public_document/supply_demand_results/csv/sup_dem_results_2016_1q.csv",
