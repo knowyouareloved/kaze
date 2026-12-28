@@ -27,7 +27,7 @@ The full source table with terms and credits is in [`ROADMAP.md`](ROADMAP.md#sou
 ## layout
 
 ```
-kaze/            python package (grid, data = the Parquet store and its checks, weather, physics, align = hours vs slots, capacity, analysis, the page's data; plus the edinet reader)
+kaze/            python package (grid, data = the Parquet store and its checks, weather, physics, align = hours vs slots, features = the feature table in SQL, capacity, analysis, the page's data; plus the edinet reader)
 data/            committed data: universe.json, then raw + tidy data per source
 notes/           week notes and research notes, each with a script that recomputes its numbers
 site/            the web page (GitHub Pages), static files, no build step
@@ -175,6 +175,20 @@ align.hour_label(grid["start"])                                     # the weathe
 align.weather_to_slots(obs, shape=clear_sky_per_point_slot)         # radiation split, temperature interpolated
 ps.to_slots(f, "clearsky", ps.area_shape(days, w))                  # the hourly forecast on slots
 ```
+
+### the feature table: one DuckDB query
+
+Day 22. [`kaze/features/`](kaze/features/) builds the table the models will learn from: one row per area × day × half hour, with what a forecast issued at 18:00 JST the evening before could know, and what then happened (`target_*`, labels only). It is **one DuckDB query** ([`kaze/features/sql.py`](kaze/features/sql.py)) over the grid store's Parquet partitions and the archived weather forecasts as Parquet: windows by date for the same slot over the last 7 known days, per-day curtailment counts over 7 and 28 days, the freshest forecast lead known at the issue time (`QUALIFY`), the capacity weighting in one GROUP BY. Grid history stops at `known_through`, the newest day that is settled and published by the issue time (3 days back for most areas, 9 for Hokkaido, 56 for Tohoku); nothing missing is filled in.
+
+The result is cached by the sha256 of every input (store partitions, weather file, weights, calendar, query text, code, library versions, range): same inputs → the same file, byte for byte. That needs DuckDB on one thread, because with more the float sums come out a last bit apart (three runs on 2 threads give different files, see the report). [`data/features/FEATURES.md`](data/features/FEATURES.md) has the size, the build times (all 9 areas × every day: about 2 s, a cache hit about 0.2 s) and two checks of the SQL against the pandas code it replaces (weather within 5e-13, grid lags exactly).
+
+```python
+from kaze.features import features, FEATURES
+f = features("09", "2026-05-01", "2026-06-01")    # Kyushu, May 2026, 1,488 rows
+X, y = f[FEATURES], f["target_potential_mw"]
+```
+
+`python -m kaze.features` builds everything; `--report data/features/FEATURES.md` rewrites the report.
 
 ## kaze.calendar
 
