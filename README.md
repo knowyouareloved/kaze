@@ -27,7 +27,7 @@ The full source table with terms and credits is in [`ROADMAP.md`](ROADMAP.md#sou
 ## layout
 
 ```
-kaze/            python package (grid, data = the Parquet store and its checks, weather, physics, capacity, analysis, the page's data; plus the edinet reader)
+kaze/            python package (grid, data = the Parquet store and its checks, weather, physics, align = hours vs slots, capacity, analysis, the page's data; plus the edinet reader)
 data/            committed data: universe.json, then raw + tidy data per source
 notes/           week notes and research notes, each with a script that recomputes its numbers
 site/            the web page (GitHub Pages), static files, no build step
@@ -161,6 +161,19 @@ from kaze.physics import baseline as bl, pv
 pts = pv.point_output(bl.day_ahead(kw.load_forecast(area="09")))    # pv_pu per point, as known at 18:00 the day before
 f = bl.forecast(pv.area_output(pts, w), bl.grid_hours(load("09")), delay=bl.delays())   # k × pv_pu per hour
 bl.score(f, "physics")                                              # MAE, nMAE, bias, daily nMAE
+```
+
+### time alignment: hours and slots
+
+Day 21. The weather is hourly and labelled by the hour's **end** (radiation is the mean over the hour before the label, temperature the value at it); the grid is per 30-minute slot, labelled by the slot's **start**. [`kaze/align.py`](kaze/align.py) holds the rules in one place: the slot 12:00 sits in the hour labelled 13:00, the slot that ends at 0:00 sits in the hour labelled 00:00 the next day (in the next month's raw file on a month's last day) and still belongs to its own day. Hour means go onto slots by a **clear-sky split** (the hour shared between its two slots in proportion to the clear sky in each, so they average back to the hour and the dark half of the sunrise hour gets nothing), instants by a straight line between labels; nothing missing is filled in, and times without a time zone are refused. [`data/baselines/SLOTS.md`](data/baselines/SLOTS.md), rebuilt by the weather workflow, scores the physics forecast per slot that way, against a plain step, an interpolation and, on purpose, the label read as the hour's start.
+
+```python
+from kaze import align
+from kaze.physics import slots as ps
+
+align.hour_label(grid["start"])                                     # the weather hour each slot sits in
+align.weather_to_slots(obs, shape=clear_sky_per_point_slot)         # radiation split, temperature interpolated
+ps.to_slots(f, "clearsky", ps.area_shape(days, w))                  # the hourly forecast on slots
 ```
 
 ## kaze.calendar

@@ -33,8 +33,8 @@ What is used, and why:
   `MIN_CLEARSKY_WM2` (20 W/m²): around sunrise and sunset a ratio of two tiny
   numbers says nothing.
 
-Matching the hourly weather to the 30-minute slots is day 21; this module only
-computes each on its own convention.
+Matching the hourly weather to the 30-minute slots is `kaze.align` (day 21); this
+module only computes each on its own convention.
 
     from kaze.physics import clearsky as cs
     cs.slots(starts, lat=33.5, lon=130.5, altitude=8)       # grid slots, by slot start
