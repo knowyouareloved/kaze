@@ -17,29 +17,29 @@ a forecast for day D is issued at 18:00 JST on D-1 (default; the real issue time
 
 ## coverage
 
-as of 2026-12-28 (JST): 46 points, months 2018-01 → 2026-11 (107 months).
+as of 2026-12-29 (JST): 46 points, months 2018-01 → 2026-11 (107 months).
 
-- point-months on disk: **1,800 of 4,922** (36.6%), 1,800 passing the checks
-- still to fetch: 3,122 point-months (about 11 more runs at 300 a run)
+- point-months on disk: **2,099 of 4,922** (42.6%), 2,099 passing the checks
+- still to fetch: 2,823 point-months (about 10 more runs at 300 a run)
 - newest months first; a month is asked for once (a forecast doesn't change after it was issued).
 
 | area | points | point-months | of | passing | first | last | raw |
 |---|---:|---:|---:|---:|---|---|---:|
-| 01 Hokkaido | 1 | 40 | 107 | 40 | 2023-08 | 2026-11 | 1.9 MB |
-| 02 Tohoku | 7 | 278 | 749 | 278 | 2023-08 | 2026-11 | 13.1 MB |
-| 03 Tokyo | 8 | 312 | 856 | 312 | 2023-09 | 2026-11 | 14.6 MB |
-| 04 Chubu | 5 | 195 | 535 | 195 | 2023-09 | 2026-11 | 9.2 MB |
-| 05 Hokuriku | 3 | 117 | 321 | 117 | 2023-09 | 2026-11 | 5.5 MB |
-| 06 Kansai | 6 | 234 | 642 | 234 | 2023-09 | 2026-11 | 11.0 MB |
-| 07 Chugoku | 5 | 195 | 535 | 195 | 2023-09 | 2026-11 | 9.2 MB |
-| 08 Shikoku | 4 | 156 | 428 | 156 | 2023-09 | 2026-11 | 7.3 MB |
-| 09 Kyushu | 7 | 273 | 749 | 273 | 2023-09 | 2026-11 | 12.9 MB |
+| 01 Hokkaido | 1 | 45 | 107 | 45 | 2023-03 | 2026-11 | 2.1 MB |
+| 02 Tohoku | 7 | 322 | 749 | 322 | 2023-02 | 2026-11 | 15.1 MB |
+| 03 Tokyo | 8 | 368 | 856 | 368 | 2023-02 | 2026-11 | 17.3 MB |
+| 04 Chubu | 5 | 230 | 535 | 230 | 2023-02 | 2026-11 | 10.8 MB |
+| 05 Hokuriku | 3 | 138 | 321 | 138 | 2023-02 | 2026-11 | 6.5 MB |
+| 06 Kansai | 6 | 276 | 642 | 276 | 2023-02 | 2026-11 | 13.0 MB |
+| 07 Chugoku | 5 | 225 | 535 | 225 | 2023-03 | 2026-11 | 10.6 MB |
+| 08 Shikoku | 4 | 180 | 428 | 180 | 2023-03 | 2026-11 | 8.5 MB |
+| 09 Kyushu | 7 | 315 | 749 | 315 | 2023-03 | 2026-11 | 14.9 MB |
 
 ## checks
 
 every file is checked by `kaze.weather.forecast.check_month`: units as asked, JST offset, every hour of the month once per lead, values possible; a lead that is null all month is an error, some nulls are a warning (a regional model's runs don't all reach 2 days ahead). a missing value stays missing.
 
-all 1,800 files pass.
+all 2,099 files pass.
 
 276 file(s) with warnings:
 - `01/hokkaido/2024-01.json`: lead 1: 189 null ghi_wm2 value(s), first at 2024-01-24 03:00:00+09:00; lead 1: 189 null dni_wm2 value(s), first at 2024-01-24 03:00:00+09:00; lead 1: 189 null dhi_wm2 value(s), first at 2024-01-24 03:00:00+09:00; lead 2: 189 null ghi_wm2 value(s), first at 2024-01-24 03:00:00+09:00; lead 2: 189 null dni_wm2 value(s), first at 2024-01-24 03:00:00+09:00; lead 2: 189 null dhi_wm2 value(s), first at 2024-01-24 03:00:00+09:00
