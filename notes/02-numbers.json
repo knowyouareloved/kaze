@@ -1,0 +1,202 @@
+{
+ "note": "notes/02-weather-physics-and-the-panels.md",
+ "cutoff": "2026-12-01",
+ "numbers": {
+  "weather_points": {
+   "shown": "46",
+   "what": "weather points (one per prefectural office, areas 01-09)",
+   "source": "data/weather/sources.json (points)"
+  },
+  "capacity_files": {
+   "shown": "47",
+   "what": "prefecture files in the capacity release",
+   "source": "data/capacity/manifest.json (files)"
+  },
+  "capacity_facilities": {
+   "shown": "389,546",
+   "what": "facilities of every kind in those files",
+   "source": "data/capacity/area.csv (sum of facilities)"
+  },
+  "capacity_unmatched": {
+   "shown": "2",
+   "what": "addresses not matched to a municipality",
+   "source": "data/capacity/manifest.json (unmatched)"
+  },
+  "solar_output_gw": {
+   "shown": "56.0",
+   "what": "operating certified solar output, areas 01-09, GW (facilities >= 20 kW)",
+   "source": "data/capacity/area.csv"
+  },
+  "window_days": {
+   "shown": "28",
+   "what": "days in the window the scale k is fitted on",
+   "source": "kaze/physics/baseline.py"
+  },
+  "min_days": {
+   "shown": "14",
+   "what": "fewest complete days the scale may be fitted on",
+   "source": "kaze/physics/baseline.py"
+  },
+  "days_scored": {
+   "shown": "8,665",
+   "what": "area-days in the day-ahead table, all nine areas",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "nmae_all": {
+   "shown": "20.1%",
+   "what": "day-ahead physics nMAE, all nine areas pooled",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "nmae_persistence": {
+   "shown": "43.4%",
+   "what": "persistence nMAE, same hours",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "nmae_mean7": {
+   "shown": "36.7%",
+   "what": "7-day slot mean nMAE, same hours",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "bias_all": {
+   "shown": "0.9%",
+   "what": "day-ahead bias, all nine (minus sign dropped: the note says 'low by')",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "daily_all": {
+   "shown": "15.6%",
+   "what": "nMAE of each day's energy, all nine",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "nmae_kyushu": {
+   "shown": "17.8%",
+   "what": "day-ahead nMAE, Kyushu",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "nmae_hokkaido": {
+   "shown": "25.4%",
+   "what": "day-ahead nMAE, Hokkaido",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "k_ratio_min": {
+   "shown": "0.97",
+   "what": "smallest k / certified output on the last scored day",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "k_ratio_max": {
+   "shown": "1.26",
+   "what": "largest k / certified output on the last scored day",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "nmae_observed": {
+   "shown": "16.0%",
+   "what": "the physics on observed weather (ERA5), same hours, all nine",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "share_removed_by_perfect_weather": {
+   "shown": "20%",
+   "what": "1 - observed nMAE / day-ahead nMAE: the part of the error a perfect weather forecast would remove",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "worst_days": {
+   "shown": "10",
+   "what": "worst day-ahead days listed",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "worst_days_weather_missed": {
+   "shown": "9",
+   "what": "of those, days where the physics on observed weather was closer to the actual than the day-ahead",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "hokuriku_0530_forecast_gwh": {
+   "shown": "2.5",
+   "what": "Hokuriku 2025-05-30, day-ahead forecast, GWh",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "hokuriku_0530_actual_gwh": {
+   "shown": "8.8",
+   "what": "Hokuriku 2025-05-30, actual (generated + curtailed), GWh",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "hokuriku_0530_observed_gwh": {
+   "shown": "7.7",
+   "what": "Hokuriku 2025-05-30, physics on observed weather, GWh",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "tohoku_0314_forecast_gwh": {
+   "shown": "25.8",
+   "what": "Tohoku 2026-03-14, day-ahead forecast, GWh",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "tohoku_0314_actual_gwh": {
+   "shown": "53.9",
+   "what": "Tohoku 2026-03-14, actual, GWh",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "tohoku_0314_observed_gwh": {
+   "shown": "27.8",
+   "what": "Tohoku 2026-03-14, physics on observed weather, GWh",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "djf_hokkaido": {
+   "shown": "32.7%",
+   "what": "day-ahead nMAE in winter (DJF), area 01",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "djf_tohoku": {
+   "shown": "34.9%",
+   "what": "day-ahead nMAE in winter (DJF), area 02",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "djf_hokuriku": {
+   "shown": "40.1%",
+   "what": "day-ahead nMAE in winter (DJF), area 05",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "djf_tokyo": {
+   "shown": "14.9%",
+   "what": "day-ahead nMAE in winter (DJF), area 03",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "tohoku_delay_days": {
+   "shown": "54",
+   "what": "Tohoku's longest publishing delay, whole days (revisions.json hours / 24)",
+   "source": "data/grid/revisions.json via kaze.physics.baseline.delays()"
+  },
+  "tohoku_bias": {
+   "shown": "4.2%",
+   "what": "Tohoku day-ahead bias (minus sign dropped: 'low by')",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "tohoku_bias_observed": {
+   "shown": "4.2%",
+   "what": "Tohoku bias on observed weather ('low by')",
+   "source": "kaze.physics.baseline_report.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "slots_default_nmae": {
+   "shown": "20.3%",
+   "what": "day-ahead on 30-minute slots, clear-sky split, all nine",
+   "source": "kaze.physics.slots.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  },
+  "slots_label_start_nmae": {
+   "shown": "35.5%",
+   "what": "the same with the weather's hour label read as the start (wrong on purpose)",
+   "source": "kaze.physics.slots.build_tables on data/grid/raw/ (slots before 2026-12-01), data/weather/raw/ (to 2026-12-01 01:00), data/capacity/prefecture.csv"
+  }
+ },
+ "claims": {
+  "physics_less_than_half_of_persistence": true,
+  "physics_beats_both_naive_in_every_area": true,
+  "best_area_is_kyushu": true,
+  "worst_area_is_hokkaido": true,
+  "k_ratio_max_is_hokkaido": true,
+  "hokuriku_0530_is_the_worst_day": true,
+  "tohoku_0314_observed_is_also_low": true,
+  "winter_is_the_worst_season_in_each_snowy_area": true,
+  "winter_is_tokyos_best_season": true,
+  "hokuriku_winter_is_the_worst_area_season": true,
+  "tohoku_has_the_most_negative_bias": true,
+  "tohoku_bias_is_negative_both_ways": true,
+  "every_other_area_within_1pct": true,
+  "a_one_hour_slip_costs_more_than_the_weather_forecast": true
+ }
+}
