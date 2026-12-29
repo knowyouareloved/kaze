@@ -223,11 +223,13 @@ The font is [Space Grotesk](https://github.com/floriankarsten/space-grotesk) (SI
 
 ## notes
 
-Week notes in plain words, starting with [`notes/01-when-japan-throws-away-sunshine.md`](notes/01-when-japan-throws-away-sunshine.md) (day 13): how much solar each area switched off, where and when, and how far the numbers can be trusted. Each note comes with a script that recomputes every number in it from the committed data and checks the claims it makes in words, and [`kaze/notes.py`](kaze/notes.py) fails if the note has a number the script didn't produce:
+Week notes in plain words, starting with [`notes/01-when-japan-throws-away-sunshine.md`](notes/01-when-japan-throws-away-sunshine.md) (day 13): how much solar each area switched off, where and when, and how far the numbers can be trusted. [`notes/02-weather-physics-and-the-panels.md`](notes/02-weather-physics-and-the-panels.md) (day 23): what the physics baseline gets right and where it misses, the number the models have to beat. Each note comes with a script that recomputes every number in it from the committed data and checks the claims it makes in words, and [`kaze/notes.py`](kaze/notes.py) fails if the note has a number the script didn't produce:
 
 ```bash
 python notes/01-numbers.py --check                                  # has the data moved since the note was written?
 python -m kaze.notes notes/01-when-japan-throws-away-sunshine.md     # is every number in the note traced?
+python notes/02-numbers.py --check                                  # note 02 reruns the physics baseline: about three minutes
+python -m kaze.notes notes/02-weather-physics-and-the-panels.md
 ```
 
 Research notes go deeper into one question. [`notes/r1-anatomy-of-curtailment.md`](notes/r1-anatomy-of-curtailment.md) (v2) asks when an area curtails, whether it's really rising, how few days hold most of the energy, and what's behind two numbers the ledger couldn't explain. The code is in [`kaze/analysis/`](kaze/analysis/), and the note is checked the same way:

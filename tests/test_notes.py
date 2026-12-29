@@ -1,11 +1,12 @@
-"""Tests for kaze.notes (day 13) and the first week note.
+"""Tests for kaze.notes (day 13) and the week notes (days 13 and 23).
 
 The short texts here are SYNTHETIC, written to hit one rule each. The last
-tests check the real note against its committed numbers file; they don't read
-the grid data (that's `python notes/01-numbers.py --check`)."""
+tests check the real notes against their committed numbers files; they don't
+read the grid or weather data (that's `python notes/NN-numbers.py --check`)."""
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -87,22 +88,58 @@ def test_main_exit_code(tmp_path, capsys):
     assert "13" in capsys.readouterr().out
 
 
-# --- the real note ---
+# --- the real notes ---
 
-def test_week_note_01_length_is_within_the_roadmap():
-    assert 500 <= kn.words(NOTE.read_text(encoding="utf-8")) <= 800
+NOTES = sorted((ROOT / "notes").glob("[0-9][0-9]-*.md"))
+# reports rebuilt by a workflow after every fetch: a note must not quote them,
+# or the next nightly commit would turn these tests red (note 02 recomputes instead)
+REBUILT_NIGHTLY = ("data/baselines/PHYSICS.md", "data/baselines/SLOTS.md", "data/weather/CLEARSKY.md",
+                   "data/weather/INDEX.md", "data/weather/WEATHER.md", "data/weather/FORECASTS.md")
 
 
-def test_week_note_01_every_number_is_traced():
-    assert kn.check(NOTE, kn.numbers_file(NOTE)) == []
+def test_the_week_notes_are_found():
+    assert [n.name for n in NOTES][:2] == ["01-when-japan-throws-away-sunshine.md",
+                                         "02-weather-physics-and-the-panels.md"]
 
 
-def test_week_note_01_numbers_file_is_consistent():
-    d = json.loads(kn.numbers_file(NOTE).read_text(encoding="utf-8"))
-    assert d["note"] == "notes/" + NOTE.name
+@pytest.mark.parametrize("note", NOTES, ids=lambda p: p.name[:2])
+def test_week_note_length_is_within_the_roadmap(note):
+    assert 500 <= kn.words(note.read_text(encoding="utf-8")) <= 800
+
+
+@pytest.mark.parametrize("note", NOTES, ids=lambda p: p.name[:2])
+def test_week_note_every_number_is_traced(note):
+    assert kn.check(note, kn.numbers_file(note)) == []
+
+
+@pytest.mark.parametrize("note", NOTES, ids=lambda p: p.name[:2])
+def test_week_note_numbers_file_is_consistent(note):
+    d = json.loads(kn.numbers_file(note).read_text(encoding="utf-8"))
+    assert d["note"] == "notes/" + note.name
     assert d["claims"] and all(d["claims"].values())
     for key, e in d["numbers"].items():
         assert e["shown"] and e["what"] and e["source"], key
         if e["source"].endswith("(quoted)"):
-            path = ROOT / e["source"].removesuffix(" (quoted)")
-            assert e["shown"] in path.read_text(encoding="utf-8"), key
+            path = e["source"].removesuffix(" (quoted)")
+            assert path not in REBUILT_NIGHTLY, key
+            assert e["shown"] in (ROOT / path).read_text(encoding="utf-8"), key
+
+
+@pytest.mark.parametrize("note", NOTES, ids=lambda p: p.name[:2])
+def test_week_note_has_its_script(note):
+    num = note.name.split("-", 1)[0]
+    script = ROOT / "notes" / f"{num}-numbers.py"
+    assert script.exists()
+    text = script.read_text(encoding="utf-8")
+    assert f'NOTE = "notes/{note.name}"' in text
+    cutoff = json.loads(kn.numbers_file(note).read_text(encoding="utf-8"))["cutoff"]
+    assert f'CUTOFF = "{cutoff}"' in text
+
+
+def test_week_note_02_scores_only_days_before_its_cutoff():
+    """Every day the note names lies before the cut-off its numbers were computed at."""
+    text = kn.body((ROOT / "notes" / "02-weather-physics-and-the-panels.md").read_text(encoding="utf-8"))
+    cutoff = json.loads((ROOT / "notes" / "02-numbers.json").read_text(encoding="utf-8"))["cutoff"]
+    months = {m: i for i, m in enumerate(kn.MONTHS.split("|"), 1)}
+    days = [f"{y}-{months[m]:02d}-{int(d):02d}" for d, m, y in re.findall(rf"\b(\d{{1,2}}) ({kn.MONTHS}) (\d{{4}})\b", text)]
+    assert days and all(d < cutoff for d in days)
