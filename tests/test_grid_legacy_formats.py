@@ -231,3 +231,27 @@ def test_quarterly_files_fill_the_store_and_gaps_are_named(tmp_path):
 
 def test_layouts_named_in_sources_exist():
     assert {s.layout for s in legacy.SOURCES.values()} <= {"date_and_time", *lf.LAYOUTS}
+
+
+# ------------------------------------- docs/INCIDENTS.md 2026-12-25 (HQ motion 67)
+
+def test_a_renamed_column_in_one_quarter_turns_the_run_red_and_says_which(tmp_path, capsys):
+    """The 25-28 Dec incident, end to end on SYNTHETIC files: a quarterly Kyushu file
+    whose header uses a name the reader has never seen (here 火力計, made up; on
+    25 Dec it was 火力等) must fail the store refresh with exit code 1, naming the
+    file and the column, while the other quarter still loads. The unit tests above
+    check the reader; this checks that the nightly job can't go green around it
+    and that load_hourly refuses the area unless asked not to be strict."""
+    raw = tmp_path / "raw"
+    (raw / "09").mkdir(parents=True)
+    good, bad = "area_jyukyu_jisseki_2019_2Q.csv", "area_jyukyu_jisseki_2019_3Q.csv"
+    (raw / "09" / good).write_bytes(date_time_csv(2019, 7, 3).encode("cp932"))
+    (raw / "09" / bad).write_bytes(date_time_csv(2019, 10, 3).replace("火力〔MWh〕", "火力計〔MWh〕").encode("cp932"))
+    store = tmp_path / "store"
+    assert ds.main(["--raw", str(raw), "--store", str(store)]) == 1
+    out = capsys.readouterr().out
+    assert "1 errors" in out and bad in out and "火力計" in out
+    with pytest.raises(ds.StoreError, match="unknown column"):  # and nothing downstream reads around it
+        ds.load_hourly("09", raw=raw, store=store, refresh=False)
+    df = ds.load_hourly("09", raw=raw, store=store, refresh=False, strict=False)
+    assert set(df["source_file"]) == {good} and len(df) == 3 * 24
