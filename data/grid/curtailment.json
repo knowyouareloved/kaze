@@ -1672,7 +1672,7 @@
   "03": {
    "name": "Tokyo",
    "first": "2024-02-01 00:00:00+09:00",
-   "last": "2026-12-28 10:30:00+09:00",
+   "last": "2026-12-29 12:30:00+09:00",
    "by_month": [
     {
      "month": "2024-02",
@@ -2288,12 +2288,12 @@
     },
     {
      "month": "2026-12",
-     "days": 28,
-     "complete_days": 27,
+     "days": 29,
+     "complete_days": 28,
      "final": false,
-     "solar_mwh": 1046575,
+     "solar_mwh": 1144444,
      "solar_curtailed_mwh": 0,
-     "wind_mwh": 111478,
+     "wind_mwh": 115975,
      "wind_curtailed_mwh": 0,
      "solar_rate": 0.0,
      "wind_rate": 0.0,
@@ -2368,16 +2368,16 @@
     },
     {
      "fiscal_year": 2026,
-     "days": 272,
-     "complete_days": 271,
+     "days": 273,
+     "complete_days": 272,
      "final": false,
-     "solar_mwh": 17764469,
+     "solar_mwh": 17862338,
      "solar_curtailed_mwh": 221943,
-     "wind_mwh": 953746,
+     "wind_mwh": 958242,
      "wind_curtailed_mwh": 7579,
-     "solar_rate": 0.01234,
-     "wind_rate": 0.00788,
-     "vre_rate": 0.01211,
+     "solar_rate": 0.01227,
+     "wind_rate": 0.00785,
+     "vre_rate": 0.01205,
      "curtailed_days": 18,
      "material_days": 18,
      "curtailed_hours": 142.0,
@@ -2456,19 +2456,19 @@
     },
     {
      "hour": 11,
-     "solar_rate": 0.0041,
+     "solar_rate": 0.00409,
      "share_of_curtailed": 0.1798,
      "curtailed_slots": 46
     },
     {
      "hour": 12,
-     "solar_rate": 0.00421,
+     "solar_rate": 0.0042,
      "share_of_curtailed": 0.1793,
      "curtailed_slots": 45
     },
     {
      "hour": 13,
-     "solar_rate": 0.00347,
+     "solar_rate": 0.00346,
      "share_of_curtailed": 0.13,
      "curtailed_slots": 42
     },
@@ -2537,7 +2537,7 @@
   "04": {
    "name": "Chubu",
    "first": "2024-03-01 00:00:00+09:00",
-   "last": "2026-12-28 10:00:00+09:00",
+   "last": "2026-12-29 12:00:00+09:00",
    "by_month": [
     {
      "month": "2024-03",
@@ -3135,12 +3135,12 @@
     },
     {
      "month": "2026-12",
-     "days": 28,
-     "complete_days": 27,
+     "days": 29,
+     "complete_days": 28,
      "final": false,
-     "solar_mwh": 588838,
+     "solar_mwh": 631518,
      "solar_curtailed_mwh": 0,
-     "wind_mwh": 53652,
+     "wind_mwh": 56884,
      "wind_curtailed_mwh": 0,
      "solar_rate": 0.0,
      "wind_rate": 0.0,
@@ -3215,16 +3215,16 @@
     },
     {
      "fiscal_year": 2026,
-     "days": 272,
-     "complete_days": 271,
+     "days": 273,
+     "complete_days": 272,
      "final": false,
-     "solar_mwh": 11738008,
+     "solar_mwh": 11780690,
      "solar_curtailed_mwh": 45917,
-     "wind_mwh": 402572,
+     "wind_mwh": 405805,
      "wind_curtailed_mwh": 750,
-     "solar_rate": 0.0039,
-     "wind_rate": 0.00186,
-     "vre_rate": 0.00383,
+     "solar_rate": 0.00388,
+     "wind_rate": 0.00184,
+     "vre_rate": 0.00381,
      "curtailed_days": 37,
      "material_days": 14,
      "curtailed_hours": 145.0,
@@ -3303,7 +3303,7 @@
     },
     {
      "hour": 11,
-     "solar_rate": 0.00495,
+     "solar_rate": 0.00494,
      "share_of_curtailed": 0.2155,
      "curtailed_slots": 143
     },
@@ -3384,7 +3384,7 @@
   "05": {
    "name": "Hokuriku",
    "first": "2024-04-01 00:00:00+09:00",
-   "last": "2026-12-28 10:00:00+09:00",
+   "last": "2026-12-29 12:00:00+09:00",
    "by_month": [
     {
      "month": "2024-04",
@@ -3964,16 +3964,16 @@
     },
     {
      "month": "2026-12",
-     "days": 28,
-     "complete_days": 27,
+     "days": 29,
+     "complete_days": 28,
      "final": false,
-     "solar_mwh": 48496,
+     "solar_mwh": 49809,
      "solar_curtailed_mwh": 18,
-     "wind_mwh": 33660,
+     "wind_mwh": 35038,
      "wind_curtailed_mwh": 0,
-     "solar_rate": 0.00037,
+     "solar_rate": 0.00036,
      "wind_rate": 0.0,
-     "vre_rate": 0.00022,
+     "vre_rate": 0.00021,
      "curtailed_days": 1,
      "material_days": 0,
      "curtailed_hours": 8.0,
@@ -4024,16 +4024,16 @@
     },
     {
      "fiscal_year": 2026,
-     "days": 272,
-     "complete_days": 271,
+     "days": 273,
+     "complete_days": 272,
      "final": false,
-     "solar_mwh": 1289904,
+     "solar_mwh": 1291218,
      "solar_curtailed_mwh": 25881,
-     "wind_mwh": 179512,
+     "wind_mwh": 180892,
      "wind_curtailed_mwh": 1845,
-     "solar_rate": 0.01967,
-     "wind_rate": 0.01017,
-     "vre_rate": 0.01852,
+     "solar_rate": 0.01965,
+     "wind_rate": 0.0101,
+     "vre_rate": 0.01849,
      "curtailed_days": 26,
      "material_days": 25,
      "curtailed_hours": 213.5,
@@ -4106,13 +4106,13 @@
     },
     {
      "hour": 10,
-     "solar_rate": 0.01188,
+     "solar_rate": 0.01187,
      "share_of_curtailed": 0.1479,
      "curtailed_slots": 106
     },
     {
      "hour": 11,
-     "solar_rate": 0.0123,
+     "solar_rate": 0.01229,
      "share_of_curtailed": 0.1649,
      "curtailed_slots": 106
     },
@@ -4130,7 +4130,7 @@
     },
     {
      "hour": 14,
-     "solar_rate": 0.01091,
+     "solar_rate": 0.0109,
      "share_of_curtailed": 0.108,
      "curtailed_slots": 106
     },
@@ -4193,7 +4193,7 @@
   "06": {
    "name": "Kansai",
    "first": "2024-04-01 00:00:00+09:00",
-   "last": "2026-12-28 10:00:00+09:00",
+   "last": "2026-12-29 12:00:00+09:00",
    "by_month": [
     {
      "month": "2024-04",
@@ -4773,12 +4773,12 @@
     },
     {
      "month": "2026-12",
-     "days": 28,
-     "complete_days": 27,
+     "days": 29,
+     "complete_days": 28,
      "final": false,
-     "solar_mwh": 368647,
+     "solar_mwh": 393012,
      "solar_curtailed_mwh": 0,
-     "wind_mwh": 31151,
+     "wind_mwh": 31736,
      "wind_curtailed_mwh": 0,
      "solar_rate": 0.0,
      "wind_rate": 0.0,
@@ -4833,16 +4833,16 @@
     },
     {
      "fiscal_year": 2026,
-     "days": 272,
-     "complete_days": 271,
+     "days": 273,
+     "complete_days": 272,
      "final": false,
-     "solar_mwh": 7077291,
+     "solar_mwh": 7101656,
      "solar_curtailed_mwh": 157292,
-     "wind_mwh": 206763,
+     "wind_mwh": 207348,
      "wind_curtailed_mwh": 3374,
-     "solar_rate": 0.02174,
-     "wind_rate": 0.01605,
-     "vre_rate": 0.02158,
+     "solar_rate": 0.02167,
+     "wind_rate": 0.01601,
+     "vre_rate": 0.02151,
      "curtailed_days": 60,
      "material_days": 52,
      "curtailed_hours": 358.5,
@@ -4909,43 +4909,43 @@
     },
     {
      "hour": 9,
-     "solar_rate": 0.01907,
+     "solar_rate": 0.01906,
      "share_of_curtailed": 0.1143,
      "curtailed_slots": 283
     },
     {
      "hour": 10,
-     "solar_rate": 0.02131,
+     "solar_rate": 0.02128,
      "share_of_curtailed": 0.1523,
      "curtailed_slots": 343
     },
     {
      "hour": 11,
-     "solar_rate": 0.02326,
+     "solar_rate": 0.02322,
      "share_of_curtailed": 0.1767,
      "curtailed_slots": 400
     },
     {
      "hour": 12,
-     "solar_rate": 0.02701,
+     "solar_rate": 0.02697,
      "share_of_curtailed": 0.2006,
      "curtailed_slots": 424
     },
     {
      "hour": 13,
-     "solar_rate": 0.02174,
+     "solar_rate": 0.02172,
      "share_of_curtailed": 0.1477,
      "curtailed_slots": 364
     },
     {
      "hour": 14,
-     "solar_rate": 0.01644,
+     "solar_rate": 0.01643,
      "share_of_curtailed": 0.0919,
      "curtailed_slots": 294
     },
     {
      "hour": 15,
-     "solar_rate": 0.01231,
+     "solar_rate": 0.0123,
      "share_of_curtailed": 0.0475,
      "curtailed_slots": 232
     },
@@ -5002,7 +5002,7 @@
   "07": {
    "name": "Chugoku",
    "first": "2024-04-01 00:00:00+09:00",
-   "last": "2026-12-28 10:30:00+09:00",
+   "last": "2026-12-29 12:30:00+09:00",
    "by_month": [
     {
      "month": "2024-04",
@@ -5582,16 +5582,16 @@
     },
     {
      "month": "2026-12",
-     "days": 28,
-     "complete_days": 27,
+     "days": 29,
+     "complete_days": 28,
      "final": false,
-     "solar_mwh": 344138,
+     "solar_mwh": 361442,
      "solar_curtailed_mwh": 168,
-     "wind_mwh": 31282,
+     "wind_mwh": 33102,
      "wind_curtailed_mwh": 0,
-     "solar_rate": 0.00049,
+     "solar_rate": 0.00047,
      "wind_rate": 0.0,
-     "vre_rate": 0.00045,
+     "vre_rate": 0.00043,
      "curtailed_days": 1,
      "material_days": 1,
      "curtailed_hours": 1.0,
@@ -5642,16 +5642,16 @@
     },
     {
      "fiscal_year": 2026,
-     "days": 272,
-     "complete_days": 271,
+     "days": 273,
+     "complete_days": 272,
      "final": false,
-     "solar_mwh": 7135022,
+     "solar_mwh": 7152326,
      "solar_curtailed_mwh": 138960,
-     "wind_mwh": 226444,
+     "wind_mwh": 228262,
      "wind_curtailed_mwh": 1942,
-     "solar_rate": 0.0191,
-     "wind_rate": 0.00851,
-     "vre_rate": 0.01878,
+     "solar_rate": 0.01906,
+     "wind_rate": 0.00844,
+     "vre_rate": 0.01873,
      "curtailed_days": 42,
      "material_days": 42,
      "curtailed_hours": 208.5,
@@ -5718,31 +5718,31 @@
     },
     {
      "hour": 9,
-     "solar_rate": 0.01119,
+     "solar_rate": 0.01118,
      "share_of_curtailed": 0.0637,
      "curtailed_slots": 153
     },
     {
      "hour": 10,
-     "solar_rate": 0.02104,
+     "solar_rate": 0.02102,
      "share_of_curtailed": 0.1445,
      "curtailed_slots": 230
     },
     {
      "hour": 11,
-     "solar_rate": 0.02887,
+     "solar_rate": 0.02883,
      "share_of_curtailed": 0.2129,
      "curtailed_slots": 268
     },
     {
      "hour": 12,
-     "solar_rate": 0.03534,
+     "solar_rate": 0.0353,
      "share_of_curtailed": 0.2598,
      "curtailed_slots": 309
     },
     {
      "hour": 13,
-     "solar_rate": 0.02348,
+     "solar_rate": 0.02347,
      "share_of_curtailed": 0.1606,
      "curtailed_slots": 226
     },
@@ -5811,7 +5811,7 @@
   "08": {
    "name": "Shikoku",
    "first": "2024-03-01 00:00:00+09:00",
-   "last": "2026-12-28 10:30:00+09:00",
+   "last": "2026-12-29 12:30:00+09:00",
    "by_month": [
     {
      "month": "2024-03",
@@ -6409,16 +6409,16 @@
     },
     {
      "month": "2026-12",
-     "days": 28,
-     "complete_days": 27,
+     "days": 29,
+     "complete_days": 28,
      "final": false,
-     "solar_mwh": 160924,
+     "solar_mwh": 169760,
      "solar_curtailed_mwh": 750,
-     "wind_mwh": 56824,
+     "wind_mwh": 58669,
      "wind_curtailed_mwh": 0,
-     "solar_rate": 0.00464,
+     "solar_rate": 0.0044,
      "wind_rate": 0.0,
-     "vre_rate": 0.00343,
+     "vre_rate": 0.00327,
      "curtailed_days": 3,
      "material_days": 3,
      "curtailed_hours": 5.5,
@@ -6489,16 +6489,16 @@
     },
     {
      "fiscal_year": 2026,
-     "days": 272,
-     "complete_days": 271,
+     "days": 273,
+     "complete_days": 272,
      "final": false,
-     "solar_mwh": 2963538,
+     "solar_mwh": 2972374,
      "solar_curtailed_mwh": 103818,
-     "wind_mwh": 429685,
+     "wind_mwh": 431530,
      "wind_curtailed_mwh": 3064,
-     "solar_rate": 0.03385,
-     "wind_rate": 0.00708,
-     "vre_rate": 0.03054,
+     "solar_rate": 0.03375,
+     "wind_rate": 0.00705,
+     "vre_rate": 0.03044,
      "curtailed_days": 63,
      "material_days": 61,
      "curtailed_hours": 322.5,
@@ -6565,49 +6565,49 @@
     },
     {
      "hour": 9,
-     "solar_rate": 0.02827,
+     "solar_rate": 0.02825,
      "share_of_curtailed": 0.0888,
      "curtailed_slots": 272
     },
     {
      "hour": 10,
-     "solar_rate": 0.03919,
+     "solar_rate": 0.03916,
      "share_of_curtailed": 0.1494,
      "curtailed_slots": 330
     },
     {
      "hour": 11,
-     "solar_rate": 0.0482,
+     "solar_rate": 0.04812,
      "share_of_curtailed": 0.1985,
      "curtailed_slots": 399
     },
     {
      "hour": 12,
-     "solar_rate": 0.05545,
+     "solar_rate": 0.05537,
      "share_of_curtailed": 0.2265,
      "curtailed_slots": 432
     },
     {
      "hour": 13,
-     "solar_rate": 0.04143,
+     "solar_rate": 0.04141,
      "share_of_curtailed": 0.1554,
      "curtailed_slots": 364
     },
     {
      "hour": 14,
-     "solar_rate": 0.02908,
+     "solar_rate": 0.02906,
      "share_of_curtailed": 0.0909,
      "curtailed_slots": 290
     },
     {
      "hour": 15,
-     "solar_rate": 0.01835,
+     "solar_rate": 0.01834,
      "share_of_curtailed": 0.0408,
      "curtailed_slots": 212
     },
     {
      "hour": 16,
-     "solar_rate": 0.00183,
+     "solar_rate": 0.00182,
      "share_of_curtailed": 0.0022,
      "curtailed_slots": 12
     },
@@ -6658,7 +6658,7 @@
   "09": {
    "name": "Kyushu",
    "first": "2024-03-01 00:00:00+09:00",
-   "last": "2026-12-28 10:30:00+09:00",
+   "last": "2026-12-29 12:30:00+09:00",
    "by_month": [
     {
      "month": "2024-03",
@@ -7256,16 +7256,16 @@
     },
     {
      "month": "2026-12",
-     "days": 28,
-     "complete_days": 27,
+     "days": 29,
+     "complete_days": 28,
      "final": false,
-     "solar_mwh": 524008,
+     "solar_mwh": 553182,
      "solar_curtailed_mwh": 4229,
-     "wind_mwh": 124500,
+     "wind_mwh": 129717,
      "wind_curtailed_mwh": 138,
-     "solar_rate": 0.00801,
-     "wind_rate": 0.00111,
-     "vre_rate": 0.00669,
+     "solar_rate": 0.00759,
+     "wind_rate": 0.00106,
+     "vre_rate": 0.00635,
      "curtailed_days": 6,
      "material_days": 4,
      "curtailed_hours": 26.5,
@@ -7336,16 +7336,16 @@
     },
     {
      "fiscal_year": 2026,
-     "days": 272,
-     "complete_days": 271,
+     "days": 273,
+     "complete_days": 272,
      "final": false,
-     "solar_mwh": 10135968,
+     "solar_mwh": 10165142,
      "solar_curtailed_mwh": 1015834,
-     "wind_mwh": 959426,
+     "wind_mwh": 964643,
      "wind_curtailed_mwh": 33441,
-     "solar_rate": 0.09109,
-     "wind_rate": 0.03368,
-     "vre_rate": 0.0864,
+     "solar_rate": 0.09085,
+     "wind_rate": 0.03351,
+     "vre_rate": 0.08615,
      "curtailed_days": 103,
      "material_days": 96,
      "curtailed_hours": 736.0,
@@ -7406,49 +7406,49 @@
     },
     {
      "hour": 8,
-     "solar_rate": 0.03543,
+     "solar_rate": 0.03542,
      "share_of_curtailed": 0.0324,
      "curtailed_slots": 510
     },
     {
      "hour": 9,
-     "solar_rate": 0.05446,
+     "solar_rate": 0.05444,
      "share_of_curtailed": 0.0797,
      "curtailed_slots": 646
     },
     {
      "hour": 10,
-     "solar_rate": 0.07139,
+     "solar_rate": 0.07135,
      "share_of_curtailed": 0.1336,
      "curtailed_slots": 736
     },
     {
      "hour": 11,
-     "solar_rate": 0.08772,
+     "solar_rate": 0.0876,
      "share_of_curtailed": 0.1832,
      "curtailed_slots": 804
     },
     {
      "hour": 12,
-     "solar_rate": 0.10325,
+     "solar_rate": 0.10312,
      "share_of_curtailed": 0.2201,
      "curtailed_slots": 840
     },
     {
      "hour": 13,
-     "solar_rate": 0.08757,
+     "solar_rate": 0.08754,
      "share_of_curtailed": 0.1757,
      "curtailed_slots": 782
     },
     {
      "hour": 14,
-     "solar_rate": 0.06372,
+     "solar_rate": 0.0637,
      "share_of_curtailed": 0.1102,
      "curtailed_slots": 675
     },
     {
      "hour": 15,
-     "solar_rate": 0.03684,
+     "solar_rate": 0.03683,
      "share_of_curtailed": 0.0476,
      "curtailed_slots": 546
     },
