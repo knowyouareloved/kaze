@@ -238,6 +238,10 @@ Research notes go deeper into one question. [`notes/r1-anatomy-of-curtailment.md
 python notes/r1-numbers.py --check
 ```
 
+## related work
+
+An outside number to beat, for Kyushu: [masauehr/solar_curtailment_kyushu](https://github.com/masauehr/solar_curtailment_kyushu) predicts whether a day is curtailed (715 days, FY2018–FY2025, from Kyushu's 出力制御実績 Excel) with a logistic regression on a time-ordered split (the first 70% to train, the last 30%, end of 2023 to 2026-03, to test). Its README reports a day-level ROC-AUC of **0.904** with month, Fukuoka's sunshine, weekday and a trend, and **0.925** with sunshine averaged over the 7 prefectures' AMeDAS stations (read 2026-12-30). Its sunshine is measured on the day, not forecast the evening before, so it's a reference, not a like-for-like day-ahead score. When kaze's curtailment classifier runs on Kyushu (day 31), it also reports a day-level ROC-AUC on a time-ordered split so the two can sit side by side. Link only: no code or data copied (the repo shows no licence).
+
 ## kaze.edinet
 
 The reader for Japanese annual reports (有価証券報告書), extracted from [tokyo-comps](https://github.com/knowyouareloved/tokyo-comps) on day 02, before the re-plan. It's kept as a tested, reusable package but isn't the focus of days 03–30. It knows nothing about a particular universe or output path: you pass codes, a cache folder and state in.

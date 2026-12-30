@@ -87,7 +87,7 @@ Forecast tomorrow properly: honest backtests, uncertainty, calibrated probabilit
 | 28 | 01-02 | Gradient boosting (LightGBM) on the feature table for tomorrow's 48 solar slots | backtest vs baselines; feature importance saved |
 | 29 | 01-03 | Probabilistic forecasts: quantile models (10th, 50th, 90th percentile) | pinball loss and interval coverage reported |
 | 30 | 01-04 | Calibration: conformal prediction on top of the quantiles so an 80% range really contains the truth about 80% of the time | coverage on held-out days close to target; reliability plot |
-| 31 | 01-05 | Curtailment classifier: probability that tomorrow (and each slot) is curtailed, from the solar forecast, demand forecast inputs and calendar | Brier score, ROC-AUC, precision/recall vs a simple rule baseline |
+| 31 | 01-05 | Curtailment classifier: probability that tomorrow (and each slot) is curtailed, from the solar forecast, demand forecast inputs and calendar | Brier score, ROC-AUC, precision/recall vs a simple rule baseline; for Kyushu also a day-level ROC-AUC on a time-ordered split, next to the outside reference in the README's related work (HQ motion 54) |
 | 32 | 01-06 | Probability calibration for the classifier (isotonic / Platt) and a reliability diagram | calibrated probabilities beat raw ones on held-out data, or the log says they didn't |
 | 33 | 01-07 | Hyperparameter search with Optuna inside the backtest (time-aware, small budget) | best settings recorded in the ledger; gain vs default reported honestly |
 | 34 | 01-08 | Explainability: SHAP values for the solar and curtailment models; which features drive a curtailment day | plots + a short write-up of what the model learned and whether it makes physical sense |
