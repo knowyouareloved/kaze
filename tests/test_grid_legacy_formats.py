@@ -183,7 +183,7 @@ def test_tokyo_layout_is_untouched():
 
 def test_file_lists_match_what_the_pages_list():
     n = {a: [x for x, _ in s.files()] for a, s in legacy.SOURCES.items()}
-    assert {a: len(x) for a, x in n.items()} == {"01": 31, "03": 8, "06": 8, "09": 32}
+    assert {a: len(x) for a, x in n.items()} == {"01": 31, "03": 8, "05": 76, "06": 8, "09": 32}
     assert "sup_dem_results_2018_2q.csv" not in n["01"]  # an .xls on the page
     assert n["09"][:1] + n["09"][11:13] == ["area_jyukyu_jisseki_H28_1Q.csv", "area_jyukyu_jisseki_H30_4Q.csv",
                                            "area_jyukyu_jisseki_2019_1Q.csv"]

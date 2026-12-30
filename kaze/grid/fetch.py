@@ -317,13 +317,14 @@ LEGACY_BUDGET = 8  # new older files per area and run; Hokkaido and Kyushu have 
 
 
 def fetch_legacy(session, dest: Path, area: str, refresh: bool = False, pause: float = 1.0,
-                 skip_reason: str | None = None, budget: int = LEGACY_BUDGET) -> list[Result]:
+                 skip_reason: str | None = None, budget: int | None = None) -> list[Result]:
     """Fetch an area's older hourly files (kaze.grid.legacy.SOURCES) into `dest`.
     A file already on disk is kept without asking the server ("kept"), unless
     `refresh`. With `skip_reason` (the server refused us earlier in this run)
     nothing is asked and each file is an error saying why. At most `budget`
-    files are asked for in one run; the rest are "queued", which isn't an error:
-    the next run asks for them."""
+    files are asked for in one run (default: the source's `per_run`, else
+    LEGACY_BUDGET); the rest are "queued", which isn't an error: the next run
+    asks for them."""
     from kaze.grid import legacy
     src = legacy.SOURCES.get(area)
     if src is None:
@@ -331,6 +332,8 @@ def fetch_legacy(session, dest: Path, area: str, refresh: bool = False, pause: f
     results = []
     refused = skip_reason
     asked = 0
+    if budget is None:  # the source's own, else LEGACY_BUDGET
+        budget = src.per_run or LEGACY_BUDGET
     for name, url in src.files():
         if (Path(dest) / name).exists() and not refresh:
             results.append(Result(name, url, "kept"))

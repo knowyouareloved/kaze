@@ -91,7 +91,7 @@ python -m kaze.data.provenance 09 "2026-05-17 12:00"    # one half hour
 python -m kaze.data.provenance 09 --fy 2025             # a total in the ledger, added up again
 ```
 
-History (day 14): Chubu's older months come out of its yearly zips (`eria_jukyu_YYYY.zip`, one fiscal year of monthly csvs each), so every area now starts in February to April 2024. Before that the operators published hourly files in other layouts; [`kaze/grid/legacy.py`](kaze/grid/legacy.py) reads Tokyo's (`area-2016.csv` … `area-2023.csv`, fetched once by the workflow), and since v2 Hokkaido's, Kansai's and Kyushu's (a few files per daily run until all are in), into a second, hourly table in the same store, and `data.load_hourly()` gives one hourly series over both. What each area has, per year, and what isn't read yet (and why): [`data/grid/BACKFILL.md`](data/grid/BACKFILL.md).
+History (day 14): Chubu's older months come out of its yearly zips (`eria_jukyu_YYYY.zip`, one fiscal year of monthly csvs each), so every area now starts in February to April 2024. Before that the operators published hourly files in other layouts; [`kaze/grid/legacy.py`](kaze/grid/legacy.py) reads Tokyo's (`area-2016.csv` … `area-2023.csv`, fetched once by the workflow), since v2 Hokkaido's, Kansai's and Kyushu's, and since day 24 Hokuriku's (a few files per daily run until all are in), into a second, hourly table in the same store, and `data.load_hourly()` gives one hourly series over both. What each area has, per year, and what isn't read yet (and why): [`data/grid/BACKFILL.md`](data/grid/BACKFILL.md).
 
 ```python
 tokyo = data.load_hourly("03")   # hourly from FY2016 once the old files land, MW averages
@@ -237,6 +237,10 @@ Research notes go deeper into one question. [`notes/r1-anatomy-of-curtailment.md
 ```bash
 python notes/r1-numbers.py --check
 ```
+
+## related work
+
+An outside number to beat, for Kyushu: [masauehr/solar_curtailment_kyushu](https://github.com/masauehr/solar_curtailment_kyushu) predicts whether a day is curtailed (715 days, FY2018–FY2025, from Kyushu's 出力制御実績 Excel) with a logistic regression on a time-ordered split (the first 70% to train, the last 30%, end of 2023 to 2026-03, to test). Its README reports a day-level ROC-AUC of **0.904** with month, Fukuoka's sunshine, weekday and a trend, and **0.925** with sunshine averaged over the 7 prefectures' AMeDAS stations (read 2026-12-30). Its sunshine is measured on the day, not forecast the evening before, so it's a reference, not a like-for-like day-ahead score. When kaze's curtailment classifier runs on Kyushu (day 31), it also reports a day-level ROC-AUC on a time-ordered split so the two can sit side by side. Link only: no code or data copied (the repo shows no licence).
 
 ## kaze.edinet
 

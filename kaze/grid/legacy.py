@@ -85,6 +85,10 @@ class Source:
     quarters: tuple[int, ...] = ()  # () = one file per fiscal year; else {q} is in the templates
     era_until: int = 0              # up to this fiscal year {fy} is written H28, H29, … (the Heisei year)
     not_csv: tuple[tuple[int, int], ...] = ()  # (fiscal year, quarter) published in another file type, not fetched
+    # day 24: an operator whose file names follow no one rule (Hokuriku: quarters, then months, and one
+    # month named 201910_01) lists them here exactly as on its page; `url` then has {name} in it
+    listed: tuple[str, ...] = ()
+    per_run: int = 0  # new files asked for per run; 0 = kaze.grid.fetch.LEGACY_BUDGET
 
     def _fill(self, template: str, fy: int, q: int | None) -> str:
         return template.format(fy=f"H{fy - 1988}" if fy <= self.era_until else fy, q=q)
@@ -97,6 +101,8 @@ class Source:
 
     def files(self) -> list[tuple[str, str]]:
         """(file name, url) of every older file kaze can read, oldest first."""
+        if self.listed:
+            return [(n, self.url.format(name=n)) for n in self.listed]
         return [(self.name(fy, q), self.file_url(fy, q)) for fy in range(self.first_fy, self.last_fy + 1)
                 for q in (self.quarters or (None,)) if (fy, q) not in self.not_csv]
 
@@ -123,6 +129,20 @@ SOURCES: dict[str, Source] = {
                  2016, 2023, "start", "https://www.kyuden.co.jp/td_area_jukyu/jukyu.html",
                  "2026-12-23", layout="date_time", quarters=(1, 2, 3, 4), era_until=2018),
 }
+
+# Hokuriku's archive page (area_jisseki.html, read 2026-12-30): 76 csv files, 2016-04 to 2024-03, one per
+# quarter until 2018-09 and one per month after it, in the page's order. The page labels
+# area_jisseki_rikuden201910_01.csv "2019年10月", like the months around it.
+HOKURIKU_FILES: tuple[str, ...] = (
+    *(f"area_jisseki_rikuden{y}{a:02d}_{a + 2:02d}.csv" for y, a in
+      [(2016, 4), (2016, 7), (2016, 10), (2017, 1), (2017, 4), (2017, 7), (2017, 10), (2018, 1), (2018, 4), (2018, 7)]),
+    *(f"area_jisseki_rikuden{y}{m:02d}{'_01' if (y, m) == (2019, 10) else ''}.csv"
+      for y, m in [(2018 + (k + 9) // 12, (k + 9) % 12 + 1) for k in range(66)]),
+)
+SOURCES["05"] = Source(
+    "05", r"^area_jisseki_rikuden(\d{4})(\d{2})(?:_\d{2})?\.csv$", "", "https://www.rikuden.co.jp/nw_jyukyudata/attach/{name}",
+    2016, 2023, "start", "https://www.rikuden.co.jp/nw_jyukyudata/area_jisseki.html", "2026-12-30",
+    layout="names_over_units", listed=HOKURIKU_FILES, per_run=26)
 
 # old header (NFKC) -> tidy column. Thermal isn't split by fuel in these files.
 COLUMNS: dict[str, str] = {

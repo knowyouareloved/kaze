@@ -111,7 +111,7 @@ jobs:
           done
           # day 14: older hourly files (kaze/grid/legacy.py): unit, time
           # convention and 連系線 sign as read from each file, then the checks
-          for f in data/grid/raw/03/area-*.csv data/grid/raw/01/sup_dem_results_*.csv data/grid/raw/0[69]/area_jyukyu_jisseki_*.csv; do
+          for f in data/grid/raw/03/area-*.csv data/grid/raw/01/sup_dem_results_*.csv data/grid/raw/0[69]/area_jyukyu_jisseki_*.csv data/grid/raw/05/area_jisseki_rikuden*.csv; do
             [ -e "$f" ] || continue
             echo "### $f" >> "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"

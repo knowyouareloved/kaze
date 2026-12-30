@@ -1,4 +1,4 @@
-"""Two more layouts of the older hourly files, for `kaze.grid.legacy`.
+"""Three more layouts of the older hourly files, for `kaze.grid.legacy`.
 
 Before 2024 each operator published エリア需給実績 its own way. Three of them were opened
 on the operators' sites on 2026-12-23 and written down here from their real first rows
@@ -34,7 +34,30 @@ on the operators' sites on 2026-12-23 and written down here from their real firs
 - the date is written once, at 0時. Filling it down is only safe if no hour is missing, so a
   day that doesn't run 0時, 1時, … 23時 in order is an error.
 
-Both label an hour by its **start**: the files begin at 0:00 on the first day of the period
+**`names_over_units`** (Hokuriku, one file per quarter until 2018-09, then one per month;
+76 files on the operator's archive page, all opened on 2026-12-30)
+
+    ※データは速報値であり、推計値などが含まれます,,,,,,,,,,,,,
+    ※データは過去にさかのぼり修正する場合があります,,,,,,,,,,,,,
+    ※四捨五入の関係で合計が合わないことがあります,,,,,,,,,,,,,
+    ※例えば、0:00の実績値は、0時00分から1時00分までの1時間平均値を示します,,,,,,,,,,,,,
+    ,,エリア需要,原子力,火力,水力,地熱,バイオマス,太陽光実績,太陽光抑制量,風力実績,風力抑制量,揚水,連系線
+    DATE,TIME,MWh,MWh,MWh,MWh,MWh,MWh,MWh,MWh,MWh,MWh,MWh,MWh
+    2016/4/1,0:00,2929,0,2395,661,0,10,0,0,12,0,0,-148
+
+- the names are in the row above DATE,TIME and the unit is in the DATE,TIME row itself, one
+  cell per column. Every column must state the same unit.
+- the fourth note says what TIME means: "0:00 is the mean of the hour from 0:00 to 1:00", so
+  the label is the hour's **start**, and a value in MWh is also the hour's mean in MW.
+- like `date_time` there is **no 合計**, and generation + 連系線 = エリア需要 in the rows seen
+  (0 + 2395 + 661 + 0 + 10 + 12 + 0 − 148 = 2930 against 2929, rounding), so it's checked
+  against demand the same way. On all 76 files (70,128 hours, 2016-04 → 2024-03) it holds
+  within 3 MW with 連系線 import-positive. 地熱 is 0 in the first three files and blank from
+  2017-01 on, which `legacy.MAY_BE_BLANK` allows.
+- the note rows (※…) above the header are skipped, as are the rows of only commas at the end
+  of some files.
+
+All of them label an hour by its **start**: the files begin at 0:00 on the first day of the period
 and end at 23:00 on the last.
 
 As in `legacy`, nothing is assumed quietly: an unknown column, a second unit, a cell that isn't
@@ -60,6 +83,7 @@ NAMES = {"エリア需要": "demand_mw", "原子力": "nuclear_mw", "火力": "t
 _COLUMN_UNIT = re.compile(r"〔([^〕]+)〕$")
 _WHEN = re.compile(r"^(\d{4}/\d{1,2}/\d{1,2}) (\d{1,2}):00$")
 _HOUR = re.compile(r"^(\d{1,2})時$")
+_CLOCK = re.compile(r"^(\d{1,2}):00$")
 _NUMBER = re.compile(r"^-?\d+(\.\d+)?$")
 
 
@@ -190,7 +214,35 @@ def parse_date_once(rows: list[list[str]], area: str, name: str) -> pd.DataFrame
     return _finish(_body(body, names, factor, name), area, name, unit, factor)
 
 
-LAYOUTS = {"date_time": parse_date_time, "date_once": parse_date_once}
+def parse_names_over_units(rows: list[list[str]], area: str, name: str) -> pd.DataFrame:
+    """Hokuriku (see the module's third table)."""
+    at = next((i for i, r in enumerate(rows) if [gp._norm(c) for c in r[:2]] == ["DATE", "TIME"]), None)
+    if at is None or at == 0:
+        raise legacy.ParseError(f"{name}: no header row starting DATE,TIME with a row of names above it")
+    head = [gp._norm(c) for c in rows[at - 1][2:]]
+    units = [gp._norm(c) for c in rows[at][2:]]
+    while head and not head[-1]:
+        head.pop()
+    while units and not units[-1]:
+        units.pop()
+    if len(units) != len(head):
+        raise legacy.ParseError(f"{name}: {len(head)} column names but {len(units)} units in the DATE,TIME row")
+    if len(set(units)) != 1:
+        raise legacy.ParseError(f"{name}: columns in different units {sorted(set(units))}")
+    unit = units[0]
+    factor = _factor(unit, name)
+    names = _names(head, name, [c for c in legacy.REQUIRED if c != "supply_total_mw"])
+    body = []
+    for i, r in enumerate(rows[at + 1:], start=at + 2):
+        m = _CLOCK.match(gp._norm(r[1])) if len(r) > 1 else None
+        if not m:
+            raise legacy.ParseError(f"{name} row {i}: TIME {r[1:2]!r} isn't H:00")
+        body.append((i, gp._norm(r[0]), int(m.group(1)), r[2:]))
+    return _finish(_body(body, names, factor, name), area, name, unit, factor)
+
+
+LAYOUTS = {"date_time": parse_date_time, "date_once": parse_date_once,
+           "names_over_units": parse_names_over_units}
 
 
 def parse_bytes(data: bytes, area: str, name: str, layout: str) -> pd.DataFrame:

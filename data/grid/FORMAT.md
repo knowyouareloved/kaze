@@ -210,6 +210,15 @@ Only Tokyo's is fetched and read so far, by `kaze/grid/legacy.py`:
   hours of 2022-03-31 don't add up to its own 合計 (4 to 12 MW off). They're listed in
   `KNOWN_OFF_BALANCE` (`kaze/grid/legacy.py`), kept as published and shown as a warning; any other
   mismatch still stops a file.
+- (2026-12-30, day 24) Hokuriku's older files are read too: 76 csv files on
+  <https://www.rikuden.co.jp/nw_jyukyudata/area_jisseki.html>, one per quarter until 2018-09 and one
+  per month after it (2019-10 is named `area_jisseki_rikuden201910_01.csv`). All 76 were opened
+  from the build machine that day and share one layout (`names_over_units` in
+  `kaze/grid/legacy_formats.py`): names in the row above DATE,TIME, the unit (MWh) in the DATE,TIME
+  row, no 合計, and a note saying 0:00 is the mean of 0:00 to 1:00 (TIME = the hour's start).
+  generation + 連系線 = エリア需要 within 3 MW on all 70,128 hours, so 連系線 is import-positive. 地熱
+  is 0 in the first three files and blank after. The raw files land when `fetch-grid.yml` runs,
+  26 a run.
 - not seen yet: a real file. The build machine can't download it; the fetch
   workflow does, once per file, and the first run shows whether the reader
   agrees with it (run summary, "parse + validate").
