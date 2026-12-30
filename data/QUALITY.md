@@ -10,11 +10,11 @@ the [data contract](CONTRACT.md) stops a load when a rule is broken. these check
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 01 Hokkaido | 2.74 | 2 | 28 | 18 |  |  | 17 |  | 14 | 6 | 3 |  | 8 |
 | 02 Tohoku | 2.83 | 1 | 20 | 5 |  |  | 3 | 1 |  | 9 | 10 |  | 3 |
-| 03 Tokyo | 2.91 | 1 | 15 | 1 |  |  |  | 3 |  | 7 | 4 | 2 | 1 |
+| 03 Tokyo | 2.91 | 1 | 16 | 1 |  |  |  | 3 |  | 8 | 4 | 2 | 1 |
 | 04 Chubu | 2.83 | 1 | 8 | 2 |  |  | 2 | 4 | 1 | 1 | 1 |  | 2 |
-| 05 Hokuriku | 2.74 |  | 24 | 2 |  |  | 2 | 2 |  | 13 | 6 | 1 | 2 |
-| 06 Kansai | 2.74 |  | 10 | 2 |  |  |  | 2 |  | 4 | 4 |  | 2 |
-| 07 Chugoku | 2.74 |  | 9 | 4 |  |  | 4 | 2 |  | 5 | 1 |  | 1 |
+| 05 Hokuriku | 2.75 |  | 24 | 2 |  |  | 2 | 2 |  | 13 | 6 | 1 | 2 |
+| 06 Kansai | 2.75 |  | 11 | 2 |  |  |  | 2 |  | 4 | 5 |  | 2 |
+| 07 Chugoku | 2.75 |  | 9 | 4 |  |  | 4 | 2 |  | 5 | 1 |  | 1 |
 | 08 Shikoku | 2.83 |  | 7 |  |  |  |  |  | 3 |  | 3 | 1 |  |
 | 09 Kyushu | 2.83 | 2 | 47 | 3 |  |  | 10 | 1 | 29 | 7 | 2 |  | 3 |
 
@@ -39,13 +39,13 @@ the [data contract](CONTRACT.md) stops a load when a rule is broken. these check
 | 01 Hokkaido | `night_solar` | `solar_mw` | 2025-05-04 19:30 | 2025-05-09 19:30 | 2 | 11 | 0 | 2 of 81 dark half hours aren't 0, 11 MWh, mostly around 19:30; sun -9° at the largest; 0 of them in final files |
 | 01 Hokkaido | `night_solar` | `solar_mw` | 2025-09-15 18:30 | 2025-09-15 18:30 | 1 | 16 | 0 | 1 of 1 dark half hours aren't 0, 8 MWh, mostly around 18:30; sun -9° at the largest; 0 of them in final files |
 | 09 Kyushu | `night_solar` | `solar_mw` | 2026-09-13 19:00 | 2026-09-30 19:00 | 3 | 54 | 0 | 3 of 358 dark half hours aren't 0, 73 MWh, mostly around 19:00; sun -10° at the largest; 3 of them in final files |
-| 09 Kyushu | `night_solar` | `solar_mw` | 2026-10-28 18:00 | 2026-12-28 18:00 | 73 | 92 | 0 | 73 of 1492 dark half hours aren't 0, 2,112 MWh, mostly around 18:00; sun -9° at the largest; 3 of them in final files |
+| 09 Kyushu | `night_solar` | `solar_mw` | 2026-10-28 18:00 | 2026-12-29 20:30 | 75 | 92 | 0 | 75 of 1522 dark half hours aren't 0, 2,162 MWh, mostly around 18:00; sun -9° at the largest; 3 of them in final files |
 | 02 Tohoku | `interconnector_sum` | `interconnector_mw` | 2026-02-25 15:00 | 2026-02-25 15:30 | 2 | 2,756 | 4,002 | net exports of the nine areas sum to -1,238 MW; beyond ±143 is a 1-in-1,000 event. area 02 jumps by -1,403 MW there. the gap closes itself in the next half hour, which looks like energy booked in the wrong one. |
 | 03 Tokyo | `interconnector_sum` | `interconnector_mw` | 2026-04-14 16:00 | 2026-04-14 16:30 | 2 | -3,060 | -3,416 | net exports of the nine areas sum to +361 MW; beyond ±143 is a 1-in-1,000 event. area 03 jumps by +322 MW there. the gap closes itself in the next half hour, which looks like energy booked in the wrong one. |
 | 04 Chubu | `interconnector_sum` | `interconnector_mw` | 2025-08-27 15:00 | 2025-08-27 18:30 | 8 | -1,670 | -2,041 | net exports of the nine areas sum to +397 MW; beyond ±143 is a 1-in-1,000 event. area 04 jumps by +433 MW there. |
 | all areas | `interconnector_sum` | `interconnector_mw` | 2026-03-17 19:30 | 2026-03-17 19:30 | 1 | 344 | -6 | net exports of the nine areas sum to +344 MW; beyond ±143 is a 1-in-1,000 event. no single area explains it. |
 
-## medium, newest 25 of 176
+## medium, newest 25 of 178
 
 | area | check | column | from (JST) | to | half hours | value MW | expected | evidence |
 |---|---|---|---|---|---:|---:|---:|---|
