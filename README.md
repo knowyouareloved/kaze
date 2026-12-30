@@ -91,7 +91,7 @@ python -m kaze.data.provenance 09 "2026-05-17 12:00"    # one half hour
 python -m kaze.data.provenance 09 --fy 2025             # a total in the ledger, added up again
 ```
 
-History (day 14): Chubu's older months come out of its yearly zips (`eria_jukyu_YYYY.zip`, one fiscal year of monthly csvs each), so every area now starts in February to April 2024. Before that the operators published hourly files in other layouts; [`kaze/grid/legacy.py`](kaze/grid/legacy.py) reads Tokyo's (`area-2016.csv` … `area-2023.csv`, fetched once by the workflow), and since v2 Hokkaido's, Kansai's and Kyushu's (a few files per daily run until all are in), into a second, hourly table in the same store, and `data.load_hourly()` gives one hourly series over both. What each area has, per year, and what isn't read yet (and why): [`data/grid/BACKFILL.md`](data/grid/BACKFILL.md).
+History (day 14): Chubu's older months come out of its yearly zips (`eria_jukyu_YYYY.zip`, one fiscal year of monthly csvs each), so every area now starts in February to April 2024. Before that the operators published hourly files in other layouts; [`kaze/grid/legacy.py`](kaze/grid/legacy.py) reads Tokyo's (`area-2016.csv` … `area-2023.csv`, fetched once by the workflow), since v2 Hokkaido's, Kansai's and Kyushu's, and since day 24 Hokuriku's (a few files per daily run until all are in), into a second, hourly table in the same store, and `data.load_hourly()` gives one hourly series over both. What each area has, per year, and what isn't read yet (and why): [`data/grid/BACKFILL.md`](data/grid/BACKFILL.md).
 
 ```python
 tokyo = data.load_hourly("03")   # hourly from FY2016 once the old files land, MW averages

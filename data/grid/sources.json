@@ -152,11 +152,11 @@
       "notes": "the page says values are 30-minute averages of kW readings.",
       "fetched_by": ".github/workflows/fetch-grid.yml",
       "history": {
-        "status": "listed",
-        "what": "76 csv files, 2016-04 to 2024-03, listed on the operator's archive page: one per quarter until 2018-09, one per month from 2018-10. their content couldn't be read (the web reader showed only binary data), so the layout is unknown and nothing is fetched yet.",
+        "status": "verified",
+        "what": "76 csv files, 2016-04 to 2024-03, listed on the operator's archive page: one per quarter until 2018-09, one per month from 2018-10 (2019-10 is named area_jisseki_rikuden201910_01.csv). all 76 opened on 2026-12-30: one layout, Shift-JIS, names in the row above DATE,TIME and the unit (MWh) in the DATE,TIME row; four notes (※) on top, the fourth saying 0:00 is the mean of 0:00 to 1:00, so TIME is the hour's start. no 合計 column: generation + 連系線 = エリア需要 within 3 MW on all 70,128 hours, 連系線 import-positive. 地熱 is 0 in the first three files and blank after.",
         "page": "https://www.rikuden.co.jp/nw_jyukyudata/area_jisseki.html",
         "linked_from": "https://www.rikuden.co.jp/nw/denki-yoho/results_jyukyu.html",
-        "seen": "read through a web reader on 2026-12-23",
+        "seen": "page read and all 76 files opened from the build machine on 2026-12-30 (first listed through a web reader on 2026-12-23); the page lists exactly the urls below",
         "file_url": null,
         "file_urls": [
           "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden201604_06.csv",
@@ -236,7 +236,10 @@
           "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202402.csv",
           "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202403.csv"
         ],
-        "todo": "look at one file's first rows, then add a layout in kaze/grid/legacy_formats.py"
+        "first_fy": 2016,
+        "last_fy": 2023,
+        "read_by": "kaze/grid/legacy_formats.py (names_over_units)",
+        "fetched_by": ".github/workflows/fetch-grid.yml (once per file, at most 26 new files a run for this area, so three runs; kaze.grid.fetch.fetch_legacy)"
       }
     },
     "06": {
