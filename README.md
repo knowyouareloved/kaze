@@ -27,7 +27,7 @@ The full source table with terms and credits is in [`ROADMAP.md`](ROADMAP.md#sou
 ## layout
 
 ```
-kaze/            python package (grid, data = the Parquet store and its checks, weather, physics, align = hours vs slots, features = the feature table in SQL, capacity, analysis, the page's data; plus the edinet reader)
+kaze/            python package (grid, data = the Parquet store and its checks, weather, physics, align = hours vs slots, features = the feature table in SQL, backtest = rolling-origin evaluation, capacity, analysis, the page's data; plus the edinet reader)
 data/            committed data: universe.json, then raw + tidy data per source
 notes/           week notes and research notes, each with a script that recomputes its numbers
 site/            the web page (GitHub Pages), static files, no build step
