@@ -17,31 +17,31 @@ a forecast for day D is issued at 18:00 JST on D-1 (default; the real issue time
 
 ## coverage
 
-as of 2026-12-30 (JST): 46 points, months 2018-01 → 2026-11 (107 months).
+as of 2026-12-31 (JST): 46 points, months 2018-01 → 2026-11 (107 months).
 
-- point-months on disk: **2,399 of 4,922** (48.7%), 2,399 passing the checks
-- still to fetch: 2,523 point-months (about 9 more runs at 300 a run)
+- point-months on disk: **2,438 of 4,922** (49.5%), 2,438 passing the checks
+- still to fetch: 2,484 point-months (about 9 more runs at 300 a run)
 - newest months first; a month is asked for once (a forecast doesn't change after it was issued).
 
 | area | points | point-months | of | passing | first | last | raw |
 |---|---:|---:|---:|---:|---|---|---:|
 | 01 Hokkaido | 1 | 53 | 107 | 53 | 2022-07 | 2026-11 | 2.5 MB |
-| 02 Tohoku | 7 | 370 | 749 | 370 | 2022-07 | 2026-11 | 17.4 MB |
-| 03 Tokyo | 8 | 416 | 856 | 416 | 2022-08 | 2026-11 | 19.5 MB |
-| 04 Chubu | 5 | 260 | 535 | 260 | 2022-08 | 2026-11 | 12.2 MB |
-| 05 Hokuriku | 3 | 156 | 321 | 156 | 2022-08 | 2026-11 | 7.3 MB |
-| 06 Kansai | 6 | 312 | 642 | 312 | 2022-08 | 2026-11 | 14.7 MB |
-| 07 Chugoku | 5 | 260 | 535 | 260 | 2022-08 | 2026-11 | 12.2 MB |
-| 08 Shikoku | 4 | 208 | 428 | 208 | 2022-08 | 2026-11 | 9.8 MB |
-| 09 Kyushu | 7 | 364 | 749 | 364 | 2022-08 | 2026-11 | 17.2 MB |
+| 02 Tohoku | 7 | 371 | 749 | 371 | 2022-07 | 2026-11 | 17.5 MB |
+| 03 Tokyo | 8 | 424 | 856 | 424 | 2022-07 | 2026-11 | 19.9 MB |
+| 04 Chubu | 5 | 265 | 535 | 265 | 2022-07 | 2026-11 | 12.5 MB |
+| 05 Hokuriku | 3 | 159 | 321 | 159 | 2022-07 | 2026-11 | 7.5 MB |
+| 06 Kansai | 6 | 318 | 642 | 318 | 2022-07 | 2026-11 | 15.0 MB |
+| 07 Chugoku | 5 | 265 | 535 | 265 | 2022-07 | 2026-11 | 12.5 MB |
+| 08 Shikoku | 4 | 212 | 428 | 212 | 2022-07 | 2026-11 | 10.0 MB |
+| 09 Kyushu | 7 | 371 | 749 | 371 | 2022-07 | 2026-11 | 17.5 MB |
 
 ## checks
 
 every file is checked by `kaze.weather.forecast.check_month`: units as asked, JST offset, every hour of the month once per lead, values possible; a lead that is null all month is an error, some nulls are a warning (a regional model's runs don't all reach 2 days ahead). a missing value stays missing.
 
-all 2,399 files pass.
+all 2,438 files pass.
 
-283 file(s) with warnings:
+322 file(s) with warnings:
 - `01/hokkaido/2022-07.json`: lead 1: 33 null ghi_wm2 value(s), first at 2022-07-01 00:00:00+09:00; lead 1: 33 null dni_wm2 value(s), first at 2022-07-01 00:00:00+09:00; lead 1: 33 null dhi_wm2 value(s), first at 2022-07-01 00:00:00+09:00; lead 1: 33 null temp_c value(s), first at 2022-07-01 00:00:00+09:00; lead 1: 33 null cloud_pct value(s), first at 2022-07-01 00:00:00+09:00; lead 2: 57 null ghi_wm2 value(s), first at 2022-07-01 00:00:00+09:00; lead 2: 57 null dni_wm2 value(s), first at 2022-07-01 00:00:00+09:00; lead 2: 57 null dhi_wm2 value(s), first at 2022-07-01 00:00:00+09:00; lead 2: 57 null temp_c value(s), first at 2022-07-01 00:00:00+09:00; lead 2: 57 null cloud_pct value(s), first at 2022-07-01 00:00:00+09:00
 - `01/hokkaido/2024-01.json`: lead 1: 189 null ghi_wm2 value(s), first at 2024-01-24 03:00:00+09:00; lead 1: 189 null dni_wm2 value(s), first at 2024-01-24 03:00:00+09:00; lead 1: 189 null dhi_wm2 value(s), first at 2024-01-24 03:00:00+09:00; lead 2: 189 null ghi_wm2 value(s), first at 2024-01-24 03:00:00+09:00; lead 2: 189 null dni_wm2 value(s), first at 2024-01-24 03:00:00+09:00; lead 2: 189 null dhi_wm2 value(s), first at 2024-01-24 03:00:00+09:00
 - `01/hokkaido/2024-02.json`: lead 1: 345 null ghi_wm2 value(s), first at 2024-02-01 00:00:00+09:00; lead 1: 345 null dni_wm2 value(s), first at 2024-02-01 00:00:00+09:00; lead 1: 345 null dhi_wm2 value(s), first at 2024-02-01 00:00:00+09:00; lead 2: 369 null ghi_wm2 value(s), first at 2024-02-01 00:00:00+09:00; lead 2: 369 null dni_wm2 value(s), first at 2024-02-01 00:00:00+09:00; lead 2: 369 null dhi_wm2 value(s), first at 2024-02-01 00:00:00+09:00
@@ -91,4 +91,4 @@ all 2,399 files pass.
 - `02/fukushima/2025-11.json`: lead 2: 5 null ghi_wm2 value(s), first at 2025-11-11 16:00:00+09:00; lead 2: 5 null dni_wm2 value(s), first at 2025-11-11 16:00:00+09:00; lead 2: 5 null dhi_wm2 value(s), first at 2025-11-11 16:00:00+09:00; lead 2: 5 null temp_c value(s), first at 2025-11-11 16:00:00+09:00; lead 2: 5 null cloud_pct value(s), first at 2025-11-11 16:00:00+09:00
 - `02/fukushima/2026-04.json`: lead 1: 107 null cloud_pct value(s), first at 2026-04-06 04:00:00+09:00; lead 2: 107 null temp_c value(s), first at 2026-04-06 04:00:00+09:00; lead 2: 107 null cloud_pct value(s), first at 2026-04-06 04:00:00+09:00
 - `02/fukushima/2026-11.json`: lead 2: 17 null ghi_wm2 value(s), first at 2026-11-10 16:00:00+09:00; lead 2: 17 null dni_wm2 value(s), first at 2026-11-10 16:00:00+09:00; lead 2: 17 null dhi_wm2 value(s), first at 2026-11-10 16:00:00+09:00; lead 2: 17 null temp_c value(s), first at 2026-11-10 16:00:00+09:00; lead 2: 17 null cloud_pct value(s), first at 2026-11-10 16:00:00+09:00
-- `02/niigata/2024-01.json`: lead 1: 189 null ghi_wm2 value(s), first at 2024-01-24 03:00:00+09:00; lead 1: 189 null dni_wm2 value(s), first at 2024-01-24 03:00:00+09:00; lead 1: 189 null dhi_wm2 value(s), first at 2024-01-24 03:00:00+09:00; lead 2: 189 null ghi_wm2 value(s), first at 2024-01-24 03:00:00+09:00; lead 2: 189 null dni_wm2 value(s), first at 2024-01-24 03:00:00+09:00; lead 2: 189 null dhi_wm2 value(s), first at 2024-01-24 03:00:00+09:00
+- `02/niigata/2022-07.json`: lead 1: 33 null ghi_wm2 value(s), first at 2022-07-01 00:00:00+09:00; lead 1: 33 null dni_wm2 value(s), first at 2022-07-01 00:00:00+09:00; lead 1: 33 null dhi_wm2 value(s), first at 2022-07-01 00:00:00+09:00; lead 1: 33 null temp_c value(s), first at 2022-07-01 00:00:00+09:00; lead 1: 33 null cloud_pct value(s), first at 2022-07-01 00:00:00+09:00; lead 2: 57 null ghi_wm2 value(s), first at 2022-07-01 00:00:00+09:00; lead 2: 57 null dni_wm2 value(s), first at 2022-07-01 00:00:00+09:00; lead 2: 57 null dhi_wm2 value(s), first at 2022-07-01 00:00:00+09:00; lead 2: 57 null temp_c value(s), first at 2022-07-01 00:00:00+09:00; lead 2: 57 null cloud_pct value(s), first at 2022-07-01 00:00:00+09:00
