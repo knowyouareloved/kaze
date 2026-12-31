@@ -15,39 +15,39 @@
 <text x="318.3" y="294" text-anchor="middle" fill="#59636e">D+8</text>
 <text x="418.1" y="294" text-anchor="middle" fill="#59636e">D+15</text>
 <text x="580.0" y="294" text-anchor="middle" fill="#59636e">D+31</text>
-<polyline fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" points="48.0,269.7 143.6,274.0 183.1,274.0 213.5,274.0 261.7,274.0 318.3,274.0 418.1,274.0 580.0,274.0"/>
-<circle cx="48.0" cy="269.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+0: 0.2%, 95% interval 0.0% to 0.7%, 126 days × areas</title></circle>
-<circle cx="143.6" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+1: 0.0%, 95% interval 0.0% to 2.3%, 127 days × areas</title></circle>
-<circle cx="183.1" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+2: 0.0%, 95% interval 0.0% to 2.3%, 129 days × areas</title></circle>
-<circle cx="213.5" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+3: 0.0%, 95% interval 0.0% to 2.0%, 148 days × areas</title></circle>
-<circle cx="261.7" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+5: 0.0%, 95% interval 0.0% to 1.8%, 161 days × areas</title></circle>
-<circle cx="318.3" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+8: 0.0%, 95% interval 0.0% to 1.5%, 201 days × areas</title></circle>
-<circle cx="418.1" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+15: 0.0%, 95% interval 0.0% to 1.1%, 276 days × areas</title></circle>
-<circle cx="580.0" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+31: 0.0%, 95% interval 0.0% to 0.8%, 379 days × areas</title></circle>
-<polyline fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" points="48.0,266.8 143.6,274.0 183.1,274.0 213.5,273.5 261.7,274.0 318.3,271.7 418.1,272.0 580.0,273.8"/>
-<circle cx="48.0" cy="266.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+0: 0.3%, 95% interval 0.1% to 0.6%, 110 days × areas</title></circle>
-<circle cx="143.6" cy="274.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+1: 0.0%, 95% interval 0.0% to 2.3%, 127 days × areas</title></circle>
-<circle cx="183.1" cy="274.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+2: 0.0%, 95% interval 0.0% to 2.3%, 129 days × areas</title></circle>
-<circle cx="213.5" cy="273.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+3: 0.0%, 95% interval 0.0% to 0.1%, 148 days × areas</title></circle>
-<circle cx="261.7" cy="274.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+5: 0.0%, 95% interval 0.0% to 1.8%, 161 days × areas</title></circle>
-<circle cx="318.3" cy="271.7" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+8: 0.1%, 95% interval 0.0% to 0.2%, 201 days × areas</title></circle>
-<circle cx="418.1" cy="272.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+15: 0.1%, 95% interval 0.0% to 0.2%, 276 days × areas</title></circle>
-<circle cx="580.0" cy="273.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+31: 0.0%, 95% interval 0.0% to 0.1%, 379 days × areas</title></circle>
-<polyline fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" points="48.0,52.7 143.6,78.3 183.1,143.8 213.5,210.3 261.7,266.3 318.3,274.0 418.1,274.0 580.0,271.3"/>
-<circle cx="48.0" cy="52.7" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+0: 9.8%, 95% interval 4.7% to 16%, 126 days × areas</title></circle>
-<circle cx="143.6" cy="78.3" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+1: 8.7%, 95% interval 4.0% to 14%, 127 days × areas</title></circle>
-<circle cx="183.1" cy="143.8" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+2: 5.8%, 95% interval 2.5% to 10%, 129 days × areas</title></circle>
-<circle cx="213.5" cy="210.3" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+3: 2.8%, 95% interval 1.0% to 5.3%, 148 days × areas</title></circle>
-<circle cx="261.7" cy="266.3" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+5: 0.3%, 95% interval 0.0% to 0.8%, 161 days × areas</title></circle>
-<circle cx="318.3" cy="274.0" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+8: 0.0%, 95% interval 0.0% to 1.5%, 201 days × areas</title></circle>
-<circle cx="418.1" cy="274.0" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+15: 0.0%, 95% interval 0.0% to 1.1%, 276 days × areas</title></circle>
-<circle cx="580.0" cy="271.3" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+31: 0.1%, 95% interval 0.0% to 0.4%, 379 days × areas</title></circle>
-<polyline fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" points="213.5,274.0 261.7,274.0 318.3,274.0 418.1,225.0 580.0,264.7"/>
+<polyline fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" points="48.0,269.9 143.6,274.0 183.1,274.0 213.5,274.0 261.7,274.0 318.3,274.0 418.1,274.0 580.0,274.0"/>
+<circle cx="48.0" cy="269.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+0: 0.2%, 95% interval 0.0% to 0.5%, 133 days × areas</title></circle>
+<circle cx="143.6" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+1: 0.0%, 95% interval 0.0% to 2.2%, 134 days × areas</title></circle>
+<circle cx="183.1" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+2: 0.0%, 95% interval 0.0% to 2.2%, 136 days × areas</title></circle>
+<circle cx="213.5" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+3: 0.0%, 95% interval 0.0% to 1.9%, 155 days × areas</title></circle>
+<circle cx="261.7" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+5: 0.0%, 95% interval 0.0% to 1.8%, 168 days × areas</title></circle>
+<circle cx="318.3" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+8: 0.0%, 95% interval 0.0% to 1.4%, 208 days × areas</title></circle>
+<circle cx="418.1" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+15: 0.0%, 95% interval 0.0% to 1.1%, 283 days × areas</title></circle>
+<circle cx="580.0" cy="274.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>demand_mw D+31: 0.0%, 95% interval 0.0% to 0.8%, 386 days × areas</title></circle>
+<polyline fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" points="48.0,260.2 143.6,274.0 183.1,274.0 213.5,273.8 261.7,274.0 318.3,272.0 418.1,272.0 580.0,273.8"/>
+<circle cx="48.0" cy="260.2" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+0: 0.6%, 95% interval 0.1% to 1.5%, 117 days × areas</title></circle>
+<circle cx="143.6" cy="274.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+1: 0.0%, 95% interval 0.0% to 2.2%, 134 days × areas</title></circle>
+<circle cx="183.1" cy="274.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+2: 0.0%, 95% interval 0.0% to 2.2%, 136 days × areas</title></circle>
+<circle cx="213.5" cy="273.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+3: 0.0%, 95% interval 0.0% to 0.1%, 155 days × areas</title></circle>
+<circle cx="261.7" cy="274.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+5: 0.0%, 95% interval 0.0% to 1.8%, 168 days × areas</title></circle>
+<circle cx="318.3" cy="272.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+8: 0.1%, 95% interval 0.0% to 0.2%, 208 days × areas</title></circle>
+<circle cx="418.1" cy="272.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+15: 0.1%, 95% interval 0.0% to 0.2%, 283 days × areas</title></circle>
+<circle cx="580.0" cy="273.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>solar_mw D+31: 0.0%, 95% interval 0.0% to 0.0%, 386 days × areas</title></circle>
+<polyline fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" points="48.0,66.8 143.6,89.4 183.1,150.8 213.5,213.7 261.7,266.8 318.3,274.0 418.1,274.0 580.0,271.3"/>
+<circle cx="48.0" cy="66.8" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+0: 9.2%, 95% interval 4.2% to 15%, 133 days × areas</title></circle>
+<circle cx="143.6" cy="89.4" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+1: 8.2%, 95% interval 4.1% to 13%, 134 days × areas</title></circle>
+<circle cx="183.1" cy="150.8" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+2: 5.5%, 95% interval 2.2% to 9.4%, 136 days × areas</title></circle>
+<circle cx="213.5" cy="213.7" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+3: 2.7%, 95% interval 1.0% to 4.8%, 155 days × areas</title></circle>
+<circle cx="261.7" cy="266.8" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+5: 0.3%, 95% interval 0.0% to 0.9%, 168 days × areas</title></circle>
+<circle cx="318.3" cy="274.0" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+8: 0.0%, 95% interval 0.0% to 1.4%, 208 days × areas</title></circle>
+<circle cx="418.1" cy="274.0" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+15: 0.0%, 95% interval 0.0% to 1.1%, 283 days × areas</title></circle>
+<circle cx="580.0" cy="271.3" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>wind_mw D+31: 0.1%, 95% interval 0.0% to 0.3%, 386 days × areas</title></circle>
+<polyline fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" points="213.5,274.0 261.7,274.0 318.3,274.0 418.1,228.1 580.0,265.2"/>
 <circle cx="213.5" cy="274.0" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>solar_curtailed_mw D+3: 0.0%, 95% interval 0.0% to 45%, 5 days × areas</title></circle>
 <circle cx="261.7" cy="274.0" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>solar_curtailed_mw D+5: 0.0%, 95% interval 0.0% to 31%, 8 days × areas</title></circle>
 <circle cx="318.3" cy="274.0" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>solar_curtailed_mw D+8: 0.0%, 95% interval 0.0% to 17%, 16 days × areas</title></circle>
-<circle cx="418.1" cy="225.0" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>solar_curtailed_mw D+15: 2.2%, 95% interval 0.0% to 6.2%, 29 days × areas</title></circle>
-<circle cx="580.0" cy="264.7" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>solar_curtailed_mw D+31: 0.4%, 95% interval 0.0% to 1.2%, 83 days × areas</title></circle>
+<circle cx="418.1" cy="228.1" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>solar_curtailed_mw D+15: 2.0%, 95% interval 0.0% to 5.8%, 29 days × areas</title></circle>
+<circle cx="580.0" cy="265.2" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>solar_curtailed_mw D+31: 0.4%, 95% interval 0.0% to 1.0%, 84 days × areas</title></circle>
 <line x1="596" x2="612" y1="58" y2="58" stroke="#00b894" stroke-width="3"/>
 <text x="620" y="62" fill="#1f2328">wind_mw</text>
 <line x1="596" x2="612" y1="78" y2="78" stroke="#f47230" stroke-width="3"/>
