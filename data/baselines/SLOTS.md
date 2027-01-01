@@ -56,8 +56,8 @@ the first hour of each day with any clear-sky sunshine: how much of that hour's 
 
 ## checks on the real files
 
-- grid slots → hours with `align.slots_to_hours()` against day 20's `grid_hours()`: 221,261 hours on both sides, 0 on one side only, largest difference 0 MW.
-- slots that end at 0:00 (start 23:30): 9,216. 8,970 of them fall inside their area's observed weather, and 8,970 of those found their hour (labelled 00:00 the next day). 286 are on a month's last day, so their hour is in the **next** month's raw file: 286 found it. 246 are newer than the newest weather (label 2026-11-30 23:00:00+09:00: the grid runs ahead of ERA5) and 0 older than their area's first weather month; those have no weather and get no forecast.
+- grid slots → hours with `align.slots_to_hours()` against day 20's `grid_hours()`: 221,429 hours on both sides, 0 on one side only, largest difference 0 MW.
+- slots that end at 0:00 (start 23:30): 9,223. 8,970 of them fall inside their area's observed weather, and 8,970 of those found their hour (labelled 00:00 the next day). 286 are on a month's last day, so their hour is in the **next** month's raw file: 286 found it. 253 are newer than the newest weather (label 2026-11-30 23:00:00+09:00: the grid runs ahead of ERA5) and 0 older than their area's first weather month; those have no weather and get no forecast.
 - clear-sky shape computed for 415,920 area-slots (5-minute samples, day 19).
 
 ## limits

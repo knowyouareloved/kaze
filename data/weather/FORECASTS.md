@@ -17,7 +17,7 @@ a forecast for day D is issued at 18:00 JST on D-1 (default; the real issue time
 
 ## coverage
 
-as of 2026-12-31 (JST): 46 points, months 2018-01 → 2026-11 (107 months).
+as of 2027-01-01 (JST): 46 points, months 2018-01 → 2026-11 (107 months).
 
 - point-months on disk: **2,438 of 4,922** (49.5%), 2,438 passing the checks
 - still to fetch: 2,484 point-months (about 9 more runs at 300 a run)
