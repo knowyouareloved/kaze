@@ -2,7 +2,7 @@
 
 **japan's shift to renewables, in data.**
 
-> 🚧 **status: day 25 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
+> 🚧 **status: day 26 of 60.** A 60-day build in public, one shippable step per day, ending in a live forecast at hiroyukisen.com/kaze. See [`ROADMAP.md`](ROADMAP.md) for the plan and [`LOG.md`](LOG.md) for what's actually been done.
 
 ## the idea
 
@@ -27,7 +27,7 @@ The full source table with terms and credits is in [`ROADMAP.md`](ROADMAP.md#sou
 ## layout
 
 ```
-kaze/            python package (grid, data = the Parquet store and its checks, weather, physics, align = hours vs slots, features = the feature table in SQL, backtest = rolling-origin evaluation, capacity, analysis, the page's data; plus the edinet reader)
+kaze/            python package (grid, data = the Parquet store and its checks, weather, physics, align = hours vs slots, features = the feature table in SQL, backtest = rolling-origin evaluation and the three baselines, capacity, analysis, the page's data; plus the edinet reader)
 data/            committed data: universe.json, then raw + tidy data per source
 notes/           week notes and research notes, each with a script that recomputes its numbers
 site/            the web page (GitHub Pages), static files, no build step
