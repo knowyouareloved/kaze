@@ -329,8 +329,13 @@
     },
     "eria_jukyu_202612_09.csv": {
       "url": "https://www.kyuden.co.jp/td_area_jukyu/csv/eria_jukyu_202612_09.csv",
-      "bytes": 184374,
-      "sha256": "1a9ae231fe302eaf2abe4928c2d904cfb34070b7c004498f374d020192a0fcc1"
+      "bytes": 187519,
+      "sha256": "187690c33a1a28b91b65ff495ae87d91448da5429de9a6f3e3370c55cbf0168f"
+    },
+    "eria_jukyu_202701_09.csv": {
+      "url": "https://www.kyuden.co.jp/td_area_jukyu/csv/eria_jukyu_202701_09.csv",
+      "bytes": 3122,
+      "sha256": "945f07c3c72b66aa39ef4b0b017e6080ccc26b0546e5f2c9c82a6fcb7181d7bb"
     }
   }
 }

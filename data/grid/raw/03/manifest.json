@@ -214,8 +214,13 @@
     },
     "eria_jukyu_202612_03.csv": {
       "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202612_03.csv",
-      "bytes": 135377,
-      "sha256": "745de6cdb1d19f567c54e3b4fed81fbe603a6310dca48b136d59069b445f497d"
+      "bytes": 137692,
+      "sha256": "87be6f5c6cd56cb60f439d226a7b9179c756817a14f5acaeb03b7fd81b7717f8"
+    },
+    "eria_jukyu_202701_03.csv": {
+      "url": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202701_03.csv",
+      "bytes": 2265,
+      "sha256": "3f8cbf5a03d34798fb2ab1db18e5ca884c5886df3f202e410da552c1844912c6"
     }
   }
 }

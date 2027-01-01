@@ -10,13 +10,13 @@ the [data contract](CONTRACT.md) stops a load when a rule is broken. these check
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 01 Hokkaido | 2.74 | 2 | 28 | 18 |  |  | 17 |  | 14 | 6 | 3 |  | 8 |
 | 02 Tohoku | 2.83 | 1 | 20 | 5 |  |  | 3 | 1 |  | 9 | 10 |  | 3 |
-| 03 Tokyo | 2.91 | 1 | 16 | 1 |  |  |  | 3 |  | 8 | 4 | 2 | 1 |
-| 04 Chubu | 2.83 | 1 | 8 | 2 |  |  | 2 | 4 | 1 | 1 | 1 |  | 2 |
+| 03 Tokyo | 2.92 | 1 | 16 | 1 |  |  |  | 3 |  | 8 | 4 | 2 | 1 |
+| 04 Chubu | 2.84 | 1 | 8 | 2 |  |  | 2 | 4 | 1 | 1 | 1 |  | 2 |
 | 05 Hokuriku | 2.75 |  | 24 | 2 |  |  | 2 | 2 |  | 13 | 6 | 1 | 2 |
 | 06 Kansai | 2.75 |  | 11 | 2 |  |  |  | 2 |  | 4 | 5 |  | 2 |
-| 07 Chugoku | 2.75 |  | 9 | 4 |  |  | 4 | 2 |  | 5 | 1 |  | 1 |
-| 08 Shikoku | 2.83 |  | 7 |  |  |  |  |  | 3 |  | 3 | 1 |  |
-| 09 Kyushu | 2.83 | 2 | 47 | 3 |  |  | 10 | 1 | 29 | 7 | 2 |  | 3 |
+| 07 Chugoku | 2.75 |  | 9 | 5 |  |  | 5 | 2 |  | 5 | 1 |  | 1 |
+| 08 Shikoku | 2.84 |  | 7 |  |  |  |  |  | 3 |  | 3 | 1 |  |
+| 09 Kyushu | 2.84 | 2 | 47 | 3 |  |  | 10 | 1 | 29 | 7 | 2 |  | 3 |
 
 | check | what it means |
 |---|---|
@@ -75,4 +75,4 @@ the [data contract](CONTRACT.md) stops a load when a rule is broken. these check
 | 09 Kyushu | `stuck` | `thermal_other_mw` | 2026-11-14 13:00 | 2026-11-14 15:30 | 6 | 24 |  | 6 equal values in a row; here only 3.4% of half hours repeat the one before |
 | 09 Kyushu | `stuck` | `thermal_other_mw` | 2026-11-12 23:00 | 2026-11-13 03:00 | 9 | 102 |  | 9 equal values in a row; here only 3.4% of half hours repeat the one before |
 
-37 low alarms are only in the json.
+38 low alarms are only in the json.

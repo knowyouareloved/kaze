@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 538 460" width="538" height="460" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="Kyushu: solar share of demand by hour and month">
-<rect width="538" height="460" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552 460" width="552" height="460" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="Kyushu: solar share of demand by hour and month">
+<rect width="552" height="460" fill="#ffffff"/>
 <text x="46" y="18" font-size="13" font-weight="600" fill="#1f2328">Kyushu (09): solar share of demand</text>
-<text x="46" y="34" font-size="10" fill="#59636e">hour of day (JST) × month · 2024-03 → 2026-12 · solar after curtailment</text>
+<text x="46" y="34" font-size="10" fill="#59636e">hour of day (JST) × month · 2024-03 → 2027-01 · solar after curtailment</text>
 <text x="40" y="54.5" font-size="9" fill="#59636e" text-anchor="end">00:00</text>
 <text x="40" y="96.5" font-size="9" fill="#59636e" text-anchor="end">03:00</text>
 <text x="40" y="138.5" font-size="9" fill="#59636e" text-anchor="end">06:00</text>
@@ -824,12 +824,12 @@
 <rect x="508" y="156" width="13" height="13" rx="1" fill="#b6d5f8"><title>2026-12 08:00–08:59 · 7.7%</title></rect>
 <rect x="508" y="170" width="13" height="13" rx="1" fill="#84b9f3"><title>2026-12 09:00–09:59 · 19.4%</title></rect>
 <rect x="508" y="184" width="13" height="13" rx="1" fill="#6aabf1"><title>2026-12 10:00–10:59 · 29.6%</title></rect>
-<rect x="508" y="198" width="13" height="13" rx="1" fill="#519ced"><title>2026-12 11:00–11:59 · 35.2%</title></rect>
-<rect x="508" y="212" width="13" height="13" rx="1" fill="#519ced"><title>2026-12 12:00–12:59 · 35.9%</title></rect>
-<rect x="508" y="226" width="13" height="13" rx="1" fill="#6aabf1"><title>2026-12 13:00–13:59 · 30.8%</title></rect>
-<rect x="508" y="240" width="13" height="13" rx="1" fill="#84b9f3"><title>2026-12 14:00–14:59 · 22.9%</title></rect>
-<rect x="508" y="254" width="13" height="13" rx="1" fill="#9dc8f7"><title>2026-12 15:00–15:59 · 12.7%</title></rect>
-<rect x="508" y="268" width="13" height="13" rx="1" fill="#cce3fd"><title>2026-12 16:00–16:59 · 3.3%</title></rect>
+<rect x="508" y="198" width="13" height="13" rx="1" fill="#519ced"><title>2026-12 11:00–11:59 · 34.8%</title></rect>
+<rect x="508" y="212" width="13" height="13" rx="1" fill="#519ced"><title>2026-12 12:00–12:59 · 35.1%</title></rect>
+<rect x="508" y="226" width="13" height="13" rx="1" fill="#6aabf1"><title>2026-12 13:00–13:59 · 30.1%</title></rect>
+<rect x="508" y="240" width="13" height="13" rx="1" fill="#84b9f3"><title>2026-12 14:00–14:59 · 22.4%</title></rect>
+<rect x="508" y="254" width="13" height="13" rx="1" fill="#9dc8f7"><title>2026-12 15:00–15:59 · 12.4%</title></rect>
+<rect x="508" y="268" width="13" height="13" rx="1" fill="#cce3fd"><title>2026-12 16:00–16:59 · 3.2%</title></rect>
 <rect x="508" y="282" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 17:00–17:59 · 0.3%</title></rect>
 <rect x="508" y="296" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 18:00–18:59 · 0.2%</title></rect>
 <rect x="508" y="310" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 19:00–19:59 · 0.1%</title></rect>
@@ -837,6 +837,31 @@
 <rect x="508" y="338" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 21:00–21:59 · 0.1%</title></rect>
 <rect x="508" y="352" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 22:00–22:59 · 0.0%</title></rect>
 <rect x="508" y="366" width="13" height="13" rx="1" fill="#f1f3f5"><title>2026-12 23:00–23:59 · 0.0%</title></rect>
+<rect x="522" y="44" width="13" height="13" rx="1" fill="#f1f3f5"><title>2027-01 00:00–00:59 · 0.1%</title></rect>
+<rect x="522" y="58" width="13" height="13" rx="1" fill="#f1f3f5"><title>2027-01 01:00–01:59 · 0.1%</title></rect>
+<rect x="522" y="72" width="13" height="13" rx="1" fill="#f1f3f5"><title>2027-01 02:00–02:59 · 0.1%</title></rect>
+<rect x="522" y="86" width="13" height="13" rx="1" fill="#f1f3f5"><title>2027-01 03:00–03:59 · 0.1%</title></rect>
+<rect x="522" y="100" width="13" height="13" rx="1" fill="#f1f3f5"><title>2027-01 04:00–04:59 · 0.1%</title></rect>
+<rect x="522" y="114" width="13" height="13" rx="1" fill="#f1f3f5"><title>2027-01 05:00–05:59 · 0.0%</title></rect>
+<rect x="522" y="128" width="13" height="13" rx="1" fill="#f1f3f5"><title>2027-01 06:00–06:59 · 0.0%</title></rect>
+<rect x="522" y="142" width="13" height="13" rx="1" fill="#f1f3f5"><title>2027-01 07:00–07:59 · 0.3%</title></rect>
+<rect x="522" y="156" width="13" height="13" rx="1" fill="#cce3fd"><title>2027-01 08:00–08:59 · 5.8%</title></rect>
+<rect x="522" y="170" width="13" height="13" rx="1" fill="#9dc8f7"><title>2027-01 09:00–09:59 · 17.8%</title></rect>
+<rect x="522" y="184" width="13" height="13" rx="1" fill="#519ced"><title>2027-01 10:00–10:59 · 34.7%</title></rect>
+<rect x="522" y="198" width="13" height="13" rx="1" fill="#257de0"><title>2027-01 11:00–11:59 · 45.9%</title></rect>
+<rect x="522" y="212" width="13" height="13" rx="1" fill="#ffffff"><title>2027-01 12:00–12:59 · no data</title></rect>
+<rect x="522" y="226" width="13" height="13" rx="1" fill="#ffffff"><title>2027-01 13:00–13:59 · no data</title></rect>
+<rect x="522" y="240" width="13" height="13" rx="1" fill="#ffffff"><title>2027-01 14:00–14:59 · no data</title></rect>
+<rect x="522" y="254" width="13" height="13" rx="1" fill="#ffffff"><title>2027-01 15:00–15:59 · no data</title></rect>
+<rect x="522" y="268" width="13" height="13" rx="1" fill="#ffffff"><title>2027-01 16:00–16:59 · no data</title></rect>
+<rect x="522" y="282" width="13" height="13" rx="1" fill="#ffffff"><title>2027-01 17:00–17:59 · no data</title></rect>
+<rect x="522" y="296" width="13" height="13" rx="1" fill="#ffffff"><title>2027-01 18:00–18:59 · no data</title></rect>
+<rect x="522" y="310" width="13" height="13" rx="1" fill="#ffffff"><title>2027-01 19:00–19:59 · no data</title></rect>
+<rect x="522" y="324" width="13" height="13" rx="1" fill="#ffffff"><title>2027-01 20:00–20:59 · no data</title></rect>
+<rect x="522" y="338" width="13" height="13" rx="1" fill="#ffffff"><title>2027-01 21:00–21:59 · no data</title></rect>
+<rect x="522" y="352" width="13" height="13" rx="1" fill="#ffffff"><title>2027-01 22:00–22:59 · no data</title></rect>
+<rect x="522" y="366" width="13" height="13" rx="1" fill="#ffffff"><title>2027-01 23:00–23:59 · no data</title></rect>
+<text x="522" y="392" font-size="9" fill="#59636e">2027-01</text>
 <text x="46" y="417" font-size="9" fill="#59636e">0%</text>
 <rect x="64" y="408" width="12" height="10" fill="#f1f3f5"/>
 <rect x="76" y="408" width="12" height="10" fill="#cce3fd"/>

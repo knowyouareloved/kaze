@@ -169,8 +169,13 @@
     },
     "eria_jukyu_202612_08.csv": {
       "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202612_08.csv",
-      "bytes": 118114,
-      "sha256": "50a8a2cf85f9672db1762b3c1b112d3a28f0948967ec3f2d90ca535a93c6dee4"
+      "bytes": 120155,
+      "sha256": "a0f4eec0763ebb6000e66e82f83364dde4330a10bfe7e271105b261fdfc97ba3"
+    },
+    "eria_jukyu_202701_08.csv": {
+      "url": "https://www.yonden.co.jp/nw/supply_demand/csv/eria_jukyu_202701_08.csv",
+      "bytes": 2089,
+      "sha256": "0158ebf5f30465ad02bba09fc51bcfad97edc4d1f003b6e5613cfe73bc1ab6d8"
     }
   }
 }

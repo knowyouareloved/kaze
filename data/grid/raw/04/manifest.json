@@ -29,8 +29,13 @@
     },
     "eria_jukyu_202612_04.csv": {
       "url": "https://powergrid.chuden.co.jp/denki_yoho_content_data/eria_jukyu_202612_04.csv",
-      "bytes": 129715,
-      "sha256": "69fd6c4e4281b3c5a449855b5f735a0be78569aa591f74d77abfaf7dcf0fccf2"
+      "bytes": 132025,
+      "sha256": "b0522fdfd50950075ea4a0e6e3835e5fd3c857d10fa5809601b797a85ea91637"
+    },
+    "eria_jukyu_202701_04.csv": {
+      "url": "https://powergrid.chuden.co.jp/denki_yoho_content_data/eria_jukyu_202701_04.csv",
+      "bytes": 2219,
+      "sha256": "8b385c321fcedf3ade83d5678f04401a26e78931fb98fc0c9f14aafe6a444f8b"
     }
   }
 }
