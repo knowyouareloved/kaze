@@ -262,6 +262,126 @@
       "bytes": 40186,
       "sha256": "2aa1c3fc040a67a4e14edbb9c18097d3731413b05ba1bb33e15b052344794ff9"
     },
+    "area_jisseki_rikuden202204.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202204.csv",
+      "bytes": 40362,
+      "sha256": "4971dbff49c66d5947959eedd307efc7ee000ff141b107390c0d999459df6e4f"
+    },
+    "area_jisseki_rikuden202205.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202205.csv",
+      "bytes": 40134,
+      "sha256": "5dd852876e2cb070f20b190ef4df274be670ffc66654feb8fe3e80a502f691cb"
+    },
+    "area_jisseki_rikuden202206.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202206.csv",
+      "bytes": 39362,
+      "sha256": "2b1bd5297205827ee1da95aa416967543e37700ad66662e330191f79898dd6be"
+    },
+    "area_jisseki_rikuden202207.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202207.csv",
+      "bytes": 40167,
+      "sha256": "b351ef54abbb9293c107e0f393059ff3abc724dbd8ed4f11b41756c1c9ff55e5"
+    },
+    "area_jisseki_rikuden202208.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202208.csv",
+      "bytes": 40790,
+      "sha256": "8a261a7ae0ff60719db372412f4603d72d4c3aa4557f117ab07e16dd4e0a4232"
+    },
+    "area_jisseki_rikuden202209.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202209.csv",
+      "bytes": 39091,
+      "sha256": "3d461694767337b002b25a7aa48770e6121e1a520ceb93fea65ddf3382f1f415"
+    },
+    "area_jisseki_rikuden202210.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202210.csv",
+      "bytes": 41354,
+      "sha256": "ff9fa5692bc89149625cf0d5f1131074c96829bf9cb0657a0402740e0cd437da"
+    },
+    "area_jisseki_rikuden202211.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202211.csv",
+      "bytes": 39864,
+      "sha256": "01a43ae5258de564c1449182e82f9b1a10bd5e9dac1cd38fd1271f3a5938a075"
+    },
+    "area_jisseki_rikuden202212.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202212.csv",
+      "bytes": 40538,
+      "sha256": "b7ee170a6c060b28603589038fcac89058869ca967783ef10938680c40d1d754"
+    },
+    "area_jisseki_rikuden202301.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202301.csv",
+      "bytes": 40225,
+      "sha256": "7ae9cfa509d23974471890616ecd0119666e5f57fa9f443464346e2df4cb1e64"
+    },
+    "area_jisseki_rikuden202302.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202302.csv",
+      "bytes": 36091,
+      "sha256": "1537ebf0ad8305c142c248c31473b8dc893cfeb36b03dc1c1531d7206fd8853b"
+    },
+    "area_jisseki_rikuden202303.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202303.csv",
+      "bytes": 41062,
+      "sha256": "427252bbe83401c07c49d4a5d75221fc6750e9fa91dd5652ae55bf8428419ffe"
+    },
+    "area_jisseki_rikuden202304.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202304.csv",
+      "bytes": 39982,
+      "sha256": "4812f71d732fdac0cc3c53234f9ef757bdc9d0c0e2c97049762a15c2a56ca394"
+    },
+    "area_jisseki_rikuden202305.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202305.csv",
+      "bytes": 40091,
+      "sha256": "b989c01331e8cee600239ab98d688ac40da50985dcae51b7268f2e5c34cc4ff2"
+    },
+    "area_jisseki_rikuden202306.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202306.csv",
+      "bytes": 39225,
+      "sha256": "eb12968e2801a446adecc1a2a8a9cef213147701ab97576a17f4be41661645a9"
+    },
+    "area_jisseki_rikuden202307.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202307.csv",
+      "bytes": 40161,
+      "sha256": "3fe7272b334bb829f14ca52c9d3f1eb82df9adcfd5a86dc403e4dc32e784fc30"
+    },
+    "area_jisseki_rikuden202308.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202308.csv",
+      "bytes": 39644,
+      "sha256": "099600b34c1364c2cbe5d8c17eff438866e33f15023610ff6883b5d5700d6583"
+    },
+    "area_jisseki_rikuden202309.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202309.csv",
+      "bytes": 39195,
+      "sha256": "3d219ec19675e3b8e97700e8b48839b234d819889cc674c4d718fd9f9cc78778"
+    },
+    "area_jisseki_rikuden202310.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202310.csv",
+      "bytes": 40291,
+      "sha256": "351248256af8a4ea18a100cb2a2c90c968b9e5fa9bc14c08f68c6ec781a4ed10"
+    },
+    "area_jisseki_rikuden202311.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202311.csv",
+      "bytes": 39816,
+      "sha256": "79f7a9c3acea98b0391d5928f23c23e01ce207c64f30e7035c930e29df8b1b34"
+    },
+    "area_jisseki_rikuden202312.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202312.csv",
+      "bytes": 40364,
+      "sha256": "8a5a303cd6431af5305f5b796ca3e41b152c10b01a95b9bd38fc9fe4a8c8a6f8"
+    },
+    "area_jisseki_rikuden202401.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202401.csv",
+      "bytes": 39069,
+      "sha256": "4d895daeb3e57585023c6fd90d5581d330dc2192a5173183b194cbf086a0e9d8"
+    },
+    "area_jisseki_rikuden202402.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202402.csv",
+      "bytes": 37465,
+      "sha256": "d53c8fcf1c439fc805ff05d85aabd6d2a6ce18ce98669b87cc3d642f66df6a72"
+    },
+    "area_jisseki_rikuden202403.csv": {
+      "url": "https://www.rikuden.co.jp/nw_jyukyudata/attach/area_jisseki_rikuden202403.csv",
+      "bytes": 39361,
+      "sha256": "819ea7c4ec13b505f40bf5e6231e12eea779374c401abe10845d810f972676f8"
+    },
     "eria_jukyu_202404_05.csv": {
       "url": "https://www.rikuden.co.jp/nw/denki-yoho/csv/eria_jukyu_202404_05.csv",
       "bytes": 105377,
@@ -429,8 +549,8 @@
     },
     "eria_jukyu_202701_05.csv": {
       "url": "https://www.rikuden.co.jp/nw/denki-yoho/csv/eria_jukyu_202701_05.csv",
-      "bytes": 55174,
-      "sha256": "2e23d4f6f15a726ed77bbe59376465386eea777c6b486c70b82ccc8bc63f5d39"
+      "bytes": 56995,
+      "sha256": "1a8e49a722d3507007de07f96d4464043de3ff3fe5658670080264e3bee591a6"
     }
   }
 }

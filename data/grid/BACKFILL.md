@@ -12,16 +12,16 @@ half-hour rows (48 a day) / hourly rows (24 a day). blank = nothing in the store
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 01 Hokkaido | 6,600 h | 8,760 h | 6,552 h | 8,760 h | 8,784 h | 8,760 h | 8,760 h | 8,760 h | 13,200 / 2,184 h | 17,520 | 17,328 |  |
 | 02 Tohoku |  |  |  |  |  |  |  |  | 16,080 | 17,520 | 16,032 |  |
-| 03 Tokyo | 6,600 h | 8,760 h | 8,760 h | 8,760 h | 8,784 h | 8,760 h | 8,760 h | 8,760 h | 16,080 / 744 h | 17,520 | 17,520 | 23 |
-| 04 Chubu |  |  |  |  |  |  |  |  | 14,688 | 17,520 | 17,520 | 22 |
-| 05 Hokuriku | 6,600 h | 8,760 h | 8,760 h | 8,760 h | 8,784 h | 8,760 h | 2,160 h |  | 13,200 | 17,520 | 17,520 | 23 |
-| 06 Kansai | 6,600 h | 8,760 h | 8,760 h | 8,760 h | 8,784 h | 8,760 h | 8,760 h | 8,760 h | 13,200 / 1,440 h | 17,520 | 17,520 | 23 |
-| 07 Chugoku |  |  |  |  |  |  |  |  | 13,200 | 17,520 | 17,520 | 23 |
-| 08 Shikoku |  |  |  |  |  |  |  |  | 14,688 | 17,520 | 17,520 | 23 |
-| 09 Kyushu | 6,600 h | 8,760 h | 8,760 h | 8,760 h | 8,784 h | 8,760 h | 8,760 h | 8,760 h | 14,688 / 2,184 h | 17,520 | 17,520 | 23 |
+| 03 Tokyo | 6,600 h | 8,760 h | 8,760 h | 8,760 h | 8,784 h | 8,760 h | 8,760 h | 8,760 h | 16,080 / 744 h | 17,520 | 17,520 | 71 |
+| 04 Chubu |  |  |  |  |  |  |  |  | 14,688 | 17,520 | 17,520 | 70 |
+| 05 Hokuriku | 6,600 h | 8,760 h | 8,760 h | 8,760 h | 8,784 h | 8,760 h | 8,760 h | 8,760 h | 13,200 / 2,184 h | 17,520 | 17,520 | 70 |
+| 06 Kansai | 6,600 h | 8,760 h | 8,760 h | 8,760 h | 8,784 h | 8,760 h | 8,760 h | 8,760 h | 13,200 / 1,440 h | 17,520 | 17,520 | 70 |
+| 07 Chugoku |  |  |  |  |  |  |  |  | 13,200 | 17,520 | 17,520 | 71 |
+| 08 Shikoku |  |  |  |  |  |  |  |  | 14,688 | 17,520 | 17,520 | 71 |
+| 09 Kyushu | 6,600 h | 8,760 h | 8,760 h | 8,760 h | 8,784 h | 8,760 h | 8,760 h | 8,760 h | 14,688 / 2,184 h | 17,520 | 17,520 | 71 |
 | 10 Okinawa |  |  |  |  |  |  |  |  |  |  |  |  |
 
-`h` marks hourly rows. totals: 442,864 half-hour rows, 328,704 hourly rows.
+`h` marks hourly rows. totals: 443,198 half-hour rows, 346,248 hourly rows.
 
 ## where each area's history starts, and what isn't read
 
@@ -31,7 +31,7 @@ half-hour rows (48 a day) / hourly rows (24 a day). blank = nothing in the store
 | 02 Tohoku | 2024-02 → 2026-11 | none |  | unknown | 0 / ? | not looked for: the operator's data site has been paused since 2026-12-18 (see outage). the download page listed the 30-minute monthly files from 2024-02 only **next:** when the site is back, find whether Tohoku still publishes anything before 2024-02 |
 | 03 Tokyo | 2024-02 → 2027-01 | 2016-04 → 2024-01 |  | verified | 8 / 8 | one hourly file per fiscal year, area-2016.csv … area-2023.csv, listed on area_jukyu_p-j.html (checked 2026-12-20). the page says TIME is the start of the hour, values are the hour's energy (1時間値), 揚水 is + for generation and − for pumping; it doesn't name the unit. from 2024-02 Tokyo publishes the 30-minute monthly files instead. |
 | 04 Chubu | 2024-03 → 2027-01 | none | 32 | unverified | 0 / ? | the yearly zips eria_jukyu_2023.zip … eria_jukyu_2026.zip hold the 30-minute monthly files from 2024-03 and are read into the store since day 14. FY2022 and earlier are YYYY_areabalance_current_term.csv files (a different format), per the operator's page on 2026-12-10; their urls weren't recorded. on 2026-12-23 the page (https://powergrid.chuden.co.jp/denkiyoho/) was read again without javascript and showed no areabalance link, so the file urls are still not known **next:** open the operator's page in a browser and copy the areabalance links, then check their format |
-| 05 Hokuriku | 2024-04 → 2027-01 | 2016-04 → 2022-03 |  | verified | 52 / 76 | 76 csv files, 2016-04 to 2024-03, listed on the operator's archive page: one per quarter until 2018-09, one per month from 2018-10 (2019-10 is named area_jisseki_rikuden201910_01.csv). all 76 opened on 2026-12-30: one layout, Shift-JIS, names in the row above DATE,TIME and the unit (MWh) in the DATE,TIME row; four notes (※) on top, the fourth saying 0:00 is the mean of 0:00 to 1:00, so TIME is the hour's start. no 合計 column: generation + 連系線 = エリア需要 within 3 MW on all 70,128 hours, 連系線 import-positive. 地熱 is 0 in the first three files and blank after. |
+| 05 Hokuriku | 2024-04 → 2027-01 | 2016-04 → 2024-03 |  | verified | 76 / 76 | 76 csv files, 2016-04 to 2024-03, listed on the operator's archive page: one per quarter until 2018-09, one per month from 2018-10 (2019-10 is named area_jisseki_rikuden201910_01.csv). all 76 opened on 2026-12-30: one layout, Shift-JIS, names in the row above DATE,TIME and the unit (MWh) in the DATE,TIME row; four notes (※) on top, the fourth saying 0:00 is the mean of 0:00 to 1:00, so TIME is the hour's start. no 合計 column: generation + 連系線 = エリア需要 within 3 MW on all 70,128 hours, 連系線 import-positive. 地熱 is 0 in the first three files and blank after. |
 | 06 Kansai | 2024-04 → 2027-01 | 2016-04 → 2024-02 |  | verified | 8 / 8 | one hourly file per fiscal year, area_jyukyu_jisseki_YYYY.csv, FY2016 to FY2023, 8 files listed on the operator's page. the page says the 2023 file covers april to february, and its last row is 2024-02-29 23:00, so 2024-03 stays missing between it and the 30-minute files (from 2024-04). first rows of 2016 and 2023 read: DATE_TIME in one cell, unit 〔MWh〕 in every column name, no 合計 column. |
 | 07 Chugoku | 2024-04 → 2027-01 | none |  | unknown | 0 / ? | FY2023 and earlier are on https://www.energia.co.jp/nw/service/retailer/data/area/, linked from the operator's page as 需給調整情報 (link seen on 2026-12-23). that page itself didn't load from here, so no file url is known **next:** open that page in a browser and record the file urls |
 | 08 Shikoku | 2024-03 → 2027-01 | none |  | listed | 0 / 8 | one Excel file per fiscal year, jukyu2016.xlsx to jukyu2023.xlsx (the last one until 2024-02), listed on the operator's download page. kaze reads no Excel files and the layout hasn't been seen, so nothing is fetched yet. **next:** look at one file, then decide whether an Excel reader (openpyxl, a new dependency) is worth it |
@@ -45,7 +45,6 @@ half-hour rows (48 a day) / hourly rows (24 a day). blank = nothing in the store
 neither half-hour nor hourly rows, although there are rows before and after.
 
 - 01 Hokkaido: 2018-07, 2018-08, 2018-09
-- 05 Hokuriku: 2022-04, 2022-05, 2022-06, 2022-07, 2022-08, 2022-09, 2022-10, 2022-11, 2022-12, 2023-01, 2023-02, 2023-03, 2023-04, 2023-05, 2023-06, 2023-07, 2023-08, 2023-09, 2023-10, 2023-11, 2023-12, 2024-01, 2024-02, 2024-03
 - 06 Kansai: 2024-03
 
 ## months read from yearly zips
@@ -148,6 +147,30 @@ zip copies not used because a newer monthly csv of the same month is on disk: `0
 | `05/area_jisseki_rikuden202201.csv` | 744 | 1 | MWh | hour start | import-positive | 744 blank values in geothermal_mw, kept as NaN |
 | `05/area_jisseki_rikuden202202.csv` | 672 | 1 | MWh | hour start | import-positive | 672 blank values in geothermal_mw, kept as NaN |
 | `05/area_jisseki_rikuden202203.csv` | 744 | 1 | MWh | hour start | import-positive | 744 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202204.csv` | 720 | 1 | MWh | hour start | import-positive | 720 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202205.csv` | 744 | 1 | MWh | hour start | import-positive | 744 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202206.csv` | 720 | 1 | MWh | hour start | import-positive | 720 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202207.csv` | 744 | 1 | MWh | hour start | import-positive | 744 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202208.csv` | 744 | 1 | MWh | hour start | import-positive | 744 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202209.csv` | 720 | 1 | MWh | hour start | import-positive | 720 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202210.csv` | 744 | 1 | MWh | hour start | import-positive | 744 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202211.csv` | 720 | 1 | MWh | hour start | import-positive | 720 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202212.csv` | 744 | 1 | MWh | hour start | import-positive | 744 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202301.csv` | 744 | 1 | MWh | hour start | import-positive | 744 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202302.csv` | 672 | 1 | MWh | hour start | import-positive | 672 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202303.csv` | 744 | 1 | MWh | hour start | import-positive | 744 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202304.csv` | 720 | 1 | MWh | hour start | import-positive | 720 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202305.csv` | 744 | 1 | MWh | hour start | import-positive | 744 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202306.csv` | 720 | 1 | MWh | hour start | import-positive | 720 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202307.csv` | 744 | 1 | MWh | hour start | import-positive | 744 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202308.csv` | 744 | 1 | MWh | hour start | import-positive | 744 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202309.csv` | 720 | 1 | MWh | hour start | import-positive | 720 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202310.csv` | 744 | 1 | MWh | hour start | import-positive | 744 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202311.csv` | 720 | 1 | MWh | hour start | import-positive | 720 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202312.csv` | 744 | 1 | MWh | hour start | import-positive | 744 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202401.csv` | 744 | 1 | MWh | hour start | import-positive | 744 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202402.csv` | 696 | 1 | MWh | hour start | import-positive | 696 blank values in geothermal_mw, kept as NaN |
+| `05/area_jisseki_rikuden202403.csv` | 744 | 1 | MWh | hour start | import-positive | 744 blank values in geothermal_mw, kept as NaN |
 | `06/area_jyukyu_jisseki_2016.csv` | 8,760 | 12 | MWh | hour start | import-positive | - |
 | `06/area_jyukyu_jisseki_2017.csv` | 8,760 | 12 | MWh | hour start | import-positive | - |
 | `06/area_jyukyu_jisseki_2018.csv` | 8,760 | 12 | MWh | hour start | import-positive | - |
