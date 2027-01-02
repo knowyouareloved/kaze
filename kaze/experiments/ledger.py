@@ -361,9 +361,9 @@ def _fmt(metric: str, v) -> str:
     if metric in ("mae", "rmse"):
         return f"{v:,.0f}"
     if metric == "bias":
-        return f"{100 * v:+.1f}%"
+        return f"{100 * v:+.2f}%"
     if metric == "nmae":
-        return f"{100 * v:.1f}%"
+        return f"{100 * v:.2f}%"       # two decimals: runs of one batch are often this close
     return f"{v:g}" if isinstance(v, float) else str(v)
 
 
@@ -380,7 +380,8 @@ def render(df: pd.DataFrame) -> str:
         for c in cols:
             v = r[c]
             if c in config:
-                cells.append("–" if v is None else (f"{v:g}" if isinstance(v, float) else str(v)))
+                missing = v is None or (isinstance(v, float) and math.isnan(v))
+                cells.append("–" if missing else (f"{v:g}" if isinstance(v, float) else str(v)))
             else:
                 cells.append(_fmt(c if by is None else metric, v))
         L.append("| " + " | ".join(cells) + " |")
