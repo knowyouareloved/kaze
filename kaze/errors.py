@@ -10,6 +10,7 @@ holds the root, so nothing has to import anything heavy to catch one.
     ├── kaze.grid.parse.ParseError     a grid file isn't in a known format
     ├── kaze.weather.parse.ParseError  a weather response isn't what was asked for
     ├── kaze.weather.forecast.LeakageError   a model was about to see the future
+    ├── kaze.backtest.BacktestError    a backtest set up so its score wouldn't be honest
     ├── kaze.weather.points.PointError the point list makes no sense
     ├── kaze.calendar.CalendarError    the holiday list isn't what it should be
     ├── kaze.data.store.StoreError     the Parquet store can't answer
