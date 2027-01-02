@@ -473,21 +473,21 @@
   }
  },
  "checks": {
-  "grid_slots": 442864,
-  "grid_hours": 221429,
-  "round_trip_hours": 221429,
+  "grid_slots": 443198,
+  "grid_hours": 221597,
+  "round_trip_hours": 221597,
   "round_trip_only_one_side": 0,
   "round_trip_max_abs_mw": 0.0,
-  "slots_ending_0000": 9223,
+  "slots_ending_0000": 9230,
   "slots_ending_0000_inside_weather": 8970,
   "slots_ending_0000_inside_with_weather": 8970,
   "month_end_inside_weather": 286,
   "month_end_inside_with_weather": 286,
-  "slots_ending_0000_after_weather": 253,
+  "slots_ending_0000_after_weather": 260,
   "slots_ending_0000_before_weather": 0,
   "gaps": [],
   "newest_weather_label": "2026-11-30 23:00:00+09:00",
-  "shape_slots": 415920
+  "shape_slots": 427728
  },
  "sunrise": {
   "actual": {
